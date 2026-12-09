@@ -3,10 +3,14 @@
 # The healthcheck gates deploys only: Railway polls /health until the new
 # deployment answers 200, and if it never does, the previous deployment keeps
 # serving. Railway does NOT keep polling it after a deployment is live, so it
-# cannot restart a hung server by itself; ON_FAILURE only restarts the process
-# when it exits non-zero.
+# cannot restart a hung server by itself; loop_watchdog.py exits the process
+# when the event loop stalls, and the restart policy brings it back.
+#
+# ALWAYS, with no restartPolicyMaxRetries: ON_FAILURE gives up after a fixed
+# number of restarts, which would leave the API down until the next deploy.
+# Unlimited restarts need a paid Railway plan; Free/trial accounts are held to
+# ON_FAILURE with 10.
 [deploy]
 healthcheckPath = "/health"
 healthcheckTimeout = 120
-restartPolicyType = "ON_FAILURE"
-restartPolicyMaxRetries = 10
+restartPolicyType = "ALWAYS"

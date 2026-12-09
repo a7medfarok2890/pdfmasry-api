@@ -40,6 +40,7 @@ import subprocess
 import time
 import unicodedata
 import uuid
+from contextlib import asynccontextmanager
 from urllib.parse import quote
 
 from fastapi import (
@@ -81,6 +82,7 @@ from adobe.pdfservices.operation.pdfjobs.result.export_pdf_result import ExportP
 import cache as pdf_cache
 import cache_stats
 import docai
+import loop_watchdog
 
 CACHE_ENABLED = os.environ.get("CACHE_ENABLED", "false").lower() == "true"
 
@@ -106,7 +108,20 @@ ADMIN_STATS_TOKEN = os.environ.get("ADMIN_STATS_TOKEN")
 # ───────────────────────────────────────────────────────────────────────
 limiter = Limiter(key_func=get_remote_address, default_limits=["120/hour", "60/minute"])
 
-app = FastAPI(title="PDFMasry API Complete", version="5.1-secure")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    watchdog = None
+    if loop_watchdog.STALL_SECONDS > 0:
+        watchdog = loop_watchdog.EventLoopWatchdog(loop_watchdog.STALL_SECONDS)
+        watchdog.start()
+    try:
+        yield
+    finally:
+        if watchdog is not None:
+            watchdog.stop()
+
+
+app = FastAPI(title="PDFMasry API Complete", version="5.1-secure", lifespan=_lifespan)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
