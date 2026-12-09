@@ -140,6 +140,12 @@ if protected:
     report("Unlock PDF", bool(unlocked) and not still_encrypted,
            f"HTTP {code} in {took:.2f}s, {len(unlocked or b'')} bytes, still encrypted={still_encrypted}")
 
+# 8. Frontend: is the 60s-timeout / "service unavailable" build (pdfmasry #13) live?
+page = requests.get("https://pdfmasry.com/tools/pdf-to-word/", timeout=30)
+has_new_message = "خدمة التحويل غير متاحة مؤقتاً" in page.text
+report("pdfmasry.com serves the new error messages (#13)", page.status_code == 200 and has_new_message,
+       f"HTTP {page.status_code}, new 'service unavailable' message present={has_new_message}")
+
 results.append(f"{failures} failure(s)")
 # GitHub keeps only 10 annotations per step, so emit all results as one.
 print("::notice title=Production smoke test::" + "%0A".join(results), flush=True)
