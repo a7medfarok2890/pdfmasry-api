@@ -1,0 +1,29 @@
+name: Production Word check after deploy
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/word_after.py]
+
+permissions:
+  contents: write
+
+jobs:
+  after:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install requests lxml
+      - run: python smoke/word_after.py
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so no loop.
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add smoke/after-prod
+          git commit -m "Production Word output after deploy"
+          git push
