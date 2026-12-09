@@ -16,3 +16,5 @@ jobs:
           python-version: "3.10"
       - run: pip install requests python-docx openpyxl reportlab
       - run: python smoke/prod_smoke_test.py
+        env:
+          DEPLOY_UNDER_TEST: "pdfmasry-api main 684e28e (watchdog + restartPolicyType ALWAYS)"

@@ -19,7 +19,7 @@ from reportlab.pdfgen import canvas
 API = os.environ.get("API_BASE", "https://pdfmasry-api-production.up.railway.app")
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 failures = 0
-results: list[str] = []
+results: list[str] = [f"deploy under test: {os.environ.get('DEPLOY_UNDER_TEST', 'unspecified')}"]
 
 
 def report(name: str, ok: bool, detail: str) -> None:
