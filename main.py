@@ -57,6 +57,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
+from starlette.concurrency import run_in_threadpool
 
 # --- استدعاء مكتبات أدوبي الحديثة (V4) ---
 from adobe.pdfservices.operation.auth.service_principal_credentials import ServicePrincipalCredentials
@@ -136,6 +137,32 @@ DOWNLOAD_SECRET = os.environ.get("DOWNLOAD_SECRET") or secrets.token_urlsafe(32)
 DOWNLOAD_TOKEN_TTL_SECONDS = 60 * 60  # 1 hour
 JOB_TTL_SECONDS = 60 * 60             # cleanup after 1 hour
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024   # 50 MB — matches frontend claim
+
+# Every conversion below is CPU-bound or a subprocess. Run directly inside an
+# `async def` route, it froze uvicorn's single event loop for the whole
+# conversion — confirmed: /health took 91s to answer while one 120-page PDF
+# converted, which Railway surfaces as "upstream error" and which leaves every
+# other user's upload stuck behind it. Kept below the frontend's 60s abort so
+# the user sees this server's message rather than a generic network error.
+CONVERSION_TIMEOUT_SECONDS = int(os.environ.get("CONVERSION_TIMEOUT_SECONDS", "55"))
+CONVERSION_TIMEOUT_DETAIL = (
+    "استغرقت معالجة الملف وقتاً أطول من المسموح. جرّب ملفاً أصغر أو أعد المحاولة بعد قليل."
+)
+
+
+async def _run_blocking(func, *args, **kwargs):
+    # On timeout the worker thread keeps running to completion (Python can't
+    # kill it), but the event loop and every other request stay free.
+    try:
+        return await asyncio.wait_for(
+            run_in_threadpool(func, *args, **kwargs), timeout=CONVERSION_TIMEOUT_SECONDS
+        )
+    except (asyncio.TimeoutError, subprocess.TimeoutExpired):
+        raise HTTPException(status_code=504, detail=CONVERSION_TIMEOUT_DETAIL)
+
+
+def _run_cmd(cmd: list[str]) -> None:
+    subprocess.run(cmd, check=True, capture_output=True, timeout=CONVERSION_TIMEOUT_SECONDS)
 
 # ───────────────────────────────────────────────────────────────────────
 # MIME validation — magic bytes only, no reliance on filename extension
@@ -689,7 +716,9 @@ async def convert_pdf_to_word(request: Request, background_tasks: BackgroundTask
     input_path = os.path.join(jdir, "input.bin")
     output_path = os.path.join(jdir, "converted.docx")
     try:
-        _convert_pdf_to_office("pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX)
+        await _run_blocking(
+            _convert_pdf_to_office, "pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX
+        )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(
             job_id,
@@ -715,7 +744,9 @@ async def convert_pdf_to_excel(request: Request, background_tasks: BackgroundTas
     input_path = os.path.join(jdir, "input.bin")
     output_path = os.path.join(jdir, "converted.xlsx")
     try:
-        _convert_pdf_to_office("pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX)
+        await _run_blocking(
+            _convert_pdf_to_office, "pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX
+        )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(
             job_id,
@@ -745,10 +776,13 @@ async def compress_pdf(request: Request, background_tasks: BackgroundTasks, file
         cmd = ["gs", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4",
                "-dPDFSETTINGS=/screen", "-dNOPAUSE", "-dQUIET", "-dBATCH",
                f"-sOutputFile={output_path}", input_path]
-        subprocess.run(cmd, check=True, capture_output=True)
+        await _run_blocking(_run_cmd, cmd)
         response_data = _make_response(job_id, output_path, f"compressed_{orig}", "application/pdf")
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
+    except HTTPException:
+        background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
+        raise
     except Exception:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل ضغط الملف")
@@ -767,10 +801,13 @@ async def protect_pdf(
     output_path = os.path.join(jdir, "protected.pdf")
     try:
         cmd = ["qpdf", "--encrypt", password, password, "256", "--", input_path, output_path]
-        subprocess.run(cmd, check=True, capture_output=True)
+        await _run_blocking(_run_cmd, cmd)
         response_data = _make_response(job_id, output_path, f"protected_{orig}", "application/pdf")
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
+    except HTTPException:
+        background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
+        raise
     except Exception:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشلت حماية الملف")
@@ -789,10 +826,13 @@ async def unlock_pdf(
     output_path = os.path.join(jdir, "unlocked.pdf")
     try:
         cmd = ["qpdf", f"--password={password}", "--decrypt", input_path, output_path]
-        subprocess.run(cmd, check=True, capture_output=True)
+        await _run_blocking(_run_cmd, cmd)
         response_data = _make_response(job_id, output_path, f"unlocked_{orig}", "application/pdf")
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
+    except HTTPException:
+        background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
+        raise
     except Exception:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل فك الحماية، قد تكون كلمة المرور خاطئة")
@@ -807,16 +847,22 @@ async def pdf_to_image(request: Request, background_tasks: BackgroundTasks, file
     os.makedirs(pages_dir, exist_ok=True)
     try:
         cmd = ["pdftoppm", "-jpeg", "-r", "150", input_path, os.path.join(pages_dir, "page")]
-        subprocess.run(cmd, check=True, capture_output=True)
-
         zip_base = os.path.join(jdir, "pages_archive")
-        shutil.make_archive(zip_base, "zip", pages_dir)
+
+        def _render_and_zip() -> None:
+            _run_cmd(cmd)
+            shutil.make_archive(zip_base, "zip", pages_dir)
+
+        await _run_blocking(_render_and_zip)
         zip_path = f"{zip_base}.zip"
 
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(job_id, zip_path, f"{base}_images.zip", "application/zip")
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
+    except HTTPException:
+        background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
+        raise
     except Exception:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل تحويل الملف إلى صور")
@@ -836,7 +882,7 @@ async def office_to_pdf(request: Request, background_tasks: BackgroundTasks, fil
 
     try:
         cmd = ["libreoffice", "--headless", "--convert-to", "pdf", input_path, "--outdir", jdir]
-        subprocess.run(cmd, check=True, capture_output=True)
+        await _run_blocking(_run_cmd, cmd)
         # LibreOffice writes <basename>.pdf where basename = os.path.splitext(input_filename)[0]
         libre_output = os.path.join(jdir, f"input.pdf")
         if not os.path.exists(libre_output):
@@ -851,6 +897,9 @@ async def office_to_pdf(request: Request, background_tasks: BackgroundTasks, fil
         response_data = _make_response(job_id, libre_output, f"{base}.pdf", "application/pdf")
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
+    except HTTPException:
+        background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
+        raise
     except Exception:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل تحويل المستند إلى PDF")
