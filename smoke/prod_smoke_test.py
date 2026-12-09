@@ -1,0 +1,144 @@
+"""Production smoke test for pdfmasry-api, run from a GitHub runner.
+
+Each result is printed and also emitted as a ::notice annotation so it can be
+read back through the check-runs API.
+"""
+from __future__ import annotations
+
+import io
+import os
+import sys
+import threading
+import time
+
+import requests
+from docx import Document
+from openpyxl import load_workbook
+from reportlab.pdfgen import canvas
+
+API = os.environ.get("API_BASE", "https://pdfmasry-api-production.up.railway.app")
+FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
+failures = 0
+
+
+def report(name: str, ok: bool, detail: str) -> None:
+    global failures
+    if not ok:
+        failures += 1
+    line = f"{'PASS' if ok else 'FAIL'} | {name} | {detail}"
+    print(line, flush=True)
+    level = "notice" if ok else "error"
+    print(f"::{level} title={name}::{line}", flush=True)
+
+
+def heavy_pdf(pages: int) -> bytes:
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(595, 842))
+    for p in range(pages):
+        for i in range(45):
+            c.drawString(40, 800 - i * 17, f"Page {p + 1} line {i + 1}: Lorem ipsum dolor sit amet, consectetur.")
+        c.showPage()
+    c.save()
+    return buf.getvalue()
+
+
+def convert(endpoint: str, filename: str, data: bytes, extra: dict | None = None, timeout: int = 90):
+    started = time.perf_counter()
+    r = requests.post(f"{API}/api/{endpoint}", files={"file": (filename, data, "application/pdf")},
+                      data=extra or {}, timeout=timeout)
+    took = time.perf_counter() - started
+    body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    content = None
+    if r.status_code == 200 and body.get("download_url"):
+        d = requests.get(f"{API}{body['download_url']}", timeout=60)
+        content = d.content if d.status_code == 200 else None
+    return r.status_code, took, content, body
+
+
+def fixture(name: str) -> bytes:
+    with open(os.path.join(FIXTURES, name), "rb") as fh:
+        return fh.read()
+
+
+# 1. /health on an idle server.
+for i in range(3):
+    s = time.perf_counter()
+    r = requests.get(f"{API}/health", timeout=30)
+    t = time.perf_counter() - s
+    report(f"health idle #{i + 1}", r.status_code == 200 and t < 1.0, f"HTTP {r.status_code} in {t:.2f}s body={r.text[:40]}")
+
+# 2. /health while a heavy conversion is running on the same server.
+heavy = {}
+
+
+def run_heavy():
+    heavy["result"] = convert("pdf-to-word", "heavy.pdf", heavy_pdf(40), timeout=120)
+
+
+worker = threading.Thread(target=run_heavy)
+worker.start()
+time.sleep(3)
+for i in range(5):
+    still_running = worker.is_alive()
+    s = time.perf_counter()
+    r = requests.get(f"{API}/health", timeout=60)
+    t = time.perf_counter() - s
+    report(f"health during conversion #{i + 1}", r.status_code == 200 and t < 1.0,
+           f"HTTP {r.status_code} in {t:.2f}s (heavy conversion still running: {still_running})")
+    time.sleep(1)
+worker.join()
+code, took, _, body = heavy["result"]
+report("heavy 40-page conversion (load generator)", code in (200, 504),
+       f"HTTP {code} in {took:.1f}s {body.get('detail', '')[:80]}")
+
+# 3. English PDF with a table -> Word.
+code, took, content, body = convert("pdf-to-word", "english_table.pdf", fixture("english_table.pdf"))
+detail = f"HTTP {code} in {took:.2f}s"
+ok = False
+if content:
+    doc = Document(io.BytesIO(content))
+    header = [c.text for c in doc.tables[0].rows[0].cells] if doc.tables else []
+    ok = header == ["Item", "Qty", "Price"]
+    detail += f", {len(content)} bytes, opens, tables={len(doc.tables)}, header={header}"
+report("English PDF with table -> Word", ok, detail or str(body)[:120])
+
+# 4. Arabic PDF -> Word.
+code, took, content, body = convert("pdf-to-word", "arabic_report.pdf", fixture("arabic_report.pdf"))
+detail = f"HTTP {code} in {took:.2f}s"
+ok = False
+if content:
+    doc = Document(io.BytesIO(content))
+    paras = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+    ok = len(doc.tables) == 2 and any("تقرير المبيعات" in p for p in paras)
+    detail += f", {len(content)} bytes, opens, paragraphs={len(paras)}, tables={len(doc.tables)}, title={paras[0][:40] if paras else ''}"
+report("Arabic PDF -> Word", ok, detail)
+
+# 5. PDF -> Excel.
+code, took, content, body = convert("pdf-to-excel", "english_table.pdf", fixture("english_table.pdf"))
+detail = f"HTTP {code} in {took:.2f}s"
+ok = False
+if content:
+    wb = load_workbook(io.BytesIO(content))
+    first = next(wb[wb.sheetnames[0]].iter_rows(values_only=True), ())
+    ok = list(first[:3]) == ["Item", "Qty", "Price"]
+    detail += f", {len(content)} bytes, opens, sheets={wb.sheetnames}, first row={list(first)}"
+report("PDF -> Excel", ok, detail)
+
+# 6. Compress.
+code, took, content, _ = convert("compress", "arabic_report.pdf", fixture("arabic_report.pdf"))
+report("Compress PDF", bool(content and content.startswith(b"%PDF")),
+       f"HTTP {code} in {took:.2f}s, output {len(content or b'')} bytes (input {len(fixture('arabic_report.pdf'))})")
+
+# 7. Protect, then unlock the protected output.
+code, took, protected, _ = convert("protect", "english_table.pdf", fixture("english_table.pdf"), {"password": "smoke123"})
+encrypted = bool(protected and b"/Encrypt" in protected)
+report("Protect PDF", bool(protected) and encrypted,
+       f"HTTP {code} in {took:.2f}s, {len(protected or b'')} bytes, encrypted={encrypted}")
+if protected:
+    code, took, unlocked, _ = convert("unlock", "protected.pdf", protected, {"password": "smoke123"})
+    still_encrypted = bool(unlocked and b"/Encrypt" in unlocked)
+    report("Unlock PDF", bool(unlocked) and not still_encrypted,
+           f"HTTP {code} in {took:.2f}s, {len(unlocked or b'')} bytes, still encrypted={still_encrypted}")
+
+print(f"\n{failures} failure(s)")
+sys.exit(1 if failures else 0)
