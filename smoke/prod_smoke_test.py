@@ -19,6 +19,7 @@ from reportlab.pdfgen import canvas
 API = os.environ.get("API_BASE", "https://pdfmasry-api-production.up.railway.app")
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 failures = 0
+results: list[str] = []
 
 
 def report(name: str, ok: bool, detail: str) -> None:
@@ -27,8 +28,7 @@ def report(name: str, ok: bool, detail: str) -> None:
         failures += 1
     line = f"{'PASS' if ok else 'FAIL'} | {name} | {detail}"
     print(line, flush=True)
-    level = "notice" if ok else "error"
-    print(f"::{level} title={name}::{line}", flush=True)
+    results.append(line)
 
 
 def heavy_pdf(pages: int) -> bytes:
@@ -140,5 +140,8 @@ if protected:
     report("Unlock PDF", bool(unlocked) and not still_encrypted,
            f"HTTP {code} in {took:.2f}s, {len(unlocked or b'')} bytes, still encrypted={still_encrypted}")
 
+results.append(f"{failures} failure(s)")
+# GitHub keeps only 10 annotations per step, so emit all results as one.
+print("::notice title=Production smoke test::" + "%0A".join(results), flush=True)
 print(f"\n{failures} failure(s)")
 sys.exit(1 if failures else 0)
