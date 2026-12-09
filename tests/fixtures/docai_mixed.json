@@ -1,0 +1,42 @@
+{
+ "pages": [
+  [
+   {
+    "paragraph": "تقرير المبيعات الربعي"
+   },
+   {
+    "paragraph": "يلخص هذا التقرير أداء المبيعات خلال الربع الثالث."
+   },
+   {
+    "paragraph": "This quarterly report was prepared by Acme Corp. All figures are in USD."
+   },
+   {
+    "paragraph": "Contact: sales@acme.example, ref INV-3001."
+   },
+   {
+    "table": [
+     [
+      "المنتج",
+      "Product",
+      "السعر"
+     ],
+     [
+      "قلم",
+      "Pen",
+      "15"
+     ],
+     [
+      "دفتر",
+      "Notebook",
+      "40"
+     ],
+     [
+      "الإجمالي",
+      "Total",
+      "55"
+     ]
+    ]
+   }
+  ]
+ ]
+}
