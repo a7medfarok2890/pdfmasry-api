@@ -1,0 +1,40 @@
+name: Hardening branch image check
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/hardening/**, .github/workflows/hardening-image.yml]
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: a7medfarok2890/pdfmasry-api
+          ref: fix/gemini-review-hardening
+          path: api
+      - uses: actions/checkout@v4
+        with:
+          path: ops
+      - name: Build the image exactly as Railway would
+        run: docker build -t pdfmasry-api api
+      - name: Start it
+        run: |
+          docker run -d --name api -p 8000:8000 -e PORT=8000 pdfmasry-api
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/health && break; sleep 2; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Smoke test
+        run: |
+          pip install -q requests python-docx openpyxl pymupdf
+          python ops/smoke/hardening/smoke.py
+      - name: Vulnerability audit of requirements.txt
+        if: always()
+        run: |
+          pip install -q pip-audit
+          out=$(pip-audit -r api/requirements.txt --progress-spinner off 2>&1 | tail -40 || true)
+          echo "$out"
+          echo "::notice title=pip-audit::$(echo "$out" | sed ':a;N;$!ba;s/\n/%0A/g')"
