@@ -3,11 +3,11 @@ name: Production GA4 tool events check
 on:
   push:
     branches: [ops/prod-smoke-test]
-    paths: [smoke/ga4/**]
+    paths: [smoke/ga4/**, .github/workflows/prod-ga4-events.yml]
 
 jobs:
   ga4:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
