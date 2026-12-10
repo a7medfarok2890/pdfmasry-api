@@ -1,0 +1,25 @@
+name: Production GA4 tool events check
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/ga4/**]
+
+jobs:
+  ga4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        working-directory: smoke/ga4
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 pdf-lib@1.17.1
+          npx playwright install --with-deps chromium
+      - name: Check events
+        working-directory: smoke/ga4
+        run: node check.cjs
