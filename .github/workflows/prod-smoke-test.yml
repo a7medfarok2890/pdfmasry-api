@@ -4,7 +4,7 @@ name: Production smoke test
 on:
   push:
     branches: [ops/prod-smoke-test]
-    paths-ignore: [smoke/ga4/**, smoke/hardening/**, .github/workflows/hardening-image.yml, .github/workflows/prod-ga4-events.yml, .github/workflows/prod-smoke-test.yml]
+    paths-ignore: [smoke/ga4/**, smoke/audit/**, .github/workflows/pip-audit.yml, smoke/hardening/**, .github/workflows/hardening-image.yml, .github/workflows/prod-ga4-events.yml, .github/workflows/prod-smoke-test.yml]
 
 jobs:
   smoke:

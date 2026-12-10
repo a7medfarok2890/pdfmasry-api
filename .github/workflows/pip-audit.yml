@@ -1,0 +1,35 @@
+name: pip-audit of the hardening branch
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/audit/**, .github/workflows/pip-audit.yml]
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: a7medfarok2890/pdfmasry-api
+          ref: fix/gemini-review-hardening
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -q pip-audit
+      - name: Audit
+        run: |
+          pip-audit -r requirements.txt --progress-spinner off -f json -o audit.json || true
+          python - <<'PY'
+          import json
+          data = json.load(open("audit.json"))
+          lines = []
+          for d in data.get("dependencies", []):
+              vulns = d.get("vulns") or []
+              if vulns:
+                  fixes = sorted({f for v in vulns for f in v.get("fix_versions", [])})
+                  lines.append(f"{d['name']} {d.get('version')}: {len(vulns)} vulns, fixed in {', '.join(fixes) or 'none'}")
+          lines = lines or ["no known vulnerabilities"]
+          print("\n".join(lines))
+          print("::notice title=pip-audit summary::" + "%0A".join(lines))
+          PY
