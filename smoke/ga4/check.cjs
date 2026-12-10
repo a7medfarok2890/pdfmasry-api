@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const { PDFDocument } = require('pdf-lib');
 const SITE = 'https://pdfmasry.com';
 const GA = 'G-XFTXB61F2C';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const hits = [];
 function parseHit(url, body, status, label) {
@@ -21,16 +22,23 @@ function parseHit(url, body, status, label) {
 }
 
 async function page(browser, label, accept) {
-  const ctx = await browser.newContext({ acceptDownloads: true, locale: 'ar-EG' });
+  const ctx = await browser.newContext({ acceptDownloads: true, locale: 'ar-EG', userAgent: UA });
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: SITE });
   const pg = await ctx.newPage();
   pg.on('dialog', (d) => d.accept());
-  pg.on('requestfinished', async (req) => {
-    if (!/google-analytics\.com\/g\/collect/.test(req.url())) return;
-    const resp = await req.response();
-    parseHit(req.url(), req.postData(), resp ? resp.status() : 0, label);
+  // Intercept GA4 hits: record what the page sends, forward it to Google
+  // unchanged and keep Google's real response status.
+  await ctx.route(/google-analytics\.com\/g\/collect/, async (route) => {
+    const req = route.request();
+    try {
+      const resp = await route.fetch();
+      parseHit(req.url(), req.postData(), resp.status(), label);
+      await route.fulfill({ response: resp });
+    } catch (e) {
+      hits.push({ label, status: 'FETCH-ERR ' + e.message.slice(0, 60), en: '?' });
+      await route.abort().catch(() => {});
+    }
   });
-  pg.on('requestfailed', (req) => { if (/g\/collect/.test(req.url())) hits.push({ label, status: 'FAILED ' + req.failure()?.errorText, en: '?' }); });
   pg.accept = accept;
   return pg;
 }
