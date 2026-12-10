@@ -1,0 +1,12 @@
+name: Production admin probe (no secrets)
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/admin_probe.py]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python smoke/admin_probe.py
