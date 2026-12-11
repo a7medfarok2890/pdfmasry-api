@@ -32,14 +32,22 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import hmac
+import ipaddress
+import logging
 import os
 import re
 import secrets
 import shutil
+import signal
 import subprocess
+import sys
+import threading
 import time
 import unicodedata
 import uuid
+import weakref
+import zipfile
+import zlib
 from contextlib import asynccontextmanager
 from urllib.parse import quote
 
@@ -53,6 +61,7 @@ from fastapi import (
     Response,
     UploadFile,
 )
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -103,13 +112,133 @@ GOOGLE_DOCAI_MONTHLY_QUOTA = int(os.environ.get("GOOGLE_DOCAI_MONTHLY_QUOTA", "1
 # for everyone (fail closed, don't accidentally expose usage counters).
 ADMIN_STATS_TOKEN = os.environ.get("ADMIN_STATS_TOKEN")
 
+# Railway keeps whatever the process writes to stdout as the deploy logs.
+log = logging.getLogger("pdfmasry")
+if not log.handlers:
+    _handler = logging.StreamHandler(sys.stdout)
+    _handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s [pdfmasry] %(message)s"))
+    log.addHandler(_handler)
+    log.setLevel(logging.INFO)
+    log.propagate = False
+
 # ───────────────────────────────────────────────────────────────────────
-# Rate limiter — per-IP quotas via X-Forwarded-For (Railway sets this)
+# Rate limiter — one bucket per visitor, not one for the whole site
 # ───────────────────────────────────────────────────────────────────────
-limiter = Limiter(key_func=get_remote_address, default_limits=["120/hour", "60/minute"])
+# slowapi's get_remote_address returns the TCP peer. On Railway that peer is
+# Railway's own edge proxy, and uvicorn only trusts forwarding headers from
+# 127.0.0.1 by default, so every visitor shared one bucket: 20 conversions a
+# minute for the whole site. Railway's edge sets X-Real-IP to the client
+# address it saw. We read that header instead of trusting X-Forwarded-For with
+# --forwarded-allow-ips='*': uvicorn then uses the LEFT-most X-Forwarded-For
+# entry, which the client writes itself, so anyone could dodge the limit by
+# sending a new fake address with each request.
+CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "x-real-ip").strip().lower()
+_client_ip_logged = False
+
+
+def _client_ip(request: Request) -> str:
+    global _client_ip_logged
+    raw = request.headers.get(CLIENT_IP_HEADER, "") if CLIENT_IP_HEADER else ""
+    candidate = raw.split(",")[0].strip()
+    if not _client_ip_logged:
+        # One line per process, no addresses: enough to confirm from the
+        # Railway logs which headers the edge actually sends.
+        _client_ip_logged = True
+        xff = request.headers.get("x-forwarded-for", "")
+        log.info(
+            "client-ip: %s present=%s, x-forwarded-for entries=%d",
+            CLIENT_IP_HEADER or "(none)",
+            bool(candidate),
+            len([h for h in xff.split(",") if h.strip()]),
+        )
+    if candidate:
+        try:
+            return str(ipaddress.ip_address(candidate))
+        except ValueError:
+            pass
+    return get_remote_address(request)
+
+
+limiter = Limiter(key_func=_client_ip, default_limits=["120/hour", "60/minute"])
+
+UPLOAD_DIR = "./temp_files"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+# ───────────────────────────────────────────────────────────────────────
+# Expired job cleanup that survives restarts
+# ───────────────────────────────────────────────────────────────────────
+# Each job is also deleted by a per-request asyncio.sleep(1h) task, but that
+# lives only in memory: a restart (deploy, crash, the event-loop watchdog)
+# drops it and the user's files stay on disk. This sweep runs at boot and
+# every 10 minutes, and removes any job untouched for longer than its TTL.
+# A job dir's mtime moves when its output is written, which is also when the
+# 1-hour download token is issued, so nothing reachable is ever removed.
+SWEEP_INTERVAL_SECONDS = int(os.environ.get("SWEEP_INTERVAL_SECONDS", "600"))
+
+
+def _sweep_stale_jobs(now: float | None = None) -> int:
+    now = time.time() if now is None else now
+    removed = 0
+    try:
+        names = os.listdir(UPLOAD_DIR)
+    except OSError:
+        return 0
+    for name in names:
+        path = os.path.join(UPLOAD_DIR, name)
+        try:
+            if now - os.path.getmtime(path) <= JOB_TTL_SECONDS:
+                continue
+            if os.path.isdir(path) and not os.path.islink(path):
+                shutil.rmtree(path, ignore_errors=True)
+            else:
+                os.remove(path)
+            removed += 1
+        except OSError:
+            continue
+    return removed
+
+
+def _sweep_once() -> None:
+    removed = _sweep_stale_jobs()
+    if removed:
+        log.info("cleanup: removed %d expired job(s)", removed)
+    if CACHE_ENABLED:
+        try:
+            expired = pdf_cache.sweep_expired()
+            if expired:
+                log.info("cleanup: removed %d expired cache entr(ies)", expired)
+        except Exception:
+            log.exception("cleanup: cache sweep failed")
+
+
+async def _sweep_forever() -> None:
+    while True:
+        await asyncio.sleep(SWEEP_INTERVAL_SECONDS)
+        try:
+            await run_in_threadpool(_sweep_once)
+        except Exception:
+            log.exception("cleanup: sweep failed")
+
+
+def _assert_writable(directory: str) -> None:
+    # The container runs as a non-root user. If a Railway volume (root-owned)
+    # is ever mounted here, every upload would fail while /health stayed
+    # green. Failing at boot makes the deploy fail instead, so Railway keeps
+    # the previous deployment serving.
+    os.makedirs(directory, exist_ok=True)
+    probe = os.path.join(directory, f".write-probe-{os.getpid()}")
+    with open(probe, "wb") as fh:
+        fh.write(b"ok")
+    os.remove(probe)
+
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
+    _assert_writable(UPLOAD_DIR)
+    if CACHE_ENABLED:
+        _assert_writable(pdf_cache.CACHE_DIR)
+    await run_in_threadpool(_sweep_once)
+    sweeper = asyncio.create_task(_sweep_forever()) if SWEEP_INTERVAL_SECONDS > 0 else None
     watchdog = None
     if loop_watchdog.STALL_SECONDS > 0:
         watchdog = loop_watchdog.EventLoopWatchdog(loop_watchdog.STALL_SECONDS)
@@ -117,33 +246,67 @@ async def _lifespan(_app: FastAPI):
     try:
         yield
     finally:
+        if sweeper is not None:
+            sweeper.cancel()
         if watchdog is not None:
             watchdog.stop()
 
 
-app = FastAPI(title="PDFMasry API Complete", version="5.1-secure", lifespan=_lifespan)
+# Interactive docs list every endpoint and parameter; off in production
+# unless ENABLE_API_DOCS=true.
+_API_DOCS = os.environ.get("ENABLE_API_DOCS", "false").lower() == "true"
+
+app = FastAPI(
+    title="PDFMasry API Complete",
+    version="5.1-secure",
+    lifespan=_lifespan,
+    docs_url="/docs" if _API_DOCS else None,
+    redoc_url="/redoc" if _API_DOCS else None,
+    openapi_url="/openapi.json" if _API_DOCS else None,
+)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-# إعدادات الأمان (CORS) لحماية الباندويث الخاص بك
+GENERIC_ERROR_DETAIL = "حدث خطأ أثناء معالجة الملف. أعد المحاولة بعد قليل."
+
+
+def _public_detail(detail) -> str:
+    # Some 5xx messages end with the raw exception in parentheses, e.g.
+    # "تعذّر تحويل الملف إلى Word — ربما الملف تالف أو مشفَّر. (<library error>)".
+    # Visitors get the Arabic part only; the full text goes to the logs.
+    if not isinstance(detail, str) or not detail.strip():
+        return GENERIC_ERROR_DETAIL
+    public = detail.split("(", 1)[0].strip()
+    return public or GENERIC_ERROR_DETAIL
+
+
+@app.exception_handler(HTTPException)
+async def _http_error(request: Request, exc: HTTPException):
+    if exc.status_code >= 500:
+        log.error("%s %s -> %d: %s", request.method, request.url.path, exc.status_code, exc.detail)
+        exc = HTTPException(exc.status_code, detail=_public_detail(exc.detail), headers=exc.headers)
+    return await http_exception_handler(request, exc)
+
+
+@app.exception_handler(Exception)
+async def _unhandled_error(request: Request, exc: Exception):
+    log.error("%s %s -> unhandled %r", request.method, request.url.path, exc, exc_info=exc)
+    return JSONResponse({"detail": GENERIC_ERROR_DETAIL}, status_code=500)
+
+
+# Only the real site may call this API from a browser. Staging or local dev
+# can be added per environment: CORS_EXTRA_ORIGINS=https://a.example,https://b.example
+CORS_ORIGINS = ["https://pdfmasry.com", "https://www.pdfmasry.com"] + [
+    o.strip() for o in os.environ.get("CORS_EXTRA_ORIGINS", "").split(",") if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://pdfmasry.com",
-        "https://www.pdfmasry.com",
-        "https://taupe-rugelach-921837.netlify.app",
-        "https://pdfmasry-staging.netlify.app",
-        "http://localhost:4321",
-        "http://localhost:4322",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,  # the site sends no cookies or auth to this API
+    allow_methods=["GET", "POST", "HEAD"],
     allow_headers=["*"],
     expose_headers=["Content-Disposition"],
 )
-
-UPLOAD_DIR = "./temp_files"
-os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 # Secret used to sign download tokens. Set DOWNLOAD_SECRET on Railway.
 # A missing secret still boots the server (falls back to a random per-boot
@@ -165,19 +328,122 @@ CONVERSION_TIMEOUT_DETAIL = (
 )
 
 
+# At most this many conversions run at once; the rest wait their turn, and
+# the wait counts against the same 55s budget. Without a cap, a burst of
+# uploads starts that many LibreOffice / Ghostscript / pdf2docx jobs together
+# and the container runs out of memory, taking every request down with it.
+MAX_CONCURRENT_CONVERSIONS = max(1, int(os.environ.get("MAX_CONCURRENT_CONVERSIONS", "4")))
+
+# Document AI gets part of the budget, not all of it: when it's slow or down
+# the self-hosted engine still needs time to run as the fallback. Its own
+# 60s default was longer than the whole 55s budget, so a slow Document AI
+# call always ended in a 504 and the fallback never ran.
+DOCAI_FALLBACK_RESERVE_SECONDS = 15
+docai.DOCAI_TIMEOUT_SECONDS = max(
+    5, min(docai.DOCAI_TIMEOUT_SECONDS, CONVERSION_TIMEOUT_SECONDS - DOCAI_FALLBACK_RESERVE_SECONDS)
+)
+
+_slots_by_loop: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = (
+    weakref.WeakKeyDictionary()
+)
+_thread_deadline = threading.local()
+
+
+def _conversion_slots() -> asyncio.Semaphore:
+    loop = asyncio.get_running_loop()
+    slots = _slots_by_loop.get(loop)
+    if slots is None:
+        slots = _slots_by_loop[loop] = asyncio.Semaphore(MAX_CONCURRENT_CONVERSIONS)
+    return slots
+
+
+def _remaining_seconds() -> float:
+    deadline = getattr(_thread_deadline, "value", None)
+    if deadline is None:
+        return float(CONVERSION_TIMEOUT_SECONDS)
+    return max(0.5, deadline - time.monotonic())
+
+
 async def _run_blocking(func, *args, **kwargs):
-    # On timeout the worker thread keeps running to completion (Python can't
-    # kill it), but the event loop and every other request stay free.
+    deadline = time.monotonic() + CONVERSION_TIMEOUT_SECONDS
+    slots = _conversion_slots()
+
+    # Wait for a free slot. asyncio.wait (not wait_for) so a slot granted at
+    # the very moment the wait times out is handed back instead of leaked.
+    acquire = asyncio.ensure_future(slots.acquire())
+    done, _ = await asyncio.wait({acquire}, timeout=CONVERSION_TIMEOUT_SECONDS)
+    if not done:
+        acquire.cancel()
+        try:
+            await acquire
+        except asyncio.CancelledError:
+            pass
+        else:
+            slots.release()
+        log.warning("busy: no free conversion slot within %ss", CONVERSION_TIMEOUT_SECONDS)
+        raise HTTPException(status_code=504, detail=CONVERSION_TIMEOUT_DETAIL)
+
+    def call():
+        _thread_deadline.value = deadline
+        try:
+            return func(*args, **kwargs)
+        finally:
+            _thread_deadline.value = None
+
+    try:
+        task = asyncio.ensure_future(run_in_threadpool(call))
+    except BaseException:
+        slots.release()
+        raise
+
+    def finished(t: asyncio.Future) -> None:
+        # The slot is held until the work really ends, not until the request
+        # gives up on it: a timed-out pdf2docx thread keeps using CPU and
+        # memory (Python can't kill a thread), so it must keep counting.
+        slots.release()
+        if not t.cancelled():
+            t.exception()  # mark retrieved; the request already got its 504
+
+    task.add_done_callback(finished)
     try:
         return await asyncio.wait_for(
-            run_in_threadpool(func, *args, **kwargs), timeout=CONVERSION_TIMEOUT_SECONDS
+            asyncio.shield(task), timeout=max(0.0, deadline - time.monotonic())
         )
     except (asyncio.TimeoutError, subprocess.TimeoutExpired):
         raise HTTPException(status_code=504, detail=CONVERSION_TIMEOUT_DETAIL)
 
 
-def _run_cmd(cmd: list[str]) -> None:
-    subprocess.run(cmd, check=True, capture_output=True, timeout=CONVERSION_TIMEOUT_SECONDS)
+def _describe_failure(exc: BaseException) -> str:
+    if isinstance(exc, subprocess.CalledProcessError):
+        stderr = (exc.stderr or b"")
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", "replace")
+        return f"{os.path.basename(str(exc.cmd[0]))} exited {exc.returncode}: {stderr.strip()[-500:]}"
+    return repr(exc)
+
+
+def _run_cmd(cmd: list[str], env: dict | None = None) -> None:
+    # Own process group, so a timeout kills the whole tree: `libreoffice` is
+    # a launcher script whose real worker (soffice.bin) would otherwise keep
+    # running, and keep its memory, after the request has given up.
+    proc = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+        env=env,
+    )
+    try:
+        out, err = proc.communicate(timeout=_remaining_seconds())
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.communicate()
+        raise
+    if proc.returncode != 0:
+        raise subprocess.CalledProcessError(proc.returncode, cmd, out, err)
 
 # ───────────────────────────────────────────────────────────────────────
 # MIME validation — magic bytes only, no reliance on filename extension
@@ -229,6 +495,59 @@ def _validate_input(path: str, allowed_families: set[str]) -> None:
             status_code=415,
             detail="نوع الملف لا يتوافق مع هذه الأداة",
         )
+    if family == "office_zip":
+        _validate_office_zip(path)
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Office (ZIP) validation — a real document, and no decompression bomb
+# ───────────────────────────────────────────────────────────────────────
+# "PK\x03\x04" only says "some ZIP". LibreOffice would then inflate whatever
+# is inside: a 50 MB upload can expand to many GB and fill the disk or the
+# memory of the whole container. Every member is inflated here, streamed and
+# counted, so the limit holds even when the ZIP headers lie about sizes.
+MAX_OFFICE_ENTRIES = 10_000
+MAX_OFFICE_UNCOMPRESSED_BYTES = 300 * 1024 * 1024
+OFFICE_MAIN_PARTS = {"word/document.xml", "xl/workbook.xml", "ppt/presentation.xml"}
+OFFICE_CORRUPT_DETAIL = "الملف تالف أو ليس مستند Office صالحاً"
+OFFICE_TOO_BIG_DETAIL = "محتوى المستند بعد فك ضغطه أكبر من المسموح"
+
+
+def _validate_office_zip(path: str) -> None:
+    try:
+        zf = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, OSError, EOFError):
+        raise HTTPException(status_code=415, detail=OFFICE_CORRUPT_DETAIL)
+    try:
+        with zf:
+            infos = zf.infolist()
+            if len(infos) > MAX_OFFICE_ENTRIES:
+                raise HTTPException(status_code=413, detail=OFFICE_TOO_BIG_DETAIL)
+            names = set()
+            for info in infos:
+                name = info.filename.replace("\\", "/")
+                if name.startswith("/") or ".." in name.split("/") or re.match(r"^[A-Za-z]:", name):
+                    raise HTTPException(status_code=415, detail=OFFICE_CORRUPT_DETAIL)
+                names.add(name)
+            if "[Content_Types].xml" not in names or not names & OFFICE_MAIN_PARTS:
+                raise HTTPException(status_code=415, detail="نوع الملف لا يتوافق مع هذه الأداة")
+            budget = MAX_OFFICE_UNCOMPRESSED_BYTES
+            for info in infos:
+                if info.is_dir():
+                    continue
+                with zf.open(info) as member:
+                    while True:
+                        chunk = member.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        budget -= len(chunk)
+                        if budget < 0:
+                            raise HTTPException(status_code=413, detail=OFFICE_TOO_BIG_DETAIL)
+    except HTTPException:
+        raise
+    except (zipfile.BadZipFile, zlib.error, EOFError, OSError, RuntimeError, NotImplementedError, ValueError):
+        # Bad CRC, truncated data, encrypted members, unknown compression.
+        raise HTTPException(status_code=415, detail=OFFICE_CORRUPT_DETAIL)
 
 
 # ───────────────────────────────────────────────────────────────────────
@@ -315,13 +634,15 @@ async def _save_upload_to_job(file: UploadFile, allowed_families: set[str]) -> t
                         detail="حجم الملف يتجاوز الحد المسموح (50 ميجابايت)",
                     )
                 buffer.write(chunk)
-        _validate_input(input_path, allowed_families)
+        # Off the event loop: inflating a large Office file takes a moment.
+        await run_in_threadpool(_validate_input, input_path, allowed_families)
     except HTTPException:
         shutil.rmtree(jdir, ignore_errors=True)
         raise
-    except Exception as e:
+    except Exception:
+        log.exception("upload %s: could not be received", job_id)
         shutil.rmtree(jdir, ignore_errors=True)
-        raise HTTPException(status_code=500, detail=f"فشل استقبال الملف: {str(e)}")
+        raise HTTPException(status_code=500, detail="فشل استقبال الملف. أعد المحاولة.")
 
     return job_id, jdir, _sanitize_filename(file.filename or "file")
 
@@ -747,9 +1068,10 @@ async def convert_pdf_to_word(request: Request, background_tasks: BackgroundTask
         # Preserve the tailored status + Arabic detail already raised by the provider.
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception as e:
+    except Exception:
+        log.exception("%s %s: conversion failed", request.url.path, job_id)
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
-        raise HTTPException(status_code=500, detail=f"حدث خطأ: {str(e)}")
+        raise HTTPException(status_code=500, detail=GENERIC_ERROR_DETAIL)
 
 
 @app.post("/api/pdf-to-excel")
@@ -774,9 +1096,10 @@ async def convert_pdf_to_excel(request: Request, background_tasks: BackgroundTas
     except HTTPException:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception as e:
+    except Exception:
+        log.exception("%s %s: conversion failed", request.url.path, job_id)
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
-        raise HTTPException(status_code=500, detail=f"حدث خطأ: {str(e)}")
+        raise HTTPException(status_code=500, detail=GENERIC_ERROR_DETAIL)
 
 # ───────────────────────────────────────────────────────────────────────
 # 4. الأدوات المجانية (Ghostscript, qpdf, LibreOffice, Poppler) — PDF
@@ -788,7 +1111,9 @@ async def compress_pdf(request: Request, background_tasks: BackgroundTasks, file
     input_path = os.path.join(jdir, "input.bin")
     output_path = os.path.join(jdir, "compressed.pdf")
     try:
-        cmd = ["gs", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4",
+        # -dSAFER is already Ghostscript's default since 9.50; stated so a
+        # future flag or version change can't quietly turn it off.
+        cmd = ["gs", "-dSAFER", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4",
                "-dPDFSETTINGS=/screen", "-dNOPAUSE", "-dQUIET", "-dBATCH",
                f"-sOutputFile={output_path}", input_path]
         await _run_blocking(_run_cmd, cmd)
@@ -798,7 +1123,8 @@ async def compress_pdf(request: Request, background_tasks: BackgroundTasks, file
     except HTTPException:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception:
+    except Exception as e:
+        log.warning("%s %s: failed: %s", request.url.path, job_id, _describe_failure(e))
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل ضغط الملف")
 
@@ -823,7 +1149,8 @@ async def protect_pdf(
     except HTTPException:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception:
+    except Exception as e:
+        log.warning("%s %s: failed: %s", request.url.path, job_id, _describe_failure(e))
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشلت حماية الملف")
 
@@ -848,7 +1175,8 @@ async def unlock_pdf(
     except HTTPException:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception:
+    except Exception as e:
+        log.warning("%s %s: failed: %s", request.url.path, job_id, _describe_failure(e))
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل فك الحماية، قد تكون كلمة المرور خاطئة")
 
@@ -878,7 +1206,8 @@ async def pdf_to_image(request: Request, background_tasks: BackgroundTasks, file
     except HTTPException:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception:
+    except Exception as e:
+        log.warning("%s %s: failed: %s", request.url.path, job_id, _describe_failure(e))
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل تحويل الملف إلى صور")
 
@@ -896,7 +1225,13 @@ async def office_to_pdf(request: Request, background_tasks: BackgroundTasks, fil
     shutil.move(canonical_input, input_path)
 
     try:
-        cmd = ["libreoffice", "--headless", "--convert-to", "pdf", input_path, "--outdir", jdir]
+        # A private LibreOffice profile per job: with the shared one, two
+        # conversions at the same time collide on its lock and one fails
+        # (1 of 4 failed in each run when tested side by side). It lives
+        # inside the job dir, so it is deleted with the job.
+        profile = os.path.join(os.path.abspath(jdir), "lo-profile")
+        cmd = ["libreoffice", f"-env:UserInstallation=file://{profile}",
+               "--headless", "--convert-to", "pdf", input_path, "--outdir", jdir]
         await _run_blocking(_run_cmd, cmd)
         # LibreOffice writes <basename>.pdf where basename = os.path.splitext(input_filename)[0]
         libre_output = os.path.join(jdir, f"input.pdf")
@@ -915,6 +1250,7 @@ async def office_to_pdf(request: Request, background_tasks: BackgroundTasks, fil
     except HTTPException:
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
-    except Exception:
+    except Exception as e:
+        log.warning("%s %s: failed: %s", request.url.path, job_id, _describe_failure(e))
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail="فشل تحويل المستند إلى PDF")
