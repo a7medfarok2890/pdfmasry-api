@@ -1,5 +1,5 @@
 # استخدام نسخة بايثون خفيفة وسريعة
-FROM python:3.10-slim
+FROM python:3.11-slim
 
 # إعداد بيئة العمل داخل السيرفر
 WORKDIR /app
