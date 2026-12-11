@@ -1,0 +1,42 @@
+name: Python 3.11 image vs main
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/py311/**, .github/workflows/py311-compare.yml]
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: a7medfarok2890/pdfmasry-api, ref: main, path: old }
+      - uses: actions/checkout@v4
+        with: { repository: a7medfarok2890/pdfmasry-api, ref: chore/python-311-pillow-13, path: new }
+      - uses: actions/checkout@v4
+        with: { path: ops }
+      - name: Build both images
+        run: |
+          docker build -q -t api-old old
+          docker build -q -t api-new new
+      - name: Versions in the new image
+        run: |
+          v=$(docker run --rm api-new sh -c 'id -u; python --version; python -c "import PIL;print(\"Pillow\", PIL.__version__)"; pip check' 2>&1 | tr '\n' ' ')
+          echo "$v"; echo "::notice title=New image::$v"
+      - name: Test suite inside the new image
+        run: |
+          out=$(docker run --rm --user root api-new sh -c 'pip install -q pytest httpx >/dev/null 2>&1 && python -m pytest -q 2>&1 | tail -1')
+          echo "$out"; echo "::notice title=pytest in 3.11 image::$out"
+          echo "$out" | grep -q " passed" && ! echo "$out" | grep -qE "failed|error"
+      - name: Start both
+        run: |
+          docker run -d --name old -p 8001:8000 -e PORT=8000 api-old
+          docker run -d --name new -p 8002:8000 -e PORT=8000 api-new
+          for p in 8001 8002; do for i in $(seq 1 60); do curl -sf http://127.0.0.1:$p/health && break; sleep 2; done; done
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Compare outputs
+        run: |
+          pip install -q requests python-docx openpyxl
+          python ops/smoke/py311/compare.py
