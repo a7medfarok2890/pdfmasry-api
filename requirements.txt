@@ -38,7 +38,7 @@ pdf2docx==0.5.13
 pdfminer-six==20260107
 pdfplumber==0.11.10
 pdfservices-sdk==4.3.0
-pillow==12.3.0
+pillow==13.0.0
 proto-plus==1.29.0
 protobuf==7.36.2
 pyasn1==0.6.5
