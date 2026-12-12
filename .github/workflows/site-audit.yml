@@ -1,0 +1,30 @@
+name: Site audit (Lighthouse + screenshots)
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/site-audit/target.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Audit
+        run: |
+          read -r BASE LABEL < smoke/site-audit/target.txt
+          bash smoke/site-audit/audit.sh "$BASE" "$LABEL"
+      - name: Save results to this branch
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add smoke/site-audit/out && git commit -m "Site audit results ($(cut -d' ' -f2 smoke/site-audit/target.txt))" && git push
