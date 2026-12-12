@@ -81,7 +81,7 @@ live, state = new_code_live()
 while not live and time.perf_counter() - waited < 25 * 60:
     time.sleep(15)
     live, state = new_code_live()
-report("new deploy live (PR #16)", live, f"{state} after {time.perf_counter() - waited:.0f}s")
+report("new deploy live (marker gone)", live, f"{state} after {time.perf_counter() - waited:.0f}s")
 if not live:
     print("::error title=Production smoke test::" + "%0A".join(results), flush=True)
     sys.exit(1)

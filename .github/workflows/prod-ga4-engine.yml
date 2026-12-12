@@ -1,0 +1,25 @@
+name: Production GA4 engine params check
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/ga4engine/engine.cjs]
+
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        working-directory: smoke/ga4engine
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 pdf-lib@1.17.1
+          npx playwright install --with-deps chromium
+      - name: Check
+        working-directory: smoke/ga4engine
+        run: node engine.cjs
