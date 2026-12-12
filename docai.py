@@ -454,37 +454,338 @@ def _build_docx_from_ocr(ocr_document, form_document, output_path: str) -> None:
     docx_doc.save(output_path)
 
 
-def _build_xlsx_from_form(document, output_path: str) -> None:
-    from openpyxl import Workbook
+def _y_range(layout) -> tuple[float, float] | None:
+    verts = list(layout.bounding_poly.normalized_vertices) if layout is not None else []
+    if not verts:
+        return None
+    ys = [v.y for v in verts]
+    return min(ys), max(ys)
 
-    wb = Workbook()
-    wb.remove(wb.active)
-    full_text = document.text or ""
-    wrote_any = False
 
-    for page_num, page in enumerate(document.pages, start=1):
-        ws = wb.create_sheet(title=f"Page {page_num}"[:31])
-        tables = list(page.tables or [])
-        if tables:
-            for table in tables:
-                for row in list(table.header_rows) + list(table.body_rows):
-                    cells = [_layout_text(full_text, cell.layout) for cell in row.cells]
-                    if any(cells):
-                        ws.append(cells)
-                        wrote_any = True
-                ws.append([])  # blank row between tables, matches self-hosted layout
+def _text_outside_table(page, full_text: str, table, side: str) -> set[str]:
+    """Text lines on `page` above ("above") or below ("below") `table`.
+    Only lines with letters count, so a bare page number never does."""
+    box = _y_range(table.layout)
+    if box is None:
+        return set()
+    found = set()
+    for para in list(page.paragraphs or []) or list(page.lines or []):
+        r = _y_range(para.layout)
+        if r is None:
+            continue
+        mid = (r[0] + r[1]) / 2
+        if (side == "above" and mid < box[0]) or (side == "below" and mid > box[1]):
+            text = " ".join(_layout_text(full_text, para.layout).split())
+            if re.search(r"[^\W\d_]", text):
+                found.add(text)
+    return found
+
+
+def _cell_box(layout) -> tuple[float, float, float, float] | None:
+    verts = list(layout.bounding_poly.normalized_vertices) if layout is not None else []
+    if not verts:
+        return None
+    xs = [v.x for v in verts]
+    ys = [v.y for v in verts]
+    if max(xs) <= min(xs) or max(ys) <= min(ys):
+        return None
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+_NUMBERISH = re.compile(r"^[\d٠-٩۰-۹,.٫٬%٪()+\-−]+$")
+
+
+_BORDER_PIPES = re.compile(r"(^\s*\|+\s*|\s*\|+\s*$|\s\|+\s)")
+
+
+def _clean_ocr(text: str) -> str:
+    """OCR noise in table cells: table borders read as "|", and the Persian
+    kaf (ک) Document AI sometimes outputs for the Arabic kaf (ك)."""
+    text = _BORDER_PIPES.sub(" ", text).replace("ک", "ك")
+    # A wrapped "(ج.م)" read back as ")(ج.م": a ")(" pair before text with
+    # no other bracket is never valid.
+    text = re.sub(r"\)\(([^()]+)$", r"(\1)", text.strip())
+    return " ".join(text.split())
+
+
+def _join_cell_lines(lines: list[str]) -> str:
+    lines = [_clean_ocr(ln) for ln in lines]
+    lines = [ln for ln in lines if ln]
+    tight = re.sub(r"%+", "%", "".join(lines))  # "%" split into its own cell, then joined twice
+    return tight if lines and _NUMBERISH.match(tight) else " ".join(lines)
+
+
+def _tokens_in(page, full_text: str, layout) -> list[tuple[str, tuple[float, float, float, float]]]:
+    """The page's OCR tokens that belong to one cell, with their boxes."""
+    segs = [(int(sg.start_index or 0), int(sg.end_index)) for sg in layout.text_anchor.text_segments]
+    found = []
+    for tok in page.tokens or []:
+        tsegs = tok.layout.text_anchor.text_segments
+        if not tsegs:
+            continue
+        start = int(tsegs[0].start_index or 0)
+        if any(a <= start < b for a, b in segs):
+            box = _cell_box(tok.layout)
+            text = _layout_text(full_text, tok.layout).strip()
+            if box and text:
+                found.append((start, text, box))
+    return [(t, b) for _s, t, b in sorted(found)]
+
+
+def _table_rows_from_geometry(full_text: str, table, page=None) -> list[list[str]] | None:
+    """Rebuilds a Form Parser table from where its cells sit on the page,
+    left to right as drawn. Real responses for right-to-left tables had
+    cells listed left to right (an Arabic sheet came out mirrored), the
+    header and the first data row fused into one 13-cell row, a duplicated
+    cell shifting a whole row, and cells fusing neighbouring columns.
+
+    Columns come from the rows that have the table's usual cell count.
+    Document AI's row grouping is kept, except that a row is split in two
+    when most of its columns hold two cells at clearly different heights
+    (the fused header case). Returns None when positions are missing or
+    don't separate the columns; the caller then keeps Document AI's rows.
+    """
+    from collections import Counter
+
+    raw_rows = []
+    for row in list(table.header_rows) + list(table.body_rows):
+        cells = []
+        for cell in row.cells:
+            box = _cell_box(cell.layout)
+            if box is None:
+                return None
+            cells.append({"box": box, "text": _layout_text(full_text, cell.layout), "layout": cell.layout})
+        raw_rows.append(cells)
+    if not raw_rows:
+        return None
+
+    def slots(cells):
+        """The distinct horizontal positions in one row: cells overlapping
+        (a duplicate, a "%" split off, two fused rows) count once."""
+        out: list[list[float]] = []
+        for c in sorted((c for c in cells if c["text"].strip()), key=lambda c: c["box"][0]):
+            x0, _y0, x1, _y1 = c["box"]
+            if out and x0 < out[-1][1] - 0.5 * min(x1 - x0, out[-1][1] - out[-1][0]):
+                out[-1][1] = max(out[-1][1], x1)
+            else:
+                out.append([x0, x1])
+        return out
+
+    row_slots = [slots(r) for r in raw_rows]
+    counts = Counter(len(s) for s in row_slots if s)
+    if not counts:
+        return None
+    expected = max(counts, key=lambda n: (counts[n], n))
+    if expected < 2:
+        return None
+    good = [s for s in row_slots if len(s) == expected]
+    columns = [[min(s[k][0] for s in good), max(s[k][1] for s in good)] for k in range(expected)]
+    for (a0, a1), (b0, b1) in zip(columns, columns[1:]):
+        if (a0 + a1) / 2 >= (b0 + b1) / 2:
+            return None  # positions don't order the columns: don't guess
+    filled = [c for r in raw_rows for c in r if c["text"].strip()]
+    heights = sorted((c["box"][3] - c["box"][1]) / max(len([l for l in c["text"].split("\n") if l.strip()]), 1) for c in filled)
+    line_h = (heights[len(heights) // 2] if heights else 0.01) or 0.01
+
+    def column_of(x0: float, x1: float) -> int:
+        overlap = [min(x1, c1) - max(x0, c0) for c0, c1 in columns]
+        best = max(range(len(columns)), key=lambda i: overlap[i])
+        if overlap[best] > 0:
+            return best
+        mid = (x0 + x1) / 2
+        return min(range(len(columns)), key=lambda i: abs((columns[i][0] + columns[i][1]) / 2 - mid))
+
+    def spans_columns(x0: float, x1: float) -> bool:
+        hits = [min(x1, c1) - max(x0, c0) for c0, c1 in columns]
+        return sum(1 for o in hits if o > 0.25 * (x1 - x0) and o > 0.003) > 1
+
+    rows: list[list[str]] = []
+    for cells in raw_rows:
+        items = []  # (column, top, bottom, lines, order)
+        for order, c in enumerate(cells):
+            if not c["text"].strip():
+                continue
+            x0, y0, x1, y1 = c["box"]
+            tokens = _tokens_in(page, full_text, c["layout"]) if page is not None and spans_columns(x0, x1) else []
+            if tokens:  # one cell covering two columns: place each word where it is
+                for n, (text, (tx0, ty0, tx1, ty1)) in enumerate(tokens):
+                    items.append((column_of(tx0, tx1), ty0, ty1, [text], order + n / 1000))
+            else:
+                lines = [l for l in c["text"].split("\n") if l.strip()]
+                items.append((column_of(x0, x1), y0, y1, lines, order))
+        if not items:
+            continue
+
+        per_col: dict[int, list[float]] = {}
+        for col, top, *_ in items:
+            per_col.setdefault(col, []).append(top)
+        stacked = [col for col, tops in per_col.items() if len(tops) > 1 and max(tops) - min(tops) > 0.6 * line_h]
+        if len(stacked) >= max(2, len(per_col) // 2):
+            # Two table rows fused into one: split by height.
+            tops: list[float] = []
+            for top in sorted(t for _c, t, *_ in items):
+                if not tops or top - tops[-1] > 0.6 * line_h:
+                    tops.append(top)
+            sub = [dict() for _ in tops]
+            for col, top, bottom, lines, order in items:
+                covered = [i for i, t in enumerate(tops) if t >= top - 0.6 * line_h and t < bottom - 0.3 * line_h]
+                first = max(i for i, t in enumerate(tops) if t <= top + 0.6 * line_h)
+                if len(covered) > 1 and len(lines) == len(covered):
+                    for i, line in zip(covered, lines):
+                        sub[i].setdefault(col, []).append((top, order, [line]))
+                else:
+                    sub[first].setdefault(col, []).append((top, order, lines))
+            groups = sub
         else:
-            page_text = _layout_text(full_text, page.layout) if page.layout else ""
-            for line in page_text.splitlines():
-                if line.strip():
-                    ws.append([line])
-                    wrote_any = True
+            groups = [{}]
+            for col, top, _b, lines, order in items:
+                groups[0].setdefault(col, []).append((top, order, lines))
 
-    if not wb.sheetnames:
-        wb.create_sheet(title="Empty")
-    if not wrote_any:
+        for g in groups:
+            row = []
+            for col in range(len(columns)):
+                pieces = sorted(g.get(col, []), key=lambda p: (round(p[0] / (0.6 * line_h)), p[1]))
+                seen, lines = [], []
+                for _t, _o, ls in pieces:
+                    if ls in seen:  # the same cell listed twice (seen in real output)
+                        continue
+                    seen.append(ls)
+                    lines.extend(ls)
+                text = _join_cell_lines(lines)
+                row.append(text)
+            if any(row):
+                rows.append(row)
+    return rows or None
+
+
+def _drop_empty_columns(rows: list[list[str]]) -> list[list[str]]:
+    """Empty cells Document AI scattered between real ones become columns
+    that are blank in every row."""
+    width = max((len(r) for r in rows), default=0)
+    keep = [c for c in range(width) if any(c < len(r) and r[c] for r in rows)]
+    return [[r[c] if c < len(r) else "" for c in keep] for r in rows]
+
+
+def _split_trailing_paragraphs(rows: list[list[str]]) -> tuple[list[list[str]], list[str]]:
+    """Document AI sometimes pulls the sentence printed under a table into
+    the table as one more row, its words spread over the columns. A final
+    row with no numbers and sentence-length text, at the bottom of a table
+    whose rows carry numbers, is moved out as a paragraph."""
+    from xlsx_builder import classify_numeric_cell
+
+    def has_number(row):
+        return any(classify_numeric_cell(c) is not None for c in row if c)
+
+    numeric_rows = sum(1 for r in rows[1:] if has_number(r))
+    if numeric_rows < max(2, (len(rows) - 1) // 2):
+        return rows, []
+    from xlsx_builder import is_arabic_heavy
+
+    moved: list[str] = []
+    while len(rows) > 2:
+        last = rows[-1]
+        words = [c for c in last if c]
+        # Cells are left to right as drawn; an Arabic sentence reads from the right.
+        text = " ".join(reversed(words) if is_arabic_heavy(" ".join(words)) else words)
+        if has_number(last) or len(text.split()) < 6:
+            break
+        moved.insert(0, text)
+        rows = rows[:-1]
+    return rows, moved
+
+
+def _build_xlsx_from_form(document, output_path: str) -> None:
+    """Routes Document AI's Form Parser output through the same
+    xlsx_builder used by the self-hosted pdfplumber provider, so both
+    paths produce the same quality: real numbers, styled headers, one
+    sheet per logical table, and reassembled paragraph text — instead of
+    a raw "Page N" text/table dump.
+
+    A table that runs onto the next page is merged back into one sheet,
+    but only when it really is the same table (see _is_continuation): two
+    different tables that happen to have the same number of columns on
+    consecutive pages used to end up in one sheet, with the second
+    table's header row sitting in the middle as if it were data.
+
+    Document AI returns table/page text in logical reading order already
+    (unlike naive PDF content-stream extraction), so unlike the pdfplumber
+    provider, no RTL bidi-reversal is applied here.
+    """
+    from xlsx_builder import DocumentContent, TableBlock, build_workbook, looks_like_header
+
+    full_text = document.text or ""
+    tables: list[TableBlock] = []
+    text_blocks: list[str] = []
+    pending_rows: list[list[str]] | None = None
+    # (page, table) of the last table added to pending_rows, and whether it
+    # was the last table on its page.
+    pending_src = None
+    pending_was_last = False
+    pending_physical = False  # rows rebuilt from positions are left to right as drawn
+
+    def is_continuation(page, table, index: int, rows: list[list[str]]) -> bool:
+        if pending_rows is None or index != 0 or not pending_was_last:
+            return False
+        if len(rows[0]) != len(pending_rows[0]):
+            return False
+        if looks_like_header(rows[0], pending_rows[0]):
+            return False  # a different header: a new table
+        prev_page, prev_table = pending_src
+        between = _text_outside_table(prev_page, full_text, prev_table, "below") | _text_outside_table(
+            page, full_text, table, "above"
+        )
+        # Running headers/footers repeat on every page; they don't separate
+        # two tables. Anything else (a heading, a "Total:" line) does.
+        repeated = _text_outside_table(prev_page, full_text, prev_table, "above") & _text_outside_table(
+            page, full_text, table, "above"
+        )
+        repeated |= _text_outside_table(prev_page, full_text, prev_table, "below") & _text_outside_table(
+            page, full_text, table, "below"
+        )
+        return not (between - repeated)
+
+    for page in document.pages:
+        page_tables = list(page.tables or [])
+        if page_tables:
+            for i, table in enumerate(page_tables):
+                rows = _table_rows_from_geometry(full_text, table, page)
+                physical = rows is not None
+                if rows is not None:
+                    rows, trailing_text = _split_trailing_paragraphs(rows)
+                    rows = _drop_empty_columns(rows)
+                    text_blocks.extend(trailing_text)
+                if rows is None:
+                    rows = []
+                    for row in list(table.header_rows) + list(table.body_rows):
+                        cells = [_layout_text(full_text, cell.layout) for cell in row.cells]
+                        if any(cells):
+                            rows.append(cells)
+                if not rows:
+                    continue
+                if is_continuation(page, table, i, rows):
+                    body = rows[1:] if rows[0] == pending_rows[0] else rows
+                    pending_rows.extend(body)
+                else:
+                    if pending_rows is not None:
+                        tables.append(TableBlock(rows=pending_rows, physical_order=pending_physical))
+                    pending_rows = rows
+                    pending_physical = physical
+                pending_src = (page, table)
+                pending_was_last = i == len(page_tables) - 1
+        else:
+            if pending_rows is not None:
+                tables.append(TableBlock(rows=pending_rows, physical_order=pending_physical))
+                pending_rows = None
+            page_text = _layout_text(full_text, page.layout) if page.layout else ""
+            text_blocks.extend(line.strip() for line in page_text.splitlines() if line.strip())
+
+    if pending_rows is not None:
+        tables.append(TableBlock(rows=pending_rows, physical_order=pending_physical))
+
+    if not tables and not text_blocks:
         raise DocAIUnavailable("Document AI لم يستخرج أي جداول أو نص من الملف")
 
+    wb = build_workbook(DocumentContent(tables=tables, text_blocks=text_blocks))
     wb.save(output_path)
 
 
