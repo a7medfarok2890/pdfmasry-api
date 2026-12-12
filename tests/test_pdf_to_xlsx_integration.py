@@ -84,10 +84,17 @@ def test_arabic_report_revenue_cell_is_a_real_number_with_thousands_format(arabi
     assert revenue_cell.number_format == "#,##0"
 
 
+# Column positions below: this PDF draws its tables left to right ("الفرع" /
+# "الشهر" on the LEFT). A right-to-left sheet shows column A on the RIGHT,
+# so A holds the PDF's rightmost column and the sheet looks exactly like
+# the PDF. (Before, A held "الفرع", which put it on the right: mirrored.)
+
+
 def test_arabic_report_growth_percentage_converts_correctly(arabic_workbook):
     wb, _ = arabic_workbook
     ws = wb["جدول 1"]
-    growth_cell = ws.cell(row=5, column=3)
+    assert ws.cell(row=4, column=1).value == "نسبة النمو"
+    growth_cell = ws.cell(row=5, column=1)
     assert growth_cell.value == pytest.approx(0.124)
     assert growth_cell.number_format == "0.0%"
 
@@ -96,10 +103,10 @@ def test_arabic_report_phone_and_invoice_numbers_stay_text(arabic_workbook):
     wb, _ = arabic_workbook
     ws = wb["جدول 2"]
     header_row = 3  # 2 preceding-paragraph rows + header on row 3
-    assert ws.cell(row=header_row, column=4).value == "رقم الفاتورة"
-    assert ws.cell(row=header_row, column=5).value == "رقم الهاتف"
-    first_invoice = ws.cell(row=header_row + 1, column=4).value
-    first_phone = ws.cell(row=header_row + 1, column=5).value
+    assert ws.cell(row=header_row, column=3).value == "رقم الفاتورة"
+    assert ws.cell(row=header_row, column=2).value == "رقم الهاتف"
+    first_invoice = ws.cell(row=header_row + 1, column=3).value
+    first_phone = ws.cell(row=header_row + 1, column=2).value
     assert isinstance(first_invoice, str) and first_invoice.startswith("INV-")
     assert isinstance(first_phone, str) and first_phone == "01012345"
 
@@ -108,9 +115,9 @@ def test_arabic_report_totals_row_stays_one_cell_not_scattered(arabic_workbook):
     wb, _ = arabic_workbook
     ws = wb["جدول 2"]
     last_row = ws.max_row
-    assert ws.cell(row=last_row, column=1).value == "الإجمالي"
-    assert ws.cell(row=last_row, column=2).value is None
-    total_value = ws.cell(row=last_row, column=6).value
+    assert ws.cell(row=last_row, column=6).value == "الإجمالي"
+    assert ws.cell(row=last_row, column=5).value is None
+    total_value = ws.cell(row=last_row, column=1).value
     assert isinstance(total_value, int)
     assert total_value == 1050000
 
@@ -205,3 +212,14 @@ def test_main_process_pdf_to_xlsx_end_to_end(tmp_path):
     assert out.exists() and out.stat().st_size > 0
     wb = openpyxl.load_workbook(out)
     assert not any(name.startswith("Page") for name in wb.sheetnames)
+
+
+def test_arabic_sheet_looks_like_the_pdf_not_mirrored(arabic_workbook):
+    wb, content = arabic_workbook
+    ws = wb["جدول 2"]
+    pdf_header = content.tables[1].rows[0]  # left to right, as drawn
+    sheet_header = [ws.cell(row=3, column=c).value for c in range(1, len(pdf_header) + 1)]
+    assert ws.sheet_view.rightToLeft is True
+    # Column A is on the right in an RTL sheet: right-to-left on screen
+    # must read exactly like the PDF read right-to-left.
+    assert sheet_header == list(reversed(pdf_header))

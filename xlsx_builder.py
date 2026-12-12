@@ -26,19 +26,51 @@ from arabic_docx import ARABIC_RE
 # ---------------------------------------------------------------------------
 # Conservative by design: a value only converts to a real number when its
 # formatting unambiguously signals "this is a number for humans to read"
-# (thousands separators, a percent sign, parenthesized-negative accounting
-# style, or a plain decimal). A bare run of 6+ digits with no separator, or
-# anything with a leading zero beyond a single "0", reads exactly like a
-# phone number or an internal code, so it is left as text. Anything
-# containing a letter (invoice codes like "INV-1001", unit labels) is
-# rejected immediately and never reaches the digit patterns below.
+# (thousands separators, a percent sign, a currency label, parenthesized-
+# negative accounting style, or a plain decimal). A bare run of 6+ digits
+# with no separator, or anything with a leading zero beyond a single "0",
+# reads exactly like a phone number or an internal code, so it is left as
+# text here (write_table_block may still convert it when the rest of its
+# column is amounts). Any other letter (invoice codes like "INV-1001", unit
+# labels) means text.
+#
+# Arabic documents add three wrinkles, all handled before matching:
+#   - Arabic-Indic / Persian digits and separators (١٢٥٬٠٠٠ ، ٨٫٥٪).
+#   - A currency label on either side: "EGP 13,950", "1,500 ج.م". It stays
+#     visible as part of the cell's number format, not as text.
+#   - Text read from a right-to-left cell arrives mirrored: "(15,000)" as
+#     ")15,000(", "-3.2%" as "3.2%-", "15 %" as "% 15".
 
-_LETTER_RE = re.compile(r"[A-Za-z؀-ۿ]")
-_PERCENT_RE = re.compile(r"^([+-])?(\d{1,3}(?:,\d{3})*(?:\.\d+)?)\s*%$")
-_PAREN_RE = re.compile(r"^\(\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?)\s*\)$")
-_THOUSANDS_RE = re.compile(r"^([+-])?(\d{1,3}(?:,\d{3})+(?:\.\d+)?)$")
-_DECIMAL_RE = re.compile(r"^([+-])?(\d{1,6}\.\d+)$")
-_SMALL_INT_RE = re.compile(r"^([+-])?([1-9]\d{0,4}|0)$")
+_DIGIT_MAP = str.maketrans(
+    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٬٪−",
+    "01234567890123456789.,%-",
+)
+_INVISIBLE_RE = re.compile("[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]")
+# Longest first, so "L.E." wins over "LE" and "ج.م" over "جم".
+_CURRENCIES = sorted(
+    ["ج.م", "ج. م", "جم", "جنيه", "جنيها", "جنيهًا", "EGP", "L.E.", "L.E", "LE", "USD", "US$", "$", "€", "£", "SAR", "ر.س"],
+    key=len,
+    reverse=True,
+)
+_LETTER_RE = re.compile(r"[A-Za-z\u0600-\u06ff]")
+_NUMBER_RE = re.compile(r"^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$")
+
+
+def _strip_currency(s: str) -> tuple[str, str | None, str | None]:
+    """Returns (rest, label, side) where side is "pre" or "suf"."""
+    for label in _CURRENCIES:
+        if s.upper().startswith(label.upper()):
+            return s[len(label):].strip(), label, "pre"
+        if s.upper().endswith(label.upper()):
+            return s[: -len(label)].strip(), label, "suf"
+    return s, None, None
+
+
+def _with_currency(fmt: str, label: str | None, side: str | None) -> str:
+    if not label:
+        return fmt
+    quoted = '"' + label.replace('"', "") + '"'
+    return f"{quoted} {fmt}" if side == "pre" else f"{fmt} {quoted}"
 
 
 def classify_numeric_cell(raw: str | None) -> tuple[int | float, str] | None:
@@ -47,56 +79,72 @@ def classify_numeric_cell(raw: str | None) -> tuple[int | float, str] | None:
     """
     if raw is None:
         return None
-    s = raw.strip()
-    if not s:
+    s = _INVISIBLE_RE.sub("", str(raw)).replace("\u00a0", " ").translate(_DIGIT_MAP).strip()
+    if not s or not re.search(r"\d", s):
         return None
+
+    s, currency, side = _strip_currency(s)
+
+    negative = False
+    paren = False
+    # Accounting negative, in reading order or mirrored by RTL extraction.
+    if len(s) >= 2 and ((s[0], s[-1]) in {("(", ")"), (")", "(")}):
+        negative, paren = True, True
+        s = s[1:-1].strip()
+        if not currency:
+            s, currency, side = _strip_currency(s)
     if _LETTER_RE.search(s):
         return None
 
-    m = _PERCENT_RE.match(s)
-    if m:
-        sign, num = m.groups()
-        value = float(num.replace(",", "")) / 100.0
-        if sign == "-":
-            value = -value
-        return value, "0.0%"
+    def take_sign(text: str) -> tuple[str, bool]:
+        if text[:1] in "+-":
+            return text[1:].strip(), text[0] == "-"
+        if text[-1:] in "+-":  # "3.2%-": a minus mirrored to the end
+            return text[:-1].strip(), text[-1] == "-"
+        return text, False
 
-    m = _PAREN_RE.match(s)
-    if m:
-        num = m.group(1)
-        is_decimal = "." in num
-        raw_value = float(num.replace(",", "")) if is_decimal else int(num.replace(",", ""))
-        value = -raw_value
-        fmt = "#,##0.00;(#,##0.00)" if is_decimal else "#,##0;(#,##0)"
-        return value, fmt
+    s, minus = take_sign(s)
+    percent = False
+    if s.endswith("%"):
+        percent, s = True, s[:-1].strip()
+    elif s.startswith("%"):
+        percent, s = True, s[1:].strip()
+    if not minus:
+        s, minus = take_sign(s)
+    negative = negative != minus if not paren else (negative or minus)
 
-    m = _THOUSANDS_RE.match(s)
-    if m:
-        sign, num = m.groups()
-        is_decimal = "." in num
-        value = float(num.replace(",", "")) if is_decimal else int(num.replace(",", ""))
-        if sign == "-":
-            value = -value
-        fmt = "#,##0.00" if is_decimal else "#,##0"
-        return value, fmt
+    m = _NUMBER_RE.match(s)
+    if not m:
+        return None
+    whole, frac = m.group(1), m.group(2)
+    grouped = "," in whole
+    digits = whole.replace(",", "")
+    if not grouped and not percent and not currency and frac is None:
+        # Bare integer: only small values without a leading zero; longer
+        # runs read like phone numbers and codes.
+        if not re.fullmatch(r"[1-9]\d{0,4}|0", digits):
+            return None
+    elif digits != "0" and digits.startswith("0") and frac is None:
+        return None  # "0123 ج.م" is not a normal way to write an amount
 
-    m = _DECIMAL_RE.match(s)
-    if m:
-        sign, num = m.groups()
-        value: float = float(num)
-        if sign == "-":
-            value = -value
-        return value, "#,##0.00"
+    decimals = len(frac) if frac else 0
+    from decimal import Decimal
 
-    m = _SMALL_INT_RE.match(s)
-    if m:
-        sign, num = m.groups()
-        value = int(num)
-        if sign == "-":
-            value = -value
-        return value, "#,##0"
+    number = Decimal(digits + ("." + frac if frac else ""))
+    if negative:
+        number = -number
 
-    return None
+    if percent:
+        value = float(number / 100)
+        fmt = _with_currency("0" + ("." + "0" * decimals if decimals else "") + "%", currency, side)
+        return value, f"{fmt};({fmt})" if paren else fmt
+
+    value = float(number) if decimals else int(number)
+    # A 4+ digit integer written without separators ("2026", "125000")
+    # keeps that look; grouping it would show a year as "2,026".
+    group = grouped or decimals or len(digits) < 4
+    fmt = _with_currency(("#,##0" if group else "0") + ("." + "0" * decimals if decimals else ""), currency, side)
+    return value, f"{fmt};({fmt})" if paren else fmt
 
 
 def is_arabic_heavy(text: str) -> bool:
@@ -121,6 +169,11 @@ class TableBlock:
     # Each becomes its own merged row above the header; the first is styled
     # as the title.
     preceding_paragraphs: list[str] = field(default_factory=list)
+    # True when each row lists its cells left to right as drawn on the page
+    # (pdfplumber). A right-to-left sheet shows column A on the RIGHT, so
+    # such rows are reversed before writing: the sheet then looks exactly
+    # like the PDF. Document AI already returns cells in reading order.
+    physical_order: bool = False
 
 
 @dataclass
@@ -154,8 +207,11 @@ def write_table_block(ws, block: TableBlock, *, rtl: bool) -> None:
     """
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-    rows = block.rows
-    num_cols = max((len(r) for r in rows), default=1)
+    num_cols = max((len(r) for r in block.rows), default=1)
+    rows = [list(r) + [""] * (num_cols - len(r)) for r in block.rows]
+    if rtl and block.physical_order:
+        rows = [list(reversed(r)) for r in rows]
+    classified_cells = _classify_table(rows)
     current_row = 1
 
     for i, paragraph in enumerate(block.preceding_paragraphs):
@@ -186,7 +242,7 @@ def write_table_block(ws, block: TableBlock, *, rtl: bool) -> None:
             raw = row[c_idx] if c_idx < len(row) else ""
             raw = raw if raw is not None else ""
             cell = ws.cell(row=excel_row, column=c_idx + 1)
-            classified = None if is_header else classify_numeric_cell(raw)
+            classified = None if is_header else classified_cells[r_offset][c_idx]
             if classified is not None:
                 value, number_format = classified
                 cell.value = value
@@ -218,6 +274,30 @@ def write_table_block(ws, block: TableBlock, *, rtl: bool) -> None:
 
     ws.freeze_panes = ws.cell(row=header_row_idx + 1, column=1).coordinate
     ws.sheet_view.rightToLeft = rtl
+
+
+_LONG_INT_RE = re.compile(r"^[1-9]\d{5,14}$")
+
+
+def _classify_table(rows: list[list[str]]) -> list[list[tuple[int | float, str] | None]]:
+    """classify_numeric_cell for every body cell, plus one column-aware rule:
+    an integer written with no separators and 6+ digits ("125000") stays
+    text on its own (it could be a phone number or a code), but becomes a
+    number when most other filled cells in its column are already numbers.
+    Phone and code columns (leading zeros, no amounts) are never touched."""
+    result = [[None if r == 0 else classify_numeric_cell(c) for c in row] for r, row in enumerate(rows)]
+    num_cols = max((len(r) for r in rows), default=0)
+    for c in range(num_cols):
+        body = [(r, (rows[r][c] or "").strip()) for r in range(1, len(rows)) if c < len(rows[r])]
+        filled = [(r, v) for r, v in body if v]
+        numeric = sum(1 for r, _ in filled if result[r][c] is not None)
+        for r, v in filled:
+            digits = v.translate(_DIGIT_MAP)
+            if result[r][c] is None and _LONG_INT_RE.match(digits):
+                others = len(filled) - 1
+                if others and numeric / others >= 0.5:
+                    result[r][c] = (int(digits), "0")
+    return result
 
 
 def write_text_sheet(ws, paragraphs: list[str], *, rtl: bool) -> None:
@@ -263,7 +343,10 @@ def build_workbook(content: DocumentContent):
 
     for i, block in enumerate(content.tables, start=1):
         ws = wb.create_sheet(title=_unique_sheet_title(wb, f"{table_label} {i}"))
-        write_table_block(ws, block, rtl=rtl)
+        # Direction per table: an English table inside an Arabic report
+        # stays left-to-right, and the reverse.
+        table_text = " ".join(cell or "" for row in block.rows for cell in row)
+        write_table_block(ws, block, rtl=is_arabic_heavy(table_text + " " + " ".join(block.preceding_paragraphs)))
 
     if content.text_blocks:
         ws = wb.create_sheet(title=_unique_sheet_title(wb, text_label))
@@ -285,38 +368,98 @@ def build_workbook(content: DocumentContent):
 # (arabic_docx.extract_logical_lines, via a double bidi pass); the same
 # technique is reused here down at the table-cell level.
 
-_LAM_ALEF_HAMZA_RE = re.compile(r"ا([إأآ])ل")
 _SENTENCE_END_RE = re.compile(r"[.!؟:،]\s*$")
 _HEADING_MAX_WORDS = 6
+_PARAGRAPH_END_RE = re.compile(r"[.!؟?]\s*$")
+_LIST_ITEM_RE = re.compile(r"^(\d{1,3}|[٠-٩]{1,3})\s*[.)\-–]\s+|^[-•●▪]\s+")
+# One glyph, two letters: pdfplumber reports a lam-alef ligature with its
+# letters already in reading order, inside a line that is otherwise in
+# visual (reversed) order. Turning the line back around then flips the pair
+# ("ملاحظات" -> "مالحظات", "العملاء" -> "العمالء"). Pre-reversing these
+# glyphs makes the whole line flip back correctly.
+_LIGATURE_GLYPHS = {"لا", "لأ", "لإ", "لآ", "ﻻ", "ﻷ", "ﻹ", "ﻵ"}
+_NUMBERISH_RE = re.compile(r"^[\d٠-٩۰-۹,.٫٬%٪()+\-−]+$")
+_MIRRORED = {"(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{"}
+_LATIN_RE = re.compile(r"[A-Za-z]")
 
 
-def _fix_rtl_text(raw: str | None) -> str:
-    """Restores logical reading order for one cell/line of pdfplumber
-    output. Non-Arabic text (numbers, English, invoice codes) is returned
-    untouched. A cell that wrapped onto multiple lines inside a narrow PDF
-    table column (e.g. a phone number broken across two lines) is rejoined
-    with no separator if the result is all digits, else with a space.
-    """
-    if not raw:
-        return raw or ""
-    if "\n" in raw:
-        parts = [p for p in raw.split("\n") if p != ""]
-        tight = "".join(parts)
-        raw = tight if tight.isdigit() else " ".join(parts)
-    if not ARABIC_RE.search(raw):
-        return raw
+def _swap_ligature_glyphs(page) -> None:
+    for ch in page.chars:
+        if ch.get("text") in _LIGATURE_GLYPHS and len(ch["text"]) == 2:
+            ch["text"] = ch["text"][::-1]
 
+
+def _mirror_brackets(text: str) -> str:
+    """Brackets read from a right-to-left run come out facing the wrong
+    way (")ج.م(" for "(ج.م)"). Flip every bracket except one sitting
+    between Latin letters on both sides, which was in a left-to-right run."""
+    out = list(text)
+    for i, ch in enumerate(text):
+        if ch not in _MIRRORED:
+            continue
+        left = next((c for c in reversed(text[:i]) if c.isalpha()), "")
+        right = next((c for c in text[i + 1:] if c.isalpha()), "")
+        if _LATIN_RE.match(left or "-") and _LATIN_RE.match(right or "-"):
+            continue
+        out[i] = _MIRRORED[ch]
+    return "".join(out)
+
+
+def _fix_rtl_line(line: str, base_dir: str) -> str:
+    if not ARABIC_RE.search(line):
+        return line
     from bidi.algorithm import get_display
 
     from arabic_docx import repair_arabic_combining_marks
 
-    fixed = repair_arabic_combining_marks(get_display(raw, base_dir="L"))
-    # Narrow, targeted fix for a consistent lam-alef/hamza letter swap this
-    # bidi round-trip introduces (e.g. "الإيرادات" -> "اإليرادات",
-    # "الإجمالي" -> "اإلجمالي"). Confirmed via live extraction testing;
-    # the sequence "ا"+hamza-carrier+"ل" essentially never occurs correctly
-    # in genuine Arabic text, so this is safe to always apply.
-    return _LAM_ALEF_HAMZA_RE.sub(lambda m: "ال" + m.group(1), fixed)
+    fixed = repair_arabic_combining_marks(get_display(line, base_dir=base_dir))
+    return _mirror_brackets(fixed) if base_dir == "R" else fixed
+
+
+def _fix_rtl_text(raw: str | None, base_dir: str = "R") -> str:
+    """Restores logical reading order for one cell/line of pdfplumber
+    output. Non-Arabic text (numbers, English, invoice codes) is returned
+    untouched. A cell that wrapped onto several lines inside a narrow
+    column is rejoined: with no separator when the pieces form one number
+    ("2,439,751." + "25", "010123456" + "78"), otherwise line by line in
+    top-to-bottom order, each line turned around on its own.
+
+    base_dir is the paragraph direction: "R" in an Arabic document (where
+    "2026" belongs at the end of "تقرير ... 2026"), "L" in an English one.
+    """
+    if not raw:
+        return raw or ""
+    if "\n" in raw:
+        parts = [p.strip() for p in raw.split("\n") if p.strip()]
+        tight = "".join(parts)
+        if _NUMBERISH_RE.match(tight):
+            return tight
+        return " ".join(_fix_rtl_line(p, base_dir) for p in parts)
+    return _fix_rtl_line(raw, base_dir)
+
+
+_END_PUNCT = ".،:!؟"
+
+
+def _document_base_dir(raw_lines: list[str], arabic: int, latin: int) -> str:
+    """Paragraph direction of the document. The clue is where a line's
+    closing punctuation landed: a right-to-left paragraph puts it on the
+    left, so pdfplumber's visual line STARTS with it (".لصاوتلا ...");
+    a left-to-right paragraph holding Arabic text leaves it at the END
+    ("تاجتنملا تائف."). Without such clues, the share of Arabic letters
+    decides."""
+    rtl = ltr = 0
+    for line in raw_lines:
+        line = line.strip()
+        if len(line) < 2 or not ARABIC_RE.search(line):
+            continue
+        if line[0] in _END_PUNCT and ARABIC_RE.match(line[1:].lstrip()):
+            rtl += 1
+        elif line[-1] in _END_PUNCT and ARABIC_RE.match(line[-2]):
+            ltr += 1
+    if rtl != ltr:
+        return "R" if rtl > ltr else "L"
+    return "R" if arabic and arabic >= 0.3 * (arabic + latin) else "L"
 
 
 def _group_into_paragraphs(lines: list[str]) -> list[str]:
@@ -326,12 +469,18 @@ def _group_into_paragraphs(lines: list[str]) -> list[str]:
     paragraph, which is what keeps a table's own heading distinct from the
     narrative paragraph before it.
 
+    A paragraph also ends at a line that closes a sentence and stops short
+    of the full width (the last line of a paragraph), and a numbered or
+    bulleted line ("1. ...", "- ...") always starts a new one, so list items
+    each keep their own cell.
+
     Known limitation: two consecutive full body paragraphs with no blank
-    line and no short heading between them in the source are merged into
-    one cell, since pdfplumber gives no other boundary signal to split on.
+    line and no short heading between them in the source, where the first
+    one's last line happens to be full width, are merged into one cell.
     """
     paragraphs: list[str] = []
     buffer: list[str] = []
+    widest = max((len(line.strip()) for line in lines), default=0)
 
     def flush() -> None:
         if buffer:
@@ -348,8 +497,12 @@ def _group_into_paragraphs(lines: list[str]) -> list[str]:
         if is_heading_like:
             flush()
             paragraphs.append(stripped)
-        else:
-            buffer.append(stripped)
+            continue
+        if _LIST_ITEM_RE.match(stripped):
+            flush()
+        buffer.append(stripped)
+        if _PARAGRAPH_END_RE.search(stripped) and len(stripped) < 0.85 * widest:
+            flush()
     flush()
     return paragraphs
 
@@ -363,9 +516,12 @@ class _RawTable:
 
 def _extract_page_segments(page) -> list[tuple[str, list[str] | _RawTable]]:
     """Returns one page's content in reading order as a list of
-    ("text", list[str]) / ("table", _RawTable) tuples, using each table's
-    bounding box to crop out the paragraph text before/between/after it.
+    ("text", raw lines) / ("table", _RawTable with raw cells) tuples, using
+    each table's bounding box to crop out the text before/between/after it.
+    Text is still in pdfplumber's visual order here; extract_structured_
+    content turns it around once the document's direction is known.
     """
+    _swap_ligature_glyphs(page)
     tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])
     segments: list[tuple[str, list[str] | _RawTable]] = []
 
@@ -376,8 +532,7 @@ def _extract_page_segments(page) -> list[tuple[str, list[str] | _RawTable]]:
             return []
         cropped = page.within_bbox((0, top, page.width, bottom))
         text = cropped.extract_text() or ""
-        lines = [_fix_rtl_text(line) for line in text.splitlines()]
-        return _group_into_paragraphs(lines)
+        return [line for line in text.splitlines() if line.strip()]
 
     cursor = 0.0
     for i, table in enumerate(tables):
@@ -385,7 +540,7 @@ def _extract_page_segments(page) -> list[tuple[str, list[str] | _RawTable]]:
         paragraphs = crop_paragraphs(cursor, top)
         if paragraphs:
             segments.append(("text", paragraphs))
-        raw_rows = [[_fix_rtl_text(cell) for cell in row] for row in table.extract()]
+        raw_rows = [[cell or "" for cell in row] for row in table.extract()]
         segments.append((
             "table",
             _RawTable(rows=raw_rows, is_first_on_page=(not paragraphs and i == 0), is_last_on_page=False),
@@ -408,12 +563,24 @@ def _extract_page_segments(page) -> list[tuple[str, list[str] | _RawTable]]:
     return segments
 
 
+def looks_like_header(row: list[str], prev_header: list[str]) -> bool:
+    """A different, all-text first row is a new table's header, not the next
+    page of the previous table: a continuation repeats the old header or
+    starts straight into data rows, which carry numbers."""
+    cells = [(c or "").strip() for c in row]
+    if not any(cells) or cells == [(c or "").strip() for c in prev_header]:
+        return False
+    return all(classify_numeric_cell(c) is None for c in cells if c)
+
+
 def _tables_are_continuation(prev: _RawTable, nxt: _RawTable) -> bool:
     if not prev.is_last_on_page or not nxt.is_first_on_page:
         return False
     if not prev.rows or not nxt.rows:
         return False
-    return len(prev.rows[0]) == len(nxt.rows[0])
+    if len(prev.rows[0]) != len(nxt.rows[0]):
+        return False
+    return not looks_like_header(nxt.rows[0], prev.rows[0])
 
 
 def extract_structured_content(pdf_path: str) -> DocumentContent:
@@ -429,9 +596,25 @@ def extract_structured_content(pdf_path: str) -> DocumentContent:
     with pdfplumber.open(pdf_path) as pdf:
         if not pdf.pages:
             return DocumentContent()
+        arabic = latin = 0
         for page_idx, page in enumerate(pdf.pages):
+            for ch in page.chars:
+                t = ch.get("text", "")
+                if ARABIC_RE.search(t):
+                    arabic += 1
+                elif _LATIN_RE.search(t):
+                    latin += 1
             for kind, data in _extract_page_segments(page):
                 flat.append((page_idx, kind, data))
+
+    raw_lines = [line for _p, kind, data in flat if kind == "text" for line in data]  # type: ignore[union-attr]
+    base_dir = _document_base_dir(raw_lines, arabic, latin)
+    for n, (page_idx, kind, data) in enumerate(flat):
+        if kind == "text":
+            lines = [_fix_rtl_text(line, base_dir) for line in data]  # type: ignore[union-attr]
+            flat[n] = (page_idx, kind, _group_into_paragraphs(lines))
+        else:
+            data.rows = [[_fix_rtl_text(c, base_dir) for c in row] for row in data.rows]  # type: ignore[union-attr]
 
     tables: list[TableBlock] = []
     text_blocks: list[str] = []
@@ -462,7 +645,7 @@ def extract_structured_content(pdf_path: str) -> DocumentContent:
             else:
                 flush_active()
                 active_raw = raw_table
-                active = TableBlock(rows=raw_table.rows, preceding_paragraphs=[])
+                active = TableBlock(rows=raw_table.rows, preceding_paragraphs=[], physical_order=True)
             i += 1
             continue
 
@@ -473,7 +656,7 @@ def extract_structured_content(pdf_path: str) -> DocumentContent:
             flush_active()  # a text segment always breaks any continuation
             next_raw_table = flat[i + 1][2]
             active_raw = next_raw_table  # type: ignore[assignment]
-            active = TableBlock(rows=next_raw_table.rows, preceding_paragraphs=list(paragraphs))  # type: ignore[arg-type]
+            active = TableBlock(rows=next_raw_table.rows, preceding_paragraphs=list(paragraphs), physical_order=True)  # type: ignore[arg-type]
             i += 2
             continue
 

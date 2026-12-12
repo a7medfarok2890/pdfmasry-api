@@ -48,7 +48,7 @@ def test_classify_numeric_cell_converts_formatted_numbers(raw, expected_value, e
         "A123",
         "2026-01-15",       # date
         "15/01/2026",       # date
-        "٢٠٢٦",             # Eastern Arabic digits currently unhandled — stays text, not misread
+        "٠١٠١٢٣٤٥٦٧٨",      # the same mobile number in Arabic-Indic digits
         "رقم الفاتورة 1001",
     ],
 )

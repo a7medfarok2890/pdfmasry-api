@@ -454,25 +454,81 @@ def _build_docx_from_ocr(ocr_document, form_document, output_path: str) -> None:
     docx_doc.save(output_path)
 
 
+def _y_range(layout) -> tuple[float, float] | None:
+    verts = list(layout.bounding_poly.normalized_vertices) if layout is not None else []
+    if not verts:
+        return None
+    ys = [v.y for v in verts]
+    return min(ys), max(ys)
+
+
+def _text_outside_table(page, full_text: str, table, side: str) -> set[str]:
+    """Text lines on `page` above ("above") or below ("below") `table`.
+    Only lines with letters count, so a bare page number never does."""
+    box = _y_range(table.layout)
+    if box is None:
+        return set()
+    found = set()
+    for para in list(page.paragraphs or []) or list(page.lines or []):
+        r = _y_range(para.layout)
+        if r is None:
+            continue
+        mid = (r[0] + r[1]) / 2
+        if (side == "above" and mid < box[0]) or (side == "below" and mid > box[1]):
+            text = " ".join(_layout_text(full_text, para.layout).split())
+            if re.search(r"[^\W\d_]", text):
+                found.add(text)
+    return found
+
+
 def _build_xlsx_from_form(document, output_path: str) -> None:
     """Routes Document AI's Form Parser output through the same
     xlsx_builder used by the self-hosted pdfplumber provider, so both
     paths produce the same quality: real numbers, styled headers, one
-    sheet per logical table (merging a table that continues on the next
-    page), and reassembled paragraph text — instead of a raw "Page N"
-    text/table dump.
+    sheet per logical table, and reassembled paragraph text — instead of
+    a raw "Page N" text/table dump.
+
+    A table that runs onto the next page is merged back into one sheet,
+    but only when it really is the same table (see _is_continuation): two
+    different tables that happen to have the same number of columns on
+    consecutive pages used to end up in one sheet, with the second
+    table's header row sitting in the middle as if it were data.
 
     Document AI returns table/page text in logical reading order already
     (unlike naive PDF content-stream extraction), so unlike the pdfplumber
     provider, no RTL bidi-reversal is applied here.
     """
-    from xlsx_builder import DocumentContent, TableBlock, build_workbook
+    from xlsx_builder import DocumentContent, TableBlock, build_workbook, looks_like_header
 
     full_text = document.text or ""
     tables: list[TableBlock] = []
     text_blocks: list[str] = []
     pending_rows: list[list[str]] | None = None
-    pending_cols: int | None = None
+    # (page, table) of the last table added to pending_rows, and whether it
+    # was the last table on its page.
+    pending_src = None
+    pending_was_last = False
+
+    def is_continuation(page, table, index: int, rows: list[list[str]]) -> bool:
+        if pending_rows is None or index != 0 or not pending_was_last:
+            return False
+        if len(rows[0]) != len(pending_rows[0]):
+            return False
+        if looks_like_header(rows[0], pending_rows[0]):
+            return False  # a different header: a new table
+        prev_page, prev_table = pending_src
+        between = _text_outside_table(prev_page, full_text, prev_table, "below") | _text_outside_table(
+            page, full_text, table, "above"
+        )
+        # Running headers/footers repeat on every page; they don't separate
+        # two tables. Anything else (a heading, a "Total:" line) does.
+        repeated = _text_outside_table(prev_page, full_text, prev_table, "above") & _text_outside_table(
+            page, full_text, table, "above"
+        )
+        repeated |= _text_outside_table(prev_page, full_text, prev_table, "below") & _text_outside_table(
+            page, full_text, table, "below"
+        )
+        return not (between - repeated)
 
     for page in document.pages:
         page_tables = list(page.tables or [])
@@ -485,21 +541,19 @@ def _build_xlsx_from_form(document, output_path: str) -> None:
                         rows.append(cells)
                 if not rows:
                     continue
-                cols = len(rows[0])
-                is_continuation = pending_rows is not None and i == 0 and pending_cols == cols
-                if is_continuation:
+                if is_continuation(page, table, i, rows):
                     body = rows[1:] if rows[0] == pending_rows[0] else rows
                     pending_rows.extend(body)
                 else:
                     if pending_rows is not None:
                         tables.append(TableBlock(rows=pending_rows))
                     pending_rows = rows
-                    pending_cols = cols
+                pending_src = (page, table)
+                pending_was_last = i == len(page_tables) - 1
         else:
             if pending_rows is not None:
                 tables.append(TableBlock(rows=pending_rows))
                 pending_rows = None
-                pending_cols = None
             page_text = _layout_text(full_text, page.layout) if page.layout else ""
             text_blocks.extend(line.strip() for line in page_text.splitlines() if line.strip())
 
