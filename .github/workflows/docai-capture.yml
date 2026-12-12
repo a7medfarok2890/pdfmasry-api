@@ -1,0 +1,104 @@
+name: Capture raw Document AI responses (manual)
+
+# Runs ONLY when started by hand (Actions tab -> this workflow -> Run
+# workflow). Sends the repo's own synthetic test PDFs to the Form Parser
+# processor, exactly as production does (docai._process_document), and
+# saves Google's raw responses (minus page images) to the ops branch so the
+# PDF->Excel builder can be tested against real output without credentials.
+#
+# The credentials are only ever environment variables of one step. Nothing
+# here prints them, and GitHub masks secret values in the log anyway.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch with the test PDFs and docai.py"
+        required: true
+        default: "fix/pdf-to-excel-formatting-on-main"
+      files:
+        description: "PDFs to send (space-separated, relative to the repo root)"
+        required: true
+        default: >-
+          tests/fixtures/xlsx_rtl_arabic.pdf tests/fixtures/xlsx_rtl_arabic_wrapped.pdf
+          tests/fixtures/xlsx_rtl_mixed.pdf tests/fixtures/xlsx_multipage_english.pdf
+          tests/fixtures/sales_report_ar.pdf tests/fixtures/english_table.pdf
+          tests/fixtures/from_excel.pdf
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: api
+      - uses: actions/checkout@v4
+        with:
+          ref: ops/prod-smoke-test
+          path: ops
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the pinned Document AI client
+        run: |
+          grep -iE '^(google-|googleapis-|grpcio|proto|protobuf|pyasn1|cachetools|requests|urllib3|certifi|charset|idna|rsa)' api/requirements.txt > docai-req.txt
+          pip install -q -r docai-req.txt pymupdf
+      - name: Send the test PDFs to Document AI
+        working-directory: api
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
+          GOOGLE_CLOUD_PROJECT_ID: ${{ secrets.GOOGLE_CLOUD_PROJECT_ID }}
+          GOOGLE_CLOUD_LOCATION: ${{ secrets.GOOGLE_CLOUD_LOCATION }}
+          GOOGLE_DOCAI_FORM_PROCESSOR_ID: ${{ secrets.GOOGLE_DOCAI_FORM_PROCESSOR_ID }}
+          GOOGLE_DOCAI_TIMEOUT_SECONDS: "120"
+          FILES: ${{ inputs.files }}
+          OUT_DIR: ${{ github.workspace }}/ops/smoke/docai-raw
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, os.getcwd())
+          from google.cloud import documentai
+          import docai
+
+          missing = [n for n in ("GOOGLE_APPLICATION_CREDENTIALS_JSON", "GOOGLE_CLOUD_PROJECT_ID",
+                                 "GOOGLE_CLOUD_LOCATION", "GOOGLE_DOCAI_FORM_PROCESSOR_ID") if not os.environ.get(n)]
+          if missing:
+              print("::error title=Missing secrets::" + ", ".join(missing))  # names only, never values
+              sys.exit(1)
+
+          os.makedirs(os.environ["OUT_DIR"], exist_ok=True)
+          lines, failed = [], 0
+          for path in os.environ["FILES"].split():
+              name = os.path.basename(path)[:-4]
+              try:
+                  doc = docai._process_document(path, os.environ["GOOGLE_DOCAI_FORM_PROCESSOR_ID"])
+              except Exception as exc:  # message only: it never contains the key
+                  failed += 1
+                  lines.append(f"{name}: FAILED {type(exc).__name__}: {str(exc)[:200]}")
+                  continue
+              for page in doc.pages:
+                  page._pb.ClearField("image")  # rendered page images are megabytes; not needed
+              out = os.path.join(os.environ["OUT_DIR"], name + ".json")
+              with open(out, "w", encoding="utf-8") as fh:
+                  fh.write(documentai.Document.to_json(doc))
+              tables = sum(len(p.tables) for p in doc.pages)
+              lines.append(f"{name}: {len(doc.pages)} page(s), {tables} table(s), {os.path.getsize(out)} bytes")
+          print("\n".join(lines))
+          print(("::error" if failed else "::notice") + " title=Document AI capture::" + "%0A".join(lines))
+          sys.exit(1 if failed else 0)
+          PY
+      - name: Save the responses to the ops branch
+        if: always()
+        working-directory: ops
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add smoke/docai-raw
+          git diff --cached --quiet && echo "nothing captured" && exit 0
+          git commit -m "Raw Document AI responses for the PDF->Excel test files (${{ inputs.ref }})"
+          git push
