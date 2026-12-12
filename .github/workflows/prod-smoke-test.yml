@@ -24,4 +24,7 @@ jobs:
         run: python smoke/prod_smoke_test.py
         env:
           MARKER_FILE: ${{ runner.temp }}/marker.txt
-          DEPLOY_UNDER_TEST: "pdfmasry-api main after PR #16 (Python 3.11 + Pillow 13)"
+          DEPLOY_UNDER_TEST: "pdfmasry-api main after PR #17 (PDF->Excel)"
+      - name: Excel sums and column order (PR #17)
+        if: always()
+        run: python smoke/excel_check.py
