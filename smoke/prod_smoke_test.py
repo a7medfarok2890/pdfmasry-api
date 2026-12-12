@@ -60,24 +60,28 @@ def fixture(name: str) -> bytes:
         return fh.read()
 
 
-# 0. Wait until Railway serves the new deploy (PR #15): /docs is closed and the
-#    staging site no longer gets CORS access. The old code answers 200 / echoes it.
+# 0. Wait until Railway serves the new deploy (PR #16). Python 3.11 is not
+#    visible over HTTP, so a job created on the OLD container just before the
+#    merge is the signal: a new deploy starts a fresh container, and that
+#    job's download link then answers 404.
+with open(os.environ["MARKER_FILE"]) as fh:
+    marker = fh.read().strip()
+
+
 def new_code_live() -> tuple[bool, str]:
     try:
-        docs = requests.get(f"{API}/docs", timeout=20).status_code
-        cors = requests.get(f"{API}/health", headers={"Origin": "https://pdfmasry-staging.netlify.app"}, timeout=20)
-        staging_allowed = cors.headers.get("access-control-allow-origin") == "https://pdfmasry-staging.netlify.app"
-        return docs == 404 and not staging_allowed, f"/docs={docs} staging_cors={staging_allowed}"
+        r = requests.head(f"{API}{marker}", timeout=20)
+        return r.status_code == 404, f"marker HTTP {r.status_code}"
     except requests.RequestException as e:
         return False, f"error {e!r}"[:120]
 
 
 waited = time.perf_counter()
 live, state = new_code_live()
-while not live and time.perf_counter() - waited < 20 * 60:
-    time.sleep(20)
+while not live and time.perf_counter() - waited < 25 * 60:
+    time.sleep(15)
     live, state = new_code_live()
-report("new deploy live (PR #15)", live, f"{state} after {time.perf_counter() - waited:.0f}s")
+report("new deploy live (PR #16)", live, f"{state} after {time.perf_counter() - waited:.0f}s")
 if not live:
     print("::error title=Production smoke test::" + "%0A".join(results), flush=True)
     sys.exit(1)

@@ -16,6 +16,12 @@ jobs:
         with:
           python-version: "3.10"
       - run: pip install requests python-docx openpyxl reportlab
-      - run: python smoke/prod_smoke_test.py
+      - name: Create deploy marker on the current deployment
+        run: python smoke/make_marker.py
         env:
-          DEPLOY_UNDER_TEST: "pdfmasry-api main 2b05a9f (PR #15 hardening)"
+          MARKER_FILE: ${{ runner.temp }}/marker.txt
+      - name: Wait for the new deploy, then smoke test
+        run: python smoke/prod_smoke_test.py
+        env:
+          MARKER_FILE: ${{ runner.temp }}/marker.txt
+          DEPLOY_UNDER_TEST: "pdfmasry-api main after PR #16 (Python 3.11 + Pillow 13)"
