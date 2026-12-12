@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from typing import Optional
 
@@ -42,7 +43,9 @@ from typing import Optional
 # main.py's cache keys on (provider_name, provider_version), so an
 # unbumped version means a cached result from before the change gets
 # served forever instead of a freshly regenerated one.
-DOCAI_PROVIDER_VERSION = "docai-v7-2026-08"
+DOCAI_PROVIDER_VERSION = "docai-v8-2026-12"
+
+_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
 DOCAI_TIMEOUT_SECONDS = int(os.environ.get("GOOGLE_DOCAI_TIMEOUT_SECONDS", "60"))
 
 # Document AI's synchronous processDocument call is capped at 15 pages for
@@ -251,10 +254,63 @@ def _set_explicit_table_borders(docx_table) -> None:
     tbl_pr.append(cell_margins)
 
 
-def _add_docx_table(docx_doc, full_text: str, table, table_style) -> None:
+def _is_ltr_text(text: str, doc_has_arabic: bool) -> bool:
+    """Whether a paragraph or cell should be written left-to-right.
+
+    Anything containing an Arabic character keeps the RTL treatment below,
+    unchanged. A document with no Arabic at all is LTR throughout. Inside a
+    document that does contain Arabic, only text with Latin letters flips:
+    a bare number in an Arabic table ("1,250,000") keeps following the
+    table's RTL direction, which is what the RTL styles were built for.
+    """
+    import arabic_docx
+
+    if arabic_docx.ARABIC_RE.search(text):
+        return False
+    return not doc_has_arabic or bool(_LATIN_LETTER_RE.search(text))
+
+
+def _ltr_paragraph_style(docx_doc, style_id: str, spacing_before_twips: Optional[int] = None):
+    """LTR twin of arabic_docx.ensure_rtl_paragraph_style (same font and
+    spacing, no bidi). Created only when an LTR paragraph is actually
+    written, so an all-Arabic document's styles.xml stays byte-identical."""
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    styles = docx_doc.styles
+    try:
+        return styles[style_id]
+    except KeyError:
+        pass
+
+    style = styles.add_style(style_id, WD_STYLE_TYPE.PARAGRAPH)
+    style.base_style = styles["Normal"]
+    style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    if spacing_before_twips is not None:
+        spacing = OxmlElement("w:spacing")
+        spacing.set(qn("w:before"), str(spacing_before_twips))
+        style.element.get_or_add_pPr().append(spacing)
+    fonts = OxmlElement("w:rFonts")
+    for attr in ("w:ascii", "w:hAnsi", "w:cs"):
+        fonts.set(qn(attr), "Arial")
+    style.element.get_or_add_rPr().append(fonts)
+    return style
+
+
+def _write_ltr(paragraph, style) -> None:
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+    paragraph.style = style
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+
+def _add_docx_table(docx_doc, full_text: str, table, table_style, doc_has_arabic: bool = True) -> None:
     """Append a real Word table (w:tbl) built from a Document AI table,
     with the same RTL style used everywhere else in the document and
-    explicit visible borders."""
+    explicit visible borders. Cells that _is_ltr_text picks are written
+    LTR instead."""
     import arabic_docx
 
     rows = list(table.header_rows) + list(table.body_rows)
@@ -272,6 +328,9 @@ def _add_docx_table(docx_doc, full_text: str, table, table_style) -> None:
                 break
             row_cells[i].text = _layout_text(full_text, cell.layout) if cell.layout else ""
             for paragraph in row_cells[i].paragraphs:
+                if _is_ltr_text(paragraph.text, doc_has_arabic):
+                    _write_ltr(paragraph, _ltr_paragraph_style(docx_doc, "DocAI Table Paragraph LTR", 14))
+                    continue
                 paragraph.style = table_style
                 arabic_docx.mark_paragraph_rtl(
                     paragraph,
@@ -318,24 +377,38 @@ def _build_docx_from_ocr(ocr_document, form_document, output_path: str) -> None:
 
     import arabic_docx
 
+    ocr_text = ocr_document.text or ""
+    form_text = form_document.text if form_document is not None else ""
+    doc_has_arabic = bool(arabic_docx.ARABIC_RE.search(ocr_text) or arabic_docx.ARABIC_RE.search(form_text))
+
     docx_doc = DocxDocument()
-    _set_section_rtl(docx_doc)
+    if doc_has_arabic:
+        _set_section_rtl(docx_doc)
 
     # RTL alignment is baked into these styles (jc="left" + bidi in the
     # style definition itself) and repeated as direct paragraph formatting,
-    # not decided per-paragraph from that
-    # paragraph's own text — this document is RTL by construction end to
-    # end, so a cell whose whole content is "100%" or "6,993,250" must
-    # still render right-aligned, matching how other Word-generation
-    # tools (e.g. iLovePDF) structure this rather than skipping alignment
-    # on paragraphs with no Arabic characters of their own.
+    # not decided per-paragraph from that paragraph's own text — in an
+    # Arabic document a cell whose whole content is "100%" or "6,993,250"
+    # must still render right-aligned, matching how other Word-generation
+    # tools (e.g. iLovePDF) structure this. Text _is_ltr_text picks (an
+    # English document, or English sentences inside an Arabic one) is
+    # written LTR instead.
     body_style = arabic_docx.ensure_rtl_paragraph_style(docx_doc, "DocAI Body Text", font_name="Arial")
     table_style = arabic_docx.ensure_rtl_paragraph_style(
         docx_doc, "DocAI Table Paragraph", font_name="Arial", spacing_before_twips=14,
     )
 
-    ocr_text = ocr_document.text or ""
-    form_text = form_document.text if form_document is not None else ""
+    def add_body_paragraph(text: str) -> None:
+        if _is_ltr_text(text, doc_has_arabic):
+            _write_ltr(docx_doc.add_paragraph(text), _ltr_paragraph_style(docx_doc, "DocAI Body Text LTR"))
+            return
+        paragraph = docx_doc.add_paragraph(text, style=body_style)
+        arabic_docx.mark_paragraph_rtl(
+            paragraph,
+            force=True,
+            align_to_start=True,
+        )
+
     wrote_any = False
     ocr_pages = list(ocr_document.pages)
     form_pages = list(form_document.pages) if form_document is not None else []
@@ -361,25 +434,15 @@ def _build_docx_from_ocr(ocr_document, form_document, output_path: str) -> None:
 
             for _sort_key, kind, obj in blocks:
                 if kind == "table":
-                    _add_docx_table(docx_doc, form_text, obj, table_style)
+                    _add_docx_table(docx_doc, form_text, obj, table_style, doc_has_arabic)
                 else:
-                    paragraph = docx_doc.add_paragraph(obj, style=body_style)
-                    arabic_docx.mark_paragraph_rtl(
-                        paragraph,
-                        force=True,
-                        align_to_start=True,
-                    )
+                    add_body_paragraph(obj)
                 wrote_any = True
         elif page.layout:
             for line in _layout_text(ocr_text, page.layout).splitlines():
                 if not line.strip():
                     continue
-                paragraph = docx_doc.add_paragraph(line, style=body_style)
-                arabic_docx.mark_paragraph_rtl(
-                    paragraph,
-                    force=True,
-                    align_to_start=True,
-                )
+                add_body_paragraph(line)
                 wrote_any = True
 
         if page_index < len(ocr_pages) - 1:

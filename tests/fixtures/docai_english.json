@@ -1,0 +1,36 @@
+{
+ "pages": [
+  [
+   {
+    "paragraph": "Invoice INV-2001"
+   },
+   {
+    "paragraph": "Thank you for your business. Payment is due within 30 days, by bank transfer."
+   },
+   {
+    "table": [
+     [
+      "Item",
+      "Qty",
+      "Price"
+     ],
+     [
+      "Hosting",
+      "1",
+      "500"
+     ],
+     [
+      "Domain",
+      "2",
+      "150"
+     ],
+     [
+      "Total",
+      "",
+      "800"
+     ]
+    ]
+   }
+  ]
+ ]
+}
