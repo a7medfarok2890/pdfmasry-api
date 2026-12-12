@@ -920,8 +920,15 @@ def _convert_pdf_to_office(
     output_path: str,
     target_ext: str,
     adobe_format,
+    info: dict | None = None,
 ) -> bool:
     """Run PDF→Office conversion with cache in front, provider auto-selected.
+
+    ``info`` (optional) is filled in as the conversion goes, so it is right
+    even if the conversion then fails or times out: ``engine`` is "docai"
+    or "fallback" (the self-hosted or Adobe engine), and
+    ``fallback_reason`` is why Document AI wasn't used ("pages_over_15",
+    "timeout", "quota", "error", or "not_configured"), else None.
 
     Args:
         endpoint: tool name for stats attribution ("pdf-to-word" / "pdf-to-excel")
@@ -947,9 +954,12 @@ def _convert_pdf_to_office(
     This means the tools behave exactly as before if the Document AI env
     vars are never set — Document AI is purely additive.
     """
+    info = info if info is not None else {}
     docai_available = docai.is_configured()
     primary_name = "docai" if docai_available else ("adobe" if USE_ADOBE else "selfhosted")
     provider_name, provider_version = _provider_info(primary_name, target_ext)
+    info["engine"] = "docai" if docai_available else "fallback"
+    info["fallback_reason"] = None if docai_available else "not_configured"
 
     key = None
     if CACHE_ENABLED:
@@ -981,8 +991,12 @@ def _convert_pdf_to_office(
                 docai.process_pdf_to_xlsx(input_path, output_path)
             cache_stats.record_docai_transaction(endpoint)
         except docai.DocAIUnavailable as exc:
-            print(f"[docai] {endpoint}: falling back to the standard engine — {exc}")
             used_name = "adobe" if USE_ADOBE else "selfhosted"
+            info["engine"] = "fallback"
+            info["fallback_reason"] = getattr(exc, "reason", "error")
+            if info["fallback_reason"] == "error":
+                # Google's/our own message only; never the file name.
+                info["detail"] = str(exc)[:160]
 
     if used_name != "docai":
         if used_name == "adobe":
@@ -1016,15 +1030,34 @@ def _convert_pdf_to_office(
     return False
 
 
+def _engine_fields(info: dict) -> dict:
+    """What the site gets told about the engine: engine and, if Document AI
+    wasn't used, why. Nothing else from `info` leaves the server."""
+    return {"engine": info.get("engine"), "fallback_reason": info.get("fallback_reason")}
+
+
+def _log_conversion(tool: str, info: dict, outcome: str, started: float) -> None:
+    # One line per Word/Excel conversion. No file names, no job ids.
+    line = "conversion tool=%s engine=%s fallback_reason=%s outcome=%s seconds=%.1f"
+    args = [tool, info.get("engine", "-"), info.get("fallback_reason") or "-", outcome, time.monotonic() - started]
+    if info.get("detail"):
+        line += " detail=%r"
+        args.append(info["detail"])
+    log.info(line, *args)
+
+
 @app.post("/api/pdf-to-word")
 @limiter.limit("20/minute")
 async def convert_pdf_to_word(request: Request, background_tasks: BackgroundTasks, file: UploadFile = File(...)):
     job_id, jdir, orig = await _save_upload_to_job(file, {"pdf"})
     input_path = os.path.join(jdir, "input.bin")
     output_path = os.path.join(jdir, "converted.docx")
+    info: dict = {}
+    started = time.monotonic()
+    outcome = "failed"
     try:
         await _run_blocking(
-            _convert_pdf_to_office, "pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX
+            _convert_pdf_to_office, "pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX, info
         )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(
@@ -1033,16 +1066,21 @@ async def convert_pdf_to_word(request: Request, background_tasks: BackgroundTask
             f"{base}.docx",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         )
+        response_data.update(_engine_fields(info))
+        outcome = "ok"
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
-    except HTTPException:
+    except HTTPException as exc:
         # Preserve the tailored status + Arabic detail already raised by the provider.
+        outcome = "timeout" if exc.status_code == 504 else "failed"
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
     except Exception:
         log.exception("%s %s: conversion failed", request.url.path, job_id)
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail=GENERIC_ERROR_DETAIL)
+    finally:
+        _log_conversion("pdf-to-word", info, outcome, started)
 
 
 @app.post("/api/pdf-to-excel")
@@ -1051,9 +1089,12 @@ async def convert_pdf_to_excel(request: Request, background_tasks: BackgroundTas
     job_id, jdir, orig = await _save_upload_to_job(file, {"pdf"})
     input_path = os.path.join(jdir, "input.bin")
     output_path = os.path.join(jdir, "converted.xlsx")
+    info: dict = {}
+    started = time.monotonic()
+    outcome = "failed"
     try:
         await _run_blocking(
-            _convert_pdf_to_office, "pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX
+            _convert_pdf_to_office, "pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX, info
         )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(
@@ -1062,15 +1103,20 @@ async def convert_pdf_to_excel(request: Request, background_tasks: BackgroundTas
             f"{base}.xlsx",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         )
+        response_data.update(_engine_fields(info))
+        outcome = "ok"
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
-    except HTTPException:
+    except HTTPException as exc:
+        outcome = "timeout" if exc.status_code == 504 else "failed"
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise
     except Exception:
         log.exception("%s %s: conversion failed", request.url.path, job_id)
         background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
         raise HTTPException(status_code=500, detail=GENERIC_ERROR_DETAIL)
+    finally:
+        _log_conversion("pdf-to-excel", info, outcome, started)
 
 # ───────────────────────────────────────────────────────────────────────
 # 4. الأدوات المجانية (Ghostscript, qpdf, LibreOffice, Poppler) — PDF

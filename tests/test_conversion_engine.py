@@ -1,0 +1,160 @@
+"""Which engine converted each Word/Excel file, and why Document AI wasn't
+used when it wasn't: returned to the site (engine, fallback_reason) and
+logged as one line per conversion, without file names."""
+from __future__ import annotations
+
+import asyncio
+import io
+import logging
+import time
+
+import pytest
+
+httpx = pytest.importorskip("httpx")
+
+import docai
+import main
+
+PDF_BYTES = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
+SECRET_NAME = "عقد-ايجار-سري.pdf"
+
+
+@pytest.fixture(autouse=True)
+def _isolate(monkeypatch):
+    async def no_op(*args, **kwargs):
+        return None
+
+    monkeypatch.setattr(main, "_delete_job_after_delay", no_op)
+    main.limiter.reset()
+
+
+@pytest.fixture
+def server_log():
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    main.log.addHandler(handler)
+    yield stream
+    main.log.removeHandler(handler)
+
+
+def _write(path, data=b"PK converted"):
+    with open(path, "wb") as fh:
+        fh.write(data)
+
+
+def _post(tool):
+    async def go():
+        transport = httpx.ASGITransport(app=main.app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.post(f"/api/{tool}", files={"file": (SECRET_NAME, PDF_BYTES, "application/pdf")})
+
+    return asyncio.run(go())
+
+
+def _docai(monkeypatch, *, configured=True, fails_with=None):
+    monkeypatch.setattr(docai, "is_configured", lambda: configured)
+
+    def run(input_path, output_path):
+        if fails_with:
+            raise fails_with
+        _write(output_path)
+
+    monkeypatch.setattr(docai, "process_pdf_to_docx", run)
+    monkeypatch.setattr(docai, "process_pdf_to_xlsx", run)
+    monkeypatch.setattr(main, "process_pdf_to_docx", lambda i, o: _write(o))
+    monkeypatch.setattr(main, "process_pdf_to_xlsx", lambda i, o: _write(o))
+
+
+@pytest.mark.parametrize("tool", ["pdf-to-word", "pdf-to-excel"])
+def test_document_ai_conversion_reports_docai(tool, monkeypatch, server_log):
+    _docai(monkeypatch)
+    r = _post(tool)
+    assert r.status_code == 200
+    assert r.json()["engine"] == "docai"
+    assert r.json()["fallback_reason"] is None
+    line = server_log.getvalue()
+    assert f"conversion tool={tool} engine=docai fallback_reason=- outcome=ok" in line
+    assert SECRET_NAME not in line and "عقد" not in line
+
+
+@pytest.mark.parametrize("reason", ["pages_over_15", "timeout", "quota", "error"])
+@pytest.mark.parametrize("tool", ["pdf-to-word", "pdf-to-excel"])
+def test_fallback_reports_why(tool, reason, monkeypatch, server_log):
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("simulated", reason=reason))
+    r = _post(tool)
+    assert r.status_code == 200
+    assert r.json()["engine"] == "fallback"
+    assert r.json()["fallback_reason"] == reason
+    assert f"engine=fallback fallback_reason={reason} outcome=ok" in server_log.getvalue()
+    assert SECRET_NAME not in server_log.getvalue()
+
+
+def test_without_document_ai_keys_the_reason_is_not_configured(monkeypatch):
+    _docai(monkeypatch, configured=False)
+    body = _post("pdf-to-word").json()
+    assert (body["engine"], body["fallback_reason"]) == ("fallback", "not_configured")
+
+
+def test_only_engine_and_reason_reach_the_site(monkeypatch):
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("400 internal detail", reason="error"))
+    body = _post("pdf-to-word").json()
+    assert set(body) == {"status", "download_url", "expires_in", "engine", "fallback_reason"}
+    assert "internal detail" not in str(body)
+
+
+def test_a_conversion_that_times_out_is_still_logged_with_its_engine(monkeypatch, server_log):
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("slow", reason="timeout"))
+    monkeypatch.setattr(main, "CONVERSION_TIMEOUT_SECONDS", 0.3)
+    monkeypatch.setattr(main, "process_pdf_to_docx", lambda i, o: time.sleep(1.0))
+    r = _post("pdf-to-word")
+    assert r.status_code == 504
+    assert "conversion tool=pdf-to-word engine=fallback fallback_reason=timeout outcome=timeout" in server_log.getvalue()
+    time.sleep(0.8)  # let the worker thread finish before the next test
+
+
+# ── docai.py names the reason where Document AI gives up ────────────────
+
+def _pdf_with_pages(path, pages):
+    import fitz
+
+    doc = fitz.open()
+    for _ in range(pages):
+        doc.new_page()
+    doc.save(path)
+
+
+def test_more_than_15_pages_is_pages_over_15(tmp_path):
+    big, ok = tmp_path / "big.pdf", tmp_path / "ok.pdf"
+    _pdf_with_pages(big, 16)
+    _pdf_with_pages(ok, 15)
+    docai._guard_page_count(str(ok))  # no exception
+    with pytest.raises(docai.DocAIUnavailable) as exc:
+        docai._guard_page_count(str(big))
+    assert exc.value.reason == "pages_over_15"
+
+
+@pytest.mark.parametrize(
+    "error,reason",
+    [
+        ("ResourceExhausted", "quota"),
+        ("DeadlineExceeded", "timeout"),
+        ("InternalServerError", "error"),
+        (TimeoutError("read timed out"), "timeout"),
+        (RuntimeError("boom"), "error"),
+    ],
+)
+def test_google_errors_map_to_reasons(error, reason, monkeypatch, tmp_path):
+    from google.api_core import exceptions as google_exceptions
+
+    exc = getattr(google_exceptions, error)("simulated") if isinstance(error, str) else error
+
+    class Client:
+        def process_document(self, request, timeout):
+            raise exc
+
+    monkeypatch.setattr(docai, "_get_client", lambda: Client())
+    pdf = tmp_path / "x.pdf"
+    pdf.write_bytes(PDF_BYTES)
+    with pytest.raises(docai.DocAIUnavailable) as caught:
+        docai._process_document(str(pdf), "processor")
+    assert caught.value.reason == reason

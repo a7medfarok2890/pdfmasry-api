@@ -56,7 +56,15 @@ MAX_SYNC_PAGES = 15
 
 
 class DocAIUnavailable(Exception):
-    """Any condition that should trigger fallback to the existing engine."""
+    """Any condition that should trigger fallback to the existing engine.
+
+    ``reason`` says why, for the response and the logs:
+    "pages_over_15" (too many pages for the synchronous API), "quota",
+    "timeout", or "error" (anything else)."""
+
+    def __init__(self, message: str = "", reason: str = "error"):
+        super().__init__(message)
+        self.reason = reason
 
 
 def _env(name: str) -> Optional[str]:
@@ -131,7 +139,8 @@ def _guard_page_count(pdf_path: str) -> None:
             if doc.page_count > MAX_SYNC_PAGES:
                 raise DocAIUnavailable(
                     f"الملف {doc.page_count} صفحة — يتجاوز حد المعالجة الفورية "
-                    f"لـ Document AI ({MAX_SYNC_PAGES} صفحة)"
+                    f"لـ Document AI ({MAX_SYNC_PAGES} صفحة)",
+                    reason=f"pages_over_{MAX_SYNC_PAGES}",
                 )
     except DocAIUnavailable:
         raise
@@ -159,11 +168,14 @@ def _process_document(pdf_path: str, processor_id: str):
     try:
         result = client.process_document(request=request, timeout=DOCAI_TIMEOUT_SECONDS)
     except google_exceptions.ResourceExhausted as exc:
-        raise DocAIUnavailable(f"تجاوز الحصة المجانية لـ Document AI: {exc}")
+        raise DocAIUnavailable(f"تجاوز الحصة المجانية لـ Document AI: {exc}", reason="quota")
+    except google_exceptions.DeadlineExceeded as exc:
+        raise DocAIUnavailable(f"انتهت مهلة Document AI: {exc}", reason="timeout")
     except google_exceptions.GoogleAPICallError as exc:
         raise DocAIUnavailable(f"خطأ Document AI: {exc}")
     except Exception as exc:
-        raise DocAIUnavailable(f"فشل استدعاء Document AI: {exc}")
+        timed_out = isinstance(exc, TimeoutError) or "deadline" in str(exc).lower() or "timed out" in str(exc).lower()
+        raise DocAIUnavailable(f"فشل استدعاء Document AI: {exc}", reason="timeout" if timed_out else "error")
 
     return result.document
 
