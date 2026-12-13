@@ -25,7 +25,6 @@ const say = (ok, l) => { failures += ok ? 0 : 1; out.push((ok ? 'PASS | ' : 'FAI
     await page.close();
   }
   const differ = cells.filter((c, n) => !shots.full[n].equals(shots.subset[n]));
-  const blank = cells.filter((c, n) => shots.full[n].equals(shots.full[cells.length]) && false);
   say(differ.length === 0, `icons compared: ${cells.length}, pixel-identical: ${cells.length - differ.length}${differ.length ? ' | different: ' + differ.join(', ') : ''}`);
   const r = await fetch(PREVIEW + '/contact/');
   const html = await r.text();
