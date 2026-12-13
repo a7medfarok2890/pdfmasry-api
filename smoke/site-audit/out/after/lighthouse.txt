@@ -1,0 +1,4 @@
+home: runs=3 perf=67 a11y=97 bp=93 seo=69 LCP=3.7 s TBT=760 ms CLS=0.003 KB=859
+tools_merge: runs=3 perf=74 a11y=100 bp=93 seo=69 LCP=2.6 s TBT=780 ms CLS=0.021 KB=1043
+blog_arabic-reversed-text-fix: runs=3 perf=64 a11y=97 bp=93 seo=69 LCP=2.8 s TBT=760 ms CLS=0.194 KB=861
+
