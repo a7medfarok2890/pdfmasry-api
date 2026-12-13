@@ -49,11 +49,12 @@ const results = []; const ok = (c, m) => results.push(`${c ? 'PASS' : 'FAIL'} | 
     // 4: check/cross are tools; marks land in the tapped square
     await p.locator('[data-tool="check"]').click(); await settle();
     ok(await p.evaluate(() => document.querySelector('[data-tool="check"]').getAttribute('aria-pressed') === 'true'), tag('✓ button toggles into an active tool'));
-    for (const i of [0, 2]) { const c = R.checks[i]; pt = await at([c[0] + c[2] / 2 + 2, c[1] + c[3] / 2 - 2]); await tap(...pt); await settle(); }
+    const tapInfo = [];
+    for (const i of [0, 2]) { const c = R.checks[i]; pt = await at([c[0] + c[2] / 2 + 2, c[1] + c[3] / 2 - 2]); tapInfo.push(await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return `${Math.round(x)},${Math.round(y)}→${e ? (e.id || String(e.className).slice(0, 20)) : 'none'} sy=${Math.round(scrollY)}`; }, pt)); await tap(...pt); await settle(); }
     const marks = await p.evaluate(() => { const ov = document.querySelector('#pf-overlay').getBoundingClientRect(); const k = ov.width / 594.96; return [...document.querySelectorAll('.pf-box .pf-mark')].map((m) => { const r = m.getBoundingClientRect(); return [(r.left + r.width / 2 - ov.left) / k, (r.top + r.height / 2 - ov.top) / k, r.width / k]; }); });
     const centres = [0, 2].map((i) => [R.checks[i][0] + R.checks[i][2] / 2, R.checks[i][1] + R.checks[i][3] / 2]);
     const err = marks.map((m, j) => Math.hypot(m[0] - centres[j][0], m[1] - centres[j][1]));
-    ok(marks.length === 2 && err.every((e) => e < 1.5), tag(`two ✓ marks centred in the tapped squares (off by ${err.map((e) => e.toFixed(2)).join(', ')} pt; size ${marks.map((m) => m[2].toFixed(1)).join(', ')} pt)`));
+    ok(marks.length === 2 && err.every((e) => e < 1.5), tag(`two ✓ marks centred in the tapped squares [${tapInfo.join(' ; ')}] (off by ${err.map((e) => e.toFixed(2)).join(', ')} pt; size ${marks.map((m) => m[2].toFixed(1)).join(', ')} pt)`));
     ok(await p.evaluate(() => document.querySelector('[data-tool="check"]').getAttribute('aria-pressed') === 'true'), tag('✓ tool stays active for the next square'));
     await p.keyboard.press('Escape'); await settle();
     ok(await p.evaluate(() => document.querySelector('[data-tool="check"]').getAttribute('aria-pressed') === 'false'), tag('Escape leaves the ✓ tool'));
@@ -61,6 +62,7 @@ const results = []; const ok = (c, m) => results.push(`${c ? 'PASS' : 'FAIL'} | 
     // date tool
     await p.locator('[data-tool="date"]').click();
     const ln = R.lines[1]; pt = await at([ln[0] + ln[2] * 0.6, ln[1] + ln[3] / 2]); await tap(...pt); await settle();
+    if (vp === 'mobile') await p.screenshot({ path: path.join(out, 'ux-mobile-after-date.png') });
     const dateText = await p.evaluate(() => [...document.querySelectorAll('.pf-box-text')].map((e) => e.textContent).find((t) => /٢٠|20/.test(t)) || '');
     ok(!!dateText, tag(`date tool writes today's date where tapped: "${dateText}"`));
 

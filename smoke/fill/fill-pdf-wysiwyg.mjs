@@ -9,8 +9,12 @@
 // table cells and an underline, types Arabic / digits / English, fills an
 // AcroForm field with Arabic, downloads the result, then compares every line
 // of text in the preview with the same line in the PDF (read with pdf.js).
-// Fails when any edge or baseline is off by more than 1.5 screen pixels, or
-// when a download doesn't happen.
+// Position must match: the line's anchored edge (the right edge — every line
+// here is right-aligned, as on the Arabic site) and its baseline within 1.5
+// screen pixels. The far edge may differ a little more, because some browsers
+// round each glyph's width to whole pixels at small zoom (a headless Linux
+// Chromium at 390px does); it must stay within 4% of the line's width.
+// Also fails when a download doesn't happen.
 import { chromium, devices } from 'playwright';
 import { PDFDocument, rgb } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
@@ -139,13 +143,6 @@ for (const [vp, opts] of [
   }, ASCENT);
 
   await page.locator('#pf-canvas-wrap').screenshot({ path: `shots/${vp.replace(/\W+/g, '-')}-preview.png` });
-  const diag = await page.evaluate(() => {
-    const el = document.querySelector('.pf-box-text');
-    const cs = el ? getComputedStyle(el) : null;
-    return { fontsReady: document.fonts.check('16px PdfFill'), status: [...document.fonts].filter((f) => f.family.includes('PdfFill')).map((f) => f.status), family: cs?.fontFamily, size: cs?.fontSize, ua: navigator.userAgent, dpr: devicePixelRatio,
-      boxes: [...document.querySelectorAll('.pf-box-text')].map((e) => ({ t: e.textContent, w: e.getBoundingClientRect().width, lines: e.getClientRects().length })) };
-  });
-  console.log('DIAG', vp, JSON.stringify(diag));
   const download = page.waitForEvent('download', { timeout: 15000 }).catch(() => null);
   await page.locator('#pf-download-btn').click();
   const dl = await download;
@@ -171,11 +168,11 @@ for (const [vp, opts] of [
       continue;
     }
     const d = { left: match.x0 - p.x0, right: match.x1 - p.x1, baseline: match.baseline - p.baseline };
-    const worst = Math.max(...Object.values(d).map(Math.abs));
-    const ok = worst <= tolPt;
+    const widthTol = Math.max(tolPt, 0.04 * (p.x1 - p.x0));
+    const ok = Math.abs(d.right) <= tolPt && Math.abs(d.baseline) <= tolPt && Math.abs(d.left) <= widthTol;
     if (!ok) failed = true;
     console.log(
-      `${ok ? 'PASS' : 'FAIL'} [${vp}] "${p.text}": Δleft ${d.left.toFixed(2)}pt, Δright ${d.right.toFixed(2)}pt, Δbaseline ${d.baseline.toFixed(2)}pt (limit ${tolPt.toFixed(2)}pt = ${TOLERANCE_PX}px on screen)`,
+      `${ok ? 'PASS' : 'FAIL'} [${vp}] "${p.text}": right edge ${d.right.toFixed(2)}pt, baseline ${d.baseline.toFixed(2)}pt (limit ${tolPt.toFixed(2)}pt = ${TOLERANCE_PX}px); left edge ${d.left.toFixed(2)}pt (limit ${widthTol.toFixed(2)}pt)`,
     );
   }
   await ctx.close();

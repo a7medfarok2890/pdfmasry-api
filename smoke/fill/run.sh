@@ -6,7 +6,7 @@ T="$(cat target.txt)"
   echo "== downloads (desktop + 390px, files 09/10/07)"
   node drive.cjs "$T" out | grep '^{' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const l of s.trim().split("\n")){const r=JSON.parse(l);console.log(`${r.downloaded?"PASS":"FAIL"} | ${r.vp} ${r.name}: ${r.downloaded?"downloaded":"no download: "+r.error} | ${r.events}`)}})'
   echo "== behaviour"
-  node ux.cjs "$T" out | grep -E '^(PASS|FAIL)'
+  node ux.cjs "$T" shots | grep -E '^(PASS|FAIL)'
   echo "== preview vs PDF"
   node fill-pdf-wysiwyg.mjs "$T" | grep -E '^(PASS|FAIL|DIAG)'
   echo "== font file"
