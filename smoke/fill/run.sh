@@ -2,7 +2,13 @@
 # Runs the fill-pdf checks against a deployed site and reports them as an annotation.
 set -u
 T="$(cat target.txt)"
+# Production: wait until the new build is live (the fill font only exists in it).
+for i in $(seq 1 60); do
+  [ "$(curl -s -o /dev/null -w '%{http_code}' "$T/fonts/cairo-fill.ttf?v=$i")" = 200 ] && break
+  sleep 15
+done
 {
+  echo "== new build live: $(curl -s -o /dev/null -w '%{http_code}' "$T/fonts/cairo-fill.ttf")"
   echo "== downloads (desktop + 390px, files 09/10/07)"
   node drive.cjs "$T" out | grep '^{' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const l of s.trim().split("\n")){const r=JSON.parse(l);console.log(`${r.downloaded?"PASS":"FAIL"} | ${r.vp} ${r.name}: ${r.downloaded?"downloaded":"no download: "+r.error} | ${r.events}`)}})'
   echo "== behaviour"
