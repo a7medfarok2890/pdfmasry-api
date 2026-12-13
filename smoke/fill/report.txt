@@ -38,23 +38,23 @@ PASS | [mobile] clicking outside the page removes an empty box
 PASS | [mobile] hint stays until something is actually added
 PASS | [mobile] hint hides after the first entry
 PASS | [mobile] ✓ button toggles into an active tool
-FAIL | [mobile] two ✓ marks centred in the tapped squares [299,501→flex-grow text-sm le sy=786 ; 233,501→flex-grow text-sm le sy=786] (off by  pt; size  pt)
+PASS | [mobile] two ✓ marks centred in the tapped squares [299,501→pf-overlay sy=786 ; 233,501→pf-overlay sy=786] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
-FAIL | [mobile] date tool writes today's date where tapped: ""
+PASS | [mobile] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
 PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
-PASS [desktop] "القاهرة": right edge 0.01pt, baseline 0.23pt (limit 1.28pt = 1.5px); left edge 0.75pt (limit 2.18pt)
-PASS [desktop] "أحمد فاروق": right edge 0.00pt, baseline 0.22pt (limit 1.28pt = 1.5px); left edge -0.15pt (limit 2.42pt)
-PASS [desktop] "01012345678": right edge 0.00pt, baseline 0.22pt (limit 1.28pt = 1.5px); left edge -2.41pt (limit 2.99pt)
-PASS [desktop] "شارع التحرير 12، القاهرة": right edge 0.00pt, baseline -0.06pt (limit 1.28pt = 1.5px); left edge 0.13pt (limit 5.27pt)
-FAIL [phone 390px] "القاهرة": right edge 0.01pt, baseline 0.53pt (limit 2.77pt = 1.5px); left edge 3.63pt (limit 2.77pt)
-FAIL [phone 390px] "أحمد فاروق": right edge 0.01pt, baseline 1.48pt (limit 2.77pt = 1.5px); left edge -12.05pt (limit 2.77pt)
-PASS [phone 390px] "01012345678": right edge 0.01pt, baseline 1.37pt (limit 2.77pt = 1.5px); left edge 3.19pt (limit 3.25pt)
-FAIL [phone 390px] "شارع التحرير 12، القاهرة": right edge 0.01pt, baseline 1.12pt (limit 2.77pt = 1.5px); left edge 14.37pt (limit 5.84pt)
+PASS [desktop] "القاهرة": right edge 0.01pt, baseline 0.23pt (limit 1.28pt = 1.5px); left edge 0.01pt (limit 2.15pt)
+PASS [desktop] "أحمد فاروق": right edge 0.00pt, baseline 0.22pt (limit 1.28pt = 1.5px); left edge -0.05pt (limit 2.42pt)
+PASS [desktop] "01012345678": right edge 0.00pt, baseline 0.22pt (limit 1.28pt = 1.5px); left edge -0.06pt (limit 3.09pt)
+PASS [desktop] "شارع التحرير 12، القاهرة": right edge 0.00pt, baseline -0.06pt (limit 1.28pt = 1.5px); left edge -0.05pt (limit 5.27pt)
+PASS [phone 390px] "القاهرة": right edge 0.01pt, baseline 0.53pt (limit 2.77pt = 1.5px); left edge -0.04pt (limit 2.77pt)
+PASS [phone 390px] "أحمد فاروق": right edge 0.01pt, baseline 1.48pt (limit 2.77pt = 1.5px); left edge -0.12pt (limit 2.77pt)
+PASS [phone 390px] "01012345678": right edge 0.01pt, baseline 1.37pt (limit 2.77pt = 1.5px); left edge -0.02pt (limit 3.13pt)
+PASS [phone 390px] "شارع التحرير 12، القاهرة": right edge 0.01pt, baseline 1.12pt (limit 2.77pt = 1.5px); left edge -0.13pt (limit 5.26pt)
 == font file
 HTTP/2 200 
 cache-control: public,max-age=31536000,immutable
