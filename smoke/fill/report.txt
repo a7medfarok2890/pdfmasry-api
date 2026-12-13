@@ -1,17 +1,17 @@
-== new build live: 200
+PASS | new build live (1 hint-layer marker in the page)
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-arabic: downloaded | 
+PASS | desktop fields-digits: downloaded | 
+PASS | desktop fields-all: downloaded | 
+PASS | desktop fields-english: downloaded | 
+PASS | desktop free-09: downloaded | 
+PASS | desktop free-07: downloaded | 
+PASS | mobile fields-arabic: downloaded | 
+PASS | mobile fields-digits: downloaded | 
+PASS | mobile fields-all: downloaded | 
+PASS | mobile fields-english: downloaded | 
+PASS | mobile free-09: downloaded | 
+PASS | mobile free-07: downloaded | 
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
 PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
@@ -27,7 +27,7 @@ PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
 PASS | [desktop] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
@@ -44,7 +44,7 @@ PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
 PASS | [mobile] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
