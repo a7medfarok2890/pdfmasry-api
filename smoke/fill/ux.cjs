@@ -78,8 +78,8 @@ const results = []; const ok = (c, m) => results.push(`${c ? 'PASS' : 'FAIL'} | 
     await p.locator('#pf-fields-list input[type=text]').nth(2).fill('القاهرة');
     const dl = p.waitForEvent('download', { timeout: 6000 }).catch(() => null);
     await p.locator('#pf-download-btn').click(); await dl;
-    const e = await p.evaluate(() => ({ msg: document.querySelector('#pf-error-box').textContent.trim(), role: document.querySelector('#pf-error-box').getAttribute('role'), ev: (window.__toolEvents || []).map((x) => x.name + ':' + (x.params.error_type || '')) }));
-    ok(/الخط/.test(e.msg) && e.ev.includes('tool_error:export_font') && e.role === 'alert', tag(`font failure → "${e.msg.slice(0, 60)}…", event ${e.ev.join(',')}`));
+    const e = await p.evaluate(() => ({ msg: document.querySelector('#pf-error-box').textContent.trim(), role: document.querySelector('#pf-error-box').getAttribute('role'), ev: (window.__toolEvents || []).map((x) => x.name + ':' + (x.params.error_type || '')).concat((window.dataLayer || []).filter((a) => a && a[0] === 'event' && /^tool_/.test(a[1])).map((a) => a[1] + ':' + ((a[2] && a[2].error_type) || '') + ' (gtag)')) }));
+    ok(/الخط/.test(e.msg) && e.ev.some((x) => x.startsWith('tool_error:export_font')) && e.role === 'alert', tag(`font failure → "${e.msg.slice(0, 60)}…", event ${e.ev.join(',')}`));
     await p.unroute('**/fonts/cairo-fill.ttf');
 
     // 6: field labels + highlight
