@@ -22,6 +22,8 @@ const base = (process.argv[2] ?? 'http://localhost:4321').replace(/\/$/, '');
 const ASCENT = 1.303; // public/fonts/cairo-fill.ttf, same as FILL_FONT_METRICS
 const TOLERANCE_PX = 1.5;
 const dir = mkdtempSync(join(tmpdir(), 'fill-pdf-'));
+import { mkdirSync } from 'node:fs';
+mkdirSync('shots', { recursive: true });
 
 // A4 form: two table rows (label cell on the right), an underline, and one AcroForm field.
 const W = 595.28;
@@ -136,6 +138,14 @@ for (const [vp, opts] of [
     return { lines: out, scale: k };
   }, ASCENT);
 
+  await page.locator('#pf-canvas-wrap').screenshot({ path: `shots/${vp.replace(/\W+/g, '-')}-preview.png` });
+  const diag = await page.evaluate(() => {
+    const el = document.querySelector('.pf-box-text');
+    const cs = el ? getComputedStyle(el) : null;
+    return { fontsReady: document.fonts.check('16px PdfFill'), status: [...document.fonts].filter((f) => f.family.includes('PdfFill')).map((f) => f.status), family: cs?.fontFamily, size: cs?.fontSize, ua: navigator.userAgent, dpr: devicePixelRatio,
+      boxes: [...document.querySelectorAll('.pf-box-text')].map((e) => ({ t: e.textContent, w: e.getBoundingClientRect().width, lines: e.getClientRects().length })) };
+  });
+  console.log('DIAG', vp, JSON.stringify(diag));
   const download = page.waitForEvent('download', { timeout: 15000 }).catch(() => null);
   await page.locator('#pf-download-btn').click();
   const dl = await download;
@@ -147,6 +157,7 @@ for (const [vp, opts] of [
   }
   const out = join(dir, `${vp.replace(/\W+/g, '-')}.pdf`);
   await dl.saveAs(out);
+  await dl.saveAs(`shots/${vp.replace(/\W+/g, '-')}.pdf`);
   const pdf = await pdfLines(out);
   const tolPt = TOLERANCE_PX / preview.scale;
 

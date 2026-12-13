@@ -9,6 +9,8 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,3 +23,12 @@ jobs:
       - name: Check
         working-directory: smoke/fill
         run: bash run.sh
+      - name: Save screenshots
+        if: always()
+        working-directory: smoke/fill
+        run: |
+          sudo apt-get install -y poppler-utils >/dev/null
+          for f in shots/*.pdf; do pdftoppm -r 110 -png -singlefile -x 50 -y 130 -W 820 -H 330 "$f" "${f%.pdf}-pdf"; done
+          rm -f shots/*.pdf
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add shots report.txt && git commit -q -m "Fill PDF check screenshots [skip ci]" && git pull -q --rebase && git push -q || true

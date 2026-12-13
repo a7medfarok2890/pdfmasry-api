@@ -8,7 +8,7 @@ T="$(cat target.txt)"
   echo "== behaviour"
   node ux.cjs "$T" out | grep -E '^(PASS|FAIL)'
   echo "== preview vs PDF"
-  node fill-pdf-wysiwyg.mjs "$T" | grep -E '^(PASS|FAIL)'
+  node fill-pdf-wysiwyg.mjs "$T" | grep -E '^(PASS|FAIL|DIAG)'
   echo "== font file"
   curl -sI "$T/fonts/cairo-fill.ttf" | grep -iE '^(HTTP|content-type|content-length|cache-control)'
 } > report.txt 2>&1
