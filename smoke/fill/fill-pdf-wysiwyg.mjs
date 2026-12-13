@@ -78,7 +78,8 @@ async function pdfLines(path) {
 }
 
 const fixture = await makeFixture();
-const browser = await chromium.launch();
+// PW_CHANNEL=chromium runs the full browser instead of Playwright's lighter headless shell.
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 let failed = false;
 
 for (const [vp, opts] of [
@@ -86,10 +87,13 @@ for (const [vp, opts] of [
   ['phone 390px', { ...devices['iPhone 13'] }],
 ]) {
   const ctx = await browser.newContext({ ...opts, acceptDownloads: true });
+  // Skip the cookie banner (it covers half a phone screen) by storing a "necessary only" choice.
+  await ctx.addInitScript(() => {
+    try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {}
+  });
   const page = await ctx.newPage();
   await page.route('**/*', (r) => (/googletagmanager|google-analytics|doubleclick|googlesyndication|facebook|clarity/.test(r.request().url()) ? r.abort() : r.continue()));
   await page.goto(`${base}/tools/fill-pdf/`);
-  await page.getByRole('button', { name: 'الضروري فقط' }).click({ timeout: 3000 }).catch(() => {});
   await page.setInputFiles('#pf-file-input', fixture);
   await page.waitForSelector('#pf-editor:not(.hidden)');
   await page.waitForTimeout(1200);

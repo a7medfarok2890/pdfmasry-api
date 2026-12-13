@@ -14,12 +14,12 @@ const S = {
   'free-07': { file: '07-scanned.pdf', type: [[mid(R.cells[0], 0.6), 'أحمد فاروق'], [mid(R.cells[1], 0.6), '01012345678'], [mid(R.cells[2], 0.6), 'Cairo']], marks: [mid(R.checks[0])] },
 };
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const results = [];
   for (const vp of ['desktop', 'mobile']) {
     for (const [name, sc] of Object.entries(S)) {
       if (only.length && !only.includes(name)) continue;
-      const ctx = await browser.newContext(vp === 'mobile' ? { ...devices['iPhone 13'], acceptDownloads: true } : { viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+      const ctx = await browser.newContext(vp === 'mobile' ? { ...devices['iPhone 13'], acceptDownloads: true } : { viewport: { width: 1280, height: 900 }, acceptDownloads: true }); await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
       await page.route('**/*', (r) => (/googletagmanager|google-analytics|facebook|clarity|doubleclick|googlesyndication/.test(r.request().url()) ? r.abort() : r.continue()));
