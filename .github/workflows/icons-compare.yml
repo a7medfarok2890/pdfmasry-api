@@ -1,0 +1,27 @@
+name: Icon subset vs full Font Awesome
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/icons/target.txt]
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: a7medfarok2890/pdfmasry, ref: chore/adsense-readiness, path: site }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright
+        working-directory: smoke/icons
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Compare
+        working-directory: smoke/icons
+        run: |
+          cp ../../site/src/styles/font-awesome-subset.css subset.css
+          node compare.cjs "$(cat target.txt)"
