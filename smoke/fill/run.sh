@@ -15,6 +15,8 @@ done
   node ux.cjs "$T" shots | grep -E '^(PASS|FAIL)'
   echo "== preview vs PDF"
   node fill-pdf-wysiwyg.mjs "$T" | grep -E '^(PASS|FAIL|DIAG)'
+  echo "== hint bar"
+  SHOTS=shots node fill-pdf-hint.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== font file"
   curl -sI "$T/fonts/cairo-fill.ttf" | grep -iE '^(HTTP|content-type|content-length|cache-control)'
 } > report.txt 2>&1
