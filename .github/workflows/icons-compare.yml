@@ -11,8 +11,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { repository: a7medfarok2890/pdfmasry, ref: chore/adsense-readiness, path: site }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Install Playwright
@@ -22,6 +20,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Compare
         working-directory: smoke/icons
-        run: |
-          cp ../../site/src/styles/font-awesome-subset.css subset.css
-          node compare.cjs "$(cat target.txt)"
+        run: node compare.cjs "$(cat target.txt)"
+      - name: Diagnose TBT and SEO (live vs preview)
+        if: always()
+        working-directory: smoke/icons
+        run: bash diagnose.sh "$(cat target.txt)"
