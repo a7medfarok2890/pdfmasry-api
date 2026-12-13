@@ -1,1 +1,1 @@
-https://deploy-preview-18--pdfmasry-staging.netlify.app
+https://pdfmasry.com
