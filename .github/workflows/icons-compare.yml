@@ -3,7 +3,7 @@ name: Icon subset vs full Font Awesome
 on:
   push:
     branches: [ops/prod-smoke-test]
-    paths: [smoke/icons/target.txt]
+    paths: [smoke/icons/**]
 
 jobs:
   compare:
