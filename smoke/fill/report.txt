@@ -1,20 +1,20 @@
 == new build live: 200
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | 
-PASS | desktop fields-digits: downloaded | 
-PASS | desktop fields-all: downloaded | 
-PASS | desktop fields-english: downloaded | 
-PASS | desktop free-09: downloaded | 
-PASS | desktop free-07: downloaded | 
-PASS | mobile fields-arabic: downloaded | 
-PASS | mobile fields-digits: downloaded | 
-PASS | mobile fields-all: downloaded | 
-PASS | mobile fields-english: downloaded | 
-PASS | mobile free-09: downloaded | 
-PASS | mobile free-07: downloaded | 
+PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
-PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgb(37, 99, 235), 16px)
+PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
 PASS | [desktop] tap creates one box
 PASS | [desktop] Escape removes the empty box
 PASS | [desktop] tapping elsewhere removes the previous empty box (1 box left, not 2)
@@ -22,16 +22,16 @@ PASS | [desktop] clicking outside the page removes an empty box
 PASS | [desktop] hint stays until something is actually added
 PASS | [desktop] hint hides after the first entry
 PASS | [desktop] ✓ button toggles into an active tool
-PASS | [desktop] two ✓ marks centred in the tapped squares [866,699→pf-overlay sy=429 ; 723,699→pf-overlay sy=429] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
+PASS | [desktop] two ✓ marks centred in the tapped squares [866,639→pf-overlay sy=429 ; 723,639→pf-overlay sy=429] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
 PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
 PASS | [desktop] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
-PASS | [mobile] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgb(37, 99, 235), 14px)
+PASS | [mobile] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 14px)
 PASS | [mobile] tap creates one box
 PASS | [mobile] Escape removes the empty box
 PASS | [mobile] tapping elsewhere removes the previous empty box (1 box left, not 2)
@@ -39,12 +39,12 @@ PASS | [mobile] clicking outside the page removes an empty box
 PASS | [mobile] hint stays until something is actually added
 PASS | [mobile] hint hides after the first entry
 PASS | [mobile] ✓ button toggles into an active tool
-PASS | [mobile] two ✓ marks centred in the tapped squares [299,501→pf-overlay sy=786 ; 233,501→pf-overlay sy=786] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
+PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=786 ; 233,419→pf-overlay sy=786] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
 PASS | [mobile] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
@@ -56,6 +56,41 @@ PASS [phone 390px] "القاهرة": right edge 0.01pt, baseline 0.53pt (limit 2
 PASS [phone 390px] "أحمد فاروق": right edge 0.01pt, baseline 1.48pt (limit 2.77pt = 1.5px); left edge -0.12pt (limit 2.77pt)
 PASS [phone 390px] "01012345678": right edge 0.01pt, baseline 1.37pt (limit 2.77pt = 1.5px); left edge -0.02pt (limit 3.13pt)
 PASS [phone 390px] "شارع التحرير 12، القاهرة": right edge 0.01pt, baseline 1.12pt (limit 2.77pt = 1.5px); left edge -0.13pt (limit 5.26pt)
+== hint bar
+PASS [desktop] first entry hides the hint: page moved 0.0px on screen
+PASS [desktop] first entry hides the hint: hint hidden
+PASS [desktop] a tap on the page under the hint bar reaches the page (boxes: ["أحمد"])
+PASS [desktop] picking ✓ shows the tool hint: page moved 0.0px on screen
+PASS [desktop] picking ✓ shows the tool hint: hint shown
+PASS [desktop] the tool hint is on screen (top at 148px)
+PASS [desktop] tapping the checkbox with ✓: page moved 0.0px on screen
+PASS [desktop] the ✓ landed (1 mark)
+PASS [desktop] Esc leaves the tool and hides the hint: page moved 0.0px on screen
+PASS [desktop] Esc leaves the tool and hides the hint: hint hidden
+PASS [desktop] picking the date shows the hint: page moved 0.0px on screen
+PASS [desktop] picking the date shows the hint: hint shown
+PASS [desktop] picking the date again hides it: page moved 0.0px on screen
+PASS [desktop] picking the date again hides it: hint hidden
+PASS [desktop] picking ✗ while scrolled down into the page: page moved 0.0px on screen
+PASS [desktop] picking ✗ while scrolled down into the page: hint shown
+PASS [desktop] the bar stays just below the site header (bar top 80px, header bottom 65px)
+PASS [phone 390px] first entry hides the hint: page moved 0.0px on screen
+PASS [phone 390px] first entry hides the hint: hint hidden
+PASS [phone 390px] a tap on the page under the hint bar reaches the page (boxes: ["أحمد"])
+PASS [phone 390px] picking ✓ shows the tool hint: page moved 0.0px on screen
+PASS [phone 390px] picking ✓ shows the tool hint: hint shown
+PASS [phone 390px] the tool hint is on screen (top at 148px)
+PASS [phone 390px] tapping the checkbox with ✓: page moved 0.0px on screen
+PASS [phone 390px] the ✓ landed (1 mark)
+PASS [phone 390px] Esc leaves the tool and hides the hint: page moved 0.0px on screen
+PASS [phone 390px] Esc leaves the tool and hides the hint: hint hidden
+PASS [phone 390px] picking the date shows the hint: page moved 0.0px on screen
+PASS [phone 390px] picking the date shows the hint: hint shown
+PASS [phone 390px] picking the date again hides it: page moved 0.0px on screen
+PASS [phone 390px] picking the date again hides it: hint hidden
+PASS [phone 390px] picking ✗ while scrolled down into the page: page moved 0.0px on screen
+PASS [phone 390px] picking ✗ while scrolled down into the page: hint shown
+PASS [phone 390px] the bar stays just below the site header (bar top 80px, header bottom 65px)
 == font file
 HTTP/2 200 
 cache-control: public,max-age=31536000,immutable
