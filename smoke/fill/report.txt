@@ -1,17 +1,17 @@
-PASS | new build live (1 hint-layer marker in the page)
+PASS | build under test is live (1 signature-pad marker in the page)
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | 
-PASS | desktop fields-digits: downloaded | 
-PASS | desktop fields-all: downloaded | 
-PASS | desktop fields-english: downloaded | 
-PASS | desktop free-09: downloaded | 
-PASS | desktop free-07: downloaded | 
-PASS | mobile fields-arabic: downloaded | 
-PASS | mobile fields-digits: downloaded | 
-PASS | mobile fields-all: downloaded | 
-PASS | mobile fields-english: downloaded | 
-PASS | mobile free-09: downloaded | 
-PASS | mobile free-07: downloaded | 
+PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
 PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
@@ -27,7 +27,7 @@ PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
 PASS | [desktop] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
@@ -39,12 +39,12 @@ PASS | [mobile] clicking outside the page removes an empty box
 PASS | [mobile] hint stays until something is actually added
 PASS | [mobile] hint hides after the first entry
 PASS | [mobile] ✓ button toggles into an active tool
-PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=786 ; 233,419→pf-overlay sy=786] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
+PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=830 ; 233,419→pf-overlay sy=830] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
 PASS | [mobile] date tool writes today's date where tapped: "١٣ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
@@ -91,6 +91,31 @@ PASS [phone 390px] picking the date again hides it: hint hidden
 PASS [phone 390px] picking ✗ while scrolled down into the page: page moved 0.0px on screen
 PASS [phone 390px] picking ✗ while scrolled down into the page: hint shown
 PASS [phone 390px] the bar stays just below the site header (bar top 80px, header bottom 65px)
+== signature
+PASS [desktop] the signature pad opens
+PASS [desktop] "use" waits until something is drawn
+PASS [desktop] drawing with the mouse leaves ink
+PASS [desktop] the pad closes after "use"
+PASS [desktop] then waits for a tap to place it
+PASS [desktop] tapping the signature box places the signature
+PASS [desktop] it fits inside the box (161.5, 425.1, 156.5, 43.6 in a box at 40, 420, 520×54)
+PASS [desktop] dragging moves it with the mouse (moved 40.0, 12.0 px for 40, 12)
+PASS [desktop] the corner handle resizes it and keeps its proportions (width 156.5 → 207.6 pt, height/width 0.278 → 0.278)
+PASS [desktop] the file downloads
+PASS [desktop] the PDF has the signature at the same place and size (Δx 0.00, Δy 0.00, Δw 0.01, Δh 0.00 pt; limit 0.5)
+PASS [desktop] the signature keeps its transparent background (image has a soft mask)
+PASS [phone 390px] the signature pad opens
+PASS [phone 390px] "use" waits until something is drawn
+PASS [phone 390px] drawing with a finger leaves ink
+PASS [phone 390px] the pad closes after "use"
+PASS [phone 390px] then waits for a tap to place it
+PASS [phone 390px] tapping the signature box places the signature
+PASS [phone 390px] it fits inside the box (192.1, 424.7, 95.6, 43.5 in a box at 40, 420, 520×54)
+PASS [phone 390px] dragging moves it with the finger (moved 40.0, 12.0 px for 40, 12)
+PASS [phone 390px] the corner handle resizes it and keeps its proportions (width 95.6 → 206.6 pt, height/width 0.455 → 0.454)
+PASS [phone 390px] the file downloads
+PASS [phone 390px] the PDF has the signature at the same place and size (Δx 0.02, Δy 0.01, Δw 0.02, Δh 0.02 pt; limit 0.5)
+PASS [phone 390px] the signature keeps its transparent background (image has a soft mask)
 == font file
 HTTP/2 200 
 cache-control: public,max-age=31536000,immutable
