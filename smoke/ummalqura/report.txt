@@ -1,24 +1,224 @@
-https://www.ummulqura.org.sa/ -> 404 https://www.ummulqura.org.sa/ (315 bytes)
-https://www.ummulqura.org.sa/Index.aspx -> 404 https://www.ummulqura.org.sa/Index.aspx (315 bytes)
-https://ummulqura.org.sa/ -> 200 https://ummulqura.org.sa/ (43596 bytes)
-== links
-href="/"
-href="/assets/fonts/IBMPlexSans/IBMPlexSansArabic-Regular.woff2"
-href="/assets/fonts/IBMPlexSans/IBMPlexSansArabic-SemiBold.woff2"
-href="/assets/rss-ar.xml"
-href="/assets/rss-en.xml"
-href="/assets/rss-ur.xml"
-href="bootstrap-lite-P4KTPZZB.css"
-href="chunk-3VKVGPG5.js"
-href="chunk-4QVM67LT.js"
-href="chunk-ARIATATF.js"
-href="chunk-IDQSWMHV.js"
-href="chunk-IVIV7Z56.js"
-href="chunk-LFBS5XFI.js"
-href="chunk-LY6BPEX5.js"
-href="chunk-T4NHS622.js"
-href="chunk-T6SZFMP4.js"
-href="chunk-W4JUY7E3.js"
-href="favicon.ico"
-href="styles-F5DOAOXJ.css"
-== forms / inputs
+== rendered links
+#main-content | تخطي إلى المحتوى
+https://raqmi.dga.gov.sa/platforms/platforms/2029d845-2662-4cbf-774a-08ddf374f302/platform-license | 20251013421
+/ar | 
+/ar | الرئيسية
+/ar/about-calendar | عن التقويم
+/ar/calendar | التقويم الهجري
+/ar/prayer-times | مواقيت الصلاة
+/ar/today | بطاقة اليوم
+/ar/converter | تحويل التاريخ
+/ar/contact | تواصل معنا
+/ar/prayer-times/makkah | مكة المكرمة
+/ar/prayer-times/madinah | المدينة المنورة
+/ar/prayer-times/riyadh | الرياض
+/ar/prayer-times/buraydah | بريدة
+/ar/prayer-times/dammam | الدمام
+/ar/prayer-times/abha | أبها
+/ar/prayer-times/tabuk | تبوك
+/ar/prayer-times/hail | حائل
+/ar/prayer-times/arar | عرعر
+/ar/prayer-times/jazan | جازان
+/ar/prayer-times/najran | نجران
+/ar/prayer-times/al-bahah | الباحة
+/ar/prayer-times/sakaka | سكاكا
+/ar/about-calendar | تعرف على تقويم أم القرى
+/ar/calendar | التقويم الهجري عرض التاريخ الهجري حسب تق
+/ar/prayer-times | مواقيت الصلاة عرض مواقيت الصلاة اليومية 
+/ar/converter | تحويل التاريخ تحويل التاريخ بين الهجري و
+/ar/today | بطاقة اليوم ملخص سريع لليوم والتاريخ وال
+/ar/today | عرض تفاصيل اليوم
+/ar/converter | أداة تحويل التاريخ
+/ar/about-calendar | عن تقويم أم القرى
+https://apps.apple.com/app/id6752710662 | 
+https://play.google.com/store/apps/details?id=sa.gov.kacst.ummulqura | 
+/ar/converter | التحويل بين التواريخ
+/ar/annual-reference | المرجع السنوي
+/ar/contact | اتصل بنا
+/ar/faq | الأسئلة الشائعة
+https://x.com/KACST | 
+https://www.linkedin.com/company/kacst---employment | 
+https://www.youtube.com/@KACST_sa | 
+/ar/terms-and-conditions | شروط الاستخدام
+/ar/privacy-policy | سياسة الخصوصية
+/ar/accessibility-policy | سياسة إمكانية الوصول
+/ar/sitemap | خريطة الموقع
+/assets/rss-ar.xml | آر اس اس
+https://www.mof.gov.sa | 
+https://www.kacst.gov.sa | 
+/ar/internal/privacy-policy | سياسة الخصوصية
+== text
+تخطي إلى المحتوى
+
+موقع حكومي مسجل لدى هيئة الحكومة الرقمية
+
+كيف تتحقق؟
+5 رجب 1448 هـ
+٤:٥٢ ص
+مدينة مكة المكرمة، منطقة مكة المكرمة
+الرئيسية
+عن التقويم
+التقويم الهجري
+مواقيت الصلاة
+بطاقة اليوم
+تحويل التاريخ
+تواصل معنا
+تقويم أم القرى
+
+تقويم أم القرى هو التقويم الرسمي في المملكة العربية السعودية، ويُستخدم لعرض التقويم الهجري، ومواقيت الصلاة، وتحويل التاريخ.
+
+مواقيت الصلاة
+تحويل التاريخ
+ابحث عن مواقيت الصلاة
+المدينة
+استخدام موقعي الحالي
+مكة المكرمة، منطقة مكة المكرمة
+٥
+5
+رجب ( ٧ )
+RAJAB
+١٤٤٨ هـ
+.
+1448 AH
+١٤
+14
+ديسمبر - كانون الأول
+DECEMBER (12)
+٢٠٢٦
+2026
+23
+القوس
+1405
+هـ ش
+نوء الاكليل
+8
+المربعانية
+8
+مواقيت الصلاة اليوم في مدن المملكة حسب تقويم أم القرى
+جدول مواقيت الصلاة اليوم في المدن السعودية حسب تقويم أم القرى
+المدينة / الوقت	فَجْر	إشراق	ظُّهْر	عَصْر	مَغْرِب	عِشَاء
+مكة المكرمة	05:29	06:49	12:16	03:20	05:41	07:11
+المدينة المنورة	05:34	06:57	12:17	03:16	05:36	07:06
+الرياض	05:06	06:29	11:48	02:47	05:07	06:37
+بريدة	05:19	06:43	11:59	02:55	05:14	06:44
+الدمام	04:55	06:19	11:35	02:30	04:50	06:20
+أبها	05:14	06:33	12:05	03:14	05:37	07:07
+تبوك	05:52	07:17	12:29	03:21	05:39	07:09
+حائل	05:30	06:55	12:08	03:02	05:21	06:51
+عرعر	05:38	07:05	12:11	02:57	05:16	06:46
+جازان	05:12	06:30	12:05	03:16	05:39	07:09
+نجران	05:06	06:24	11:58	03:08	05:31	07:01
+الباحة	05:20	06:40	12:09	03:16	05:37	07:07
+سكاكا	05:40	07:06	12:14	03:03	05:21	06:51
+مشاركة مواقيت المدن
+٥
+5
+رجب ( ٧ )
+RAJAB
+١٤٤٨ هـ
+.
+1448 AH
+١٤
+14
+ديسمبر - كانون الأول
+DECEMBER (12)
+٢٠٢٦
+2026
+23
+القوس
+1405
+هـ ش
+نوء الاكليل
+8
+المربعانية
+8
+المدينة / الوقت	فَجْر	إشراق	ظُّهْر	عَصْر	مَغْرِب	عِشَاء
+مكة المكرمة	05:29	06:49	12:16	03:20	05:41	07:11
+المدينة المنورة	05:34	06:57	12:17	03:16	05:36	07:06
+الرياض	05:06	06:29	11:48	02:47	05:07	06:37
+بريدة	05:19	06:43	11:59	02:55	05:14	06:44
+الدمام	04:55	06:19	11:35	02:30	04:50	06:20
+أبها	05:14	06:33	12:05	03:14	05:37	07:07
+تبوك	05:52	07:17	12:29	03:21	05:39	07:09
+حائل	05:30	06:55	12:08	03:02	05:21	06:51
+عرعر	05:38	07:05	12:11	02:57	05:16	06:46
+جازان	05:12	06:30	12:05	03:16	05:39	07:09
+نجران	05:06	06:24	11:58	03:08	05:31	07:01
+الباحة	05:20	06:40	12:09	03:16	05:37	07:07
+سكاكا	05:40	07:06	12:14	03:03	05:21	06:51
+
+لمعرفة مواقيت الصلاة للمدن الأخرى، يمكن الرجوع إلى موقع وتطبيق تقويم أم القرى
+
+www.ummulqura.org.sa
+٥
+5
+رجب (٧)
+RAJAB
+١٤٤٨ هـ
+1448 AH
+١٤
+14
+ديسمبر - كانون الأول
+DECEMBER (12)
+٢٠٢٦
+2026
+القوس
+23
+1405
+هـ ش
+نوء الاكليل
+8
+المربعانية
+8
+مكة المكرمة
+الفَجْر
+05:29
+الشُّرُوق
+06:49
+الظُّهْر
+12:16
+العَصْر
+03:20
+المَغْرِب
+05:41
+العِشَاء
+07:11
+
+✥ لمعرفة مواقيت الصلاة في مدن أخرى، تفضل بزيارة الموقع أو ا
+== api calls
+POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2141474252&t=pageview&_s=1&dl=https%3A%2F%2Fummulqura.org.sa%2F&ul=ar-sa&dt=%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D8%A3%D9%85%20%D8%A7%D9%84%D9%82%D8%B1%D9%89%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A&sr=1280x1000&vp=1280x1000&_u=IEBAAEABAAAAACAAI~&jid=473463220&gjid=455601905&cid=702194758.1797223963&tid=UA-58678841-7&_gid=821517446.1797223963&_r=1&_slc=1&z=1380206072 
+  <- 200 2,cG-RWYC8278B2
+POST https://analytics.google.com/g/collect?v=2&tid=G-RWYC8278B2&gtm=45je6c91v9112549148za20oxf1&_p=1797223962932&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAGA&are=1&cid=702194758.1797223963&frm=0&ir=1&pscdl=noapi&rcb=18&sr=1280x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=7.0.0&uaw=0&ul=ar-sa&gaf=2&_s=1&tag_exp=115616986~115938465~115938468~119404696~120213116~120385422~124706729~124706737~124896444~124932870&sid=1797223963&sct=1&seg=0&dl=https%3A%2F%2Fummulqura.org.sa%2F&dt=%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D8%A3%D9%85%20%D8%A7%D9%84%D9%82%D8%B1%D9%89%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A&en=page_view&_fv=1&_ss=1&_ee=1&tfd=1729 
+GET https://ummulqura.org.sa/assets/i18n/ar.json 
+GET https://ummulqura.org.sa/assets/data/pages.json 
+GET https://ummulqura.org.sa/assets/data/seasonal-theme.json 
+GET https://ummulqura.org.sa/assets/data/cities.json 
+GET https://ummulqura.org.sa/assets/data/regions.json 
+  <- 200 { "STAMP": { "STAMP_HEADER_TITLE": "موقع حكومي مسجل لدى هيئة الحكومة الرقمية", "STAMP_VERIFY": "كيف تتحقق؟", "REGISTERED_DGA": "مسجل لدى هيئة الحكومة الرقمية برقم:", "OFFICIAL_LINKS_TITLE": "روابط المواقع الإلكترونية الرسمية للمؤسسات غير الربحية السعودية تنتهي بـ", "GOV_DOMAIN": "org.sa", "OFFICIAL_LINKS_DESC": "جميع روابط المواقع الرسمية للمؤسسات غير الربحية في المملكة العربية السعودية تنتهي بـ org.sa", "OFFICIAL_SECURE_WEBSITE": "المواقع الالكترونية الحكومية الموثوقة تستخدم بروتوكول<span>&nbsp;HTTPS</span>&nbsp;", "SECURED_GOV_WEBSITE": "تحقق من أن 
+  <- 200 [ { "id": 1001, "region_id": 1001, "latitude": 24.67, "longitude": 46.69, "name_ar": "الرياض", "name_en": "Riyadh", "name_ur": "ریاض", "type": "city", "is_region_capital": true }, { "id": 9, "region_id": 1001, "latitude": 22.22, "longitude": 46.656, "name_ar": "الأفلاج", "name_en": "Al Aflaj", "type": "governorate", "is_region_capital": false, "name_ur": "الافلاج" }, { "id": 150, "region_id": 1001, "latitude": 24.404568, "longitude": 46.839516, "name_ar": "الحائر", 
+  <- 200 { "home": { "ar": { "lastUpdate": "2026-09-03T12:00:00+03:00", "pageTitle": { "title": "الرئيسية", "description": "التقويم الهجري وأوقات الصلاة والمناسبات في مكان واحد." }, "seo": { "title": "الرئيسية", "description": "منصة متكاملة لعرض التقويم الهجري وأوقات الصلاة والمناسبات.", "ogImage": "/assets/images/og/home-og.jpg" }, "todayHighlights": { "eyebrow": "ملخص اليوم", "title": "كل ما تحتاجه عن اليوم في نظرة واحدة", "description": "استعرض التاريخ الهجري والميلادي، اليوم الح
+  <- 200 { "layout_version": "national-day", "nd-start-date": "2026-09-13", "nd-end-date": "2026-09-26", "nd-homepage_only": true, "nd-body_class": "nd-home", "fd-start-date": "2027-02-18", "fd-end-date": "2027-02-25", "fd-homepage_only": true, "fd-body_class": "fd-home" } 
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayers?lang=ar&format=12&yg=2026&mg=12&dg=14&lon=0&lat=0&zone=0 
+  <- 200 [ { "id": 1001, "code": "RD", "name_ar": "منطقة الرياض", "name_en": "Riyadh", "name_ur": "ریاض کا علاقہ", "capital_city_id": 1001 }, { "id": 1002, "code": "MQ", "name_ar": "منطقة مكة المكرمة", "name_en": "Makkah", "name_ur": "مکہ مکرمہ کا علاقہ", "capital_city_id": 1002 }, { "id": 1003, "code": "MN", "name_ar": "منطقة المدينة المنورة", "name_en": "Madinah", "name_ur": "مدینہ منورہ کا علاقہ", "capital_city_id": 1003 }, { "id": 1004, "code": "QA", "name_ar": "منطقة القصيم
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayers?lang=ar&format=12&yg=2026&mg=12&dg=14&lon=0&lat=0&zone=0 
+GET https://ummulqura.org.sa/assets/data/occasions.json 
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetTodayPrayersForCities?lang=ar&format=12 
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayers?lang=ar&format=12&yg=2026&mg=12&dg=14&lon=39.831666&lat=21.426666&zone=3 
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayers?lang=ar&format=12&yg=2026&mg=12&dg=14&lat=24.67&lon=46.69&zone=3 
+  <- 200 [ { "id": "hijri-new-year", "month": 1, "day": 1, "nameAr": "بداية العام الهجري", "nameEn": "Hijri New Year", "badgeAr": "السنة الهجرية", "badgeEn": "Hijri Year", "icon": "moon02", "theme": "newyear", "descriptionAr": "يوافق هذا التاريخ غرة شهر محرم وبداية العام الهجري الجديد وفق التقويم الهجري الإسلامي.", "descriptionEn": "This date marks the beginning of Muharram and the start of the new Hijri year in the Islamic calendar.", "virtueAr": "شهر محرم هو أول شهور السنة الهجرية وأحد الأشهر الحرم التي عظّمها الله تعالى.", 
+  <- 200 {"date":"2026-12-14T00:00:00","gregorianDate":{"year":2026,"month":12,"day":14,"dayWeek":1,"name":"ديسمبر","nameAr":"ديسمبر","nameEn":"December"},"hijriDate":{"year":1448,"month":7,"day":5,"dayWeek":1,"name":"رجب","nameAr":"رجب","nameEn":"Rajab"},"solarHijriDate":{"year":1405,"month":3,"day":23,"dayWeek":0,"name":"القوس","nameAr":"القوس","nameEn":"Sagittarius"},"prayerTimes":{"fajr":"04:34 AM","sunrise":"05:50 AM","dhuhr":"11:55 AM","asr":"03:21 PM","maghrib":"05:59 PM","isha":"07:29 PM","eid":"06:13 AM","rabita":{"fajrExactRabita":"04:34 AM","ishaExactRabita":"07:29 PM"}},"seasons":{"starSeas
+  <- 200 {"date":"2026-12-14T00:00:00","gregorianDate":{"year":2026,"month":12,"day":14,"dayWeek":1,"name":"ديسمبر","nameAr":"ديسمبر","nameEn":"December"},"hijriDate":{"year":1448,"month":7,"day":5,"dayWeek":1,"name":"رجب","nameAr":"رجب","nameEn":"Rajab"},"solarHijriDate":{"year":1405,"month":3,"day":23,"dayWeek":0,"name":"القوس","nameAr":"القوس","nameEn":"Sagittarius"},"seasons":{"starSeason":1,"starSeasonDay":8,"starSeasonName":"نوء الاكليل","farmerSeason":1,"farmerSeasonName":"المربعانية","farmerSeasonDay":8},"prayers":[{"city":"مكة المكرمة","fajr":"05:29 AM","sunrise":"06:49 AM","dhuhr":"12:16 PM",
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayers?lang=ar&format=12&yg=2026&mg=12&dg=15&lon=39.831666&lat=21.426666&zone=3 
+  <- 200 {"date":"2026-12-14T00:00:00","gregorianDate":{"year":2026,"month":12,"day":14,"dayWeek":1,"name":"ديسمبر","nameAr":"ديسمبر","nameEn":"December"},"hijriDate":{"year":1448,"month":7,"day":5,"dayWeek":1,"name":"رجب","nameAr":"رجب","nameEn":"Rajab"},"solarHijriDate":{"year":1405,"month":3,"day":23,"dayWeek":0,"name":"القوس","nameAr":"القوس","nameEn":"Sagittarius"},"prayerTimes":{"fajr":"05:29 AM","sunrise":"06:49 AM","dhuhr":"12:16 PM","asr":"03:20 PM","maghrib":"05:41 PM","isha":"07:11 PM","eid":"07:15 AM","rabita":{"fajrExactRabita":"05:29 AM","ishaExactRabita":"07:11 PM"}},"seasons":{"starSeas
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayerHijriYear?lang=ar&format=12&yh=1448&lat=24.67&lon=46.69&zone=3 
+GET https://umqserv.kacst.gov.sa/api/v1/Prayer/GetPrayerHijriYear?lang=ar&format=12&yh=1449&lat=24.67&lon=46.69&zone=3 
+  <- 200 {"date":"2026-12-14T00:00:00","gregorianDate":{"year":2026,"month":12,"day":14,"dayWeek":1,"name":"ديسمبر","nameAr":"ديسمبر","nameEn":"December"},"hijriDate":{"year":1448,"month":7,"day":5,"dayWeek":1,"name":"رجب","nameAr":"رجب","nameEn":"Rajab"},"solarHijriDate":{"year":1405,"month":3,"day":23,"dayWeek":0,"name":"القوس","nameAr":"القوس","nameEn":"Sagittarius"},"prayerTimes":{"fajr":"05:06 AM","sunrise":"06:29 AM","dhuhr":"11:48 AM","asr":"02:47 PM","maghrib":"05:07 PM","isha":"06:37 PM","eid":"06:55 AM","rabita":{"fajrExactRabita":"05:06 AM","ishaExactRabita":"06:37 PM"}},"seasons":{"starSeas
+  <- 200 {"date":"2026-12-14T00:00:00","gregorianDate":{"year":2026,"month":12,"day":14,"dayWeek":1,"name":"ديسمبر","nameAr":"ديسمبر","nameEn":"December"},"hijriDate":{"year":1448,"month":7,"day":5,"dayWeek":1,"name":"رجب","nameAr":"رجب","nameEn":"Rajab"},"solarHijriDate":{"year":1405,"month":3,"day":23,"dayWeek":0,"name":"القوس","nameAr":"القوس","nameEn":"Sagittarius"},"prayerTimes":{"fajr":"04:34 AM","sunrise":"05:50 AM","dhuhr":"11:55 AM","asr":"03:21 PM","maghrib":"05:59 PM","isha":"07:29 PM","eid":"06:13 AM","rabita":{"fajrExactRabita":"04:34 AM","ishaExactRabita":"07:29 PM"}},"seasons":{"starSeas
+  <- 200 {"date":"2026-12-15T00:00:00","gregorianDate":{"year":2026,"month":12,"day":15,"dayWeek":2,"name":"ديسمبر","nameAr":"ديسمبر","nameEn":"December"},"hijriDate":{"year":1448,"month":7,"day":6,"dayWeek":2,"name":"رجب","nameAr":"رجب","nameEn":"Rajab"},"solarHijriDate":{"year":1405,"month":3,"day":24,"dayWeek":0,"name":"القوس","nameAr":"القوس","nameEn":"Sagittarius"},"prayerTimes":{"fajr":"05:30 AM","sunrise":"06:50 AM","dhuhr":"12:16 PM","asr":"03:20 PM","maghrib":"05:41 PM","isha":"07:11 PM","eid":"07:15 AM","rabita":{"fajrExactRabita":"05:30 AM","ishaExactRabita":"07:11 PM"}},"seasons":{"starSeas
+  <- 200 [{"date":"2027-06-06T00:00:00","gregorianDate":{"year":2027,"month":6,"day":6,"dayWeek":0,"name":"يونيو","nameAr":"يونيو","nameEn":"June"},"hijriDate":{"year":1449,"month":1,"day":1,"dayWeek":0,"name":"محرم","nameAr":"محرم","nameEn":"Muharram"},"solarHijriDate":{"year":1405,"month":9,"day":16,"dayWeek":0,"name":"الجوزاء","nameAr":"الجوزاء","nameEn":"Gemini"},"prayerTimes":{"fajr":"03:33 AM","sunrise":"05:03 AM","dhuhr":"11:52 AM","asr":"03:14 PM","maghrib":"06:41 PM","isha":"08:11 PM","eid":"05:28 AM","rabita":{"fajrExactRabita":"03:33 AM","ishaExactRabita":"08:11 PM"}},"seasons":{"starSeason"
+  <- 200 [{"date":"2026-06-16T00:00:00","gregorianDate":{"year":2026,"month":6,"day":16,"dayWeek":2,"name":"يونيو","nameAr":"يونيو","nameEn":"June"},"hijriDate":{"year":1448,"month":1,"day":1,"dayWeek":2,"name":"محرم","nameAr":"محرم","nameEn":"Muharram"},"solarHijriDate":{"year":1404,"month":9,"day":26,"dayWeek":0,"name":"الجوزاء","nameAr":"الجوزاء","nameEn":"Gemini"},"prayerTimes":{"fajr":"03:33 AM","sunrise":"05:04 AM","dhuhr":"11:54 AM","asr":"03:15 PM","maghrib":"06:44 PM","isha":"08:14 PM","eid":"05:29 AM","rabita":{"fajrExactRabita":"03:33 AM","ishaExactRabita":"08:14 PM"}},"seasons":{"starSeason
+== api-like strings in the site's scripts
+chunk-IDQSWMHV.js: "https://www.google.com/recaptcha/api.js"
+main-MQNVASQ3.js: "/about-calendar"
+main-MQNVASQ3.js: "/calendar"
+main-MQNVASQ3.js: "/converter"
