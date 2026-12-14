@@ -1,13 +1,9 @@
 #!/usr/bin/env bash
-# Look at the official Umm al-Qura calendar site (KACST) to find its date converter.
 set -u
 mkdir -p out
-for u in "https://www.ummulqura.org.sa/" "https://www.ummulqura.org.sa/Index.aspx" "https://ummulqura.org.sa/"; do
-  f="out/$(echo "$u" | tr -c 'a-zA-Z0-9' '_').html"
-  code=$(curl -sSL -A "Mozilla/5.0" -m 40 -o "$f" -w '%{http_code} %{url_effective}' "$u" || echo fail)
-  echo "$u -> $code ($(wc -c < "$f" 2>/dev/null) bytes)"
-done
-echo "== links"
-cat out/*.html 2>/dev/null | grep -oiE 'href="[^"]+"' | sort -u | head -80
-echo "== forms / inputs"
-cat out/*.html 2>/dev/null | grep -oiE '<(form|input|select)[^>]*>' | sort -u | head -60
+npm init -y >/dev/null 2>&1; npm install -s playwright@1.49.1 >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1
+node explore.cjs
+echo "== api-like strings in the site's scripts"
+for js in $(curl -sSL -m 40 https://ummulqura.org.sa/ | grep -oE '(main|chunk)-[A-Z0-9]+\.js' | sort -u); do
+  curl -sSL -m 40 "https://ummulqura.org.sa/$js" | grep -oE '"(https?:)?/[^"]*(api|Api|API|convert|Convert|calendar|Calendar|hijri|Hijri)[^"]*"' | sort -u | sed "s#^#$js: #"
+done | head -80
