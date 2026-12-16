@@ -1,17 +1,17 @@
-PASS | build under test is live (1 date-converter marker in the page)
+PASS | build under test is live (hashed icon font in the page: 1)
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | 
-PASS | desktop fields-digits: downloaded | 
-PASS | desktop fields-all: downloaded | 
-PASS | desktop fields-english: downloaded | 
-PASS | desktop free-09: downloaded | 
-PASS | desktop free-07: downloaded | 
-PASS | mobile fields-arabic: downloaded | 
-PASS | mobile fields-digits: downloaded | 
-PASS | mobile fields-all: downloaded | 
-PASS | mobile fields-english: downloaded | 
-PASS | mobile free-09: downloaded | 
-PASS | mobile free-07: downloaded | 
+PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
 PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
@@ -22,12 +22,12 @@ PASS | [desktop] clicking outside the page removes an empty box
 PASS | [desktop] hint stays until something is actually added
 PASS | [desktop] hint hides after the first entry
 PASS | [desktop] ✓ button toggles into an active tool
-PASS | [desktop] two ✓ marks centred in the tapped squares [866,639→pf-overlay sy=429 ; 723,639→pf-overlay sy=429] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
+PASS | [desktop] two ✓ marks centred in the tapped squares [866,639→pf-overlay sy=453 ; 723,639→pf-overlay sy=453] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
 PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
 PASS | [desktop] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
@@ -39,12 +39,12 @@ PASS | [mobile] clicking outside the page removes an empty box
 PASS | [mobile] hint stays until something is actually added
 PASS | [mobile] hint hides after the first entry
 PASS | [mobile] ✓ button toggles into an active tool
-PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=830 ; 233,419→pf-overlay sy=830] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
+PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=854 ; 233,419→pf-overlay sy=854] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
 PASS | [mobile] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
@@ -127,7 +127,7 @@ PASS [desktop] copy puts the result on the clipboard: "الأربعاء 15 رم�
 PASS [desktop] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [desktop] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [desktop] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [desktop] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+PASS [desktop] share gives a link to the result: "https://deploy-preview-21--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
 PASS [desktop] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [desktop] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
@@ -147,7 +147,7 @@ PASS [phone 390px] copy puts the result on the clipboard: "الأربعاء 15 �
 PASS [phone 390px] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [phone 390px] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [phone 390px] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [phone 390px] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+PASS [phone 390px] share gives a link to the result: "https://deploy-preview-21--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
 PASS [phone 390px] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [phone 390px] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
@@ -159,8 +159,23 @@ PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشار�
 PASS [phone 390px] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
 == sitemap
 PASS | live sitemap: 71 URLs, date converter listed 1 time(s)
+== icons as served
+PASS | pages reference no un-hashed /fonts/fa/ font []
+PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.DTcTouJI.woff2
+FAIL | icons used on the pages without a CSS rule: ['fa-align-center', 'fa-align-left', 'fa-align-right', 'fa-arrow-down', 'fa-arrow-left', 'fa-arrow-right', 'fa-arrow-right-arrow-left', 'fa-arrow-up', 'fa-arrows-up-down-left-right', 'fa-bolt', 'fa-book-open', 'fa-calendar-day', 'fa-calendar-days', 'fa-check', 'fa-chevron-down', 'fa-chevron-left', 'fa-chevron-right', 'fa-circle-check', 'fa-circle-info', 'fa-circle-question', 'fa-cloud-arrow-up', 'fa-compress', 'fa-copy', 'fa-download', 'fa-envelope', 'fa-eraser', 'fa-eye-slash', 'fa-facebook-f', 'fa-file-arrow-up', 'fa-file-excel', 'fa-file-export', 'fa-file-image', 'fa-file-lines', 'fa-file-pdf', 'fa-file-pen', 'fa-file-word', 'fa-gear', 'fa-globe', 'fa-grip', 'fa-hand-pointer', 'fa-headset', 'fa-images', 'fa-language', 'fa-laptop', 'fa-layer-group', 'fa-list-ol', 'fa-lock', 'fa-lock-open', 'fa-magnifying-glass', 'fa-magnifying-glass-arrow-right', 'fa-magnifying-glass-minus', 'fa-magnifying-glass-plus', 'fa-mobile-screen', 'fa-money-bill-wave', 'fa-moon', 'fa-right-left', 'fa-rotate-right', 'fa-route', 'fa-rss', 'fa-scissors', 'fa-server', 'fa-share-nodes', 'fa-shield-halved', 'fa-signature', 'fa-spinner', 'fa-stamp', 'fa-toolbox', 'fa-trash-can', 'fa-triangle-exclamation', 'fa-up-down-left-right', 'fa-user-slash', 'fa-wand-magic-sparkles', 'fa-xmark']
+PASS | icons whose glyph is missing from the served fonts: [] (checked 73 icons)
+FAIL | fa-signature: glyph in the served solid font
+FAIL | fa-eraser: glyph in the served solid font
+FAIL | fa-calendar-days: glyph in the served solid font
+FAIL | fa-share-nodes: glyph in the served solid font
+FAIL | fa-wand-magic-sparkles: glyph in the served solid font
+FAIL | fa-trash-can: glyph in the served solid font
+== unreachable API
+PASS /api-health through the site answers 200 {"status":"ok"}
+PASS message: "خدمة التحويل تعمل، لكن شبكتك لا تستطيع الوصول إلى خادمها — غالباً بسبب حجب من مزوّد الإنتر…"
+PASS GA4 tool_error error_type: server_unreachable
 == font file
 HTTP/2 200 
-cache-control: public,max-age=31536000,immutable
+cache-control: public,max-age=86400,must-revalidate
 content-type: font/ttf
 content-length: 32164
