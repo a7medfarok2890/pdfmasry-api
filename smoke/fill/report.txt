@@ -1,17 +1,17 @@
 PASS | build under test is live (1 date-converter marker in the page)
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
-PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
-PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-arabic: downloaded | 
+PASS | desktop fields-digits: downloaded | 
+PASS | desktop fields-all: downloaded | 
+PASS | desktop fields-english: downloaded | 
+PASS | desktop free-09: downloaded | 
+PASS | desktop free-07: downloaded | 
+PASS | mobile fields-arabic: downloaded | 
+PASS | mobile fields-digits: downloaded | 
+PASS | mobile fields-all: downloaded | 
+PASS | mobile fields-english: downloaded | 
+PASS | mobile free-09: downloaded | 
+PASS | mobile free-07: downloaded | 
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
 PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
@@ -27,7 +27,7 @@ PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
 PASS | [desktop] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
@@ -44,7 +44,7 @@ PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
 PASS | [mobile] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
@@ -127,8 +127,8 @@ PASS [desktop] copy puts the result on the clipboard: "الأربعاء 15 رم�
 PASS [desktop] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [desktop] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [desktop] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [desktop] share gives a link to the result: "https://deploy-preview-20--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
-PASS [desktop] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
+PASS [desktop] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+FAIL [desktop] GA4:  — no date in any event
 PASS [desktop] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [desktop] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
@@ -147,8 +147,8 @@ PASS [phone 390px] copy puts the result on the clipboard: "الأربعاء 15 �
 PASS [phone 390px] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [phone 390px] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [phone 390px] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [phone 390px] share gives a link to the result: "https://deploy-preview-20--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
-PASS [phone 390px] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
+PASS [phone 390px] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+FAIL [phone 390px] GA4:  — no date in any event
 PASS [phone 390px] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [phone 390px] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
@@ -157,6 +157,8 @@ PASS [phone 390px] shared link ?g=2025-02-29: message on screen "شهر فبرا
 PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
 PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
 PASS [phone 390px] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
+== sitemap
+PASS | live sitemap: 0 URLs, date converter listed 1 time(s)
 == font file
 HTTP/2 200 
 cache-control: public,max-age=31536000,immutable
