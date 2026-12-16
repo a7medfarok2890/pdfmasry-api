@@ -162,14 +162,14 @@ PASS | live sitemap: 71 URLs, date converter listed 1 time(s)
 == icons as served
 PASS | pages reference no un-hashed /fonts/fa/ font []
 PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.DTcTouJI.woff2
-FAIL | icons used on the pages without a CSS rule: ['fa-align-center', 'fa-align-left', 'fa-align-right', 'fa-arrow-down', 'fa-arrow-left', 'fa-arrow-right', 'fa-arrow-right-arrow-left', 'fa-arrow-up', 'fa-arrows-up-down-left-right', 'fa-bolt', 'fa-book-open', 'fa-calendar-day', 'fa-calendar-days', 'fa-check', 'fa-chevron-down', 'fa-chevron-left', 'fa-chevron-right', 'fa-circle-check', 'fa-circle-info', 'fa-circle-question', 'fa-cloud-arrow-up', 'fa-compress', 'fa-copy', 'fa-download', 'fa-envelope', 'fa-eraser', 'fa-eye-slash', 'fa-facebook-f', 'fa-file-arrow-up', 'fa-file-excel', 'fa-file-export', 'fa-file-image', 'fa-file-lines', 'fa-file-pdf', 'fa-file-pen', 'fa-file-word', 'fa-gear', 'fa-globe', 'fa-grip', 'fa-hand-pointer', 'fa-headset', 'fa-images', 'fa-language', 'fa-laptop', 'fa-layer-group', 'fa-list-ol', 'fa-lock', 'fa-lock-open', 'fa-magnifying-glass', 'fa-magnifying-glass-arrow-right', 'fa-magnifying-glass-minus', 'fa-magnifying-glass-plus', 'fa-mobile-screen', 'fa-money-bill-wave', 'fa-moon', 'fa-right-left', 'fa-rotate-right', 'fa-route', 'fa-rss', 'fa-scissors', 'fa-server', 'fa-share-nodes', 'fa-shield-halved', 'fa-signature', 'fa-spinner', 'fa-stamp', 'fa-toolbox', 'fa-trash-can', 'fa-triangle-exclamation', 'fa-up-down-left-right', 'fa-user-slash', 'fa-wand-magic-sparkles', 'fa-xmark']
+PASS | icons used on the pages without a CSS rule: []
 PASS | icons whose glyph is missing from the served fonts: [] (checked 73 icons)
-FAIL | fa-signature: glyph in the served solid font
-FAIL | fa-eraser: glyph in the served solid font
-FAIL | fa-calendar-days: glyph in the served solid font
-FAIL | fa-share-nodes: glyph in the served solid font
-FAIL | fa-wand-magic-sparkles: glyph in the served solid font
-FAIL | fa-trash-can: glyph in the served solid font
+PASS | fa-signature: glyph in the served solid font
+PASS | fa-eraser: glyph in the served solid font
+PASS | fa-calendar-days: glyph in the served solid font
+PASS | fa-share-nodes: glyph in the served solid font
+PASS | fa-wand-magic-sparkles: glyph in the served solid font
+PASS | fa-trash-can: glyph in the served solid font
 == unreachable API
 PASS /api-health through the site answers 200 {"status":"ok"}
 PASS message: "خدمة التحويل تعمل، لكن شبكتك لا تستطيع الوصول إلى خادمها — غالباً بسبب حجب من مزوّد الإنتر…"
