@@ -25,7 +25,7 @@ PASS | [desktop] ✓ button toggles into an active tool
 PASS | [desktop] two ✓ marks centred in the tapped squares [866,639→pf-overlay sy=429 ; 723,639→pf-overlay sy=429] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
 PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
-PASS | [desktop] date tool writes today's date where tapped: "١٤ ديسمبر ٢٠٢٦"
+PASS | [desktop] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
 PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
@@ -42,7 +42,7 @@ PASS | [mobile] ✓ button toggles into an active tool
 PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=830 ; 233,419→pf-overlay sy=830] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
-PASS | [mobile] date tool writes today's date where tapped: "١٤ ديسمبر ٢٠٢٦"
+PASS | [mobile] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
 PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
@@ -117,7 +117,7 @@ PASS [phone 390px] the file downloads
 PASS [phone 390px] the PDF has the signature at the same place and size (Δx 0.02, Δy 0.01, Δw 0.02, Δh 0.02 pt; limit 0.5)
 PASS [phone 390px] the signature keeps its transparent background (image has a soft mask)
 == date converter
-PASS [desktop] today shows both dates: 5 رجب 1448 هـ | 14 ديسمبر 2026 م
+PASS [desktop] today shows both dates: 7 رجب 1448 هـ | 16 ديسمبر 2026 م
 PASS [desktop] no horizontal scrolling
 PASS [desktop] 15 رمضان 1447 هـ → الأربعاء 4 مارس 2026 م (expected الأربعاء 4 مارس 2026 م)
 PASS [desktop] the result is on screen after converting, without scrolling
@@ -132,8 +132,12 @@ PASS [desktop] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), t
 PASS [desktop] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [desktop] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
+PASS [desktop] shared link ?h=1448-09-30: message on screen "شهر رمضان 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوم…", fields 30/9/1448
+PASS [desktop] shared link ?g=2025-02-29: message on screen "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28.…", fields 29/2/2025
+PASS [desktop] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
+PASS [desktop] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
 PASS [desktop] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
-PASS [phone 390px] today shows both dates: 5 رجب 1448 هـ | 14 ديسمبر 2026 م
+PASS [phone 390px] today shows both dates: 7 رجب 1448 هـ | 16 ديسمبر 2026 م
 PASS [phone 390px] no horizontal scrolling
 PASS [phone 390px] 15 رمضان 1447 هـ → الأربعاء 4 مارس 2026 م (expected الأربعاء 4 مارس 2026 م)
 PASS [phone 390px] the result is on screen after converting, without scrolling
@@ -148,6 +152,10 @@ PASS [phone 390px] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h
 PASS [phone 390px] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [phone 390px] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
+PASS [phone 390px] shared link ?h=1448-09-30: message on screen "شهر رمضان 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوم…", fields 30/9/1448
+PASS [phone 390px] shared link ?g=2025-02-29: message on screen "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28.…", fields 29/2/2025
+PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
+PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
 PASS [phone 390px] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
 == font file
 HTTP/2 200 
