@@ -21,13 +21,16 @@ await p.route('**/*', (r) => {
 });
 const health = await p.request.get(`${base}/api-health`);
 report(health.status() === 200, `/api-health through the site answers ${health.status()} ${(await health.text()).slice(0, 60)}`);
-await p.goto(`${base}/tools/pdf-to-word/?ga_debug=1`);
+await p.goto(`${base}/tools/pdf-to-word/${base.includes('pdfmasry.com') ? '' : '?ga_debug=1'}`);
 await p.setInputFiles('#file-input', '/tmp/one.pdf');
 await p.waitForTimeout(500);
 await p.click('#start-process-btn');
 await p.waitForSelector('#tool-error:not(.hidden)', { timeout: 30000 }).catch(() => {});
 const msg = (await p.locator('#tool-error-message').textContent().catch(() => '')) || '';
-const ev = await p.evaluate(() => (window.__toolEvents || []).filter((e) => e.name === 'tool_error').map((e) => e.params.error_type));
+// Off production the site records events in __toolEvents; on pdfmasry.com they go to gtag
+// (dataLayer). Google hosts are blocked above, so nothing reaches the real property.
+const ev = await p.evaluate(() => (window.__toolEvents || []).filter((e) => e.name === 'tool_error').map((e) => e.params.error_type)
+  .concat((window.dataLayer || []).filter((a) => a && a[0] === 'event' && a[1] === 'tool_error').map((a) => (a[2] || {}).error_type)));
 report(/شبكتك لا تستطيع الوصول/.test(msg), `message: "${msg.slice(0, 90)}…"`);
 report(ev.includes('server_unreachable'), `GA4 tool_error error_type: ${ev.join(',')}`);
 await b.close();

@@ -20,7 +20,7 @@ done
   SHOTS=shots node fill-pdf-hint.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== signature"
   SHOTS=shots node fill-pdf-signature.mjs "$T" | grep -E '^(PASS|FAIL)'
-  echo "== date converter"
+  echo "== date converter (same script as scripts/e2e/hijri-converter.mjs on main)"
   SHOTS=shots node hijri-converter.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== sitemap"
   curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
