@@ -22,6 +22,12 @@ done
   SHOTS=shots node fill-pdf-signature.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== date converter"
   SHOTS=shots node hijri-converter.mjs "$T" | grep -E '^(PASS|FAIL)'
+  echo "== sitemap"
+  curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
+  for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$u" > "shots/$(basename "$u")"; done
+  n=$(cat shots/sitemap-*.xml | grep -v sitemapindex | grep -oE '<loc>[^<]+</loc>' | grep -vc 'sitemap-')
+  h=$(grep -c 'hijri-date-converter' shots/sitemap-0.xml)
+  echo "$( [ "$h" -gt 0 ] && echo PASS || echo FAIL ) | live sitemap: $n URLs, date converter listed $h time(s)"
   echo "== font file"
   curl -sI "$T/fonts/cairo-fill.ttf" | grep -iE '^(HTTP|content-type|content-length|cache-control)'
 } > report.txt 2>&1
