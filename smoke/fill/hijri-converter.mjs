@@ -147,6 +147,24 @@ for (const [vp, opts] of [
   await page.waitForTimeout(1000);
   report(await page.locator('#hc-approx').isVisible(), `[${vp}] a date outside 1318–1500 is marked approximate: "${(await text('#hc-approx')).slice(0, 60)}…"`);
 
+  // Shared links with a bad date: the message must be visible on screen, not below the fold.
+  const ramadan1448 = monthLen(1448, 9);
+  for (const [q, expect, fields] of [
+    [`?h=1448-09-${ramadan1448 + 1}`, new RegExp(`${ramadan1448} يوماً فقط`), { day: String(ramadan1448 + 1), month: '9', year: '1448' }],
+    ['?g=2025-02-29', /28 يوماً فقط/, { day: '29', month: '2', year: '2025' }],
+    ['?h=1448-13-01', /رابط المشاركة يحتوي على تاريخ غير صحيح/, null],
+    ['?h=abc', /رابط المشاركة يحتوي على تاريخ غير صحيح/, null],
+  ]) {
+    await page.goto(`${URL}${q}`);
+    await page.waitForTimeout(1200);
+    const shown = (await page.locator('#hc-error').isVisible()) ? await text('#hc-error') : '';
+    const f = await page.evaluate(() => ({ day: document.querySelector('#hc-day').value, month: document.querySelector('#hc-month').value, year: document.querySelector('#hc-year').value }));
+    const fieldsOk = fields ? JSON.stringify(f) === JSON.stringify(fields) : f.month !== '' && f.day !== '';
+    report(expect.test(shown) && (await inView('#hc-error')) && !(await page.locator('#hc-result').isVisible()) && fieldsOk,
+      `[${vp}] shared link ${q}: message on screen "${shown.slice(0, 70)}…", fields ${f.day}/${f.month}/${f.year}`);
+    if (shots && q.startsWith('?h=1448-09')) await page.screenshot({ path: `${shots}/hijri-${slug}-bad-link.png`, fullPage: false });
+  }
+
   // Month table for the current Hijri year.
   const rows = await page.locator('#hc-table-body tr').count();
   const firstRow = (await page.locator('#hc-table-body tr').first().locator('td').first().innerText()).trim();
