@@ -128,7 +128,7 @@ PASS [desktop] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 14
 PASS [desktop] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [desktop] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
 PASS [desktop] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
-FAIL [desktop] GA4:  — no date in any event
+PASS [desktop] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [desktop] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [desktop] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
@@ -148,7 +148,7 @@ PASS [phone 390px] 30 محرم 1448 (a 29-day month) is refused: "شهر محر�
 PASS [phone 390px] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [phone 390px] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
 PASS [phone 390px] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
-FAIL [phone 390px] GA4:  — no date in any event
+PASS [phone 390px] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [phone 390px] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [phone 390px] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
@@ -158,7 +158,7 @@ PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط الم
 PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
 PASS [phone 390px] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
 == sitemap
-PASS | live sitemap: 0 URLs, date converter listed 1 time(s)
+PASS | live sitemap: 71 URLs, date converter listed 1 time(s)
 == font file
 HTTP/2 200 
 cache-control: public,max-age=31536000,immutable
