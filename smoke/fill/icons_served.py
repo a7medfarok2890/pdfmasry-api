@@ -22,7 +22,15 @@ for m in re.finditer(r'font-family:"Font Awesome 6 (Free|Brands)";[^}]*?font-wei
     fam, weight, url = m.group(1), m.group(2), m.group(3).strip('"\'')
     data = base64.b64decode(url.split(',', 1)[1]) if url.startswith('data:') else get(base + url)
     fonts[(fam, weight)] = (TTFont(io.BytesIO(data)).getBestCmap(), url if not url.startswith('data:') else 'inline')
-rules = dict((n, int(c, 16)) for n, c in re.findall(r'\.(fa-[a-z0-9-]+):+before\{content:"\\\\?([0-9a-f]+)"\}', css))
+# Minified CSS writes the code point either escaped ("\\f5b7") or as the literal character,
+# and groups selectors (".fa-a:before,.fa-b:before{content:...}").
+rules = {}
+for sel, val in re.findall(r'([^{}]+)\{content:"([^"]+)"\}', css):
+    cp = int(val[1:], 16) if val.startswith('\\') else (ord(val) if len(val) == 1 else None)
+    if cp is None:
+        continue
+    for name in re.findall(r'\.(fa-[a-z0-9-]+):+before', sel):
+        rules[name] = cp
 not_icons = {'fa-solid', 'fa-regular', 'fa-brands', 'fa-spin', 'fa-solid-900', 'fa-regular-400', 'fa-brands-400'}
 brands = {n for n in used if re.search(r'fa-brands\s+' + re.escape(n) + r'\b', ' '.join([]))}
 missing_rule, missing_glyph = [], []
