@@ -4,12 +4,12 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -s "$T/tools/hijri-date-converter/?v=$i" | grep -q 'hc-root' && break
+  curl -s "$T/?v=$i" | grep -q '/_astro/fa-solid-900' && break
   sleep 15
 done
 {
-  n=$(curl -s "$T/tools/hijri-date-converter/" | grep -c 'hc-root')
-  echo "$( [ "$n" -gt 0 ] && echo PASS || echo FAIL ) | build under test is live ($n date-converter marker in the page)"
+  n=$(curl -s "$T/" | grep -c '/_astro/fa-solid-900')
+  echo "$( [ "$n" -gt 0 ] && echo PASS || echo FAIL ) | build under test is live (hashed icon font in the page: $n)"
   echo "== downloads (desktop + 390px, files 09/10/07)"
   node drive.cjs "$T" out | grep '^{' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const l of s.trim().split("\n")){const r=JSON.parse(l);console.log(`${r.downloaded?"PASS":"FAIL"} | ${r.vp} ${r.name}: ${r.downloaded?"downloaded":"no download: "+r.error} | ${r.events}`)}})'
   echo "== behaviour"
@@ -28,6 +28,10 @@ done
   n=$(grep -oE '<loc>[^<]+</loc>' shots/sitemap-0.xml | wc -l)
   h=$(grep -c 'hijri-date-converter' shots/sitemap-0.xml)
   echo "$( [ "$h" -gt 0 ] && echo PASS || echo FAIL ) | live sitemap: $n URLs, date converter listed $h time(s)"
+  echo "== icons as served"
+  python3 icons_served.py "$T"
+  echo "== unreachable API"
+  node unreachable.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== font file"
   curl -sI "$T/fonts/cairo-fill.ttf" | grep -iE '^(HTTP|content-type|content-length|cache-control)'
 } > report.txt 2>&1
