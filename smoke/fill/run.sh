@@ -25,7 +25,7 @@ done
   echo "== sitemap"
   curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
   for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$u" > "shots/$(basename "$u")"; done
-  n=$(cat shots/sitemap-*.xml | grep -v sitemapindex | grep -oE '<loc>[^<]+</loc>' | grep -vc 'sitemap-')
+  n=$(grep -oE '<loc>[^<]+</loc>' shots/sitemap-0.xml | wc -l)
   h=$(grep -c 'hijri-date-converter' shots/sitemap-0.xml)
   echo "$( [ "$h" -gt 0 ] && echo PASS || echo FAIL ) | live sitemap: $n URLs, date converter listed $h time(s)"
   echo "== font file"

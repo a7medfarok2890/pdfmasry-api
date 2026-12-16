@@ -129,7 +129,12 @@ for (const [vp, opts] of [
   report(shared.includes('/tools/hijri-date-converter/?g=2026-03-04'), `[${vp}] share gives a link to the result: "${shared.split('\n').pop()}"`);
 
   // GA4: conversions and copy/share, without the date.
-  const ev = await page.evaluate(() => (window.__toolEvents || []).map((e) => ({ name: e.name, ...e.params })));
+  // Outside production the site records events in window.__toolEvents; on production they go to gtag's dataLayer.
+  const ev = await page.evaluate(() => {
+    const local = (window.__toolEvents || []).map((e) => ({ name: e.name, ...e.params }));
+    if (local.length) return local;
+    return (window.dataLayer || []).filter((a) => a && a[0] === 'event' && /^tool_/.test(a[1])).map((a) => ({ name: a[1], ...(a[2] || {}) }));
+  });
   const ok =
     ev.filter((e) => e.name === 'tool_success').map((e) => e.direction).join(',') === 'h2g,g2h,g2h' &&
     ev.filter((e) => e.name === 'tool_download').map((e) => e.method).join(',') === 'copy,share' &&
