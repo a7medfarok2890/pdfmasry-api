@@ -96,7 +96,7 @@ for (const [vp, opts] of [
   const before = (await events(page)).filter((e) => e.name === 'tool_success').length;
   await page.waitForTimeout(1400);
   const succ = (await events(page)).filter((e) => e.name === 'tool_success');
-  report(before === 0 && succ.length === 1 && succ[0].currency === 'SAR', `[${vp}] GA4: no event per keystroke (${before} while typing), one tool_success after 1 s with currency=${succ[0]?.currency}`);
+  report(before === 0 && succ.length === 1 && succ[0].tafqeet_currency === 'SAR' && !('currency' in succ[0]), `[${vp}] GA4: no event per keystroke (${before} while typing), one tool_success after 1 s with tafqeet_currency=${succ[0]?.tafqeet_currency} (no "currency" key: ${!('currency' in (succ[0] ?? {}))})`);
   report(new globalThis.URL(page.url()).search === '?n=1250.25&c=SAR', `[${vp}] the address becomes a share link (${new globalThis.URL(page.url()).search})`);
   if (shots) await page.screenshot({ path: `${shots}/tafqeet-${slug}-result.png`, fullPage: false });
 
@@ -167,7 +167,8 @@ for (const [vp, opts] of [
   const ev = await events(page);
   const downloads = ev.filter((e) => e.name === 'tool_download').map((e) => e.method).join(',');
   const clean = ev.every((e) => e.tool_name === 'tafqeet' && !/\d{2,}|١|٢/.test(JSON.stringify(Object.values(e))));
-  report(downloads === 'copy,copy,share' && clean && ev.filter((e) => e.name === 'tool_success').every((e) => e.currency), `[${vp}] GA4: ${ev.map((e) => `${e.name}(${e.currency}${e.method ? ' ' + e.method : ''})`).join(', ')} — no amount in any event`);
+  const named = ev.every((e) => /^[A-Z]{3,4}$/.test(e.tafqeet_currency ?? '') && !('currency' in e));
+  report(downloads === 'copy,copy,share' && clean && named, `[${vp}] GA4: ${ev.map((e) => `${e.name}(tafqeet_currency=${e.tafqeet_currency}${e.method ? ' ' + e.method : ''})`).join(', ')} — every event uses tafqeet_currency, none sends "currency", no amount`);
 
   // The browser remembers the last currency (and options).
   await page.selectOption('#tq-currency', 'AED');
