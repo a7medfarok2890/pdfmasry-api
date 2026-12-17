@@ -1,4 +1,4 @@
-PASS | build under test is live (tafqeet page found: 1)
+PASS | build under test is live (tafqeet page with «مائة وواحد ريال»: 1)
 == downloads (desktop + 390px, files 09/10/07)
 PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
 PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
