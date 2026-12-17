@@ -11,8 +11,9 @@ done
 {
   js=$(curl -s "$T/tools/tafqeet/" | grep -oE '/_astro/[^"]*TafqeetTool[^"]*\.js' | head -1)
   n=$(curl -s "$T$js" | grep -o 'tafqeet_currency' | wc -l)
-  c=$(curl -s "$T$js" | grep -oE '[{,]currency:' | wc -l)
-  echo "$( [ "$n" -gt 0 ] && [ "$c" = 0 ] && echo PASS || echo FAIL ) | build under test is live: tafqeet script sends tafqeet_currency ($n), plain currency: ($c)"
+  # Only GA4 event payloads matter here: the script also has currency: in the engine result and saved settings.
+  c=$(curl -s "$T$js" | grep -oE 'processing_side:"client",(method:"[a-z]+",)?currency:' | wc -l)
+  echo "$( [ "$n" -gt 0 ] && [ "$c" = 0 ] && echo PASS || echo FAIL ) | build under test is live: tafqeet events send tafqeet_currency ($n in the script), events with a plain currency: $c"
   echo "== downloads (desktop + 390px, files 09/10/07)"
   node drive.cjs "$T" out | grep '^{' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const l of s.trim().split("\n")){const r=JSON.parse(l);console.log(`${r.downloaded?"PASS":"FAIL"} | ${r.vp} ${r.name}: ${r.downloaded?"downloaded":"no download: "+r.error} | ${r.events}`)}})'
   echo "== behaviour"
