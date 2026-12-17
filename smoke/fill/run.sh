@@ -26,7 +26,7 @@ done
   SHOTS=shots node tafqeet.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== sitemap"
   curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
-  for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$u" > "shots/$(basename "$u")"; done
+  for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$T/$(basename "$u")" > "shots/$(basename "$u")"; done
   n=$(grep -oE '<loc>[^<]+</loc>' shots/sitemap-0.xml | wc -l)
   h=$(grep -c 'hijri-date-converter' shots/sitemap-0.xml)
   q=$(grep -c '/tools/tafqeet/' shots/sitemap-0.xml)
