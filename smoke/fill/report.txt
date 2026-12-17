@@ -1,4 +1,4 @@
-FAIL | build under test is live: tafqeet script sends tafqeet_currency (5), plain currency: (4)
+PASS | build under test is live: tafqeet events send tafqeet_currency (5 in the script), events with a plain currency: 0
 == downloads (desktop + 390px, files 09/10/07)
 PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
 PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
