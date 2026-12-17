@@ -4,12 +4,12 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -s "$T/tools/tafqeet/?v=$i" | grep -q 'tq-amount' && break
+  curl -s "$T/tools/tafqeet/?v=$i" | grep -q 'وواحد ريال سعودي' && break
   sleep 15
 done
 {
-  n=$(curl -s "$T/tools/tafqeet/" | grep -c 'tq-amount')
-  echo "$( [ "$n" -gt 0 ] && echo PASS || echo FAIL ) | build under test is live (tafqeet page found: $n)"
+  n=$(curl -s "$T/tools/tafqeet/" | grep -c 'وواحد ريال سعودي')
+  echo "$( [ "$n" -gt 0 ] && echo PASS || echo FAIL ) | build under test is live (tafqeet page with «مائة وواحد ريال»: $n)"
   echo "== downloads (desktop + 390px, files 09/10/07)"
   node drive.cjs "$T" out | grep '^{' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const l of s.trim().split("\n")){const r=JSON.parse(l);console.log(`${r.downloaded?"PASS":"FAIL"} | ${r.vp} ${r.name}: ${r.downloaded?"downloaded":"no download: "+r.error} | ${r.events}`)}})'
   echo "== behaviour"
