@@ -1,17 +1,17 @@
-PASS | build under test is live (hashed icon font in the page: 1)
+PASS | build under test is live (tafqeet page found: 1)
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | 
-PASS | desktop fields-digits: downloaded | 
-PASS | desktop fields-all: downloaded | 
-PASS | desktop fields-english: downloaded | 
-PASS | desktop free-09: downloaded | 
-PASS | desktop free-07: downloaded | 
-PASS | mobile fields-arabic: downloaded | 
-PASS | mobile fields-digits: downloaded | 
-PASS | mobile fields-all: downloaded | 
-PASS | mobile fields-english: downloaded | 
-PASS | mobile free-09: downloaded | 
-PASS | mobile free-07: downloaded | 
+PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
 PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
@@ -25,9 +25,9 @@ PASS | [desktop] ✓ button toggles into an active tool
 PASS | [desktop] two ✓ marks centred in the tapped squares [866,639→pf-overlay sy=453 ; 723,639→pf-overlay sy=453] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
 PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
-PASS | [desktop] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
+PASS | [desktop] date tool writes today's date where tapped: "١٧ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
@@ -42,9 +42,9 @@ PASS | [mobile] ✓ button toggles into an active tool
 PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=854 ; 233,419→pf-overlay sy=854] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
-PASS | [mobile] date tool writes today's date where tapped: "١٦ ديسمبر ٢٠٢٦"
+PASS | [mobile] date tool writes today's date where tapped: "١٧ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
@@ -117,7 +117,7 @@ PASS [phone 390px] the file downloads
 PASS [phone 390px] the PDF has the signature at the same place and size (Δx 0.02, Δy 0.01, Δw 0.02, Δh 0.02 pt; limit 0.5)
 PASS [phone 390px] the signature keeps its transparent background (image has a soft mask)
 == date converter (same script as scripts/e2e/hijri-converter.mjs on main)
-PASS [desktop] today shows both dates: 7 رجب 1448 هـ | 16 ديسمبر 2026 م
+PASS [desktop] today shows both dates: 8 رجب 1448 هـ | 17 ديسمبر 2026 م
 PASS [desktop] no horizontal scrolling
 PASS [desktop] 15 رمضان 1447 هـ → الأربعاء 4 مارس 2026 م (expected الأربعاء 4 مارس 2026 م)
 PASS [desktop] the result is on screen after converting, without scrolling
@@ -127,17 +127,17 @@ PASS [desktop] copy puts the result on the clipboard: "الأربعاء 15 رم�
 PASS [desktop] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [desktop] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [desktop] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [desktop] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+PASS [desktop] share gives a link to the result: "https://deploy-preview-22--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
 PASS [desktop] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [desktop] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [desktop] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
 PASS [desktop] shared link ?h=1448-09-30: message on screen "شهر رمضان 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوم…", fields 30/9/1448
 PASS [desktop] shared link ?g=2025-02-29: message on screen "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28.…", fields 29/2/2025
-PASS [desktop] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
-PASS [desktop] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
+PASS [desktop] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 8/7/1448
+PASS [desktop] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 8/7/1448
 PASS [desktop] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
-PASS [phone 390px] today shows both dates: 7 رجب 1448 هـ | 16 ديسمبر 2026 م
+PASS [phone 390px] today shows both dates: 8 رجب 1448 هـ | 17 ديسمبر 2026 م
 PASS [phone 390px] no horizontal scrolling
 PASS [phone 390px] 15 رمضان 1447 هـ → الأربعاء 4 مارس 2026 م (expected الأربعاء 4 مارس 2026 م)
 PASS [phone 390px] the result is on screen after converting, without scrolling
@@ -147,23 +147,106 @@ PASS [phone 390px] copy puts the result on the clipboard: "الأربعاء 15 �
 PASS [phone 390px] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [phone 390px] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [phone 390px] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [phone 390px] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+PASS [phone 390px] share gives a link to the result: "https://deploy-preview-22--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
 PASS [phone 390px] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [phone 390px] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
 PASS [phone 390px] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
 PASS [phone 390px] shared link ?h=1448-09-30: message on screen "شهر رمضان 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوم…", fields 30/9/1448
 PASS [phone 390px] shared link ?g=2025-02-29: message on screen "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28.…", fields 29/2/2025
-PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
-PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 7/7/1448
+PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 8/7/1448
+PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 8/7/1448
 PASS [phone 390px] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
+== tafqeet (scripts/e2e/tafqeet.mjs)
+PASS [desktop] time zone Africa/Cairo → starts on EGP (expected EGP)
+PASS [desktop] time zone Asia/Riyadh → starts on SAR (expected SAR)
+PASS [desktop] time zone Asia/Kuwait → starts on KWD (expected KWD)
+PASS [desktop] time zone UTC → starts on SAR (expected SAR)
+PASS [desktop] no horizontal scrolling
+PASS [desktop] the big tool icon is shown (hidden on phones to keep the form near the top)
+PASS [desktop] amount box: 30px text (no iOS zoom), number keypad (inputmode=decimal)
+PASS [desktop] note next to the list: "الجزء: هللة — 100 هللة = 1 ريال"
+PASS [desktop] typing 1250.25 → «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [desktop] the amount as read: "المبلغ: 1,250.25 ريال سعودي"
+PASS [desktop] the result is on screen while typing
+PASS [desktop] the amount box is not hidden under the sticky site header (box top 464px, header bottom 65px)
+PASS [desktop] English line and its copy button stay hidden until the option is on
+PASS [desktop] GA4: no event per keystroke (0 while typing), one tool_success after 1 s with currency=SAR
+PASS [desktop] the address becomes a share link (?n=1250.25&c=SAR)
+PASS [desktop] switch to جنيه مصري → «فقط ألف ومائتان وخمسون جنيهاً مصرياً وخمسة وعشرون قرشاً لا غير»
+PASS [desktop] note follows: "الجزء: قرش — 100 قرش = 1 جنيه"
+PASS [desktop] 1.001 دينار كويتي → «فقط دينار كويتي واحد وفلس واحد لا غير» (الجزء: فلس — 1000 فلس = 1 دينار)
+PASS [desktop] Arabic digits ١٢٥٠٫٢٥ → same result
+PASS [desktop] 25,750.50 (thousands separator) → «فقط خمسة وعشرون ألفاً وسبعمائة وخمسون ريالاً سعودياً وخمسون هللة لا غير»
+PASS [desktop] 1250.255 ريال → rounded and said so: "ريال سعودي يقبل رقمين فقط بعد العلامة العشرية (100 هللة = 1 ريال)، فقرّبنا 3 أرقام إلى 1250.26."
+PASS [desktop] "12a" → message "اكتب المبلغ بالأرقام فقط — مثل 1250.75 أو ١٢٥٠٫٧٥.", copy disabled
+PASS [desktop] a trillion → "أكبر مبلغ تكتبه الأداة 999,999,999,999 (أقل من تريليون)."
+PASS [desktop] example 1500 → «فقط ألف وخمسمائة ريال سعودي لا غير»
+PASS [desktop] example 1,000,000 → «فقط مليون ريال سعودي لا غير»
+PASS [desktop] example 25,750.50 → «فقط خمسة وعشرون ألفاً وسبعمائة وخمسون ريالاً سعودياً وخمسون هللة لا غير»
+PASS [desktop] English line: "One Thousand Two Hundred Fifty Saudi Riyals and Twenty-Five Halalas Only"
+PASS [desktop] spelling مئة → «فقط ألف ومئتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [desktop] without «فقط … لا غير» → «ألف ومئتان وخمسون ريالاً سعودياً وخمس وعشرون هللة»
+PASS [desktop] copy → clipboard «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [desktop] copy English → clipboard has the English line
+PASS [desktop] share → "https://deploy-preview-22--pdfmasry-staging.netlify.app/tools/tafqeet/?n=1250.25&c=SAR"
+PASS [desktop] GA4: tool_success(SAR), tool_download(SAR copy), tool_download(SAR copy), tool_download(SAR share) — no amount in any event
+PASS [desktop] after reloading: currency AED and the English option are remembered
+PASS [desktop] opening ?n=1250.25&c=SAR → «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير» (SAR), on screen
+PASS [desktop] opening ?n=١٥٠٠&c=EGP → «فقط ألف وخمسمائة جنيه مصري لا غير» (EGP), on screen
+PASS [desktop] opening ?n=0.50&c=SAR → «فقط خمسون هللة لا غير» (SAR), on screen
+PASS [desktop] opening ?n=3.500&c=bhd → «فقط ثلاثة دنانير بحرينية وخمسمائة فلس لا غير» (BHD), on screen
+PASS [desktop] a link with a bad amount (?n=abc) → "رابط المشاركة فيه مبلغ غير صحيح («abc»). اكتب المبلغ بالأرقام فقط — مثل 1250.75 أو ١٢٥٠٫٧٥."
+PASS [desktop] a shared link does not replace the visitor's saved currency (still KWD)
+PASS [desktop] examples table (11 rows) and FAQPage schema on the page
+PASS [phone 390px] time zone Africa/Cairo → starts on EGP (expected EGP)
+PASS [phone 390px] time zone Asia/Riyadh → starts on SAR (expected SAR)
+PASS [phone 390px] time zone Asia/Kuwait → starts on KWD (expected KWD)
+PASS [phone 390px] time zone UTC → starts on SAR (expected SAR)
+PASS [phone 390px] no horizontal scrolling
+PASS [phone 390px] the big tool icon is hidden (hidden on phones to keep the form near the top)
+PASS [phone 390px] amount box: 24px text (no iOS zoom), number keypad (inputmode=decimal)
+PASS [phone 390px] note next to the list: "الجزء: هللة — 100 هللة = 1 ريال"
+PASS [phone 390px] typing 1250.25 → «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [phone 390px] the amount as read: "المبلغ: 1,250.25 ريال سعودي"
+PASS [phone 390px] the result is on screen while typing
+PASS [phone 390px] the amount box is not hidden under the sticky site header (box top 112px, header bottom 65px)
+PASS [phone 390px] English line and its copy button stay hidden until the option is on
+PASS [phone 390px] GA4: no event per keystroke (0 while typing), one tool_success after 1 s with currency=SAR
+PASS [phone 390px] the address becomes a share link (?n=1250.25&c=SAR)
+PASS [phone 390px] switch to جنيه مصري → «فقط ألف ومائتان وخمسون جنيهاً مصرياً وخمسة وعشرون قرشاً لا غير»
+PASS [phone 390px] note follows: "الجزء: قرش — 100 قرش = 1 جنيه"
+PASS [phone 390px] 1.001 دينار كويتي → «فقط دينار كويتي واحد وفلس واحد لا غير» (الجزء: فلس — 1000 فلس = 1 دينار)
+PASS [phone 390px] Arabic digits ١٢٥٠٫٢٥ → same result
+PASS [phone 390px] 25,750.50 (thousands separator) → «فقط خمسة وعشرون ألفاً وسبعمائة وخمسون ريالاً سعودياً وخمسون هللة لا غير»
+PASS [phone 390px] 1250.255 ريال → rounded and said so: "ريال سعودي يقبل رقمين فقط بعد العلامة العشرية (100 هللة = 1 ريال)، فقرّبنا 3 أرقام إلى 1250.26."
+PASS [phone 390px] "12a" → message "اكتب المبلغ بالأرقام فقط — مثل 1250.75 أو ١٢٥٠٫٧٥.", copy disabled
+PASS [phone 390px] a trillion → "أكبر مبلغ تكتبه الأداة 999,999,999,999 (أقل من تريليون)."
+PASS [phone 390px] example 1500 → «فقط ألف وخمسمائة ريال سعودي لا غير»
+PASS [phone 390px] example 1,000,000 → «فقط مليون ريال سعودي لا غير»
+PASS [phone 390px] example 25,750.50 → «فقط خمسة وعشرون ألفاً وسبعمائة وخمسون ريالاً سعودياً وخمسون هللة لا غير»
+PASS [phone 390px] English line: "One Thousand Two Hundred Fifty Saudi Riyals and Twenty-Five Halalas Only"
+PASS [phone 390px] spelling مئة → «فقط ألف ومئتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [phone 390px] without «فقط … لا غير» → «ألف ومئتان وخمسون ريالاً سعودياً وخمس وعشرون هللة»
+PASS [phone 390px] copy → clipboard «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [phone 390px] copy English → clipboard has the English line
+PASS [phone 390px] share → "https://deploy-preview-22--pdfmasry-staging.netlify.app/tools/tafqeet/?n=1250.25&c=SAR"
+PASS [phone 390px] GA4: tool_success(SAR), tool_download(SAR copy), tool_download(SAR copy), tool_download(SAR share) — no amount in any event
+PASS [phone 390px] after reloading: currency AED and the English option are remembered
+PASS [phone 390px] opening ?n=1250.25&c=SAR → «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير» (SAR), on screen
+PASS [phone 390px] opening ?n=١٥٠٠&c=EGP → «فقط ألف وخمسمائة جنيه مصري لا غير» (EGP), on screen
+PASS [phone 390px] opening ?n=0.50&c=SAR → «فقط خمسون هللة لا غير» (SAR), on screen
+PASS [phone 390px] opening ?n=3.500&c=bhd → «فقط ثلاثة دنانير بحرينية وخمسمائة فلس لا غير» (BHD), on screen
+PASS [phone 390px] a link with a bad amount (?n=abc) → "رابط المشاركة فيه مبلغ غير صحيح («abc»). اكتب المبلغ بالأرقام فقط — مثل 1250.75 أو ١٢٥٠٫٧٥."
+PASS [phone 390px] a shared link does not replace the visitor's saved currency (still KWD)
+PASS [phone 390px] examples table (11 rows) and FAQPage schema on the page
 == sitemap
-PASS | live sitemap: 71 URLs, date converter listed 1 time(s)
+PASS | live sitemap: 72 URLs, date converter listed 1 time(s), tafqeet 1 time(s)
 == icons as served
 PASS | pages reference no un-hashed /fonts/fa/ font []
-PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.DTcTouJI.woff2
+PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.C7Dlgg_7.woff2
 PASS | icons used on the pages without a CSS rule: []
-PASS | icons whose glyph is missing from the served fonts: [] (checked 73 icons)
+PASS | icons whose glyph is missing from the served fonts: [] (checked 75 icons)
 PASS | fa-signature: glyph in the served solid font
 PASS | fa-eraser: glyph in the served solid font
 PASS | fa-calendar-days: glyph in the served solid font
@@ -173,7 +256,7 @@ PASS | fa-trash-can: glyph in the served solid font
 == unreachable API
 PASS /api-health through the site answers 200 {"status":"ok"}
 PASS message: "خدمة التحويل تعمل، لكن شبكتك لا تستطيع الوصول إلى خادمها — غالباً بسبب حجب من مزوّد الإنتر…"
-PASS GA4 tool_error error_type: server_unreachable
+PASS GA4 tool_error error_type: server_unreachable,server_unreachable
 == font file
 HTTP/2 200 
 cache-control: public,max-age=86400,must-revalidate
