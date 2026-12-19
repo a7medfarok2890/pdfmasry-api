@@ -252,12 +252,13 @@ PASS [desktop] the voucher has the same words as the tafqeet tool
 PASS [desktop] date 2026/12/19 م with Hijri 1448/07/10 هـ (Umm al-Qura)
 PASS [desktop] stamp on white paper: "تم حذف الخلفية البيضاء تلقائياً."
 PASS [desktop] template identity: name, logo, stamp and drawn signature on the voucher (logo, signature, stamp)
+PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba.sa», «الرقم الضريبي: 300012345600003», right to left, no item mixed with another
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 88b2035840b4…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 9bffa8a5565e…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
-PASS [desktop] the PDF's Arabic is connected (246 joined letter forms, 0 loose letters) and contains the amount in words
+PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
 PASS [desktop] «سند جديد»: number RV-0002, fields cleared
 PASS [desktop] payment vouchers have their own numbering (PV-0001)
@@ -304,12 +305,13 @@ PASS [phone 390px] the voucher has the same words as the tafqeet tool
 PASS [phone 390px] date 2026/12/19 م with Hijri 1448/07/10 هـ (Umm al-Qura)
 PASS [phone 390px] stamp on white paper: "تم حذف الخلفية البيضاء تلقائياً."
 PASS [phone 390px] template identity: name, logo, stamp and drawn signature on the voucher (logo, signature, stamp)
+PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba.sa», «الرقم الضريبي: 300012345600003», right to left, no item mixed with another
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 67cbfa912a32…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 67848e8c7750…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
-PASS [phone 390px] the PDF's Arabic is connected (246 joined letter forms, 0 loose letters) and contains the amount in words
+PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
 PASS [phone 390px] «سند جديد»: number RV-0002, fields cleared
 PASS [phone 390px] payment vouchers have their own numbering (PV-0001)
