@@ -56,7 +56,8 @@ async function open(opts) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_FAILED|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  // app.netlify.com: Netlify's own deploy-preview toolbar (previews only), refused by the site's frame-src.
+  page.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_FAILED|Failed to load resource|app\.netlify\.com/.test(m.text())) errors.push(m.text()); });
   await page.route('**/*', (r) => (/googletagmanager|google-analytics|doubleclick|googlesyndication|facebook|clarity/.test(r.request().url()) ? r.abort() : r.continue()));
   return { ctx, page, errors };
 }
