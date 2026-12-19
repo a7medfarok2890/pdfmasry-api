@@ -244,7 +244,8 @@ for (const [vp, opts] of [
     if (shots && vp === 'desktop' && size !== 'a4') writeFileSync(`${shots}/voucher-letterhead-${size}.pdf`, d.bytes);
     // Print: the page itself at print resolution, on the right paper size.
     await page.click('#vc-print');
-    await page.waitForFunction(() => window.__printCalls > 0, null, { timeout: 15000 });
+    // A polling loop, not waitForFunction: the site's CSP forbids the eval that waitForFunction uses.
+    for (let i = 0; i < 100 && !(await page.evaluate(() => window.__printCalls > 0)); i++) await page.waitForTimeout(150);
     const pr = await page.evaluate(() => ({ calls: window.__printCalls, img: document.querySelectorAll('#vc-print-area img').length, style: document.getElementById('vc-page-style')?.textContent ?? '' }));
     await page.evaluate(() => document.body.classList.add('vc-printing'));
     const printed = await page.pdf({ preferCSSPageSize: true, printBackground: true });

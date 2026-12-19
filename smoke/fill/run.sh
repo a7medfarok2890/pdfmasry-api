@@ -4,7 +4,8 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -s "$T/tools/receipt-voucher/?v=$i" | grep -q 'vc-root' && break
+  js=$(curl -s "$T/tools/receipt-voucher/?v=$i" | grep -oE '/_astro/[^"]*VoucherTool[^"]*\.js' | head -1)
+  [ -n "$js" ] && curl -s "$T$js" | grep -q 'isEvalSupported' && break
   sleep 15
 done
 {
@@ -36,7 +37,7 @@ done
   n=$(grep -oE '<loc>[^<]+</loc>' shots/sitemap-0.xml | wc -l)
   h=$(grep -c 'hijri-date-converter' shots/sitemap-0.xml)
   q=$(grep -c '/tools/tafqeet/' shots/sitemap-0.xml)
-  vv=$(grep -cE '/tools/(receipt-voucher|payment-voucher|cash-receipt)/' shots/sitemap-0.xml)
+  vv=$(grep -oE '/tools/(receipt-voucher|payment-voucher|cash-receipt)/' shots/sitemap-0.xml | wc -l)
   echo "$( [ "$h" -gt 0 ] && [ "$q" -gt 0 ] && [ "$vv" = 3 ] && echo PASS || echo FAIL ) | live sitemap: $n URLs, date converter $h, tafqeet $q, voucher pages $vv"
   echo "== icons as served"
   python3 icons_served.py "$T"
