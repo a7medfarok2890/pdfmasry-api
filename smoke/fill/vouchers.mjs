@@ -134,7 +134,9 @@ for (const [vp, opts] of [
     await page.check('input[name="vc-mode"][value="template"]', { force: true });
     await page.fill('[data-t="nameAr"]', 'شركة النخبة للتجارة');
     await page.fill('[data-t="nameEn"]', 'Al Nukhba Trading');
-    await page.fill('[data-t="phone"]', '+966 11 000 0000');
+    await page.fill('[data-t="phone"]', '0555 123 456');
+    await page.fill('[data-t="email"]', 'info@alnukhba.sa');
+    await page.fill('[data-t="address"]', 'الرياض، طريق الملك فهد');
     await page.fill('[data-t="vatNumber"]', '300012345600003');
     await page.setInputFiles('#vc-logo-file', join(FX, 'logo.png'));
     await page.waitForTimeout(400);
@@ -150,6 +152,20 @@ for (const [vp, opts] of [
   await page.mouse.up();
   s = await edit(page, () => page.click('#vc-sig-use'));
   report(texts(s, 'brand').includes('شركة النخبة للتجارة') && ['logo', 'stamp', 'signature'].every((r) => s.images.includes(r)), `[${vp}] template identity: name, logo, stamp and drawn signature on the voucher (${s.images.join(', ')})`);
+  // Footer: each label right next to its own value, items right to left (was "0555 123 456 | info@… :هاتف").
+  {
+    const foot = s.texts.filter((t) => t.role === 'brand' && t.y > s.page.height * 0.85);
+    const leftOf = (label) => {
+      const l = foot.find((t) => t.text === label);
+      if (!l) return null;
+      return foot.filter((t) => Math.abs(t.y - l.y) < 0.5 && t.x + t.width <= l.x + 0.5).sort((a, b) => b.x + b.width - (a.x + a.width))[0]?.text ?? null;
+    };
+    const order = ['الرياض، طريق الملك فهد', 'هاتف:', 'البريد:', 'الرقم الضريبي:'].map((t) => foot.find((f) => f.text === t)).filter(Boolean);
+    const rtl = order.every((o, i) => i === 0 || Math.abs(o.y - order[i - 1].y) > 0.5 || o.x < order[i - 1].x);
+    const mixed = foot.some((t) => /\d{3}.*info@|info@.*\d{3}/.test(t.text));
+    report(leftOf('هاتف:') === '0555 123 456' && leftOf('البريد:') === 'info@alnukhba.sa' && leftOf('الرقم الضريبي:') === '300012345600003' && rtl && !mixed && order.length === 4,
+      `[${vp}] footer: «هاتف: ${leftOf('هاتف:')}», «البريد: ${leftOf('البريد:')}», «الرقم الضريبي: ${leftOf('الرقم الضريبي:')}», right to left, no item mixed with another`);
+  }
   for (const style of ['modern', 'simple', 'formal']) {
     const st = await edit(page, () => page.check(`input[name="vc-style"][value="${style}"]`, { force: true }));
     report(texts(st, 'brand').includes('شركة النخبة للتجارة'), `[${vp}] template «${style}» draws the company name`);

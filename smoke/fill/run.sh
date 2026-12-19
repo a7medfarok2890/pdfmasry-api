@@ -5,7 +5,7 @@ T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
   js=$(curl -s "$T/tools/receipt-voucher/?v=$i" | grep -oE '/_astro/[^"]*VoucherTool[^"]*\.js' | head -1)
-  [ -n "$js" ] && curl -s "$T$js" | grep -q 'isEvalSupported' && break
+  [ -n "$js" ] && curl -s "$T$js" | grep -q 'isEvalSupported' && curl -s "$T/_astro/" >/dev/null && curl -s "$T/images/vouchers/receipt-voucher-sample.png" -o /tmp/s.png && [ "$(sha256sum /tmp/s.png | cut -c1-12)" = "$(cat sample.sha)" ] && break
   sleep 15
 done
 {
