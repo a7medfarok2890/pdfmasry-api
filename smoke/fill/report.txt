@@ -241,18 +241,6 @@ PASS [phone 390px] a link with a bad amount (?n=abc) → "رابط المشار�
 PASS [phone 390px] a shared link does not replace the visitor's saved currency (still KWD)
 PASS [phone 390px] examples table (11 rows) and FAQPage schema on the page
 == vouchers (scripts/e2e/vouchers.mjs)
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net".
-
-    at eval (<anonymous>)
-    at predicate (eval at evaluate (:234:30), <anonymous>:11:37)
-    at next (eval at evaluate (:234:30), <anonymous>:32:31)
-    at /home/runner/work/pdfmasry-api/pdfmasry-api/smoke/fill/vouchers.mjs:247:16
-
-Node.js v22.23.5
 PASS [desktop] /tools/payment-voucher/ opens on «سند صرف» and the preview shows it
 PASS [desktop] /tools/cash-receipt/ opens on «إيصال استلام نقدية» and the preview shows it
 PASS [desktop] /tools/receipt-voucher/ opens on «سند قبض» and the preview shows it
@@ -267,7 +255,7 @@ PASS [desktop] template identity: name, logo, stamp and drawn signature on the v
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 1b2d8c79be7a…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 276dc3579e60…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (246 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -283,8 +271,79 @@ PASS [desktop] dragging the header guide down: 36 → 48 mm, content follows
 PASS [desktop] letterhead: the downloaded PDF is the previewed PDF
 PASS [desktop] letterhead as a PNG image is drawn too
 PASS [desktop] size a5: PDF 420×595 pt, 1 copy, identical to the preview
+PASS [desktop] print a5: one A5 page (420×595 pt), size: A5 portrait
+PASS [desktop] size half: PDF 595×842 pt, 2 copies (أصل + صورة, same number RV-0002/RV-0002), identical to the preview
+PASS [desktop] print half: one A4 page (595×842 pt), size: A4 portrait
+PASS [desktop] size a4: PDF 595×842 pt, 1 copy, identical to the preview
+PASS [desktop] print a4: one A4 page (595×842 pt), size: A4 portrait
+PASS [desktop] Arabic + English: «One Thousand Two Hundred Fifty Saudi Riyals and Twenty-Five Halalas Only»
+PASS [desktop] clearing a signature box removes it (المستلم, المحاسب)
+PASS [desktop] the small pdfmasry.com line can be turned off
+PASS [desktop] a second company starts its own numbering at RV-0001 (first company is at RV-0002)
+PASS [desktop] company list: شركتي / فرع جدة
+PASS [desktop] back on the first company: its next number RV-0003 (expected RV-0003)
+PASS [desktop] GA4: 9 tool_success (template/a4, images/a4, letterhead/a4, letterhead/a5, letterhead/half), tool_download methods pdf/print — no voucher or company data
+PASS [desktop] after reloading: 2 companies, letterhead and numbering (RV-0003) kept on the device
+PASS [desktop] once a company is set up, the identity panel starts closed (the voucher form comes first)
+PASS [desktop] export: 2 companies with letterhead, stamp and signature (348 KB)
+FAIL [desktop] console errors: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS [desktop] a fresh browser has only the default company
+PASS [desktop] import on the fresh browser: شركتي / شركتي / فرع جدة — "تم استيراد 2 هويات."
+PASS [desktop] imported company has its letterhead, stamp and signature
+PASS [desktop] importing a wrong file: "الملف ليس ملف إعدادات صالحاً (JSON)."
+PASS [phone 390px] /tools/payment-voucher/ opens on «سند صرف» and the preview shows it
+PASS [phone 390px] /tools/cash-receipt/ opens on «إيصال استلام نقدية» and the preview shows it
+PASS [phone 390px] /tools/receipt-voucher/ opens on «سند قبض» and the preview shows it
+PASS [phone 390px] no horizontal scrolling
+PASS [phone 390px] first visit: the company identity panel is open
+PASS [phone 390px] automatic number RV-0001
+PASS [phone 390px] phone action bar (preview + download) is shown
+PASS [phone 390px] the back-to-top button stays above the action bar (button bottom 580px, bar top 603px)
+PASS [phone 390px] amount in words under the field: «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
+PASS [phone 390px] the voucher has the same words as the tafqeet tool
+PASS [phone 390px] date 2026/12/19 م with Hijri 1448/07/10 هـ (Umm al-Qura)
+PASS [phone 390px] stamp on white paper: "تم حذف الخلفية البيضاء تلقائياً."
+PASS [phone 390px] template identity: name, logo, stamp and drawn signature on the voucher (logo, signature, stamp)
+PASS [phone 390px] template «modern» draws the company name
+PASS [phone 390px] template «simple» draws the company name
+PASS [phone 390px] template «formal» draws the company name
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 923db8f3dd29…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
+PASS [phone 390px] the PDF's Arabic is connected (246 joined letter forms, 0 loose letters) and contains the amount in words
+PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
+PASS [phone 390px] «سند جديد»: number RV-0002, fields cleared
+PASS [phone 390px] payment vouchers have their own numbering (PV-0001)
+PASS [phone 390px] switching to «سند صرف» changes the wording (صرفنا إلى)
+PASS [phone 390px] header and footer images at full width; content starts below the header (y=107pt)
+PASS [phone 390px] images: the downloaded PDF is the previewed PDF
+PASS [phone 390px] letterhead PDF drawn under the voucher
+PASS [phone 390px] typed margins 36/22 mm: content from 38.0 mm to 273.0 mm
+PASS [phone 390px] no voucher line overlaps the letterhead's header or footer (24 lines checked)
+PASS [phone 390px] letterhead: the downloaded PDF is the previewed PDF
+PASS [phone 390px] letterhead as a PNG image is drawn too
+PASS [phone 390px] size a5: PDF 420×595 pt, 1 copy, identical to the preview
+PASS [phone 390px] print a5: one A5 page (420×595 pt), size: A5 portrait
+PASS [phone 390px] size half: PDF 595×842 pt, 2 copies (أصل + صورة, same number RV-0002/RV-0002), identical to the preview
+PASS [phone 390px] print half: one A4 page (595×842 pt), size: A4 portrait
+PASS [phone 390px] size a4: PDF 595×842 pt, 1 copy, identical to the preview
+PASS [phone 390px] print a4: one A4 page (595×842 pt), size: A4 portrait
+PASS [phone 390px] Arabic + English: «One Thousand Two Hundred Fifty Saudi Riyals and Twenty-Five Halalas Only»
+PASS [phone 390px] clearing a signature box removes it (المستلم, المحاسب)
+PASS [phone 390px] the small pdfmasry.com line can be turned off
+PASS [phone 390px] a second company starts its own numbering at RV-0001 (first company is at RV-0002)
+PASS [phone 390px] company list: شركتي / فرع جدة
+PASS [phone 390px] back on the first company: its next number RV-0003 (expected RV-0003)
+PASS [phone 390px] GA4: 9 tool_success (template/a4, images/a4, letterhead/a4, letterhead/a5, letterhead/half), tool_download methods pdf/print — no voucher or company data
+PASS [phone 390px] after reloading: 2 companies, letterhead and numbering (RV-0003) kept on the device
+PASS [phone 390px] once a company is set up, the identity panel starts closed (the voucher form comes first)
+PASS [phone 390px] export: 2 companies with letterhead, stamp and signature (370 KB)
+FAIL [phone 390px] console errors: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS [phone 390px] a fresh browser has only the default company
+PASS [phone 390px] import on the fresh browser: شركتي / شركتي / فرع جدة — "تم استيراد 2 هويات."
+PASS [phone 390px] imported company has its letterhead, stamp and signature
+PASS [phone 390px] importing a wrong file: "الملف ليس ملف إعدادات صالحاً (JSON)."
 == sitemap
-FAIL | live sitemap: 75 URLs, date converter 1, tafqeet 1, voucher pages 1
+PASS | live sitemap: 75 URLs, date converter 1, tafqeet 1, voucher pages 3
 == icons as served
 PASS | pages reference no un-hashed /fonts/fa/ font []
 PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.Bv6-gLV7.woff2
