@@ -255,7 +255,7 @@ PASS [desktop] template identity: name, logo, stamp and drawn signature on the v
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 276dc3579e60…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 88b2035840b4…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (246 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -286,7 +286,7 @@ PASS [desktop] GA4: 9 tool_success (template/a4, images/a4, letterhead/a4, lette
 PASS [desktop] after reloading: 2 companies, letterhead and numbering (RV-0003) kept on the device
 PASS [desktop] once a company is set up, the identity panel starts closed (the voucher form comes first)
 PASS [desktop] export: 2 companies with letterhead, stamp and signature (348 KB)
-FAIL [desktop] console errors: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS [desktop] no errors in the console
 PASS [desktop] a fresh browser has only the default company
 PASS [desktop] import on the fresh browser: شركتي / شركتي / فرع جدة — "تم استيراد 2 هويات."
 PASS [desktop] imported company has its letterhead, stamp and signature
@@ -307,7 +307,7 @@ PASS [phone 390px] template identity: name, logo, stamp and drawn signature on t
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 923db8f3dd29…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 67cbfa912a32…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (246 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -337,7 +337,7 @@ PASS [phone 390px] GA4: 9 tool_success (template/a4, images/a4, letterhead/a4, l
 PASS [phone 390px] after reloading: 2 companies, letterhead and numbering (RV-0003) kept on the device
 PASS [phone 390px] once a company is set up, the identity panel starts closed (the voucher form comes first)
 PASS [phone 390px] export: 2 companies with letterhead, stamp and signature (370 KB)
-FAIL [phone 390px] console errors: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS [phone 390px] no errors in the console
 PASS [phone 390px] a fresh browser has only the default company
 PASS [phone 390px] import on the fresh browser: شركتي / شركتي / فرع جدة — "تم استيراد 2 هويات."
 PASS [phone 390px] imported company has its letterhead, stamp and signature
