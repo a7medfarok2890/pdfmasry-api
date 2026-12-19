@@ -4,8 +4,7 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  js=$(curl -s "$T/tools/tafqeet/?v=$i" | grep -oE '/_astro/[^"]*TafqeetTool[^"]*\.js' | head -1)
-  [ -n "$js" ] && curl -s "$T$js" | grep -q 'tafqeet_currency' && break
+  curl -s "$T/tools/receipt-voucher/?v=$i" | grep -q 'vc-root' && break
   sleep 15
 done
 {
@@ -28,13 +27,17 @@ done
   SHOTS=shots node hijri-converter.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== tafqeet (scripts/e2e/tafqeet.mjs)"
   SHOTS=shots node tafqeet.mjs "$T" | grep -E '^(PASS|FAIL)'
+  echo "== vouchers (scripts/e2e/vouchers.mjs)"
+  mkdir -p shots/vouchers
+  VOUCHER_FIXTURES=fixtures/vouchers SHOTS=shots/vouchers node vouchers.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== sitemap"
   curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
   for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$T/$(basename "$u")" > "shots/$(basename "$u")"; done
   n=$(grep -oE '<loc>[^<]+</loc>' shots/sitemap-0.xml | wc -l)
   h=$(grep -c 'hijri-date-converter' shots/sitemap-0.xml)
   q=$(grep -c '/tools/tafqeet/' shots/sitemap-0.xml)
-  echo "$( [ "$h" -gt 0 ] && [ "$q" -gt 0 ] && echo PASS || echo FAIL ) | live sitemap: $n URLs, date converter listed $h time(s), tafqeet $q time(s)"
+  vv=$(grep -cE '/tools/(receipt-voucher|payment-voucher|cash-receipt)/' shots/sitemap-0.xml)
+  echo "$( [ "$h" -gt 0 ] && [ "$q" -gt 0 ] && [ "$vv" = 3 ] && echo PASS || echo FAIL ) | live sitemap: $n URLs, date converter $h, tafqeet $q, voucher pages $vv"
   echo "== icons as served"
   python3 icons_served.py "$T"
   echo "== unreachable API"
