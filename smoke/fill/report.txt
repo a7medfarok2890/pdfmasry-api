@@ -256,7 +256,7 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 0b340fbff773…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 6435f6eba840…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -309,7 +309,7 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 0a6137f5eca3…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 05cde0918983…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -345,43 +345,6 @@ PASS [phone 390px] import on the fresh browser: شركتي / شركتي / فرع
 PASS [phone 390px] imported company has its letterhead, stamp and signature
 PASS [phone 390px] importing a wrong file: "الملف ليس ملف إعدادات صالحاً (JSON)."
 == id card (scripts/e2e/id-card-a4.mjs)
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator('#ic-apply')
-    - locator resolved to <button type="button" id="ic-apply" data-astro-cid-7ysipwxg="" class="col-span-2 h-12 rounded-xl bg-amber-400 text-slate-900 font-extrabold">تم</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b27d476a904a69cc75d9769&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b27d476a904a69cc75d9769" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b27d476a904a69cc75d9769&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b27d476a904a69cc75d9769" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
-    - retrying click action
-      - waiting 100ms
-    58 × waiting for element to be visible, enabled and stable
-       - element is visible, enabled and stable
-       - scrolling into view if needed
-       - done scrolling
-       - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b27d476a904a69cc75d9769&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b27d476a904a69cc75d9769" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
-     - retrying click action
-       - waiting 500ms
-
-    at apply (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/fill/id-card-a4.mjs:95:16)
-    at /home/runner/work/pdfmasry-api/pdfmasry-api/smoke/fill/id-card-a4.mjs:127:9 {
-  name: 'TimeoutError'
-}
-
-Node.js v22.23.5
 PASS [phone 390px] privacy promise shown at the top of the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح…»
 PASS [phone 390px] no horizontal scrolling
 PASS [phone 390px] «صوّر» opens the back camera (capture=environment)
@@ -389,6 +352,47 @@ PASS [phone 390px] the corner editor opens after taking the photo
 PASS [phone 390px] card edges found automatically on the tilted photo (worst corner 8.0 px off on a 2016×1512 photo)
 PASS [phone 390px] the four corner handles fit on the screen
 PASS [phone 390px] dragging a corner moves it (307 → 473 px)
+PASS [phone 390px] the straightened front matches the flat card (mean difference 3.9 / 255)
+PASS [phone 390px] upside-down photo turned 180°: the card's green band is at the top
+PASS [phone 390px] single: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 85.60 × 54.00 mm
+PASS [phone 390px] double: «بطاقة-وش-وضهر.pdf», A4, 4 cards, each 85.60 × 54.00 mm
+PASS [phone 390px] ×1.5 is off for two copies (doesn't fit A4)
+PASS [phone 390px] quad: «بطاقة-وش-وضهر.pdf», A4, 8 cards, each 85.60 × 54.00 mm
+PASS [phone 390px] single ×1.5: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 128.40 × 81.00 mm
+PASS [phone 390px] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 dpi (235 KB)
+PASS [phone 390px] print: one A4 page (210 × 297 mm)
+PASS [phone 390px] black and white: grey pixels (r 220, g 220, b 220)
+PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
+PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.3 s, kept at 3000×2250
+PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
+PASS [phone 390px] «مسح الصور» removes both photos from the page
+PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: deploy-preview-25--pdfmasry-staging.netlify.app)
+PASS [phone 390px] nothing stored in the browser (localStorage 1 key(s) as before, IndexedDB 0 database(s))
+PASS [phone 390px] no errors in the console
+PASS [desktop] privacy promise shown at the top of the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح…»
+PASS [desktop] no horizontal scrolling
+PASS [desktop] «صوّر» opens the back camera (capture=environment)
+PASS [desktop] the corner editor opens after taking the photo
+PASS [desktop] card edges found automatically on the tilted photo (worst corner 8.0 px off on a 2016×1512 photo)
+PASS [desktop] the four corner handles fit on the screen
+PASS [desktop] dragging a corner moves it (307 → 372 px)
+PASS [desktop] the straightened front matches the flat card (mean difference 3.9 / 255)
+PASS [desktop] upside-down photo turned 180°: the card's green band is at the top
+PASS [desktop] single: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 85.60 × 54.00 mm
+PASS [desktop] double: «بطاقة-وش-وضهر.pdf», A4, 4 cards, each 85.60 × 54.00 mm
+PASS [desktop] ×1.5 is off for two copies (doesn't fit A4)
+PASS [desktop] quad: «بطاقة-وش-وضهر.pdf», A4, 8 cards, each 85.60 × 54.00 mm
+PASS [desktop] single ×1.5: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 128.40 × 81.00 mm
+PASS [desktop] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 dpi (235 KB)
+PASS [desktop] print: one A4 page (210 × 297 mm)
+PASS [desktop] black and white: grey pixels (r 220, g 220, b 220)
+PASS [desktop] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
+PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.4 s, kept at 3000×2250
+PASS [desktop] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
+PASS [desktop] «مسح الصور» removes both photos from the page
+PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: deploy-preview-25--pdfmasry-staging.netlify.app)
+PASS [desktop] nothing stored in the browser (localStorage 1 key(s) as before, IndexedDB 0 database(s))
+PASS [desktop] no errors in the console
 == sitemap
 PASS | live sitemap: 76 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
 == icons as served
