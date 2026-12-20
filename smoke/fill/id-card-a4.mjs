@@ -63,6 +63,12 @@ for (const [vp, opts] of [
     try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {}
     window.__printCalls = 0;
     window.print = () => { window.__printCalls++; };
+    // Netlify's deploy-preview toolbar (previews only) floats over the bottom of the screen.
+    document.addEventListener('DOMContentLoaded', () => {
+      const st = document.createElement('style');
+      st.textContent = 'iframe[title="Netlify Drawer"], [data-netlify-deploy-id], netlify-drawer { display: none !important; }';
+      document.head.appendChild(st);
+    });
   });
   const page = await ctx.newPage();
   const errors = [];
