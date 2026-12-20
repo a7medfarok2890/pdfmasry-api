@@ -4,7 +4,7 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -s "$T/tools/id-card-a4/?v=$i" | grep -q \'ic-root\' && break
+  curl -s "$T/tools/id-card-a4/?v=$i" | grep -q 'ic-root' && break
   sleep 15
 done
 {
