@@ -166,7 +166,14 @@ async function newPage(opts = { viewport: { width: 1280, height: 900 } }) {
   await page.route('**/*', (r) => (/googletagmanager|google-analytics|doubleclick|googlesyndication|facebook|clarity/.test(r.request().url()) ? r.abort() : r.continue()));
   return { ctx, page, errors };
 }
-const events = (page) => page.evaluate(() => window.__toolEvents ?? []);
+// Off production the site records events in window.__toolEvents; on pdfmasry.com
+// they go through gtag into window.dataLayer (gtag.js itself is blocked above, so nothing is sent).
+const events = (page) =>
+  page.evaluate(() =>
+    (window.__toolEvents ?? []).concat(
+      (window.dataLayer ?? []).filter((a) => a && a[0] === 'event' && /^tool_/.test(a[1])).map((a) => ({ name: a[1], params: a[2] ?? {} })),
+    ),
+  );
 async function waitResult(page, ms = 600_000) {
   const t0 = Date.now();
   while (Date.now() - t0 < ms) {
@@ -247,6 +254,12 @@ async function runSize({ label, name, buf, size, custom, gray, expect }) {
     report(links.includes('/tools/delete-pages/') && links.includes('/tools/split/'), `${label}: links to delete pages and split`);
     report(r.settings?.grayscale === true, `${label}: black and white was tried`);
     report(dl.bytes.length === r.size && r.size < buf.length, `${label}: smallest file (${fmt(r.size)}) still downloadable`);
+  }
+  if (expect !== 'already-small') {
+    // 1 محاولة / محاولتين / 3–10 محاولات / 11+ محاولة
+    const n = r.attempts;
+    const word = n === 2 ? 'محاولتين' : n >= 3 && n <= 10 ? `${n} محاولات` : `${n} محاولة`;
+    report(info.includes(`${word} في`), `${label}: attempts written as «${word}»`);
   }
   const ev = await events(page);
   const names = ev.map((e) => `${e.name}:${e.params.tool_name}`);
