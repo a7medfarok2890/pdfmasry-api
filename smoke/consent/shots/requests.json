@@ -8,20 +8,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842663696&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842664588&cv=11&fst=1797842664588&fmt=8&"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842664588&cv=11&fst=1797842664588&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843000272&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -29,8 +17,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842663696&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843000272&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -38,44 +26,32 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842667252&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843003991&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842668092&cv=11&fst=1797842668092&fmt=8&"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797843006845&cv=11&fst=1797843006845&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842668092&cv=11&fst=1797842668092&fmt=8&bg=ffffff&guid"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797843006850&cv=11&fst=1797843006850&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797842670088&cv=11&fst=1797842670088&fmt=8&"
+        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797843006845&cv=11&fst=1797843006845&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842670097&cv=11&fst=1797842670097&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797842670088&cv=11&fst=1797842670088&fmt=8&bg=ffffff&guid"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842670097&cv=11&fst=1797842670097&fmt=8&bg=ffffff&guid"
+        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797843006850&cv=11&fst=1797843006850&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
@@ -83,8 +59,8 @@
         "en": "tool_upload",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842667252&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843003991&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -92,8 +68,8 @@
         "en": "tool_success",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842667252&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843003991&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -101,8 +77,8 @@
         "en": "tool_download",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842667252&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843003991&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -110,8 +86,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842667252&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843003991&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -119,20 +95,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842672257&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842673076&cv=11&fst=1797842673076&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842673076&cv=11&fst=1797842673076&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843009058&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -140,8 +104,8 @@
         "en": "tool_upload",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842672257&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843009058&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -149,8 +113,8 @@
         "en": "tool_error",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842672257&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843009058&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -158,8 +122,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842672257&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843009058&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -167,26 +131,23 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/about/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842679185&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842679930&cv=11&fst=1797842679930&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842679930&cv=11&fst=1797842679930&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/about/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843015047&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       }
     ],
     "cookies": [],
     "tracking": [],
     "lsKeys": [],
-    "bannerShown": true
+    "bannerShown": true,
+    "dl": [
+      "consent:default",
+      "set:url_passthrough",
+      "set:ads_data_redaction",
+      "js:",
+      "config:G-XFTXB61F2C",
+      "config:AW-10892413752",
+      "config:AW-18378087640"
+    ]
   },
   {
     "name": "accept",
@@ -197,44 +158,32 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za208zd9247839574xf1&_p=1797842682121&gcs=G100&gcd=13p3p3p3p5l1&npa=1&d"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842682980&cv=11&fst=1797842682980&fmt=8&"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842682980&cv=11&fst=1797842682980&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843017941&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "after-choice",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842685504&cv=11&fst=17978426855"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843021422&cv=11&fst=17978430214"
       },
       {
         "phase": "after-choice",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842685504&cv=11&fst=1797842685504&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843021422&cv=11&fst=1797843021422&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "after-choice",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842685515&cv=11&fst=17978426855"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843021430&cv=11&fst=17978430214"
       },
       {
         "phase": "after-choice",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842685515&cv=11&fst=1797842685515&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843021430&cv=11&fst=1797843021430&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "after-choice",
@@ -250,31 +199,24 @@
         "phase": "after-choice",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=1&auid=2017085621.1797842686&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842685532&cv=11&fst=1797842685532&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842685532&cv=11&fst=1797842685532&fmt=3&bg=fffff"
+        "url": "https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=1&auid=141667125.1797843021&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8"
       },
       {
         "phase": "after-choice",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842685504&cv=11&fst=17978426855"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843021422&cv=11&fst=17978430214"
       },
       {
         "phase": "after-choice",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842685515&cv=11&fst=17978426855"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843021430&cv=11&fst=17978430214"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
       },
       {
         "phase": "after-choice",
@@ -289,17 +231,17 @@
       {
         "phase": "after-choice",
         "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "url": "https://www.facebook.com/tr/?id=1615447103467875&ev=PageView&dl=https%3A%2F%2Fdeploy-preview-28--pdfmasry-staging.netlif"
       },
       {
         "phase": "after-choice",
         "kind": "clarity",
-        "url": "https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=64ADC82005684738950A09CD1EDBCA97&MUID=1B79E99CBECE66F33C28F1AABFB467B3"
+        "url": "https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=3FF9AF0BC0434463AEF48C4B08BFBB49&MUID=223A8166FE9B66B1071D9950FF2167F8"
       },
       {
         "phase": "after-choice",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "after-choice",
@@ -307,8 +249,8 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842682121&gcs=G111&gcu=1&gcd=13r3r3r3r5l1&n"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843017941&gcs=G111&gcu=1&gcd=13r3r3r3r5l1&npa"
       },
       {
         "phase": "after-choice",
@@ -316,13 +258,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842682121&gcs=G111&gcd=13r3r3r3r5l1&npa=0&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843017941&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "after-choice",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "after-choice",
@@ -336,88 +278,71 @@
       },
       {
         "phase": "after-choice",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "after-choice",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "after-choice",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843024206&cv=11&fst=17978430242"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843024206&cv=11&fst=1797843024206&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&auid=141667125.1797843021&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843024206&cv=11&fst=17978430242"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843024266&cv=11&fst=17978430242"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843024266&cv=11&fst=1797843024266&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8%"
+      },
+      {
+        "phase": "after-choice",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843024266&cv=11&fst=17978430242"
       },
       {
         "phase": "after-choice",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842688389&cv=11&fst=17978426883"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842688389&cv=11&fst=1797842688389&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=1&auid=2017085621.1797842686&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842688389&cv=11&fst=17978426883"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842688474&cv=11&fst=17978426884"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842688474&cv=11&fst=1797842688474&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842688528&cv=11&fst=1797842688528&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842688528&cv=11&fst=1797842688528&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842688474&cv=11&fst=17978426884"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "after-choice",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -425,8 +350,8 @@
         "en": "page_view",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842688112&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za208zd9247839574xf1&_p=1797843024012&gcs=G111&gcd=13r3r3r3r5l1&npa=0&d"
       },
       {
         "phase": "tools",
@@ -434,8 +359,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842688112&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797843024012&gcs=G111&gcd=13r3r3r3r5l1&npa=0&d"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -449,83 +379,66 @@
       },
       {
         "phase": "tools",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843027591&cv=11&fst=17978430275"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843027591&cv=11&fst=1797843027591&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843027630&cv=11&fst=17978430276"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843027630&cv=11&fst=1797843027630&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843027591&cv=11&fst=17978430275"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843027630&cv=11&fst=17978430276"
+      },
+      {
+        "phase": "tools",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "tools",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
-      },
-      {
-        "phase": "tools",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842691940&cv=11&fst=17978426919"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842691940&cv=11&fst=1797842691940&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=1&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842691953&cv=11&fst=1797842691953&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842691953&cv=11&fst=1797842691953&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842691940&cv=11&fst=17978426919"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842691990&cv=11&fst=17978426919"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842691990&cv=11&fst=1797842691990&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PD"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842691990&cv=11&fst=17978426919"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -533,128 +446,133 @@
         "en": "page_view",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842691655&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843027451&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842693569&cv=11&fst=17978426935"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843029228&cv=11&fst=17978430292"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842693569&cv=11&fst=1797842693569&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843029228&cv=11&fst=1797843029228&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842693577&cv=11&fst=17978426935"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843029235&cv=11&fst=17978430292"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842693577&cv=11&fst=1797842693577&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843029235&cv=11&fst=1797843029235&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+        "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PD"
+        "url": "https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842693569&cv=11&fst=17978426935"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843029228&cv=11&fst=17978430292"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842693577&cv=11&fst=17978426935"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843029235&cv=11&fst=17978430292"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842694455&cv=11&fst=17978426944"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843030102&cv=11&fst=17978430301"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842694455&cv=11&fst=1797842694455&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843030102&cv=11&fst=1797843030102&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842694464&cv=11&fst=17978426944"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843030109&cv=11&fst=17978430301"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842694464&cv=11&fst=1797842694464&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843030109&cv=11&fst=1797843030109&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+        "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PD"
+        "url": "https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/10892413752/?random=1797842694474&cv=11&fst=1797842694474&fmt=8&bg=ffffff&gu"
+        "url": "https://www.google.com/pagead/1p-conversion/10892413752/?random=1797843030116&cv=11&fst=1797843030116&fmt=8&bg=ffffff&gu"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842694484&cv=11&fst=1797842694484&fmt=8&bg=ffffff&gu"
+        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797843030124&cv=11&fst=1797843030124&fmt=8&bg=ffffff&gu"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/10892413752/?random=1797842694474&cv=11&fst=1797842694474&fmt=3&bg=fffff"
+        "url": "https://www.googleadservices.com/ccm/conversion/10892413752/?random=1797843030116&cv=11&fst=1797843030116&fmt=3&bg=fffff"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842694484&cv=11&fst=1797842694484&fmt=3&bg=fffff"
+        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797843030124&cv=11&fst=1797843030124&fmt=3&bg=fffff"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842694455&cv=11&fst=17978426944"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843030102&cv=11&fst=17978430301"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842694464&cv=11&fst=17978426944"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843030109&cv=11&fst=17978430301"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -662,8 +580,8 @@
         "en": "tool_upload",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842691655&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843027451&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -671,8 +589,8 @@
         "en": "tool_success",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842691655&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843027451&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -680,66 +598,56 @@
         "en": "tool_download",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842691655&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843027451&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842695419&cv=11&fst=17978426954"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843031038&cv=11&fst=17978430310"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842695419&cv=11&fst=1797842695419&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843031038&cv=11&fst=1797843031038&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842695425&cv=11&fst=17978426954"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843031044&cv=11&fst=17978430310"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842695425&cv=11&fst=1797842695425&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843031044&cv=11&fst=1797843031044&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+        "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PD"
+        "url": "https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842695419&cv=11&fst=17978426954"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843031038&cv=11&fst=17978430310"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842695425&cv=11&fst=17978426954"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843031044&cv=11&fst=17978430310"
       },
       {
         "phase": "tools",
@@ -747,8 +655,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842691655&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843027451&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -762,83 +675,66 @@
       },
       {
         "phase": "tools",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "tools",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "tools",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843032371&cv=11&fst=17978430323"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843032371&cv=11&fst=1797843032371&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=1&auid=141667125.1797843021&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843032371&cv=11&fst=17978430323"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843032392&cv=11&fst=17978430323"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843032392&cv=11&fst=1797843032392&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843032392&cv=11&fst=17978430323"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842696816&cv=11&fst=17978426968"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842696816&cv=11&fst=1797842696816&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=1&auid=2017085621.1797842686&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842696827&cv=11&fst=1797842696827&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842696827&cv=11&fst=1797842696827&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842696816&cv=11&fst=17978426968"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842696847&cv=11&fst=17978426968"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842696847&cv=11&fst=1797842696847&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842696847&cv=11&fst=17978426968"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -846,114 +742,114 @@
         "en": "page_view",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842696549&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843032193&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842698388&cv=11&fst=17978426983"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843033942&cv=11&fst=17978430339"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842698388&cv=11&fst=1797842698388&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843033942&cv=11&fst=1797843033942&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842698395&cv=11&fst=17978426983"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843033948&cv=11&fst=17978430339"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842698395&cv=11&fst=1797842698395&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843033948&cv=11&fst=1797843033948&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D"
+        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842698388&cv=11&fst=17978426983"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843033942&cv=11&fst=17978430339"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842698395&cv=11&fst=17978426983"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843033948&cv=11&fst=17978430339"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842700460&cv=11&fst=17978427004"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843036027&cv=11&fst=17978430360"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842700460&cv=11&fst=1797842700460&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843036027&cv=11&fst=1797843036027&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842700468&cv=11&fst=17978427004"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843036033&cv=11&fst=17978430360"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842700468&cv=11&fst=1797842700468&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843036033&cv=11&fst=1797843036033&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D"
+        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842700460&cv=11&fst=17978427004"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843036027&cv=11&fst=17978430360"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842700468&cv=11&fst=17978427004"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843036033&cv=11&fst=17978430360"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -961,8 +857,8 @@
         "en": "tool_upload",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842696549&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843032193&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -970,8 +866,8 @@
         "en": "tool_error",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842696549&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843032193&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -979,8 +875,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842696549&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843032193&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://q.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -994,89 +895,73 @@
       },
       {
         "phase": "tools",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "tools",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "tools",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843038816&cv=11&fst=17978430388"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843038816&cv=11&fst=1797843038816&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=1&auid=141667125.1797843021&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843038816&cv=11&fst=17978430388"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843038835&cv=11&fst=17978430388"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843038835&cv=11&fst=1797843038835&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=141667125.1797843021&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843038835&cv=11&fst=17978430388"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842703296&cv=11&fst=17978427032"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842703296&cv=11&fst=1797842703296&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=16&frm=0&apvc=1&auid=2017085621.1797842686&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842703296&cv=11&fst=17978427032"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842703324&cv=11&fst=17978427033"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842703324&cv=11&fst=1797842703324&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=2017085621.1797842686&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842703337&cv=11&fst=1797842703337&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842703337&cv=11&fst=1797842703337&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842703324&cv=11&fst=17978427033"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://g.clarity.ms/collect"
+        "url": "https://q.clarity.ms/collect"
       }
     ],
     "cookies": [
-      "_ga@.pdfmasry.com",
+      "_ga@.deploy-preview-28--pdfmasry-staging.netlify.app",
       "CLID@www.clarity.ms",
-      "_clck@.pdfmasry.com",
+      "_fbp@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clck@.deploy-preview-28--pdfmasry-staging.netlify.app",
       "MUID@.bing.com",
       "MR@.c.bing.com",
       "SRM_B@.c.bing.com",
@@ -1084,23 +969,31 @@
       "MUID@.clarity.ms",
       "MR@.c.clarity.ms",
       "ANONCHK@.c.clarity.ms",
-      "_fbp@.pdfmasry.com",
-      "_ga_XFTXB61F2C@.pdfmasry.com",
-      "_clsk@.pdfmasry.com",
-      "_gcl_au@.pdfmasry.com"
+      "_gcl_au@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_ga_XFTXB61F2C@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clsk@.deploy-preview-28--pdfmasry-staging.netlify.app"
     ],
     "tracking": [
-      "_ga@.pdfmasry.com",
-      "_clck@.pdfmasry.com",
-      "_fbp@.pdfmasry.com",
-      "_ga_XFTXB61F2C@.pdfmasry.com",
-      "_clsk@.pdfmasry.com",
-      "_gcl_au@.pdfmasry.com"
+      "_ga@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_fbp@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clck@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_gcl_au@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_ga_XFTXB61F2C@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clsk@.deploy-preview-28--pdfmasry-staging.netlify.app"
     ],
     "lsKeys": [
       "_gcl_ls"
     ],
-    "bannerShown": true
+    "bannerShown": true,
+    "dl": [
+      "consent:default",
+      "set:url_passthrough",
+      "set:ads_data_redaction",
+      "js:",
+      "config:G-XFTXB61F2C",
+      "config:AW-10892413752",
+      "config:AW-18378087640"
+    ]
   },
   {
     "name": "reject",
@@ -1111,20 +1004,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842706146&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842706992&cv=11&fst=1797842706992&fmt=8&"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842706992&cv=11&fst=1797842706992&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843041500&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "after-choice",
@@ -1132,8 +1013,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842706146&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843041500&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "after-choice",
@@ -1141,20 +1022,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842712071&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842712367&cv=11&fst=1797842712367&fmt=8&"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842712367&cv=11&fst=1797842712367&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843047191&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1162,8 +1031,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842712071&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843047191&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1171,44 +1040,32 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za208zd9247839574xf1&_p=1797842715501&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843050459&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842715814&cv=11&fst=1797842715814&fmt=8&"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797843053042&cv=11&fst=1797843053042&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842715814&cv=11&fst=1797842715814&fmt=8&bg=ffffff&guid"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797843053046&cv=11&fst=1797843053046&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797842718249&cv=11&fst=1797842718249&fmt=8&"
+        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797843053042&cv=11&fst=1797843053042&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842718256&cv=11&fst=1797842718256&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797842718249&cv=11&fst=1797842718249&fmt=8&bg=ffffff&guid"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842718256&cv=11&fst=1797842718256&fmt=8&bg=ffffff&guid"
+        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797843053046&cv=11&fst=1797843053046&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
@@ -1216,8 +1073,8 @@
         "en": "tool_upload",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842715501&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843050459&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1225,8 +1082,8 @@
         "en": "tool_success",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842715501&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843050459&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1234,8 +1091,8 @@
         "en": "tool_download",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842715501&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843050459&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1243,8 +1100,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842715501&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843050459&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1252,20 +1109,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842720290&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842720583&cv=11&fst=1797842720583&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842720583&cv=11&fst=1797842720583&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843055068&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1273,8 +1118,8 @@
         "en": "tool_upload",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842720290&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843055068&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1282,8 +1127,8 @@
         "en": "tool_error",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842720290&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843055068&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1291,8 +1136,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842720290&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843055068&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1300,26 +1145,23 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/about/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842726788&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842727002&cv=11&fst=1797842727002&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842727002&cv=11&fst=1797842727002&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/about/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843061430&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       }
     ],
     "cookies": [],
     "tracking": [],
     "lsKeys": [],
-    "bannerShown": true
+    "bannerShown": true,
+    "dl": [
+      "consent:default",
+      "set:url_passthrough",
+      "set:ads_data_redaction",
+      "js:",
+      "config:G-XFTXB61F2C",
+      "config:AW-10892413752",
+      "config:AW-18378087640"
+    ]
   },
   {
     "name": "custom",
@@ -1330,20 +1172,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13p3p3p3p5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za208zd9247839574xf1&_p=1797842729675&gcs=G100&gcd=13p3p3p3p5l1&npa=1&d"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842730508&cv=11&fst=1797842730508&fmt=8&"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842730508&cv=11&fst=1797842730508&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843064317&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma"
       },
       {
         "phase": "after-choice",
@@ -1351,8 +1181,8 @@
         "en": "user_engagement",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797842729675&gcs=G101&gcd=13q3r3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843064317&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "after-choice",
@@ -1360,20 +1190,8 @@
         "en": "user_engagement",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797842729675&gcs=G101&gcd=13q3r3q3q5l1&npa=1&d"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842735973&cv=11&fst=1797842735973&fmt=8&"
-      },
-      {
-        "phase": "after-choice",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842735973&cv=11&fst=1797842735973&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843064317&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1381,8 +1199,8 @@
         "en": "page_view",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za208zd9247839574xf1&_p=1797842735683&gcs=G101&gcd=13q3r3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843070235&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1390,20 +1208,8 @@
         "en": "user_engagement",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797842735683&gcs=G101&gcd=13q3r3q3q5l1&npa=1&d"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842739437&cv=11&fst=1797842739437&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842739437&cv=11&fst=1797842739437&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843070235&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1411,32 +1217,32 @@
         "en": "page_view",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842739088&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843073580&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G101",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797842741879&cv=11&fst=1797842741879&fmt=8&"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797843076188&cv=11&fst=1797843076188&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G101",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842741886&cv=11&fst=1797842741886&fmt=8&"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797843076192&cv=11&fst=1797843076192&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G101",
-        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797842741879&cv=11&fst=1797842741879&fmt=8&bg=ffffff&guid"
+        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797843076188&cv=11&fst=1797843076188&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G101",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842741886&cv=11&fst=1797842741886&fmt=8&bg=ffffff&guid"
+        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797843076192&cv=11&fst=1797843076192&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
@@ -1444,8 +1250,8 @@
         "en": "tool_upload",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842739088&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843073580&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1453,8 +1259,8 @@
         "en": "tool_success",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842739088&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843073580&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1462,8 +1268,8 @@
         "en": "tool_download",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842739088&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843073580&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1471,20 +1277,8 @@
         "en": "user_engagement",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842739088&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842744233&cv=11&fst=1797842744233&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842744233&cv=11&fst=1797842744233&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843073580&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1492,8 +1286,8 @@
         "en": "page_view",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842743939&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843078250&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1501,8 +1295,8 @@
         "en": "tool_upload",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842743939&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843078250&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1510,8 +1304,8 @@
         "en": "tool_error",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842743939&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843078250&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -1519,32 +1313,29 @@
         "en": "user_engagement",
         "gcs": "G101",
         "gcd": "13q3r3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842743939&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842750744&cv=11&fst=1797842750744&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G101",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842750744&cv=11&fst=1797842750744&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843078250&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma"
       }
     ],
     "cookies": [
-      "_ga@.pdfmasry.com",
-      "_ga_XFTXB61F2C@.pdfmasry.com"
+      "_ga@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_ga_XFTXB61F2C@.deploy-preview-28--pdfmasry-staging.netlify.app"
     ],
     "tracking": [
-      "_ga@.pdfmasry.com",
-      "_ga_XFTXB61F2C@.pdfmasry.com"
+      "_ga@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_ga_XFTXB61F2C@.deploy-preview-28--pdfmasry-staging.netlify.app"
     ],
     "lsKeys": [],
-    "bannerShown": true
+    "bannerShown": true,
+    "dl": [
+      "consent:default",
+      "set:url_passthrough",
+      "set:ads_data_redaction",
+      "js:",
+      "config:G-XFTXB61F2C",
+      "config:AW-10892413752",
+      "config:AW-18378087640"
+    ]
   },
   {
     "name": "stored-accept",
@@ -1561,87 +1352,70 @@
       },
       {
         "phase": "load",
-        "kind": "clarity",
-        "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
-      },
-      {
-        "phase": "load",
         "kind": "ga4",
         "en": "page_view",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842753479&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843087471&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "load",
         "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843087663&cv=11&fst=17978430876"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843087663&cv=11&fst=1797843087663&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=1&auid=599986836.1797843088&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8%"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843087663&cv=11&fst=17978430876"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843087728&cv=11&fst=17978430877"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843087728&cv=11&fst=1797843087728&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8%"
+      },
+      {
+        "phase": "load",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843087728&cv=11&fst=17978430877"
       },
       {
         "phase": "load",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842753840&cv=11&fst=17978427538"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842753840&cv=11&fst=1797842753840&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=625352495.1797842754&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8%"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842753840&cv=11&fst=17978427538"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842753979&cv=11&fst=17978427539"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842753979&cv=11&fst=1797842753979&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842754037&cv=11&fst=1797842754037&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842754037&cv=11&fst=1797842754037&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842753979&cv=11&fst=17978427539"
+        "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "load",
@@ -1651,17 +1425,12 @@
       {
         "phase": "load",
         "kind": "clarity",
-        "url": "https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=E149691E4C894BE0A9C604353D9B809C&MUID=0243A329830162F53B7BBB1F827B63D2"
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "load",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=0950A5949A2348279C907465712AC6DA&MUID=06B4B5676CA760E617C7AD516D1D615B"
       },
       {
         "phase": "tools",
@@ -1669,8 +1438,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842753479&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843087471&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -1684,83 +1458,66 @@
       },
       {
         "phase": "tools",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "tools",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "tools",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843091119&cv=11&fst=17978430911"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843091119&cv=11&fst=1797843091119&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=1&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843091119&cv=11&fst=17978430911"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843091136&cv=11&fst=17978430911"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843091136&cv=11&fst=1797843091136&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843091136&cv=11&fst=17978430911"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842757450&cv=11&fst=17978427574"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842757450&cv=11&fst=1797842757450&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842757450&cv=11&fst=17978427574"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842757482&cv=11&fst=17978427574"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842757482&cv=11&fst=1797842757482&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842757492&cv=11&fst=1797842757492&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842757492&cv=11&fst=1797842757492&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842757482&cv=11&fst=17978427574"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -1768,128 +1525,133 @@
         "en": "page_view",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842757149&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843090961&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842759040&cv=11&fst=17978427590"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843092681&cv=11&fst=17978430926"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842759040&cv=11&fst=1797842759040&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843092681&cv=11&fst=1797843092681&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842759050&cv=11&fst=17978427590"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843092687&cv=11&fst=17978430926"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842759050&cv=11&fst=1797842759050&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843092687&cv=11&fst=1797843092687&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
+        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842759040&cv=11&fst=17978427590"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843092681&cv=11&fst=17978430926"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842759050&cv=11&fst=17978427590"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843092687&cv=11&fst=17978430926"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842759947&cv=11&fst=17978427599"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843093546&cv=11&fst=17978430935"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842759947&cv=11&fst=1797842759947&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843093546&cv=11&fst=1797843093546&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842759958&cv=11&fst=17978427599"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843093552&cv=11&fst=17978430935"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842759958&cv=11&fst=1797842759958&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843093552&cv=11&fst=1797843093552&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
+        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/10892413752/?random=1797842759967&cv=11&fst=1797842759967&fmt=8&bg=ffffff&gu"
+        "url": "https://www.google.com/pagead/1p-conversion/10892413752/?random=1797843093559&cv=11&fst=1797843093559&fmt=8&bg=ffffff&gu"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842759979&cv=11&fst=1797842759979&fmt=8&bg=ffffff&gu"
+        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797843093567&cv=11&fst=1797843093567&fmt=8&bg=ffffff&gu"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/10892413752/?random=1797842759967&cv=11&fst=1797842759967&fmt=3&bg=fffff"
+        "url": "https://www.googleadservices.com/ccm/conversion/10892413752/?random=1797843093559&cv=11&fst=1797843093559&fmt=3&bg=fffff"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842759979&cv=11&fst=1797842759979&fmt=3&bg=fffff"
+        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797843093567&cv=11&fst=1797843093567&fmt=3&bg=fffff"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842759947&cv=11&fst=17978427599"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843093546&cv=11&fst=17978430935"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842759958&cv=11&fst=17978427599"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843093552&cv=11&fst=17978430935"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -1897,8 +1659,8 @@
         "en": "tool_upload",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842757149&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843090961&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -1906,8 +1668,8 @@
         "en": "tool_success",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842757149&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843090961&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -1915,66 +1677,56 @@
         "en": "tool_download",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842757149&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843090961&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842760920&cv=11&fst=17978427609"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843094486&cv=11&fst=17978430944"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842760920&cv=11&fst=1797842760920&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843094486&cv=11&fst=1797843094486&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842760928&cv=11&fst=17978427609"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843094492&cv=11&fst=17978430944"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842760928&cv=11&fst=1797842760928&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843094492&cv=11&fst=1797843094492&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
+        "url": "https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF"
+        "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20PDF%"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842760920&cv=11&fst=17978427609"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843094486&cv=11&fst=17978430944"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842760928&cv=11&fst=17978427609"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843094492&cv=11&fst=17978430944"
       },
       {
         "phase": "tools",
@@ -1982,8 +1734,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842757149&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843090961&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -1997,83 +1754,66 @@
       },
       {
         "phase": "tools",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "tools",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "tools",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843095734&cv=11&fst=17978430957"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842762300&cv=11&fst=17978427623"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842762300&cv=11&fst=1797842762300&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843095734&cv=11&fst=1797843095734&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&auid=625352495.1797842754&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&auid=599986836.1797843088&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842762300&cv=11&fst=17978427623"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843095734&cv=11&fst=17978430957"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843095757&cv=11&fst=17978430957"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843095757&cv=11&fst=1797843095757&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843095757&cv=11&fst=17978430957"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842762384&cv=11&fst=17978427623"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842762384&cv=11&fst=1797842762384&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842762394&cv=11&fst=1797842762394&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842762394&cv=11&fst=1797842762394&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842762384&cv=11&fst=17978427623"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -2081,109 +1821,114 @@
         "en": "page_view",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842762049&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843095564&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842763930&cv=11&fst=17978427639"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843097300&cv=11&fst=17978430973"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842763930&cv=11&fst=1797842763930&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843097300&cv=11&fst=1797843097300&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842763938&cv=11&fst=17978427639"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843097307&cv=11&fst=17978430973"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842763938&cv=11&fst=1797842763938&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843097307&cv=11&fst=1797843097307&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842763930&cv=11&fst=17978427639"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843097300&cv=11&fst=17978430973"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842763938&cv=11&fst=17978427639"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843097307&cv=11&fst=17978430973"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842766007&cv=11&fst=17978427660"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843099392&cv=11&fst=17978430993"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842766007&cv=11&fst=1797842766007&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843099392&cv=11&fst=1797843099392&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842766014&cv=11&fst=17978427660"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843099398&cv=11&fst=17978430993"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842766014&cv=11&fst=1797842766014&fmt=8&bg=ffffff&guid=ON&as"
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843099398&cv=11&fst=1797843099398&fmt=8&bg=ffffff&guid=ON&as"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
+        "url": "https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%B6%D8%BA%D8%B7%20PDF%20%D8%A5%D9"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842766007&cv=11&fst=17978427660"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843099392&cv=11&fst=17978430993"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842766014&cv=11&fst=17978427660"
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843099398&cv=11&fst=17978430993"
+      },
+      {
+        "phase": "tools",
+        "kind": "clarity",
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -2191,8 +1936,8 @@
         "en": "tool_upload",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842762049&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843095564&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -2200,8 +1945,8 @@
         "en": "tool_error",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842762049&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843095564&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
@@ -2209,13 +1954,13 @@
         "en": "user_engagement",
         "gcs": "G111",
         "gcd": "13r3r3r3r5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842762049&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843095564&gcs=G111&gcd=13r3r3r3r5l1&npa=0&dma"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://t.clarity.ms/collect"
       },
       {
         "phase": "tools",
@@ -2229,90 +1974,73 @@
       },
       {
         "phase": "tools",
+        "kind": "meta",
+        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=deploy-preview-28--pdfmasry-stagi"
+      },
+      {
+        "phase": "tools",
         "kind": "clarity",
         "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
       },
       {
         "phase": "tools",
-        "kind": "meta",
-        "url": "https://connect.facebook.net/signals/config/1615447103467875?v=2.9.451&r=stable&domain=pdfmasry.com&hme=2bce2dea3ba0746c"
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843102136&cv=11&fst=17978431021"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797843102136&cv=11&fst=1797843102136&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=1&auid=599986836.1797843088&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797843102136&cv=11&fst=17978431021"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843102197&cv=11&fst=17978431021"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797843102197&cv=11&fst=1797843102197&fmt=8&bg=ffffff&guid=ON&as"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": "G111",
+        "url": "https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=0&auid=599986836.1797843088&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%"
+      },
+      {
+        "phase": "tools",
+        "kind": "ads",
+        "gcs": null,
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797843102197&cv=11&fst=17978431021"
       },
       {
         "phase": "tools",
         "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842768894&cv=11&fst=17978427688"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/10892413752/?random=1797842768894&cv=11&fst=1797842768894&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=1&auid=625352495.1797842754&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10892413752/?random=1797842768894&cv=11&fst=17978427688"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842768981&cv=11&fst=17978427689"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://www.google.com/rmkt/collect/18378087640/?random=1797842768981&cv=11&fst=1797842768981&fmt=8&bg=ffffff&guid=ON&as"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/ccm/collect?rcb=1&frm=0&apvc=0&auid=625352495.1797842754&dt=%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.google.com/pagead/1p-conversion/18378087640/?random=1797842768995&cv=11&fst=1797842768995&fmt=8&bg=ffffff&gu"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G111",
-        "url": "https://www.googleadservices.com/ccm/conversion/18378087640/?random=1797842768995&cv=11&fst=1797842768995&fmt=3&bg=fffff"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": null,
-        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18378087640/?random=1797842768981&cv=11&fst=17978427689"
-      },
-      {
-        "phase": "tools",
-        "kind": "clarity",
-        "url": "https://a.clarity.ms/collect"
+        "url": "https://t.clarity.ms/collect"
       }
     ],
     "cookies": [
+      "_ga@.deploy-preview-28--pdfmasry-staging.netlify.app",
       "CLID@www.clarity.ms",
-      "_clck@.pdfmasry.com",
-      "_ga@.pdfmasry.com",
-      "_fbp@.pdfmasry.com",
+      "_fbp@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clck@.deploy-preview-28--pdfmasry-staging.netlify.app",
       "MUID@.bing.com",
       "MR@.c.bing.com",
       "SRM_B@.c.bing.com",
@@ -2320,22 +2048,32 @@
       "MUID@.clarity.ms",
       "MR@.c.clarity.ms",
       "ANONCHK@.c.clarity.ms",
-      "_ga_XFTXB61F2C@.pdfmasry.com",
-      "_clsk@.pdfmasry.com",
-      "_gcl_au@.pdfmasry.com"
+      "_gcl_au@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_ga_XFTXB61F2C@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clsk@.deploy-preview-28--pdfmasry-staging.netlify.app"
     ],
     "tracking": [
-      "_clck@.pdfmasry.com",
-      "_ga@.pdfmasry.com",
-      "_fbp@.pdfmasry.com",
-      "_ga_XFTXB61F2C@.pdfmasry.com",
-      "_clsk@.pdfmasry.com",
-      "_gcl_au@.pdfmasry.com"
+      "_ga@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_fbp@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clck@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_gcl_au@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_ga_XFTXB61F2C@.deploy-preview-28--pdfmasry-staging.netlify.app",
+      "_clsk@.deploy-preview-28--pdfmasry-staging.netlify.app"
     ],
     "lsKeys": [
       "_gcl_ls"
     ],
-    "bannerShown": false
+    "bannerShown": false,
+    "dl": [
+      "consent:default",
+      "consent:update",
+      "set:url_passthrough",
+      "set:ads_data_redaction",
+      "js:",
+      "config:G-XFTXB61F2C",
+      "config:AW-10892413752",
+      "config:AW-18378087640"
+    ]
   },
   {
     "name": "stored-reject",
@@ -2346,20 +2084,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842771643&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842772052&cv=11&fst=1797842772052&fmt=8&"
-      },
-      {
-        "phase": "load",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842772052&cv=11&fst=1797842772052&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843105056&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -2367,8 +2093,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/hijri-date-converter/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797842771643&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/hijri-date-converter/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843105056&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -2376,44 +2102,32 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za208zd9247839574xf1&_p=1797842774801&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za208zd9247839574xf1&_p=1797843108508&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842775090&cv=11&fst=1797842775090&fmt=8&"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797843111141&cv=11&fst=1797843111141&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842775090&cv=11&fst=1797842775090&fmt=8&bg=ffffff&guid"
+        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797843111146&cv=11&fst=1797843111146&fmt=8&"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/10892413752/?random=1797842777571&cv=11&fst=1797842777571&fmt=8&"
+        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797843111141&cv=11&fst=1797843111141&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
         "kind": "ads",
         "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842777577&cv=11&fst=1797842777577&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/10892413752/?random=1797842777571&cv=11&fst=1797842777571&fmt=8&bg=ffffff&guid"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842777577&cv=11&fst=1797842777577&fmt=8&bg=ffffff&guid"
+        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797843111146&cv=11&fst=1797843111146&fmt=8&bg=ffffff&guid"
       },
       {
         "phase": "tools",
@@ -2421,8 +2135,8 @@
         "en": "tool_upload",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842774801&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797843108508&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
       },
       {
         "phase": "tools",
@@ -2430,8 +2144,8 @@
         "en": "tool_success",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842774801&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797843108508&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
       },
       {
         "phase": "tools",
@@ -2439,8 +2153,8 @@
         "en": "tool_download",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842774801&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797843108508&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
       },
       {
         "phase": "tools",
@@ -2448,8 +2162,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/rotate/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797842774801&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/rotate/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6ch0h2v9247839574za200zd9247839574xf1&_p=1797843108508&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
       },
       {
         "phase": "tools",
@@ -2457,20 +2171,8 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za208zd9247839574xf1&_p=1797842779562&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842779852&cv=11&fst=1797842779852&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842779852&cv=11&fst=1797842779852&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843113316&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -2478,8 +2180,8 @@
         "en": "tool_upload",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797842779562&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843113316&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -2487,8 +2189,8 @@
         "en": "tool_error",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797842779562&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843113316&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -2496,8 +2198,8 @@
         "en": "user_engagement",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/tools/compress-pdf-to-size/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1h1v9247839574za200zd9247839574xf1&_p=1797842779562&gcs=G100&gcd=13q3q3q3q5l1&npa=1&d"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/tools/compress-pdf-to-size/?ga_debug=1",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za200zd9247839574xf1&_p=1797843113316&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       },
       {
         "phase": "tools",
@@ -2505,25 +2207,23 @@
         "en": "page_view",
         "gcs": "G100",
         "gcd": "13q3q3q3q5l1",
-        "dl": "https://pdfmasry.com/about/",
-        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797842786111&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://pagead2.googlesyndication.com/pagead/conversion/18378087640/?random=1797842786312&cv=11&fst=1797842786312&fmt=8&"
-      },
-      {
-        "phase": "tools",
-        "kind": "ads",
-        "gcs": "G100",
-        "url": "https://www.google.com/pagead/uconversion/18378087640/?random=1797842786312&cv=11&fst=1797842786312&fmt=8&bg=ffffff&guid"
+        "dl": "https://deploy-preview-28--pdfmasry-staging.netlify.app/about/",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XFTXB61F2C&gtm=45je6cg1v9247839574za208zd9247839574xf1&_p=1797843119222&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma"
       }
     ],
     "cookies": [],
     "tracking": [],
     "lsKeys": [],
-    "bannerShown": false
+    "bannerShown": false,
+    "dl": [
+      "consent:default",
+      "consent:update",
+      "set:url_passthrough",
+      "set:ads_data_redaction",
+      "js:",
+      "config:G-XFTXB61F2C",
+      "config:AW-10892413752",
+      "config:AW-18378087640"
+    ]
   }
 ]
