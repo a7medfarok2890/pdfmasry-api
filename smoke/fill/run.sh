@@ -4,7 +4,7 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -s "$T/tools/compress/?v=$i" | grep -q '/tools/compress-pdf-to-size/' && break
+  curl -sI "$T/tools/merge/?v=$i" | grep -qi 'frame-src blob:' && break
   sleep 15
 done
 {
