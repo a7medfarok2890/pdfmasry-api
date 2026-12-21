@@ -168,6 +168,9 @@ async function newPage(opts = { viewport: { width: 1280, height: 900 } }) {
 }
 // Off production the site records events in window.__toolEvents; on pdfmasry.com
 // they go through gtag into window.dataLayer (gtag.js itself is blocked above, so nothing is sent).
+// Google Ads conversions queued by the page: gtag('event', 'conversion', { send_to }) in window.dataLayer.
+const conversions = (page) =>
+  page.evaluate(() => (window.dataLayer ?? []).filter((a) => a && a[0] === 'event' && a[1] === 'conversion').map((a) => a[2]?.send_to ?? ''));
 const events = (page) =>
   page.evaluate(() =>
     (window.__toolEvents ?? []).concat(
@@ -261,6 +264,9 @@ async function runSize({ label, name, buf, size, custom, gray, expect }) {
     const word = n === 2 ? 'محاولتين' : n >= 3 && n <= 10 ? `${n} محاولات` : `${n} محاولة`;
     report(info.includes(`${word} في`), `${label}: attempts written as «${word}»`);
   }
+  const conv = await conversions(page);
+  const wantConv = expect === 'ok' ? 2 : 0;
+  report(conv.length === wantConv, `${label}: Google Ads conversions ${conv.length} (expected ${wantConv}${wantConv ? ', one per account' : ', nothing was really done'})${conv.length ? ' → ' + conv.map((x) => x.split('/')[0]).join(' ') : ''}`);
   const ev = await events(page);
   const names = ev.map((e) => `${e.name}:${e.params.tool_name}`);
   report(ev.some((e) => e.name === 'tool_upload' && e.params.tool_name === 'compress-to-size'), `${label}: tool_upload tool_name=compress-to-size`);
@@ -355,6 +361,8 @@ await runSize({ label: 'scan → 350 KB custom, B&W', name: 'scan.pdf', buf: fx.
   report((await page.evaluate(() => window.__compressToSize)) === undefined, 'level mode: size search not used');
   const ev = await events(page);
   report(ev.some((e) => e.name === 'tool_success' && e.params.tool_name === 'compress' && !e.params.target_bucket), 'level mode: tool_success tool_name=compress');
+  const lc = await conversions(page);
+  report(lc.length === 2 && lc.some((x) => x.startsWith('AW-10892413752/')) && lc.some((x) => x.startsWith('AW-18378087640/')), `level mode: Google Ads conversions unchanged (${lc.length}: ${lc.map((x) => x.split('/')[0]).join(' ')})`);
   const dl = await downloaded(page);
   report(dl.bytes.length < fx.forty.length, `level mode: smaller file (${fmt(dl.bytes.length)})`);
   report(errors.length === 0, `level mode: no console errors ${errors.join(' | ')}`);
