@@ -30,6 +30,9 @@ done
   echo "== vouchers (scripts/e2e/vouchers.mjs)"
   mkdir -p shots/vouchers
   VOUCHER_FIXTURES=fixtures/vouchers SHOTS=shots/vouchers node vouchers.mjs "$T" | grep -E '^(PASS|FAIL)'
+  echo "== id card on the home page"
+  hc=$(curl -s "$T/" | grep -o '/tools/id-card-a4/' | wc -l)
+  echo "$( [ "$hc" -gt 0 ] && echo PASS || echo FAIL ) | home page links to /tools/id-card-a4/ ($hc link(s))"
   echo "== id card (scripts/e2e/id-card-a4.mjs)"
   mkdir -p shots/idcard
   LANG=C.UTF-8 LC_ALL=C.UTF-8 IDCARD_FIXTURES=fixtures/idcard SHOTS=shots/idcard node id-card-a4.mjs "$T" | grep -E '^(PASS|FAIL)'
