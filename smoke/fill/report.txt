@@ -1,17 +1,17 @@
 PASS | build under test is live: tafqeet events send tafqeet_currency (5 in the script), events with a plain currency: 0
 == downloads (desktop + 390px, files 09/10/07)
-PASS | desktop fields-arabic: downloaded | 
-PASS | desktop fields-digits: downloaded | 
-PASS | desktop fields-all: downloaded | 
-PASS | desktop fields-english: downloaded | 
-PASS | desktop free-09: downloaded | 
-PASS | desktop free-07: downloaded | 
-PASS | mobile fields-arabic: downloaded | 
-PASS | mobile fields-digits: downloaded | 
-PASS | mobile fields-all: downloaded | 
-PASS | mobile fields-english: downloaded | 
-PASS | mobile free-09: downloaded | 
-PASS | mobile free-07: downloaded | 
+PASS | desktop fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | desktop free-07: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-arabic: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-digits: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-all: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile fields-english: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-09: downloaded | tool_upload,tool_success,tool_download
+PASS | mobile free-07: downloaded | tool_upload,tool_success,tool_download
 == behaviour
 PASS | [desktop] editor scrolled into view after upload (editor top at 80px of 900px)
 PASS | [desktop] hint shown before first edit: "اضغط على الخانة اللي عايز تكتب فيها في الصفحة، والنص هيتظبط جواها." (rgba(37, 99, 235, 0.95), 16px)
@@ -27,7 +27,7 @@ PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
 PASS | [desktop] date tool writes today's date where tapped: "٢١ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
-PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [desktop] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 PASS | [mobile] editor scrolled into view after upload (editor top at 80px of 664px)
@@ -44,7 +44,7 @@ PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
 PASS | [mobile] date tool writes today's date where tapped: "٢١ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
-PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
+PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_error:export_font
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
 PASS | [mobile] focusing field 3 highlights it on the page at [39.9,153.9,370.2,22.2] (cell [37.88,151.88,374.23,26.25])
 == preview vs PDF
@@ -127,7 +127,7 @@ PASS [desktop] copy puts the result on the clipboard: "الأربعاء 15 رم�
 PASS [desktop] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [desktop] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [desktop] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [desktop] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+PASS [desktop] share gives a link to the result: "https://deploy-preview-26--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
 PASS [desktop] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [desktop] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
@@ -147,7 +147,7 @@ PASS [phone 390px] copy puts the result on the clipboard: "الأربعاء 15 �
 PASS [phone 390px] 30 محرم 1448 (a 29-day month) is refused: "شهر محرم 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوماً من 1 إلى 29."
 PASS [phone 390px] after swapping: 14 ديسمبر 2026 → الاثنين 5 رجب 1448 هـ (expected الاثنين 5 رجب 1448 هـ)
 PASS [phone 390px] 29 فبراير 2025 is refused: "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28."
-PASS [phone 390px] share gives a link to the result: "https://pdfmasry.com/tools/hijri-date-converter/?g=2026-03-04"
+PASS [phone 390px] share gives a link to the result: "https://deploy-preview-26--pdfmasry-staging.netlify.app/tools/hijri-date-converter/?g=2026-03-04"
 PASS [phone 390px] GA4: tool_success(h2g), tool_download(copy), tool_success(g2h), tool_success(g2h), tool_download(share) — no date in any event
 PASS [phone 390px] opening ?h=1447-09-15 shows الأربعاء 4 مارس 2026 م on screen
 PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 هـ
@@ -189,7 +189,7 @@ PASS [desktop] spelling مئة → «فقط ألف ومئتان وخمسون ر�
 PASS [desktop] without «فقط … لا غير» → «ألف ومئتان وخمسون ريالاً سعودياً وخمس وعشرون هللة»
 PASS [desktop] copy → clipboard «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
 PASS [desktop] copy English → clipboard has the English line
-PASS [desktop] share → "https://pdfmasry.com/tools/tafqeet/?n=1250.25&c=SAR"
+PASS [desktop] share → "https://deploy-preview-26--pdfmasry-staging.netlify.app/tools/tafqeet/?n=1250.25&c=SAR"
 PASS [desktop] GA4: tool_success(tafqeet_currency=SAR), tool_download(tafqeet_currency=SAR copy), tool_download(tafqeet_currency=SAR copy), tool_download(tafqeet_currency=SAR share) — every event uses tafqeet_currency, none sends "currency", no amount
 PASS [desktop] after reloading: currency AED and the English option are remembered
 PASS [desktop] opening ?n=1250.25&c=SAR → «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير» (SAR), on screen
@@ -230,7 +230,7 @@ PASS [phone 390px] spelling مئة → «فقط ألف ومئتان وخمسون
 PASS [phone 390px] without «فقط … لا غير» → «ألف ومئتان وخمسون ريالاً سعودياً وخمس وعشرون هللة»
 PASS [phone 390px] copy → clipboard «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير»
 PASS [phone 390px] copy English → clipboard has the English line
-PASS [phone 390px] share → "https://pdfmasry.com/tools/tafqeet/?n=1250.25&c=SAR"
+PASS [phone 390px] share → "https://deploy-preview-26--pdfmasry-staging.netlify.app/tools/tafqeet/?n=1250.25&c=SAR"
 PASS [phone 390px] GA4: tool_success(tafqeet_currency=SAR), tool_download(tafqeet_currency=SAR copy), tool_download(tafqeet_currency=SAR copy), tool_download(tafqeet_currency=SAR share) — every event uses tafqeet_currency, none sends "currency", no amount
 PASS [phone 390px] after reloading: currency AED and the English option are remembered
 PASS [phone 390px] opening ?n=1250.25&c=SAR → «فقط ألف ومائتان وخمسون ريالاً سعودياً وخمس وعشرون هللة لا غير» (SAR), on screen
@@ -256,7 +256,7 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 6df3747b9932…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 a4e352b7ec92…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -309,7 +309,7 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 b5f8827323dc…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 955052c81db1…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -368,7 +368,7 @@ PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (8.0 
 PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.4 s, kept at 3000×2250
 PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [phone 390px] «مسح الصور» removes both photos from the page
-PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
+PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: deploy-preview-26--pdfmasry-staging.netlify.app)
 PASS [phone 390px] nothing stored in the browser (localStorage 1 key(s) as before, IndexedDB 0 database(s))
 PASS [phone 390px] no errors in the console
 PASS [desktop] privacy promise shown at the top of the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح…»
@@ -392,16 +392,119 @@ PASS [desktop] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
 PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.4 s, kept at 3000×2250
 PASS [desktop] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [desktop] «مسح الصور» removes both photos from the page
-PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
+PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: deploy-preview-26--pdfmasry-staging.netlify.app)
 PASS [desktop] nothing stored in the browser (localStorage 1 key(s) as before, IndexedDB 0 database(s))
 PASS [desktop] no errors in the console
+== compress to a size (scripts/e2e/compress-to-size.mjs)
+PASS scanned fixture is ~15 MB (14.82 MB)
+PASS scan 15MB → 200KB: progress bar and attempt text shown
+PASS scan 15MB → 200KB: finished
+PASS scan 15MB → 200KB: status ok (expected ok)
+PASS scan 15MB → 200KB: downloaded 181 KB ≤ 200 KB
+PASS scan 15MB → 200KB: download matches reported size
+PASS scan 15MB → 200KB: all 5 pages kept
+PASS scan 15MB → 200KB: 2 attempts (≤ 8)
+PASS scan 15MB → 200KB: settings shown
+PASS scan 15MB → 200KB: tool_upload tool_name=compress-to-size
+PASS scan 15MB → 200KB: tool_success target_bucket=200k
+PASS scan 15MB → 200KB: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL scan 15MB → 200KB: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/63cb1b39-0723-4fd5-a07a-11f84f8b74dd#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+    pass: 72 dpi q30 → 181 KB (estimate 185 KB)
+    pass: 80 dpi q33 → 230 KB (estimate 216 KB)
+PASS small text → 200KB: finished
+PASS small text → 200KB: status already-small (expected already-small)
+PASS small text → 200KB: original file returned byte for byte
+PASS small text → 200KB: original file name kept (letter.pdf)
+PASS small text → 200KB: says no compression needed
+PASS small text → 200KB: tool_upload tool_name=compress-to-size
+PASS small text → 200KB: tool_success target_bucket=200k
+PASS small text → 200KB: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL small text → 200KB: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/10898a43-f81f-4dd3-87d9-c725a65183cf#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS 40 pages → 1MB: progress bar and attempt text shown
+PASS 40 pages → 1MB: finished
+PASS 40 pages → 1MB: status ok (expected ok)
+PASS 40 pages → 1MB: downloaded 865 KB ≤ 1.00 MB
+PASS 40 pages → 1MB: download matches reported size
+PASS 40 pages → 1MB: all 40 pages kept
+PASS 40 pages → 1MB: 2 attempts (≤ 8)
+PASS 40 pages → 1MB: settings shown
+PASS 40 pages → 1MB: tool_upload tool_name=compress-to-size
+PASS 40 pages → 1MB: tool_success target_bucket=1m
+PASS 40 pages → 1MB: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL 40 pages → 1MB: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/efd94dff-97d3-4868-973f-dc26c4f5e9a0#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+    pass: 96 dpi q40 → 865 KB (estimate 849 KB)
+    pass: 100 dpi q45 → 1.02 MB (estimate 975 KB)
+PASS 60 photo pages → 100KB: progress bar and attempt text shown
+PASS 60 photo pages → 100KB: finished
+PASS 60 photo pages → 100KB: status unreachable (expected unreachable)
+PASS 60 photo pages → 100KB: "أقل حجم ممكن …" message
+PASS 60 photo pages → 100KB: links to delete pages and split
+PASS 60 photo pages → 100KB: black and white was tried
+PASS 60 photo pages → 100KB: smallest file (625 KB) still downloadable
+PASS 60 photo pages → 100KB: tool_upload tool_name=compress-to-size
+PASS 60 photo pages → 100KB: tool_error target_unreachable ({"tool_name":"compress-to-size","processing_side":"client","error_type":"target_unreachable","target_bucket":"100k"})
+PASS 60 photo pages → 100KB: no tool_success
+PASS 60 photo pages → 100KB: tool_download (tool_upload:compress-to-size, tool_error:compress-to-size, tool_download:compress-to-size)
+FAIL 60 photo pages → 100KB: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/1a57e10c-65c0-4ad3-abfa-46ccb8a10f05#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+    pass: 72 dpi q30 → 802 KB (estimate 796 KB)
+    pass: 72 dpi q30 B&W → 625 KB (estimate 621 KB)
+PASS scan → 350 KB custom, B&W: progress bar and attempt text shown
+PASS scan → 350 KB custom, B&W: finished
+PASS scan → 350 KB custom, B&W: status ok (expected ok)
+PASS scan → 350 KB custom, B&W: downloaded 325 KB ≤ 350 KB
+PASS scan → 350 KB custom, B&W: download matches reported size
+PASS scan → 350 KB custom, B&W: all 5 pages kept
+PASS scan → 350 KB custom, B&W: 2 attempts (≤ 8)
+PASS scan → 350 KB custom, B&W: settings shown
+PASS scan → 350 KB custom, B&W: tool_upload tool_name=compress-to-size
+PASS scan → 350 KB custom, B&W: tool_success target_bucket=other
+PASS scan → 350 KB custom, B&W: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL scan → 350 KB custom, B&W: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/24cddad6-1e36-4102-ad59-b83f4f2713ef#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+    pass: 100 dpi q45 B&W → 325 KB (estimate 317 KB)
+    pass: 110 dpi q50 B&W → 369 KB (estimate 357 KB)
+PASS to-size canonical https://pdfmasry.com/tools/compress-pdf-to-size/
+PASS to-size page opens on the size tab
+PASS ?size=200 selects 200KB (200000)
+PASS to-size page links to /tools/compress/
+PASS to-size page has FAQPage schema
+PASS ?size=1.5mb fills custom ({"target":"custom","v":"1.5","u":"MB"})
+PASS invalid custom size shows an Arabic message
+PASS invalid size → tool_error invalid_input
+FAIL page checks: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/64cd07cd-bd22-4382-a3d8-2e340b883a05#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS compress canonical https://pdfmasry.com/tools/compress/
+PASS compress page opens on the level tab, recommended checked
+PASS compress page links to /tools/compress-pdf-to-size/
+PASS level mode: finished
+PASS level mode: usual before/after box
+PASS level mode: size search not used
+PASS level mode: tool_success tool_name=compress
+PASS level mode: smaller file (6.54 MB)
+FAIL level mode: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/649afa5e-efe6-451c-8612-3e5c49c396a1#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS ?size=300 on /tools/compress/ opens the size tab (size,300000)
+PASS home page links to the tool (3)
+PASS footer links to the tool
+PASS blog compress-pdf-size links to the tool (4)
+PASS blog send-large-pdf-email links to the tool (4)
+PASS sitemap lists the tool
+PASS phone: no horizontal scroll (0)
+PASS phone: two tabs, tap-sized (52,52)
+PASS phone: 15MB scan → 500KB finished
+PASS phone: 496 KB ≤ 500 KB in 4 attempts
+FAIL phone: no console errors Refused to frame 'blob:https://deploy-preview-26--pdfmasry-staging.netlify.app/a016fd3f-5b96-435b-8ddb-06bae39bc8b3#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+| الحالة | الأصلي | المطلوب | الناتج | النتيجة | المحاولات | الوقت | الإعدادات |
+|---|---|---|---|---|---|---|---|
+| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 6.9 ث | 72 DPI، جودة 30% |
+| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.3 ث | — |
+| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 8.3 ث | 96 DPI، جودة 40% |
+| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 12.4 ث | 72 DPI، جودة 30%، أبيض وأسود |
+| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 7.0 ث | 100 DPI، جودة 45%، أبيض وأسود |
 == sitemap
-PASS | live sitemap: 76 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
+PASS | live sitemap: 77 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
 == icons as served
 PASS | pages reference no un-hashed /fonts/fa/ font []
-PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.DSTZFKLR.woff2
+PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.EWtmdQJy.woff2
 PASS | icons used on the pages without a CSS rule: []
-PASS | icons whose glyph is missing from the served fonts: [] (checked 79 icons)
+PASS | icons whose glyph is missing from the served fonts: [] (checked 80 icons)
 PASS | fa-signature: glyph in the served solid font
 PASS | fa-eraser: glyph in the served solid font
 PASS | fa-calendar-days: glyph in the served solid font
@@ -411,7 +514,7 @@ PASS | fa-trash-can: glyph in the served solid font
 == unreachable API
 PASS /api-health through the site answers 200 {"status":"ok"}
 PASS message: "خدمة التحويل تعمل، لكن شبكتك لا تستطيع الوصول إلى خادمها — غالباً بسبب حجب من مزوّد الإنتر…"
-PASS GA4 tool_error error_type: server_unreachable
+PASS GA4 tool_error error_type: server_unreachable,server_unreachable
 == font file
 HTTP/2 200 
 cache-control: public,max-age=86400,must-revalidate
