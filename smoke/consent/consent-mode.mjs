@@ -94,6 +94,10 @@ async function scenario(name, { stored } = {}) {
   await page.goto(`${base}/tools/hijri-date-converter/`);
   await page.waitForTimeout(3000);
   const bannerShown = await page.evaluate(() => !document.getElementById('cookie-banner')?.classList.contains('hidden'));
+  // gtag commands in the order they were queued on the first page.
+  const dl = await page.evaluate(() =>
+    (window.dataLayer ?? []).filter((x) => x && typeof x === 'object' && 'length' in x && typeof x[0] === 'string').map((x) => `${x[0]}:${typeof x[1] === 'string' ? x[1] : ''}`),
+  );
 
   if (name === 'accept' || name === 'reject') {
     phase = 'after-choice';
@@ -140,7 +144,7 @@ async function scenario(name, { stored } = {}) {
   const tracking = cookies.filter((c) => TRACKING_COOKIE.test(c));
   const lsKeys = await page.evaluate(() => Object.keys(localStorage).filter((k) => /^_gcl|^_ga/.test(k)));
   await ctx.close();
-  return { name, log, cookies, tracking, lsKeys, bannerShown };
+  return { name, log, cookies, tracking, lsKeys, bannerShown, dl };
 }
 
 const ga = (r, phase) => r.log.filter((x) => x.kind === 'ga4' && (!phase || x.phase === phase));
@@ -152,6 +156,8 @@ const results = [];
 {
   const r = await scenario('none');
   results.push(r);
+  report(r.dl.includes('set:url_passthrough') && r.dl.includes('set:ads_data_redaction'), `none: url_passthrough and ads_data_redaction set (${r.dl.filter((x) => x.startsWith('set:')).join(' ') || 'none'})`);
+  report(r.dl.indexOf('consent:default') === 0 && r.dl.indexOf('consent:default') < r.dl.indexOf('config:G-XFTXB61F2C'), `none: consent default queued before config (${r.dl.slice(0, 6).join(' → ')})`);
   const pv = ga(r).filter((h) => h.en === 'page_view');
   report(r.bannerShown, 'none: banner shown');
   report(pv.length > 0 && pv.every((h) => h.gcs === 'G100'), `none: page_view sent with gcs=G100 (${pv.length} hits, gcs ${gcsSet(pv)})`);
@@ -205,6 +211,9 @@ for (const [name, stored, want] of [
   const first = ga(r).find((h) => h.en === 'page_view');
   report(first?.gcs === want, `${name}: first page_view gcs=${first?.gcs} (expected ${want})`);
   report(!r.bannerShown, `${name}: banner not shown again`);
+  const upd = r.dl.indexOf('consent:update');
+  report(upd > 0 && upd < r.dl.indexOf('config:G-XFTXB61F2C') && r.dl.filter((x) => x === 'consent:update').length === 1,
+    `${name}: saved choice sent once, in <head> before config (${r.dl.slice(0, 7).join(' → ')})`);
   report(ga(r).every((h) => h.gcs === want), `${name}: every GA4 hit ${want} (${gcsSet(ga(r))})`);
 }
 

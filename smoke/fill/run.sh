@@ -4,7 +4,7 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -sI "$T/tools/merge/?v=$i" | grep -qi 'frame-src blob:' && break
+  curl -s "$T/tools/merge/?v=$i" | grep -q 'url_passthrough' && break
   sleep 15
 done
 {
