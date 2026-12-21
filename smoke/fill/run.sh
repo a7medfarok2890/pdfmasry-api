@@ -4,7 +4,7 @@ set -u
 T="$(cat target.txt)"
 # Wait until the build under test is live (this PR's hint layer is in its HTML).
 for i in $(seq 1 60); do
-  curl -s "$T/tools/id-card-a4/?v=$i" | grep -q 'safe-area-inset-bottom' && break
+  curl -s "$T/tools/compress/?v=$i" | grep -q '/tools/compress-pdf-to-size/' && break
   sleep 15
 done
 {
@@ -36,6 +36,9 @@ done
   echo "== id card (scripts/e2e/id-card-a4.mjs)"
   mkdir -p shots/idcard
   LANG=C.UTF-8 LC_ALL=C.UTF-8 IDCARD_FIXTURES=fixtures/idcard SHOTS=shots/idcard node id-card-a4.mjs "$T" | grep -E '^(PASS|FAIL)'
+  echo "== compress to a size (scripts/e2e/compress-to-size.mjs)"
+  mkdir -p shots/compress
+  LANG=C.UTF-8 LC_ALL=C.UTF-8 SHOTS=shots/compress node compress-to-size.mjs "$T" | grep -E '^(PASS|FAIL|\||    pass:)'
   echo "== sitemap"
   curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
   for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$T/$(basename "$u")" > "shots/$(basename "$u")"; done
