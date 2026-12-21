@@ -256,7 +256,7 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 fde2446db130…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 c975263fd780…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -309,7 +309,7 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 d06d260dc02b…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 ac46a9998eaa…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -365,7 +365,7 @@ PASS [phone 390px] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 3
 PASS [phone 390px] print: one A4 page (210 × 297 mm)
 PASS [phone 390px] black and white: grey pixels (r 220, g 220, b 220)
 PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.3 s, kept at 3000×2250
+PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.6 s, kept at 3000×2250
 PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [phone 390px] «مسح الصور» removes both photos from the page
 PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
@@ -389,7 +389,7 @@ PASS [desktop] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 d
 PASS [desktop] print: one A4 page (210 × 297 mm)
 PASS [desktop] black and white: grey pixels (r 220, g 220, b 220)
 PASS [desktop] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.3 s, kept at 3000×2250
+PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.6 s, kept at 3000×2250
 PASS [desktop] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [desktop] «مسح الصور» removes both photos from the page
 PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
@@ -405,10 +405,11 @@ PASS scan 15MB → 200KB: download matches reported size
 PASS scan 15MB → 200KB: all 5 pages kept
 PASS scan 15MB → 200KB: 2 attempts (≤ 8)
 PASS scan 15MB → 200KB: settings shown
-FAIL scan 15MB → 200KB: tool_upload tool_name=compress-to-size
-FAIL scan 15MB → 200KB: tool_success target_bucket=undefined
-FAIL scan 15MB → 200KB: tool_download ()
-FAIL scan 15MB → 200KB: no console errors Refused to frame 'blob:https://pdfmasry.com/7d629f82-936f-4e76-83ed-3951ee677d69#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+FAIL scan 15MB → 200KB: attempts written as «محاولتين»
+PASS scan 15MB → 200KB: tool_upload tool_name=compress-to-size
+PASS scan 15MB → 200KB: tool_success target_bucket=200k
+PASS scan 15MB → 200KB: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL scan 15MB → 200KB: no console errors Refused to frame 'blob:https://pdfmasry.com/bbd3c33f-2943-4ae6-ad50-e27bda46d40c#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
     pass: 72 dpi q30 → 181 KB (estimate 185 KB)
     pass: 80 dpi q33 → 230 KB (estimate 216 KB)
 PASS small text → 200KB: finished
@@ -416,10 +417,10 @@ PASS small text → 200KB: status already-small (expected already-small)
 PASS small text → 200KB: original file returned byte for byte
 PASS small text → 200KB: original file name kept (letter.pdf)
 PASS small text → 200KB: says no compression needed
-FAIL small text → 200KB: tool_upload tool_name=compress-to-size
-FAIL small text → 200KB: tool_success target_bucket=undefined
-FAIL small text → 200KB: tool_download ()
-FAIL small text → 200KB: no console errors Refused to frame 'blob:https://pdfmasry.com/18c47c62-ab37-4290-946d-a23ea43e32f4#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS small text → 200KB: tool_upload tool_name=compress-to-size
+PASS small text → 200KB: tool_success target_bucket=200k
+PASS small text → 200KB: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL small text → 200KB: no console errors Refused to frame 'blob:https://pdfmasry.com/2cca757d-7bb1-4afe-846f-fa71d5c5c32a#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
 PASS 40 pages → 1MB: progress bar and attempt text shown
 PASS 40 pages → 1MB: finished
 PASS 40 pages → 1MB: status ok (expected ok)
@@ -428,10 +429,11 @@ PASS 40 pages → 1MB: download matches reported size
 PASS 40 pages → 1MB: all 40 pages kept
 PASS 40 pages → 1MB: 2 attempts (≤ 8)
 PASS 40 pages → 1MB: settings shown
-FAIL 40 pages → 1MB: tool_upload tool_name=compress-to-size
-FAIL 40 pages → 1MB: tool_success target_bucket=undefined
-FAIL 40 pages → 1MB: tool_download ()
-FAIL 40 pages → 1MB: no console errors Refused to frame 'blob:https://pdfmasry.com/2df33962-f9ea-4387-812a-3b5730ca69be#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+FAIL 40 pages → 1MB: attempts written as «محاولتين»
+PASS 40 pages → 1MB: tool_upload tool_name=compress-to-size
+PASS 40 pages → 1MB: tool_success target_bucket=1m
+PASS 40 pages → 1MB: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL 40 pages → 1MB: no console errors Refused to frame 'blob:https://pdfmasry.com/9f04e7f9-165f-4626-9820-cce94beab9dc#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
     pass: 96 dpi q40 → 865 KB (estimate 849 KB)
     pass: 100 dpi q45 → 1.02 MB (estimate 975 KB)
 PASS 60 photo pages → 100KB: progress bar and attempt text shown
@@ -441,11 +443,12 @@ PASS 60 photo pages → 100KB: "أقل حجم ممكن …" message
 PASS 60 photo pages → 100KB: links to delete pages and split
 PASS 60 photo pages → 100KB: black and white was tried
 PASS 60 photo pages → 100KB: smallest file (625 KB) still downloadable
-FAIL 60 photo pages → 100KB: tool_upload tool_name=compress-to-size
-FAIL 60 photo pages → 100KB: tool_error target_unreachable (undefined)
+FAIL 60 photo pages → 100KB: attempts written as «محاولتين»
+PASS 60 photo pages → 100KB: tool_upload tool_name=compress-to-size
+PASS 60 photo pages → 100KB: tool_error target_unreachable ({"tool_name":"compress-to-size","processing_side":"client","error_type":"target_unreachable","target_bucket":"100k"})
 PASS 60 photo pages → 100KB: no tool_success
-FAIL 60 photo pages → 100KB: tool_download ()
-FAIL 60 photo pages → 100KB: no console errors Refused to frame 'blob:https://pdfmasry.com/f5a2a90c-34b3-41e4-bf24-72119e88352a#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS 60 photo pages → 100KB: tool_download (tool_upload:compress-to-size, tool_error:compress-to-size, tool_download:compress-to-size)
+FAIL 60 photo pages → 100KB: no console errors Refused to frame 'blob:https://pdfmasry.com/9722409d-ea31-4e4e-bda9-430584c02f5b#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
     pass: 72 dpi q30 → 802 KB (estimate 796 KB)
     pass: 72 dpi q30 B&W → 625 KB (estimate 621 KB)
 PASS scan → 350 KB custom, B&W: progress bar and attempt text shown
@@ -456,10 +459,11 @@ PASS scan → 350 KB custom, B&W: download matches reported size
 PASS scan → 350 KB custom, B&W: all 5 pages kept
 PASS scan → 350 KB custom, B&W: 2 attempts (≤ 8)
 PASS scan → 350 KB custom, B&W: settings shown
-FAIL scan → 350 KB custom, B&W: tool_upload tool_name=compress-to-size
-FAIL scan → 350 KB custom, B&W: tool_success target_bucket=undefined
-FAIL scan → 350 KB custom, B&W: tool_download ()
-FAIL scan → 350 KB custom, B&W: no console errors Refused to frame 'blob:https://pdfmasry.com/58db413e-8787-44aa-87e0-64e5240a897d#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+FAIL scan → 350 KB custom, B&W: attempts written as «محاولتين»
+PASS scan → 350 KB custom, B&W: tool_upload tool_name=compress-to-size
+PASS scan → 350 KB custom, B&W: tool_success target_bucket=other
+PASS scan → 350 KB custom, B&W: tool_download (tool_upload:compress-to-size, tool_success:compress-to-size, tool_download:compress-to-size)
+FAIL scan → 350 KB custom, B&W: no console errors Refused to frame 'blob:https://pdfmasry.com/52ba3d60-1863-4e17-94fd-4ec1fa810ccd#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
     pass: 100 dpi q45 B&W → 325 KB (estimate 317 KB)
     pass: 110 dpi q50 B&W → 369 KB (estimate 357 KB)
 PASS to-size canonical https://pdfmasry.com/tools/compress-pdf-to-size/
@@ -469,17 +473,17 @@ PASS to-size page links to /tools/compress/
 PASS to-size page has FAQPage schema
 PASS ?size=1.5mb fills custom ({"target":"custom","v":"1.5","u":"MB"})
 PASS invalid custom size shows an Arabic message
-FAIL invalid size → tool_error invalid_input
-FAIL page checks: no console errors Refused to frame 'blob:https://pdfmasry.com/abd43a60-7e1d-407f-b3f7-55250e55a656#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+PASS invalid size → tool_error invalid_input
+FAIL page checks: no console errors Refused to frame 'blob:https://pdfmasry.com/1bf7e5e2-959f-4d1b-993b-4da035641eb9#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
 PASS compress canonical https://pdfmasry.com/tools/compress/
 PASS compress page opens on the level tab, recommended checked
 PASS compress page links to /tools/compress-pdf-to-size/
 PASS level mode: finished
 PASS level mode: usual before/after box
 PASS level mode: size search not used
-FAIL level mode: tool_success tool_name=compress
+PASS level mode: tool_success tool_name=compress
 PASS level mode: smaller file (6.54 MB)
-FAIL level mode: no console errors Refused to frame 'blob:https://pdfmasry.com/e64605da-8a42-4abf-86a3-abb390b1661a#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+FAIL level mode: no console errors Refused to frame 'blob:https://pdfmasry.com/ce741ecc-9aee-4365-8257-0c5019f4b980#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
 PASS ?size=300 on /tools/compress/ opens the size tab (size,300000)
 PASS home page links to the tool (3)
 PASS footer links to the tool
@@ -490,14 +494,52 @@ PASS phone: no horizontal scroll (0)
 PASS phone: two tabs, tap-sized (52,52)
 PASS phone: 15MB scan → 500KB finished
 PASS phone: 496 KB ≤ 500 KB in 4 attempts
-FAIL phone: no console errors Refused to frame 'blob:https://pdfmasry.com/64e59755-3657-4145-a3c4-03cf1af4eba4#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
+FAIL phone: no console errors Refused to frame 'blob:https://pdfmasry.com/5d2a305e-a750-4a94-aa44-ed02e717538c#toolbar=0' because it violates the following Content Security Policy directive: "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".
 | الحالة | الأصلي | المطلوب | الناتج | النتيجة | المحاولات | الوقت | الإعدادات |
 |---|---|---|---|---|---|---|---|
-| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 6.5 ث | 72 DPI، جودة 30% |
-| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.2 ث | — |
-| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 7.8 ث | 96 DPI، جودة 40% |
-| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 11.9 ث | 72 DPI، جودة 30%، أبيض وأسود |
-| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 6.8 ث | 100 DPI، جودة 45%، أبيض وأسود |
+| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 6.8 ث | 72 DPI، جودة 30% |
+| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.3 ث | — |
+| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 8.9 ث | 96 DPI، جودة 40% |
+| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 13.4 ث | 72 DPI، جودة 30%، أبيض وأسود |
+| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 7.1 ث | 100 DPI، جودة 45%، أبيض وأسود |
+== file previews (scripts/e2e/pdf-preview.mjs)
+FAIL CSP frame-src allows blob: (https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com)
+FAIL merge: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL merge: no CSP errors Refused to frame 'blob:https://pdfmasry.com/0e23aea9-2653-4f63-8b3d-62e06710b187#toolbar=0' because it violates the following Content Securi
+FAIL split: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL split: no CSP errors Refused to frame 'blob:https://pdfmasry.com/5c1be090-74ba-482a-94d7-5b09f8c15647#toolbar=0' because it violates the following Content Securi
+FAIL compress: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL compress: no CSP errors Refused to frame 'blob:https://pdfmasry.com/94381558-a664-4a88-8b36-7809b2d4969d#toolbar=0' because it violates the following Content Securi
+FAIL compress-pdf-to-size: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL compress-pdf-to-size: no CSP errors Refused to frame 'blob:https://pdfmasry.com/eb1a4e67-863b-435b-9d67-d33f24c6d0e7#toolbar=0' because it violates the following Content Securi
+FAIL pdf-to-word: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL pdf-to-word: no CSP errors Refused to frame 'blob:https://pdfmasry.com/be3584ce-a7c2-43d6-95b3-104aa4aa9838#toolbar=0' because it violates the following Content Securi
+FAIL pdf-to-excel: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL pdf-to-excel: no CSP errors Refused to frame 'blob:https://pdfmasry.com/35c9f7a4-84bc-4d37-8964-771e6144c9f0#toolbar=0' because it violates the following Content Securi
+FAIL pdf-to-image: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL pdf-to-image: no CSP errors Refused to frame 'blob:https://pdfmasry.com/d34c53c7-41f1-44a3-9fd9-542eaa7f443a#toolbar=0' because it violates the following Content Securi
+FAIL protect: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL protect: no CSP errors Refused to frame 'blob:https://pdfmasry.com/07510a83-e17b-4c16-a99c-3acdeaa1d2cc#toolbar=0' because it violates the following Content Securi
+FAIL unlock: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL unlock: no CSP errors Refused to frame 'blob:https://pdfmasry.com/05bdce2f-6f2f-4995-830f-7b4f6a3aa364#toolbar=0' because it violates the following Content Securi
+FAIL watermark: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL watermark: no CSP errors Refused to frame 'blob:https://pdfmasry.com/f12d4691-6fed-430e-bcfb-e31440bb5407#toolbar=0' because it violates the following Content Securi
+FAIL page-numbers: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL page-numbers: no CSP errors Refused to frame 'blob:https://pdfmasry.com/350ee109-0aff-4e31-9057-e31b147dbcea#toolbar=0' because it violates the following Content Securi
+FAIL rotate: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL rotate: no CSP errors Refused to frame 'blob:https://pdfmasry.com/54cab21d-8970-44c9-8fb1-5ab24852bea4#toolbar=0' because it violates the following Content Securi
+FAIL delete-pages: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL delete-pages: no CSP errors Refused to frame 'blob:https://pdfmasry.com/df150628-4512-47ae-85ff-6168a171b6fa#toolbar=0' because it violates the following Content Securi
+FAIL pdf-info: PDF preview draws (blob frame false, viewer 0%, page 0%, text 0.0%)
+FAIL pdf-info: no CSP errors Refused to frame 'blob:https://pdfmasry.com/40caa0eb-18eb-4e38-95f6-631d2a3a970d#toolbar=0' because it violates the following Content Securi
+FAIL extract-pages: PDF preview draws (blob frame false, viewer 0%, page 1%, text 0.0%)
+FAIL extract-pages: no CSP errors Refused to frame 'blob:https://pdfmasry.com/2f6de7ec-6a3f-4832-b712-f430b294adce#toolbar=0' because it violates the following Content Securi
+PASS reorder-pages: page thumbnail shows (140px wide)
+PASS reorder-pages: no CSP errors 
+PASS image-to-pdf: image preview shows (300px wide)
+PASS image-to-pdf: no CSP errors 
+PASS ocr: image preview shows (300px wide)
+PASS ocr: no CSP errors 
 == sitemap
 PASS | live sitemap: 77 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
 == icons as served
