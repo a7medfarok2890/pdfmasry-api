@@ -88,7 +88,7 @@ async function scenario(name, { stored } = {}) {
     if (/connect\.facebook\.net|facebook\.com|clarity\.ms/.test(host)) log.push({ phase, kind: /facebook/.test(host) ? 'meta' : 'clarity', url: url.slice(0, 120) });
     const ga = parseGa(req);
     if (ga) for (const h of ga) log.push({ phase, kind: 'ga4', ...h, url: url.slice(0, 160) });
-    if (/googleadservices\.com|google\.com\/(pagead|ccm)/.test(url)) log.push({ phase, kind: 'ads', gcs: new URL(url).searchParams.get('gcs'), url: url.slice(0, 120) });
+    if (/googleadservices\.com|google\.com\/(pagead|ccm)/.test(url)) log.push({ phase, kind: 'ads', gcs: new URL(url).searchParams.get('gcs'), label: new URL(url).searchParams.get('label'), page: (new URL(url).searchParams.get('url') ?? '').slice(0, 80), url: url.slice(0, 120) });
   });
   const page = await ctx.newPage();
   await page.goto(`${base}/tools/hijri-date-converter/`);
