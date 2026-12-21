@@ -1,0 +1,46 @@
+PASS none: banner shown
+PASS none: page_view sent with gcs=G100 (4 hits, gcs G100)
+PASS none: every GA4 hit G100 (G100)
+PASS none: no _ga/_gcl cookies (none; localStorage none)
+PASS none: Meta Pixel and Clarity not loaded
+PASS none: tool_upload sent (gcs G100)
+PASS none: tool_success sent (gcs G100)
+PASS none: tool_download sent (gcs G100)
+PASS none: tool_error sent (gcs G100)
+PASS accept: page_view after choice gcs=G111 (G111)
+PASS accept: every GA4 hit after choice G111 (G111)
+PASS accept: _ga cookie set (_ga@.pdfmasry.com _clck@.pdfmasry.com _fbp@.pdfmasry.com _ga_XFTXB61F2C@.pdfmasry.com _clsk@.pdfmasry.com _gcl_au@.pdfmasry.com)
+PASS accept: Google Ads _gcl storage set (_gcl_au@.pdfmasry.com _gcl_ls)
+PASS accept: Meta Pixel and Clarity not loaded before the click
+PASS accept: Meta Pixel and Clarity load after the click
+PASS accept: tool_upload sent (gcs G111)
+PASS accept: tool_success sent (gcs G111)
+PASS accept: tool_download sent (gcs G111)
+PASS accept: tool_error sent (gcs G111)
+PASS reject: every GA4 hit G100 (G100)
+PASS reject: no _ga/_gcl cookies (none)
+PASS reject: Meta Pixel and Clarity never loaded
+PASS reject: tool_upload sent (gcs G100)
+PASS reject: tool_success sent (gcs G100)
+PASS reject: tool_download sent (gcs G100)
+PASS reject: tool_error sent (gcs G100)
+PASS custom (analytics only): GA4 hits G101 (G101)
+PASS custom: _ga set, no _gcl (_ga@.pdfmasry.com _ga_XFTXB61F2C@.pdfmasry.com)
+PASS custom: Meta Pixel and Clarity not loaded
+PASS stored-accept: first page_view gcs=G111 (expected G111)
+PASS stored-accept: banner not shown again
+PASS stored-accept: every GA4 hit G111 (G111)
+PASS stored-reject: first page_view gcs=G100 (expected G100)
+PASS stored-reject: banner not shown again
+PASS stored-reject: every GA4 hit G100 (G100)
+
+| الحالة | طلبات GA4 | gcs | page_view | أحداث الأدوات | كوكيز تتبع | Meta / Clarity |
+|---|---|---|---|---|---|---|
+| none | 12 | G100 | 4 | tool_upload tool_success tool_download tool_error | لا شيء | Meta ✗ / Clarity ✗ |
+| accept | 14 | G100,G111 | 4 | tool_upload tool_success tool_download tool_error | _ga@.pdfmasry.com _clck@.pdfmasry.com _fbp@.pdfmasry.com _ga_XFTXB61F2C@.pdfmasry.com _clsk@.pdfmasry.com _gcl_au@.pdfmasry.com | Meta ✓ / Clarity ✓ |
+| reject | 14 | G100 | 5 | tool_upload tool_success tool_download tool_error | لا شيء | Meta ✗ / Clarity ✗ |
+| custom | 14 | G100,G101 | 4 | tool_upload tool_success tool_download tool_error | _ga@.pdfmasry.com _ga_XFTXB61F2C@.pdfmasry.com | Meta ✗ / Clarity ✗ |
+| stored-accept | 11 | G111 | 3 | tool_upload tool_success tool_download tool_error | _clck@.pdfmasry.com _ga@.pdfmasry.com _fbp@.pdfmasry.com _ga_XFTXB61F2C@.pdfmasry.com _clsk@.pdfmasry.com _gcl_au@.pdfmasry.com | Meta ✓ / Clarity ✓ |
+| stored-reject | 12 | G100 | 4 | tool_upload tool_success tool_download tool_error | لا شيء | Meta ✗ / Clarity ✗ |
+
+ALL CHECKS PASSED
