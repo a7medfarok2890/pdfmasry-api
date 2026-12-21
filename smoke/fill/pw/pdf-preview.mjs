@@ -4,7 +4,9 @@
 // there is no CSP error and, for PDFs, that the page really draws: the
 // screenshot of the preview has the viewer's dark frame and the black
 // "PREVIEW" text on a white page. Needs a Chromium with the PDF viewer
-// (PW_CHANNEL=chromium, the default here); the headless shell has none.
+// (PW_CHANNEL=chromium, the default here); the headless shell has none, and
+// older Playwright builds (1.49) do not capture the viewer in screenshots, so
+// run it with a recent one (checked with 1.63).
 //
 //   node scripts/e2e/pdf-preview.mjs https://pdfmasry.com
 import { chromium } from 'playwright';
@@ -95,7 +97,8 @@ for (const id of [...PDF_TOOLS, ...THUMB_TOOLS, ...IMAGE_TOOLS]) {
   const isPdf = PDF_TOOLS.includes(id) || THUMB_TOOLS.includes(id);
   const page = await ctx.newPage();
   const cspErrors = [];
-  page.on('console', (m) => { if (m.type() === 'error' && /Content Security Policy|Refused to/.test(m.text())) cspErrors.push(m.text().slice(0, 140)); });
+  // app.netlify.com is the deploy-preview toolbar (previews only), not the site.
+  page.on('console', (m) => { if (m.type() === 'error' && /Content Security Policy|Refused to/.test(m.text()) && !/app\.netlify\.com/.test(m.text())) cspErrors.push(m.text().slice(0, 140)); });
   await page.goto(`${base}/tools/${id}/`);
   await page.setInputFiles(
     '#file-input',

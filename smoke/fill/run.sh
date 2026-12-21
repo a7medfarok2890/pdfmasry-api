@@ -41,7 +41,7 @@ done
   LANG=C.UTF-8 LC_ALL=C.UTF-8 SHOTS=shots/compress node compress-to-size.mjs "$T" | grep -E '^(PASS|FAIL|\||    pass:)'
   echo "== file previews (scripts/e2e/pdf-preview.mjs)"
   mkdir -p shots/preview
-  SHOTS=shots/preview node pdf-preview.mjs "$T" | grep -E '^(PASS|FAIL)'
+  SHOTS=shots/preview node pw/pdf-preview.mjs "$T" | grep -E '^(PASS|FAIL)'
   echo "== sitemap"
   curl -s "$T/sitemap-index.xml" > shots/sitemap-index.xml
   for u in $(grep -oE '<loc>[^<]+</loc>' shots/sitemap-index.xml | sed -E 's#</?loc>##g'); do curl -s "$T/$(basename "$u")" > "shots/$(basename "$u")"; done

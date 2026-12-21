@@ -21,6 +21,8 @@ jobs:
           npm init -y >/dev/null && npm install playwright@1.49.1 pdf-lib@1.17.1 pdfjs-dist@4.10.38
           pip install fonttools brotli >/dev/null
           npx playwright install --with-deps chromium
+          # The PDF preview check needs a recent Chromium (1.49 doesn't capture the PDF viewer).
+          (cd pw && npm init -y >/dev/null && npm install playwright@1.63.0 pdf-lib@1.17.1 && npx playwright install chromium)
       - name: Check
         working-directory: smoke/fill
         env:
