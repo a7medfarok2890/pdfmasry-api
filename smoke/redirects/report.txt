@@ -49,6 +49,9 @@
 | /tools/fill-pdf/ | — | 200 | 0 | 200 | /tools/fill-pdf/ |
 | /tools/excel-to-pdf/ | — | 200 | 0 | 200 | /tools/excel-to-pdf/ |
 | /this-page-does-not-exist/ | — | 404 | 0 | 404 | /this-page-does-not-exist/ |
+| /blog/tag/ISO/ | /blog/tag/iso/ | 301 | 1 | 200 | /blog/tag/iso/ |
+| /blog/tag/مقارنة/ | — | 200 | 0 | 200 | /blog/tag/مقارنة/ |
+| /blog/tag/PDF/ | /blog/tag/pdf/ | 301 | 1 | 200 | /blog/tag/pdf/ |
 
 ### Headers
 - /sitemap-index.xml → X-Robots-Tag: (none)
@@ -60,59 +63,62 @@
 ## https://deploy-preview-30--pdfmasry-staging.netlify.app
 | الرابط القديم | يروح لـ | الكود | عدد الخطوات | الكود النهائي | الصفحة النهائية |
 |---|---|---|---|---|---|
-| /en | — | 404 | 0 | 404 | /en |
-| /en/ | — | 404 | 0 | 404 | /en/ |
-| /en/terms | — | 404 | 0 | 404 | /en/terms |
-| /en/terms/ | — | 404 | 0 | 404 | /en/terms/ |
-| /en/about/ | — | 404 | 0 | 404 | /en/about/ |
-| /en/search/ | — | 404 | 0 | 404 | /en/search/ |
-| /en/blog | — | 404 | 0 | 404 | /en/blog |
-| /en/blog/pdf-to-excel-tables | — | 404 | 0 | 404 | /en/blog/pdf-to-excel-tables |
-| /en/blog/pdf-to-excel-tables/ | — | 404 | 0 | 404 | /en/blog/pdf-to-excel-tables/ |
-| /en/blog/unlock-pdf-legally | — | 404 | 0 | 404 | /en/blog/unlock-pdf-legally |
-| /en/blog/best-ilovepdf-alternative-en/ | — | 404 | 0 | 404 | /en/blog/best-ilovepdf-alternative-en/ |
-| /en/blog/pdf-a-uae-business-compliance-en/ | — | 404 | 0 | 404 | /en/blog/pdf-a-uae-business-compliance-en/ |
-| /en/blog/pdf-to-word-arabic-converter-en/ | — | 404 | 0 | 404 | /en/blog/pdf-to-word-arabic-converter-en/ |
-| /en/blog/student-pdf-guide/ | — | 404 | 0 | 404 | /en/blog/student-pdf-guide/ |
-| /en/tools/delete-pages/ | — | 404 | 0 | 404 | /en/tools/delete-pages/ |
-| /en/tools/split/ | — | 404 | 0 | 404 | /en/tools/split/ |
-| /en/tools/split | — | 404 | 0 | 404 | /en/tools/split |
-| /en/tools/page-numbers/ | — | 404 | 0 | 404 | /en/tools/page-numbers/ |
-| /en/tools/unlock/ | — | 404 | 0 | 404 | /en/tools/unlock/ |
-| /en/tools/compress-pdf-to-size/ | — | 404 | 0 | 404 | /en/tools/compress-pdf-to-size/ |
-| /en/blog/category/أدوات-أساسية/ | — | 404 | 0 | 404 | /en/blog/category/أدوات-أساسية/ |
-| /en/some-old-page/ | — | 404 | 0 | 404 | /en/some-old-page/ |
-| /tool/split/ | — | 404 | 0 | 404 | /tool/split/ |
-| /tool/unlock | — | 404 | 0 | 404 | /tool/unlock |
-| /articles/merge-pdf-files-arabic/ | — | 404 | 0 | 404 | /articles/merge-pdf-files-arabic/ |
-| /blog/tag/iOS/ | — | 404 | 0 | 404 | /blog/tag/iOS/ |
-| /blog/tag/iOS | — | 404 | 0 | 404 | /blog/tag/iOS |
-| /blog/tag/ios/ | — | 404 | 0 | 404 | /blog/tag/ios/ |
-| /blog/tag/PDF2Go/ | — | 404 | 0 | 404 | /blog/tag/PDF2Go/ |
-| /blog/tag/pdf2go/ | — | 404 | 0 | 404 | /blog/tag/pdf2go/ |
-| /blog/tag/Excel/ | — | 404 | 0 | 404 | /blog/tag/Excel/ |
-| /blog/tag/excel/ | — | 404 | 0 | 404 | /blog/tag/excel/ |
-| /blog/tag/PNG/ | — | 404 | 0 | 404 | /blog/tag/PNG/ |
-| /blog/tag/png/ | — | 404 | 0 | 404 | /blog/tag/png/ |
-| /blog/tag/Android/ | — | 404 | 0 | 404 | /blog/tag/Android/ |
-| /blog/tag/android/ | — | 404 | 0 | 404 | /blog/tag/android/ |
-| /blog/tag/Smallpdf/ | — | 404 | 0 | 404 | /blog/tag/Smallpdf/ |
-| /blog/tag/smallpdf/ | — | 404 | 0 | 404 | /blog/tag/smallpdf/ |
-| /blog/tag/pdf/ | — | 404 | 0 | 404 | /blog/tag/pdf/ |
-| /blog/tag/طلاب/ | — | 404 | 0 | 404 | /blog/tag/طلاب/ |
-| /blog/arabic-tashkeel-missing-pdf | — | 404 | 0 | 404 | /blog/arabic-tashkeel-missing-pdf |
-| /blog/arabic-tashkeel-missing-pdf/ | — | 404 | 0 | 404 | /blog/arabic-tashkeel-missing-pdf/ |
-| /blog/student-pdf-guide/ | — | 404 | 0 | 404 | /blog/student-pdf-guide/ |
-| /blog/arabic-numbers-pdf-conversion/ | — | 404 | 0 | 404 | /blog/arabic-numbers-pdf-conversion/ |
-| /tools/split | — | 404 | 0 | 404 | /tools/split |
-| /tools/fill-pdf/ | — | 404 | 0 | 404 | /tools/fill-pdf/ |
-| /tools/excel-to-pdf/ | — | 404 | 0 | 404 | /tools/excel-to-pdf/ |
+| /en | / | 301 | 1 | 200 | / |
+| /en/ | / | 301 | 1 | 200 | / |
+| /en/terms | /terms/ | 301 | 1 | 200 | /terms/ |
+| /en/terms/ | /terms/ | 301 | 1 | 200 | /terms/ |
+| /en/about/ | /about/ | 301 | 1 | 200 | /about/ |
+| /en/search/ | /search/ | 301 | 1 | 200 | /search/ |
+| /en/blog | /blog/ | 301 | 1 | 200 | /blog/ |
+| /en/blog/pdf-to-excel-tables | /blog/pdf-to-excel-tables/ | 301 | 1 | 200 | /blog/pdf-to-excel-tables/ |
+| /en/blog/pdf-to-excel-tables/ | /blog/pdf-to-excel-tables/ | 301 | 1 | 200 | /blog/pdf-to-excel-tables/ |
+| /en/blog/unlock-pdf-legally | /blog/unlock-pdf-legally/ | 301 | 1 | 200 | /blog/unlock-pdf-legally/ |
+| /en/blog/best-ilovepdf-alternative-en/ | /blog/vs-ilovepdf/ | 301 | 1 | 200 | /blog/vs-ilovepdf/ |
+| /en/blog/pdf-a-uae-business-compliance-en/ | /blog/pdf-a-archiving-business/ | 301 | 1 | 200 | /blog/pdf-a-archiving-business/ |
+| /en/blog/pdf-to-word-arabic-converter-en/ | /blog/pdf-to-word-arabic/ | 301 | 1 | 200 | /blog/pdf-to-word-arabic/ |
+| /en/blog/student-pdf-guide/ | /blog/student-pdf-guide/ | 301 | 1 | 200 | /blog/student-pdf-guide/ |
+| /en/tools/delete-pages/ | /tools/delete-pages/ | 301 | 1 | 200 | /tools/delete-pages/ |
+| /en/tools/split/ | /tools/split/ | 301 | 1 | 200 | /tools/split/ |
+| /en/tools/split | /tools/split/ | 301 | 1 | 200 | /tools/split/ |
+| /en/tools/page-numbers/ | /tools/page-numbers/ | 301 | 1 | 200 | /tools/page-numbers/ |
+| /en/tools/unlock/ | /tools/unlock/ | 301 | 1 | 200 | /tools/unlock/ |
+| /en/tools/compress-pdf-to-size/ | /tools/compress-pdf-to-size/ | 301 | 1 | 200 | /tools/compress-pdf-to-size/ |
+| /en/blog/category/أدوات-أساسية/ | /blog/category/أدوات-أساسية/ | 301 | 1 | 200 | /blog/category/أدوات-أساسية/ |
+| /en/some-old-page/ | /some-old-page/ | 301 | 1 | 404 | /some-old-page/ |
+| /tool/split/ | /tools/split/ | 301 | 1 | 200 | /tools/split/ |
+| /tool/unlock | /tools/unlock/ | 301 | 1 | 200 | /tools/unlock/ |
+| /articles/merge-pdf-files-arabic/ | /blog/merge-pdf-files-arabic/ | 301 | 1 | 200 | /blog/merge-pdf-files-arabic/ |
+| /blog/tag/iOS/ | /blog/tag/ios/ | 301 | 1 | 200 | /blog/tag/ios/ |
+| /blog/tag/iOS | /blog/tag/ios/ | 301 | 1 | 200 | /blog/tag/ios/ |
+| /blog/tag/ios/ | — | 200 | 0 | 200 | /blog/tag/ios/ |
+| /blog/tag/PDF2Go/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/pdf2go/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/Excel/ | /blog/tag/excel/ | 301 | 1 | 200 | /blog/tag/excel/ |
+| /blog/tag/excel/ | — | 200 | 0 | 200 | /blog/tag/excel/ |
+| /blog/tag/PNG/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/png/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/Android/ | /blog/tag/android/ | 301 | 1 | 200 | /blog/tag/android/ |
+| /blog/tag/android/ | — | 200 | 0 | 200 | /blog/tag/android/ |
+| /blog/tag/Smallpdf/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/smallpdf/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/pdf/ | — | 200 | 0 | 200 | /blog/tag/pdf/ |
+| /blog/tag/طلاب/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/arabic-tashkeel-missing-pdf | /blog/arabic-tashkeel-missing-pdf/ | 301 | 1 | 200 | /blog/arabic-tashkeel-missing-pdf/ |
+| /blog/arabic-tashkeel-missing-pdf/ | — | 200 | 0 | 200 | /blog/arabic-tashkeel-missing-pdf/ |
+| /blog/student-pdf-guide/ | — | 200 | 0 | 200 | /blog/student-pdf-guide/ |
+| /blog/arabic-numbers-pdf-conversion/ | — | 200 | 0 | 200 | /blog/arabic-numbers-pdf-conversion/ |
+| /tools/split | /tools/split/ | 301 | 1 | 200 | /tools/split/ |
+| /tools/fill-pdf/ | — | 200 | 0 | 200 | /tools/fill-pdf/ |
+| /tools/excel-to-pdf/ | — | 200 | 0 | 200 | /tools/excel-to-pdf/ |
 | /this-page-does-not-exist/ | — | 404 | 0 | 404 | /this-page-does-not-exist/ |
+| /blog/tag/ISO/ | /blog/ | 301 | 1 | 200 | /blog/ |
+| /blog/tag/مقارنة/ | — | 200 | 0 | 200 | /blog/tag/مقارنة/ |
+| /blog/tag/PDF/ | /blog/tag/pdf/ | 301 | 1 | 200 | /blog/tag/pdf/ |
 
 ### Headers
-- /sitemap-index.xml → X-Robots-Tag: (none)
-- /sitemap-0.xml → X-Robots-Tag: (none)
-- /rss.xml → X-Robots-Tag: (none)
-- /tools/merge/ → X-Robots-Tag: (none)
-- 404 page has the search box: 0
+- /sitemap-index.xml → x-robots-tag: noindex
+- /sitemap-0.xml → x-robots-tag: noindex
+- /rss.xml → x-robots-tag: noindex
+- /tools/merge/ → x-robots-tag: noindex
+- 404 page has the search box: 1
 
