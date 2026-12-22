@@ -1,0 +1,136 @@
+== /compress-pdf
+{
+ "title": "Compress PDF - Reduce PDF File Size Online Free",
+ "inputs": [
+  {
+   "name": "",
+   "id": "",
+   "accept": "*/*",
+   "multiple": true
+  },
+  {
+   "name": "",
+   "id": "feature-early-upload",
+   "accept": "",
+   "multiple": true
+  }
+ ],
+ "buttons": [
+  "Apps",
+  "Apps",
+  "Design",
+  "Product",
+  "Plans",
+  "Clear search",
+  "Design",
+  "Product",
+  "Plans",
+  "Solutions",
+  "Apps and integrations",
+  "Support",
+  "Company",
+  "Back",
+  "What is one thing you would like to see improved in PDF2Go, and why?",
+  "Upload your file",
+  "Contact Us"
+ ],
+ "selects": [],
+ "radios": []
+}
+-- after upload {
+ "url": "https://www.pdf2go.com/compress-pdf",
+ "buttons": [
+  "Apps",
+  "Apps",
+  "Design",
+  "Product",
+  "Plans",
+  "Clear search",
+  "Design",
+  "Product",
+  "Plans",
+  "Solutions",
+  "Apps and integrations",
+  "https://www.pdf2go.com/download/pdf2go-desktop",
+  "Support",
+  "Company",
+  "Back",
+  "What is one thing you would like to see improved in PDF2Go, and why?",
+  "Add more files",
+  "Clear all",
+  "Start",
+  "Save settings",
+  "Compression",
+  "Options",
+  "REGISTER",
+  "PDF2Go Desktop",
+  "Contact Us"
+ ]
+}
+== /pdf-to-word
+{
+ "title": "Free PDF to Word Converter - Editable DOCX, with OCR",
+ "inputs": [
+  {
+   "name": "",
+   "id": "",
+   "accept": "*/*",
+   "multiple": true
+  },
+  {
+   "name": "",
+   "id": "feature-early-upload",
+   "accept": "",
+   "multiple": true
+  }
+ ],
+ "buttons": [
+  "Apps",
+  "Apps",
+  "Design",
+  "Product",
+  "Plans",
+  "Clear search",
+  "Design",
+  "Product",
+  "Plans",
+  "Solutions",
+  "Apps and integrations",
+  "Support",
+  "Company",
+  "Back",
+  "What is one thing you would like to see improved in PDF2Go, and why?",
+  "Upload your file",
+  "Contact Us"
+ ],
+ "selects": [],
+ "radios": []
+}
+-- after upload {
+ "url": "https://www.pdf2go.com/pdf-to-word",
+ "buttons": [
+  "Apps",
+  "Apps",
+  "Design",
+  "Product",
+  "Plans",
+  "Clear search",
+  "Design",
+  "Product",
+  "Plans",
+  "Solutions",
+  "Apps and integrations",
+  "https://www.pdf2go.com/download/pdf2go-desktop",
+  "Support",
+  "Company",
+  "Back",
+  "What is one thing you would like to see improved in PDF2Go, and why?",
+  "Add more files",
+  "Clear all",
+  "Start",
+  "Save settings",
+  "Turn on OCR",
+  "PDF2Go Desktop",
+  "Contact Us"
+ ]
+}
