@@ -1,0 +1,31 @@
+== pdf-to-word tashkeel.pdf
+   "قُلْ هُوَ اللَّهُ أَحَدٌمُحَمَّدٌ رَسُولُ كَرِيمٌ"  marks=21
+   "و"  marks=0
+== pdf-to-word numerals-mixed.pdf
+   "فاتورة رقم ٢٠٢٦ بمبلغ ١٥٠٠ جنيهفاتورة رقم ۲۰۲٦ بمبلغ ١٥٠٠ جنيه"  marks=0
+== pdf-to-excel hindi-table.pdf
+   A1 type=inlineStr value="&#1575;&#1604;&#1576;&#1606;&#1583;"
+   B1 type=inlineStr value="&#1575;&#1604;&#1603;&#1605;&#1610;&#1577;"
+   C1 type=inlineStr value="&#1575;&#1604;&#1587;&#1593;&#1585;"
+   D1 type=inlineStr value="&#1575;&#1604;&#1573;&#1580;&#1605;&#1575;&#1604;&#1610;"
+   A2 type=inlineStr value="A4 &#1608;&#1585;&#1602;"
+   B2 type=n value="0"
+   C2 type=n value="250"
+   D2 type=n value="1250"
+   A3 type=inlineStr value="&#1571;&#1581;&#1576;&#1575;&#1585; &#1591;&#1575;&#1576;&#1593;&#1577;"
+   B3 type=n value="2"
+   C3 type=n value="800"
+   D3 type=n value="1600"
+   A4 type=inlineStr value="&#1605;&#1604;&#1601;&#1575;&#1578;"
+   B4 type=n value="10"
+   C4 type=n value="15"
+   D4 type=n value="150"
+   A5 type=inlineStr value="&#1575;&#1604;&#1605;&#1580;&#1605;&#1608;&#1593;"
+   B5 type=inlineStr value=""
+   C5 type=inlineStr value=""
+   D5 type=n value="3000"
+== ocr tashkeel-ocr.png (expected 21 marks)
+   "م ور قو عر ؛"  marks=0
+   "قل هو الله أَحَد"  marks=2
+   "عدم زر 4 ير ء"  marks=0
+   "محمد رسول كريم"  marks=0
