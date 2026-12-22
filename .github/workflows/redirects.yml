@@ -1,0 +1,24 @@
+name: Redirect checks
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/redirects/**]
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        working-directory: smoke/redirects
+        run: bash run.sh
+      - name: Save
+        if: always()
+        working-directory: smoke/redirects
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add report.txt && git commit -q -m "Redirect report [skip ci]" && git pull -q --rebase && git push -q || true
