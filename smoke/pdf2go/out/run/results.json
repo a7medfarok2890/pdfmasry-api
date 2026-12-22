@@ -1,0 +1,74 @@
+[
+ {
+  "label": "compress-basic-scan5",
+  "file": "scan5.pdf",
+  "in": 9485977,
+  "out": 854174,
+  "outFile": "out/run/compress-basic-scan5-scan5_compressed.pdf",
+  "processSec": 4.495,
+  "totalSec": 17.862
+ },
+ {
+  "label": "compress-strong-scan5",
+  "file": "scan5.pdf",
+  "in": 9485977,
+  "out": 369608,
+  "outFile": "out/run/compress-strong-scan5-scan5_compressed.pdf",
+  "processSec": 4.682,
+  "totalSec": 19.546
+ },
+ {
+  "label": "compress-basic-slides6",
+  "file": "slides6.pdf",
+  "in": 2441414,
+  "out": 338772,
+  "outFile": "out/run/compress-basic-slides6-slides6_compressed.pdf",
+  "processSec": 3.504,
+  "totalSec": 17.686
+ },
+ {
+  "label": "compress-strong-slides6",
+  "file": "slides6.pdf",
+  "in": 2441414,
+  "out": 110255,
+  "outFile": "out/run/compress-strong-slides6-slides6_compressed.pdf",
+  "processSec": 1.048,
+  "totalSec": 14.692
+ },
+ {
+  "label": "compress-basic-text10",
+  "file": "text10.pdf",
+  "in": 114535,
+  "out": 64184,
+  "outFile": "out/run/compress-basic-text10-text10_compressed.pdf",
+  "processSec": 1.929,
+  "totalSec": 15.177
+ },
+ {
+  "label": "compress-strong-text10",
+  "file": "text10.pdf",
+  "in": 114535,
+  "out": 64472,
+  "outFile": "out/run/compress-strong-text10-text10_compressed.pdf",
+  "processSec": 2.53,
+  "totalSec": 16.255
+ },
+ {
+  "label": "word-report",
+  "file": "report-arial.pdf",
+  "in": 48054,
+  "out": 9375,
+  "outFile": "out/run/word-report-report-arial.docx",
+  "processSec": 1.943,
+  "totalSec": 16.73
+ },
+ {
+  "label": "word-tashkeel",
+  "file": "tashkeel.pdf",
+  "in": 7683,
+  "out": 6156,
+  "outFile": "out/run/word-tashkeel-tashkeel.docx",
+  "processSec": 1.011,
+  "totalSec": 16.627
+ }
+]
