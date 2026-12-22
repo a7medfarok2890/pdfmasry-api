@@ -6,7 +6,7 @@ set -u
 enc() { python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe="/"))' "$1"; }
 while read -r T; do
   [ -z "$T" ] && continue
-  for i in $(seq 1 40); do code=$(curl -s -o /dev/null -w '%{http_code}' "$T/tools/merge/"); [ "$code" = 200 ] && break; sleep 15; done
+  for i in $(seq 1 60); do curl -s "$T/tools/merge/?v=$i" | grep -q 'مقالات تفيدك' && break; sleep 15; done
   {
     echo "## $T"
     echo "| الرابط القديم | يروح لـ | الكود | عدد الخطوات | الكود النهائي | الصفحة النهائية |"
