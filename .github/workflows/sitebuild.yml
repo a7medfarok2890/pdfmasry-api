@@ -1,0 +1,32 @@
+name: Site build check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/sitebuild/**]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: a7medfarok2890/pdfmasry
+          ref: ${{ env.REF || 'content/quality-pass' }}
+          path: site
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build like Netlify
+        working-directory: site
+        run: |
+          set -o pipefail
+          node -v; npm -v
+          (npm ci && npm run build) 2>&1 | tee ../smoke/sitebuild/build.log || echo "BUILD FAILED" >> ../smoke/sitebuild/build.log
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          tail -c 60000 smoke/sitebuild/build.log > smoke/sitebuild/build-tail.log || true
+          git add -f smoke/sitebuild/build-tail.log && git commit -q -m "site build log [skip ci]" && git pull -q --rebase && git push -q || true
