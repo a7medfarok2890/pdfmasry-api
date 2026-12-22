@@ -1,0 +1,33 @@
+name: PDF2Go comparison
+
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/pdf2go/**]
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        working-directory: smoke/pdf2go
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Run
+        working-directory: smoke/pdf2go
+        run: node ${SCRIPT:-explore.mjs} || true
+        env:
+          SCRIPT: explore.mjs
+      - name: Save
+        if: always()
+        working-directory: smoke/pdf2go
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f out && git commit -q -m "PDF2Go comparison output [skip ci]" && git pull -q --rebase && git push -q || true
