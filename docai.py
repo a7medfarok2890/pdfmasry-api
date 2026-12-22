@@ -180,6 +180,103 @@ def _process_document(pdf_path: str, processor_id: str):
     return result.document
 
 
+# Document AI reads Arabic with Persian look-alikes: "٢٠٢٦" as "۲۰۲٦", "مدين"
+# as "مدین", "كود" as "کود". One character for one, so every text offset in
+# the response still points at the same place.
+_PERSIAN_TO_ARABIC = str.maketrans("۰۱۲۳۴۵۶۷۸۹یک", "٠١٢٣٤٥٦٧٨٩يك")
+_PERSIAN_ONLY_LETTERS = re.compile("[پچژگ]")
+_ARABIC_LETTER = re.compile("[\u0621-\u064A]")
+
+
+def _arabic_script(text: str) -> str:
+    """Persian digits, yeh and keheh -> Arabic, when the text is Arabic.
+    A Persian document (پ چ ژ گ appear) and text with no Arabic letters are
+    returned as they are."""
+    if not text or not _ARABIC_LETTER.search(text):
+        return text
+    if len(_PERSIAN_ONLY_LETTERS.findall(text)) >= 3:
+        return text
+    return text.translate(_PERSIAN_TO_ARABIC)
+
+
+_NUM_CHARS = set("0123456789٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹,.٫٬")
+_TO_ASCII = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫", "01234567890123456789.", "٬,")
+
+
+def _number_value(s: str) -> Optional[str]:
+    if not s or not set(s) <= _NUM_CHARS or not any(c not in ",.٫٬" for c in s):
+        return None
+    return s.translate(_TO_ASCII)
+
+
+def _digits_from_pdf_text(document, pdf_path: str) -> int:
+    """Where the PDF has a real text layer, a number Google read differently
+    from the number printed in the same place (an Arabic-Indic ٥ read as 0)
+    is taken from the PDF. Only same-length numbers are replaced, so the
+    response's text offsets stay valid. Returns how many were replaced.
+
+    The PDF's digits are read left to right by position: that is how numbers
+    are shown, while the text layer of a right-to-left line can store them
+    reversed."""
+    try:
+        import fitz  # PyMuPDF
+        pdf = fitz.open(pdf_path)
+    except Exception:
+        return 0
+    text = list(document.text or "")
+    replaced = 0
+    try:
+        for page_no, page in enumerate(document.pages):
+            if page_no >= len(pdf):
+                break
+            pdf_page = pdf[page_no]
+            if pdf_page.rotation:
+                continue
+            width, height = pdf_page.rect.width, pdf_page.rect.height
+            chars = []
+            for block in pdf_page.get_text("rawdict").get("blocks", []):
+                for line in block.get("lines", []):
+                    for span in line.get("spans", []):
+                        for ch in span.get("chars", []):
+                            if ch["c"] in _NUM_CHARS:
+                                x0, y0, x1, y1 = ch["bbox"]
+                                chars.append(((x0 + x1) / 2 / width, (y0 + y1) / 2 / height, x0, ch["c"]))
+            if not chars:
+                continue
+            for token in page.tokens:
+                segs = token.layout.text_anchor.text_segments
+                if len(segs) != 1:
+                    continue
+                start, end = int(segs[0].start_index or 0), int(segs[0].end_index)
+                raw = "".join(text[start:end])
+                seen = raw.strip()
+                seen_value = _number_value(seen)
+                box = _bbox_from_layout(token.layout)
+                if seen_value is None or box is None:
+                    continue
+                x_min, y_min, x_max, y_max = box
+                inside = sorted((x, c) for cx, cy, x, c in chars if x_min <= cx <= x_max and y_min <= cy <= y_max)
+                printed = "".join(c for _, c in inside)
+                printed_value = _number_value(printed)
+                if printed_value is None or printed_value == seen_value or len(printed) != len(seen):
+                    continue
+                offset = start + raw.index(seen)
+                text[offset:offset + len(printed)] = list(printed)
+                replaced += 1
+    finally:
+        pdf.close()
+    if replaced:
+        document.text = "".join(text)
+    return replaced
+
+
+def _clean_response(document, pdf_path: str):
+    """Fix what Google's reading gets wrong in Arabic before anything is built."""
+    document.text = _arabic_script(document.text or "")
+    _digits_from_pdf_text(document, pdf_path)
+    return document
+
+
 def _layout_text(document_text: str, layout) -> str:
     """Resolve a Document AI Layout's text_anchor into the substring of the
     document's full text it refers to. Document AI already returns this in
@@ -819,9 +916,9 @@ def process_pdf_to_docx(input_path: str, output_path: str) -> None:
     """
     try:
         _guard_page_count(input_path)
-        ocr_document = _process_document(input_path, _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID"))
+        ocr_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID")), input_path)
         try:
-            form_document = _process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID"))
+            form_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
         except DocAIUnavailable:
             form_document = None
         _build_docx_from_ocr(ocr_document, form_document, output_path)
@@ -842,7 +939,7 @@ def process_pdf_to_xlsx(input_path: str, output_path: str) -> None:
     """
     try:
         _guard_page_count(input_path)
-        document = _process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID"))
+        document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
         _build_xlsx_from_form(document, output_path)
     except DocAIUnavailable:
         raise
