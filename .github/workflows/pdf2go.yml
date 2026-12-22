@@ -24,7 +24,7 @@ jobs:
         working-directory: smoke/pdf2go
         run: node ${SCRIPT:-explore.mjs} || true
         env:
-          SCRIPT: explore.mjs
+          SCRIPT: run.mjs
       - name: Save
         if: always()
         working-directory: smoke/pdf2go
