@@ -46,3 +46,6 @@
 /tools/fill-pdf/
 /tools/excel-to-pdf/
 /this-page-does-not-exist/
+/blog/tag/ISO/
+/blog/tag/مقارنة/
+/blog/tag/PDF/
