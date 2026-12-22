@@ -55,6 +55,7 @@ jobs:
           GOOGLE_CLOUD_PROJECT_ID: ${{ secrets.GOOGLE_CLOUD_PROJECT_ID }}
           GOOGLE_CLOUD_LOCATION: ${{ secrets.GOOGLE_CLOUD_LOCATION }}
           GOOGLE_DOCAI_FORM_PROCESSOR_ID: ${{ secrets.GOOGLE_DOCAI_FORM_PROCESSOR_ID }}
+          GOOGLE_DOCAI_OCR_PROCESSOR_ID: ${{ secrets.GOOGLE_DOCAI_OCR_PROCESSOR_ID }}
           GOOGLE_DOCAI_TIMEOUT_SECONDS: "120"
           FILES: ${{ inputs.files }}
           OUT_DIR: ${{ github.workspace }}/ops/smoke/docai-raw
@@ -75,19 +76,20 @@ jobs:
           lines, failed = [], 0
           for path in os.environ["FILES"].split():
               name = os.path.basename(path)[:-4]
-              try:
-                  doc = docai._process_document(path, os.environ["GOOGLE_DOCAI_FORM_PROCESSOR_ID"])
-              except Exception as exc:  # message only: it never contains the key
-                  failed += 1
-                  lines.append(f"{name}: FAILED {type(exc).__name__}: {str(exc)[:200]}")
-                  continue
-              for page in doc.pages:
-                  page._pb.ClearField("image")  # rendered page images are megabytes; not needed
-              out = os.path.join(os.environ["OUT_DIR"], name + ".json")
-              with open(out, "w", encoding="utf-8") as fh:
-                  fh.write(documentai.Document.to_json(doc))
-              tables = sum(len(p.tables) for p in doc.pages)
-              lines.append(f"{name}: {len(doc.pages)} page(s), {tables} table(s), {os.path.getsize(out)} bytes")
+              for suffix, env_name in (("", "GOOGLE_DOCAI_FORM_PROCESSOR_ID"), (".ocr", "GOOGLE_DOCAI_OCR_PROCESSOR_ID")):
+                  try:
+                      doc = docai._process_document(path, os.environ[env_name])
+                  except Exception as exc:  # message only: it never contains the key
+                      failed += 1
+                      lines.append(f"{name}{suffix}: FAILED {type(exc).__name__}: {str(exc)[:200]}")
+                      continue
+                  for page in doc.pages:
+                      page._pb.ClearField("image")  # rendered page images are megabytes; not needed
+                  out = os.path.join(os.environ["OUT_DIR"], name + suffix + ".json")
+                  with open(out, "w", encoding="utf-8") as fh:
+                      fh.write(documentai.Document.to_json(doc))
+                  tables = sum(len(p.tables) for p in doc.pages)
+                  lines.append(f"{name}{suffix}: {len(doc.pages)} page(s), {tables} table(s), {os.path.getsize(out)} bytes")
           print("\n".join(lines))
           print(("::error" if failed else "::notice") + " title=Document AI capture::" + "%0A".join(lines))
           sys.exit(1 if failed else 0)
