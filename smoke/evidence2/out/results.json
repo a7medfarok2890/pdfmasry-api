@@ -1,0 +1,82 @@
+[
+ {
+  "tool": "pdf-to-excel",
+  "file": "statement.pdf",
+  "outName": "statement.xlsx",
+  "seconds": 3.808
+ },
+ {
+  "tool": "pdf-to-word",
+  "file": "report-arial.pdf",
+  "outName": "report-from-pdf.docx",
+  "seconds": 4.062
+ },
+ {
+  "tool": "word-to-pdf",
+  "file": "report-arial.docx",
+  "outName": "report-arial.pdf",
+  "seconds": 2.036
+ },
+ {
+  "tool": "word-to-pdf",
+  "file": "report-simplified.docx",
+  "outName": "report-simplified.pdf",
+  "seconds": 1.283
+ },
+ {
+  "tool": "word-to-pdf",
+  "file": "report-traditional.docx",
+  "outName": "report-traditional.pdf",
+  "seconds": 1.288
+ },
+ {
+  "tool": "excel-to-pdf",
+  "file": "wide.xlsx",
+  "outName": "wide.pdf",
+  "seconds": 1.286
+ },
+ {
+  "tool": "excel-to-pdf",
+  "file": "wide-fit.xlsx",
+  "outName": "wide-fit.pdf",
+  "seconds": 1.024
+ },
+ {
+  "tool": "excel-to-pdf",
+  "file": "statement.xlsx",
+  "outName": "statement.pdf",
+  "seconds": 1.036
+ },
+ {
+  "tool": "protect",
+  "file": "report-arial.pdf",
+  "outName": "protected.pdf",
+  "seconds": 0.294
+ },
+ {
+  "tool": "unlock",
+  "file": "protected.pdf",
+  "outName": "unlocked.pdf",
+  "seconds": 0.294
+ },
+ {
+  "tool": "unlock",
+  "file": "protected.pdf",
+  "outName": "unlocked-wrong.pdf",
+  "error": "حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.",
+  "seconds": 0.296
+ },
+ {
+  "tool": "unlock",
+  "file": "restricted.pdf",
+  "outName": "restricted-unlocked.pdf",
+  "error": "يرجى إدخال كلمة المرور!",
+  "seconds": 0.044
+ },
+ {
+  "tool": "ocr",
+  "file": "ocr-printed.png",
+  "seconds": 3.792,
+  "confidence": "90"
+ }
+]

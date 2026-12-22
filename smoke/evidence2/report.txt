@@ -1,0 +1,34 @@
+RUN statement.xlsx: 3.808s 
+RUN report-from-pdf.docx: 4.062s 
+RUN report-arial.pdf: 2.036s 
+RUN report-simplified.pdf: 1.283s 
+RUN report-traditional.pdf: 1.288s 
+RUN wide.pdf: 1.286s 
+RUN wide-fit.pdf: 1.024s 
+RUN statement.pdf: 1.036s 
+RUN protected.pdf: 0.294s 
+RUN unlocked.pdf: 0.294s 
+RUN unlocked-wrong.pdf: 0.296s ERROR حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+RUN restricted-unlocked.pdf: 0.044s ERROR يرجى إدخال كلمة المرور!
+RUN ocr: 3.792s 
+EXCEL sheets=3 nonempty_rows=149 (truth rows=75+header)
+EXCEL cells matched 0/375 (0.0%), truth rows not found: 75, numeric cells: 144
+WORD tables=1 bold_runs=0 list_items(numPr)=0
+WORD contains 'تقرير المبيعات الشهري': True
+WORD contains '125,400': True
+WORD contains '98,250': True
+WORD contains '45,900': True
+WORD contains 'إعداد: قسم المحاسبة': True
+WORD contains 'فرع القاهرة حقق أعلى مبيعات': True
+WORD text: تقرير المبيعات الشهري | يعرض هذا التقرير مبيعات الفروع خلال شهر نوفمبر، وارتفع الإجماليبنسبة واضحة مقارنة بالشهر السابق. | فرع القاهرة حقق أعلى مبيعاتفرع الإسكندرية افتتح قسماً جديداً | • | • | فرع أسيوط يحتاج مراجعة المخزون | • | عدد الفواتير | المبيعات | الفرع | 312 | 125,400 | القاهرة | 241 | 98,250 | الإسكندرية | 118 | 45,900 | أسيوط | إعداد: قسم المحاسبة
+W2P report-arial: fonts=[('BAAAAA+LiberationSans-Bold', 'emb'), ('CAAAAA+DejaVuSans-Bold', 'emb'), ('DAAAAA+LiberationSans', 'emb'), ('EAAAAA+DejaVuSans', 'emb'), ('FAAAAA+LiberationSans-Bold', 'emb'), ('GAAAAA+OpenSymbol', 'emb'), ('HAAAAA+LiberationSans-Bold', 'emb'), ('IAAAAA+LiberationSans', 'emb')] pages=1 has_title=True
+W2P report-simplified: fonts=[('BAAAAA+DejaVuSans-Bold', 'emb'), ('CAAAAA+DejaVuSans', 'emb'), ('DAAAAA+DejaVuSans-Bold', 'emb'), ('EAAAAA+OpenSymbol', 'emb'), ('FAAAAA+DejaVuSans-Bold', 'emb'), ('GAAAAA+DejaVuSans', 'emb')] pages=1 has_title=True
+W2P report-traditional: fonts=[('BAAAAA+DejaVuSans-Bold', 'emb'), ('CAAAAA+DejaVuSans', 'emb'), ('DAAAAA+DejaVuSans-Bold', 'emb'), ('EAAAAA+OpenSymbol', 'emb'), ('FAAAAA+DejaVuSans-Bold', 'emb'), ('GAAAAA+DejaVuSans', 'emb')] pages=1 has_title=True
+X2P wide: pages=2 size=595.304 x 841.89 pts (A4) p1_has_total=False p1_has_month12=False
+X2P wide-fit: pages=1 size=792 x 612 pts (letter) p1_has_total=False p1_has_month12=False
+X2P statement: pages=4 size=595.304 x 841.89 pts (A4) p1_has_total=False p1_has_month12=False
+ENC protected.pdf: Incorrect password supplied ; R = 6 ; P = -4 ; User password =  ; extract for accessibility: allowed ; extract for any purpose: allowed ; print low resolution: allowed ; print high resolution: allowed | pdftotext_without_password_ok=False
+ENC unlocked.pdf: File is not encrypted ;  | pdftotext_without_password_ok=True
+ENC restricted-unlocked.pdf:  | pdftotext_without_password_ok=False
+OCR words=87 matched_in_order=83 (95.4%) char_similarity=99.1% conf=90 seconds=3.792
+OCR text: تعد صيغة المستندات المحمولة من أكثر صيغ الملفات انتشارا في العالم. لأنها تحافظ / على شكل الصفحة كما هو على أي جهاز. وتستخدمها الجامعات والشركات والجهات / الحكومية لإرسال العقود والفواتير والشهادات والتقارير. وعندما يمسح الموظف ورقة / مطبوعة بالماسح الضوئي. يتحول النص إلى صورة لا يمكن نسخها أو البحث فيها. وهنا / يأتي دور التعرف الضوئي على الحروف الذي يقرأ الصورة ويحولها إلى نص قابل / للتعديل. وتعتمد دقة هذه العملية على وضوح المسح ونوع الخط وحجم الحروف. / فالخطوط المطبوعة الواضحة تعطي نتائج أفضل ب
