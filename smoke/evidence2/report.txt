@@ -1,18 +1,49 @@
-RUN statement.xlsx: 3.808s 
-RUN report-from-pdf.docx: 4.062s 
-RUN report-arial.pdf: 2.036s 
-RUN report-simplified.pdf: 1.283s 
-RUN report-traditional.pdf: 1.288s 
-RUN wide.pdf: 1.286s 
-RUN wide-fit.pdf: 1.024s 
-RUN statement.pdf: 1.036s 
-RUN protected.pdf: 0.294s 
-RUN unlocked.pdf: 0.294s 
-RUN unlocked-wrong.pdf: 0.296s ERROR حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-RUN restricted-unlocked.pdf: 0.044s ERROR يرجى إدخال كلمة المرور!
-RUN ocr: 3.792s 
-EXCEL sheets=3 nonempty_rows=149 (truth rows=75+header)
-EXCEL cells matched 0/375 (0.0%), truth rows not found: 75, numeric cells: 144
+RUN statement.xlsx: 3.55s 
+RUN statement-borders.xlsx: 3.801s 
+RUN report-from-pdf.docx: 4.055s 
+RUN report-arial.pdf: 1.282s 
+RUN report-simplified.pdf: 1.041s 
+RUN report-traditional.pdf: 1.28s 
+RUN wide.pdf: 1.283s 
+RUN wide-fit.pdf: 1.037s 
+RUN statement.pdf: 1.032s 
+RUN protected.pdf: 0.284s 
+RUN unlocked.pdf: 0.285s 
+RUN unlocked-wrong.pdf: 0.284s ERROR حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+RUN restricted-unlocked.pdf: 0.034s ERROR يرجى إدخال كلمة المرور!
+RUN ocr: 6.088s 
+EXCEL sheets=3 nonempty_rows=183 (truth rows=75+header)
+EXCEL cells matched 0/375 (0.0%), truth rows not found: 75, numeric cells: 115
+XLSX statement.xlsx sheet=جدول 1 rows=43 cols=2
+   ('التاريخ البيان 2026-09-01 سداد فاتورة كهرباء', 'دائن مدین 3,794.07')
+   ('تحویل صادر02-09-2026', 2621.19)
+   ('2026-09-03 سحب صراف آلي', 3294.03)
+   ('2026-09-04 سحب صراف آلي', 1494.47)
+XLSX statement.xlsx sheet=جدول 2 rows=76 cols=1
+   ('الرصيد',)
+   (21205.93,)
+   (18584.74,)
+   (15290.71,)
+XLSX statement.xlsx sheet=نص rows=64 cols=1
+   ('دائن',)
+   ('3,084.52',)
+   ('التاريخ',)
+   ('البيان',)
+XLSX statement-borders.xlsx sheet=جدول 1 rows=46 cols=2
+   ('البيان التاريخ', 'دائن مدین')
+   ('2026-09-01 سداد فاتورة كهرباء', 3794.07)
+   ('2026-09-02 تحویل صادر', 2621.19)
+   ('2026-09-03 سحب صراف آلی', 3294.03)
+XLSX statement-borders.xlsx sheet=جدول 2 rows=31 cols=3
+   ('التاريخ', 'البيان', 'دائن مدین')
+   ('2016-10-21', 'شراء نقاط بيع', 3084.52)
+   ('22-10-2026', 'رسوم خدمة', 2966.54)
+   ('23-10-2026', 'تحویل صادر', 1594.25)
+XLSX statement-borders.xlsx sheet=جدول 3 rows=70 cols=6
+   ('الرصيد', None, None, None, None, None)
+   (21205.93, None, None, None, None, None)
+   (18584.74, None, None, None, None, None)
+   (15290.71, None, None, None, None, None)
 WORD tables=1 bold_runs=0 list_items(numPr)=0
 WORD contains 'تقرير المبيعات الشهري': True
 WORD contains '125,400': True
@@ -30,5 +61,5 @@ X2P statement: pages=4 size=595.304 x 841.89 pts (A4) p1_has_total=False p1_has_
 ENC protected.pdf: Incorrect password supplied ; R = 6 ; P = -4 ; User password =  ; extract for accessibility: allowed ; extract for any purpose: allowed ; print low resolution: allowed ; print high resolution: allowed | pdftotext_without_password_ok=False
 ENC unlocked.pdf: File is not encrypted ;  | pdftotext_without_password_ok=True
 ENC restricted-unlocked.pdf:  | pdftotext_without_password_ok=False
-OCR words=87 matched_in_order=83 (95.4%) char_similarity=99.1% conf=90 seconds=3.792
+OCR words=87 matched_in_order=83 (95.4%) char_similarity=99.1% conf=90 seconds=6.088
 OCR text: تعد صيغة المستندات المحمولة من أكثر صيغ الملفات انتشارا في العالم. لأنها تحافظ / على شكل الصفحة كما هو على أي جهاز. وتستخدمها الجامعات والشركات والجهات / الحكومية لإرسال العقود والفواتير والشهادات والتقارير. وعندما يمسح الموظف ورقة / مطبوعة بالماسح الضوئي. يتحول النص إلى صورة لا يمكن نسخها أو البحث فيها. وهنا / يأتي دور التعرف الضوئي على الحروف الذي يقرأ الصورة ويحولها إلى نص قابل / للتعديل. وتعتمد دقة هذه العملية على وضوح المسح ونوع الخط وحجم الحروف. / فالخطوط المطبوعة الواضحة تعطي نتائج أفضل ب

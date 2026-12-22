@@ -3,80 +3,86 @@
   "tool": "pdf-to-excel",
   "file": "statement.pdf",
   "outName": "statement.xlsx",
-  "seconds": 3.808
+  "seconds": 3.55
+ },
+ {
+  "tool": "pdf-to-excel",
+  "file": "statement-borders.pdf",
+  "outName": "statement-borders.xlsx",
+  "seconds": 3.801
  },
  {
   "tool": "pdf-to-word",
   "file": "report-arial.pdf",
   "outName": "report-from-pdf.docx",
-  "seconds": 4.062
+  "seconds": 4.055
  },
  {
   "tool": "word-to-pdf",
   "file": "report-arial.docx",
   "outName": "report-arial.pdf",
-  "seconds": 2.036
+  "seconds": 1.282
  },
  {
   "tool": "word-to-pdf",
   "file": "report-simplified.docx",
   "outName": "report-simplified.pdf",
-  "seconds": 1.283
+  "seconds": 1.041
  },
  {
   "tool": "word-to-pdf",
   "file": "report-traditional.docx",
   "outName": "report-traditional.pdf",
-  "seconds": 1.288
+  "seconds": 1.28
  },
  {
   "tool": "excel-to-pdf",
   "file": "wide.xlsx",
   "outName": "wide.pdf",
-  "seconds": 1.286
+  "seconds": 1.283
  },
  {
   "tool": "excel-to-pdf",
   "file": "wide-fit.xlsx",
   "outName": "wide-fit.pdf",
-  "seconds": 1.024
+  "seconds": 1.037
  },
  {
   "tool": "excel-to-pdf",
   "file": "statement.xlsx",
   "outName": "statement.pdf",
-  "seconds": 1.036
+  "seconds": 1.032
  },
  {
   "tool": "protect",
   "file": "report-arial.pdf",
   "outName": "protected.pdf",
-  "seconds": 0.294
+  "seconds": 0.284
  },
  {
   "tool": "unlock",
   "file": "protected.pdf",
   "outName": "unlocked.pdf",
-  "seconds": 0.294
+  "seconds": 0.285
  },
  {
   "tool": "unlock",
   "file": "protected.pdf",
   "outName": "unlocked-wrong.pdf",
   "error": "حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.",
-  "seconds": 0.296
+  "seconds": 0.284
  },
  {
   "tool": "unlock",
   "file": "restricted.pdf",
   "outName": "restricted-unlocked.pdf",
   "error": "يرجى إدخال كلمة المرور!",
-  "seconds": 0.044
+  "seconds": 0.034
  },
  {
   "tool": "ocr",
   "file": "ocr-printed.png",
-  "seconds": 3.792,
+  "seconds": 6.088,
   "confidence": "90"
  }
 ]
