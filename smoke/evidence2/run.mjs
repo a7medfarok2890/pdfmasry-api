@@ -41,6 +41,7 @@ async function run(tool, file, outName, { password } = {}) {
   await page.close();
 }
 await run('pdf-to-excel', 'statement.pdf', 'statement.xlsx');
+await run('pdf-to-excel', 'statement-borders.pdf', 'statement-borders.xlsx');
 await run('pdf-to-word', 'report-arial.pdf', 'report-from-pdf.docx');
 await run('word-to-pdf', 'report-arial.docx', 'report-arial.pdf');
 await run('word-to-pdf', 'report-simplified.docx', 'report-simplified.pdf');

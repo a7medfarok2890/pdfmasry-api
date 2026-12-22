@@ -33,6 +33,15 @@ try:
     typed=[c for ws in wb.worksheets for row in ws.iter_rows() for c in row if isinstance(c.value,(int,float))]
     log(f"EXCEL cells matched {hits}/{total} ({100*hits/total:.1f}%), truth rows not found: {missing}, numeric cells: {len(typed)}")
 except Exception as e: log(f"EXCEL analyze error {e}")
+# 1b. raw dump of both statements for manual comparison
+for n in ['statement.xlsx','statement-borders.xlsx']:
+    try:
+        wb=openpyxl.load_workbook('out/'+n)
+        for ws in wb.worksheets:
+            log(f"XLSX {n} sheet={ws.title} rows={ws.max_row} cols={ws.max_column}")
+            for i,row in enumerate(ws.iter_rows(values_only=True)):
+                if i<4: log(f"   {row}")
+    except Exception as e: log(f"XLSX {n} error {e}")
 # 2. pdf-to-word docx
 try:
     z=zipfile.ZipFile('out/report-from-pdf.docx'); x=z.read('word/document.xml').decode()
