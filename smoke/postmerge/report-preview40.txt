@@ -1,0 +1,16 @@
+== step preview40 (2026-12-23T11:56:51Z)
+health: {"status":"ok","analytics":"postgres"}
+PASS | /tools/ answers 200 (200)
+PASS | /tools/ links to every tool (28)
+PASS | group: تحويل
+PASS | group: تنظيم وتعديل
+PASS | group: حماية
+PASS | group: أدوات عربية ومحاسبية
+PASS | title
+PASS | canonical /tools/
+PASS | indexable
+PASS | /tools/ is in the sitemap
+PASS | header 'الأدوات المجانية' points to /tools/
+PASS | tool page breadcrumb points to /tools/
+PASS | /tools/merge/ still 200 (200)
+PASS | missing pages still 404 (404)

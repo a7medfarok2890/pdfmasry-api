@@ -1,42 +1,16 @@
-== step site39 (2026-12-23T11:37:22Z)
-INFO | new site live after ~15s
+== step preview40 (2026-12-23T11:56:51Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | the live 404 page sets the 404 flag (1)
-INFO | fresh: pageviews per page {"/":1,"/tools/":1,"/blog/pdf-to-excel-tables/":1,"/tools/merge/":1}
-PASS | fresh: one pageview beacon on every page
-INFO | fresh: tool beacons [{"t":"tool_upload","p":"/tools/merge/","tool":"merge"},{"t":"tool_success","p":"/tools/merge/","tool":"merge"},{"t":"tool_download","p":"/tools/merge/","tool":"merge"}]
-PASS | fresh: tool_upload, tool_success, tool_download sent for merge
-PASS | fresh: no file name in any beacon
-PASS | fresh: beacons carry no cookie
-INFO | fresh: cookies now (none)
-PASS | fresh: no new cookies compared with before the change 
-PASS | fresh: no page errors 
-INFO | fresh: 404 page beacon {"t":"pageview","p":"/e9a298cf-d785-4180-a9c5-84037f180da6","nf":true}
-PASS | fresh: the 404 page's pageview carries nf: true
-INFO | fresh: every beacon with nf: [{"t":"pageview","p":"/tools/","nf":true},{"t":"pageview","p":"/e9a298cf-d785-4180-a9c5-84037f180da6","nf":true}]
-INFO | fresh: / -> HTTP 200, nf=false
-INFO | fresh: /tools/ -> HTTP 404, nf=true
-INFO | fresh: /blog/pdf-to-excel-tables/ -> HTTP 200, nf=false
-INFO | fresh: /tools/merge/ -> HTTP 200, nf=false
-INFO | fresh: /e9a298cf-d785-4180-a9c5-84037f180da6 -> HTTP 404, nf=true
-INFO | fresh: /tools/merge/ -> HTTP 200, nf=false
-PASS | fresh: nf is set exactly on the pages the server answers with 404
-INFO | declined: pageviews per page {"/":1,"/tools/":1,"/blog/pdf-to-excel-tables/":1,"/tools/merge/":1}
-PASS | declined: one pageview beacon on every page
-INFO | declined: tool beacons [{"t":"tool_upload","p":"/tools/merge/","tool":"merge"},{"t":"tool_success","p":"/tools/merge/","tool":"merge"},{"t":"tool_download","p":"/tools/merge/","tool":"merge"}]
-PASS | declined: tool_upload, tool_success, tool_download sent for merge
-PASS | declined: no file name in any beacon
-PASS | declined: beacons carry no cookie
-INFO | declined: cookies now (none)
-PASS | declined: no new cookies compared with before the change 
-PASS | declined: no page errors 
-INFO | declined: 404 page beacon {"t":"pageview","p":"/e9a298cf-d785-4180-a9c5-84037f180da6","nf":true}
-PASS | declined: the 404 page's pageview carries nf: true
-INFO | declined: every beacon with nf: [{"t":"pageview","p":"/tools/","nf":true},{"t":"pageview","p":"/e9a298cf-d785-4180-a9c5-84037f180da6","nf":true}]
-INFO | declined: / -> HTTP 200, nf=false
-INFO | declined: /tools/ -> HTTP 404, nf=true
-INFO | declined: /blog/pdf-to-excel-tables/ -> HTTP 200, nf=false
-INFO | declined: /tools/merge/ -> HTTP 200, nf=false
-INFO | declined: /e9a298cf-d785-4180-a9c5-84037f180da6 -> HTTP 404, nf=true
-INFO | declined: /tools/merge/ -> HTTP 200, nf=false
-PASS | declined: nf is set exactly on the pages the server answers with 404
+PASS | /tools/ answers 200 (200)
+PASS | /tools/ links to every tool (28)
+PASS | group: تحويل
+PASS | group: تنظيم وتعديل
+PASS | group: حماية
+PASS | group: أدوات عربية ومحاسبية
+PASS | title
+PASS | canonical /tools/
+PASS | indexable
+PASS | /tools/ is in the sitemap
+PASS | header 'الأدوات المجانية' points to /tools/
+PASS | tool page breadcrumb points to /tools/
+PASS | /tools/merge/ still 200 (200)
+PASS | missing pages still 404 (404)
