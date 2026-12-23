@@ -14,12 +14,14 @@ sources = []
 def search(q, n=50, exif=False):
     # Without EXIF metadata, and in pages of 20, so the API does not cut imageinfo off (it continues instead).
     n = n if exif else 20
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             r = requests.get(API, params=dict(action='query', format='json', generator='search', gsrnamespace=6, gsrsearch=q,
                              gsrlimit=n, prop='imageinfo', iiprop='url|size|mime|extmetadata' + ('|metadata' if exif else '')),
                              headers=UA, timeout=60)
             j = r.json()
+            if j.get('error', {}).get('code') == 'cirrussearch-too-busy-error':
+                print('search busy, waiting'); time.sleep(15 + attempt * 15); continue
             pages = j.get('query', {}).get('pages', {})
             out = [p for p in pages.values() if p.get('imageinfo')]
             print(f'search {q!r}: {len(pages)} pages, {len(out)} with info', j.get('error', ''), r.status_code)

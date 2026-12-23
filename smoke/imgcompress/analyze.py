@@ -15,6 +15,8 @@ lines = ['| الحالة | الأصلي | المطلوب | الناتج | الأ
 checks = []
 for r in rep:
     c = cases[r['id']]
+    if r.get('failed'):
+        lines.append(f"| {r['id']} | — | — | — | — | — | ❌ {r['failed'][:120]} {r.get('state')} {r['errors'][:2]} |"); checks.append(False); continue
     target = c.get('custom') and int(c['custom']) * 1000 or (int(c['query'].split('=')[1]) * 1000 if c.get('query') else None)
     want = kb(target) if target else (c.get('level') or 'recommended') + (f" + {c['format']}" if c.get('format') else '') + (f" + {c['width']}px" if c.get('width') else '')
     if c['files'] == '*batch':

@@ -10,12 +10,16 @@ const CASES = JSON.parse(process.env.CASES);
 const b = await chromium.launch();
 const report = [];
 for (const c of CASES) {
+  console.log('case', c.id, new Date().toISOString());
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 }, locale: 'ar' });
   await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
   await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook|railway\.app\/api\/hit/, (r) => r.abort());
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(String(e)));
+  p.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 300)); });
+  p.on('crash', () => errors.push('page crashed'));
+  try {
   await p.goto(`${base}/tools/${c.page}/${c.query ?? ''}`, { waitUntil: 'load' });
   const files = c.files === '*batch' ? readdirSync(IN).filter((f) => f.startsWith('batch')).map((f) => join(IN, f)) : c.files.map((f) => join(IN, f));
   await p.setInputFiles('#ci-file', files);
@@ -26,7 +30,7 @@ for (const c of CASES) {
   if (c.width) await p.selectOption('#ci-width', c.width);
   const t0 = Date.now();
   await p.click('#ci-go');
-  await p.waitForFunction(() => document.getElementById('ci-progress')?.classList.contains('hidden') && document.querySelectorAll('#ci-list li').length > 0, null, { timeout: 300000 });
+  await p.waitForFunction(() => document.getElementById('ci-progress')?.classList.contains('hidden') && document.querySelectorAll('#ci-list li').length > 0, null, { timeout: 180000 });
   const seconds = (Date.now() - t0) / 1000;
   const items = await p.$$eval('#ci-list li', (lis) => lis.map((li) => li.innerText.replace(/\s+/g, ' ').trim()));
   const summary = await p.$eval('#ci-summary', (e) => e.innerText.replace(/\s+/g, ' ').trim());
@@ -51,7 +55,15 @@ for (const c of CASES) {
   }
   const events = await p.evaluate(() => (window.__toolEvents ?? []).map((e) => ({ name: e.name, params: e.params })));
   report.push({ id: c.id, seconds, summary, items, saved, events, errors });
+  } catch (e) {
+    const state = await p.evaluate(() => ({ progress: document.getElementById('ci-progress')?.innerText, list: document.querySelectorAll('#ci-list li').length,
+      status: document.querySelector('[role=status],[aria-live]')?.innerText })).catch(() => null);
+    await p.screenshot({ path: join(OUT, `fail-${c.id}.png`) }).catch(() => {});
+    console.log('FAIL', c.id, String(e).split('\n')[0], JSON.stringify(state), errors);
+    report.push({ id: c.id, failed: String(e).split('\n')[0], state, seconds: 0, summary: '', items: [], saved: [], events: [], errors });
+  }
   await ctx.close();
+  writeFileSync(join(OUT, 'report.json'), JSON.stringify(report, null, 1));
 }
 await b.close();
 writeFileSync(join(OUT, 'report.json'), JSON.stringify(report, null, 1));
