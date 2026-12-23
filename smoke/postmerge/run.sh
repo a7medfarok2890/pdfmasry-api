@@ -28,6 +28,12 @@ echo "== step $STEP ($(date -u +%FT%TZ))"
 case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
 site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
+site37) for i in $(seq 1 60); do
+    js=$(curl -s "$SITE/tools/pdf-to-excel/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u)
+    deps=$(for j in $js; do curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*tool-analytics[A-Za-z0-9_.-]*\.js'; done | sort -u)
+    hit=0; for j in $deps; do curl -s "$SITE/_astro/$j" | grep -q textlayer && hit=1; done
+    [ $hit = 1 ] && { echo "INFO | new build live after ~$((i*15))s"; break; }; sleep 15
+  done; [ $hit = 1 ] || echo "FAIL | build not live after 15 min" ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
@@ -136,7 +142,7 @@ api25)
   check '[ "$c" = 200 ] && [ "$eng" = docai ]' "a report table (not a statement) still goes to Document AI ($c $eng)"
   c=$(post pdf-to-word files/report-arial.pdf); check '[ "$c" = 200 ]' "PDF to Word still works ($c)"
   ;;
-preview37|ga4before)
+preview37|ga4before|site37)
   BASE="$SITE" node ga4engine.mjs
   ;;
 revert32)
