@@ -4,3 +4,4 @@ __pycache__/
 temp_files/
 cache/
 .git/
+geo/

@@ -1,0 +1,606 @@
+"""Private visit counter: no cookies, no IP address stored, no consent needed.
+
+GA4 stays as it is; this counts alongside it, because GA4 only sees the
+visitors who accept cookies (about 1 in 5 on pdfmasry.com).
+
+What is stored, per event (see SCHEMA): time, event type, page path, tool
+name, the referrer's domain, utm source/medium/campaign, a country code,
+mobile/desktop/tablet, and visitor_day_hash:
+
+    visitor_day_hash = SHA-256(daily secret salt | IP | User-Agent)
+
+The salt is random, made per day (Cairo time) and deleted once that day is
+over, so the same person can't be linked across two days and the IP can't
+be worked back from the hash. The IP itself only lives in memory while one
+request is handled: it is never written to the database or to a log line.
+
+Because the hash changes every day, "visitors" over several days is the sum
+of each day's visitors: someone who comes on 3 days counts 3 times.
+
+Raw events are kept 90 days. Each finished day is also rolled up into the
+`daily` table (counts only), which is kept for good, so old periods still
+have their numbers after the raw rows are gone.
+
+Storage: Railway Postgres when DATABASE_URL is set; otherwise SQLite in the
+cache folder, which does NOT survive a redeploy (tests and local runs).
+"""
+from __future__ import annotations
+
+import hashlib
+import ipaddress
+import json
+import logging
+import os
+import re
+import secrets
+import sqlite3
+import threading
+import time
+from collections import Counter, defaultdict, deque
+from datetime import date, datetime, timedelta
+from typing import Any, Iterable, Optional
+from zoneinfo import ZoneInfo
+
+log = logging.getLogger("pdfmasry")
+
+TZ = ZoneInfo(os.environ.get("ANALYTICS_TZ", "Africa/Cairo"))
+RAW_RETENTION_DAYS = int(os.environ.get("ANALYTICS_RAW_RETENTION_DAYS", "90"))
+EVENT_TYPES = ("pageview", "tool_upload", "tool_success", "tool_download", "tool_error")
+ALLOWED_ORIGINS = {"https://pdfmasry.com", "https://www.pdfmasry.com"}
+MAX_BODY_BYTES = 2048
+# Per visitor_day_hash: at most this many events in RATE_WINDOW seconds.
+RATE_MAX_EVENTS = int(os.environ.get("ANALYTICS_RATE_MAX_EVENTS", "120"))
+RATE_WINDOW_SECONDS = 600
+GEOIP_PATH = os.environ.get("GEOIP_COUNTRY_DB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "geo", "dbip-country.mmdb"))
+
+_BOT_RE = re.compile(
+    r"bot|crawl|spider|slurp|scrap|preview|fetch|monitor|check|scan|archive|"
+    r"facebookexternalhit|facebookcatalog|meta-externalagent|^whatsapp/|discord|mediapartners|google-|inspectiontool|"
+    r"headless|phantomjs|puppeteer|playwright|selenium|webdriver|lighthouse|pagespeed|gtmetrix|"
+    r"python|curl|wget|httpclient|http-client|okhttp|go-http|java/|axios|node-fetch|libwww|postman|insomnia",
+    re.IGNORECASE,
+)
+_PATH_RE = re.compile(r"^/[A-Za-z0-9\-._~/%]{0,199}$")
+_TOOL_RE = re.compile(r"^[a-z0-9][a-z0-9\-]{0,39}$")
+_TOKEN_RE = re.compile(r"^[A-Za-z0-9_.\-]{1,64}$")
+_DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$")
+_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Storage
+# ───────────────────────────────────────────────────────────────────────
+
+SCHEMA = [
+    """CREATE TABLE IF NOT EXISTS events (
+        ts BIGINT NOT NULL,
+        day TEXT NOT NULL,
+        hour SMALLINT NOT NULL,
+        type TEXT NOT NULL,
+        path TEXT NOT NULL DEFAULT '',
+        tool TEXT NOT NULL DEFAULT '',
+        ref TEXT NOT NULL DEFAULT '',
+        utm_source TEXT NOT NULL DEFAULT '',
+        utm_medium TEXT NOT NULL DEFAULT '',
+        utm_campaign TEXT NOT NULL DEFAULT '',
+        country TEXT NOT NULL DEFAULT '',
+        device TEXT NOT NULL DEFAULT '',
+        vhash TEXT NOT NULL,
+        error_type TEXT NOT NULL DEFAULT '',
+        engine TEXT NOT NULL DEFAULT ''
+    )""",
+    "CREATE INDEX IF NOT EXISTS events_day ON events (day)",
+    "CREATE INDEX IF NOT EXISTS events_ts ON events (ts)",
+    "CREATE TABLE IF NOT EXISTS salts (day TEXT PRIMARY KEY, salt TEXT NOT NULL)",
+    """CREATE TABLE IF NOT EXISTS daily (
+        day TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        key TEXT NOT NULL,
+        value BIGINT NOT NULL,
+        PRIMARY KEY (day, kind, key)
+    )""",
+]
+
+EVENT_COLUMNS = ("ts", "day", "hour", "type", "path", "tool", "ref", "utm_source", "utm_medium",
+                 "utm_campaign", "country", "device", "vhash", "error_type", "engine")
+
+
+class Store:
+    """One connection behind a lock: the API runs one uvicorn worker, and
+    analytics writes are tiny. SQL is written with "?" placeholders and only
+    uses what both Postgres and SQLite understand."""
+
+    def __init__(self, url: Optional[str] = None, sqlite_path: Optional[str] = None):
+        self._lock = threading.Lock()
+        self.url = url
+        self.postgres = bool(url) and url.split(":", 1)[0] in ("postgres", "postgresql")
+        self.persistent = self.postgres
+        self._sqlite_path = sqlite_path
+        self._conn = None
+        self._connect()
+        with self._lock:
+            for stmt in SCHEMA:
+                self._run(stmt, ())
+
+    def _connect(self):
+        if self.postgres:
+            import psycopg
+
+            self._conn = psycopg.connect(self.url, autocommit=True, connect_timeout=5)
+        else:
+            path = self._sqlite_path or ":memory:"
+            if path != ":memory:":
+                os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+            self._conn = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
+            self._conn.execute("PRAGMA journal_mode=WAL")
+
+    def _run(self, sql: str, params: tuple):
+        if self.postgres:
+            with self._conn.cursor() as cur:
+                cur.execute(sql.replace("?", "%s"), params)
+                return cur.fetchall() if cur.description else []
+        cur = self._conn.execute(sql, params)
+        return cur.fetchall()
+
+    def execute(self, sql: str, params: Iterable = ()) -> list[tuple]:
+        params = tuple(params)
+        with self._lock:
+            try:
+                return self._run(sql, params)
+            except Exception:
+                if not self.postgres:
+                    raise
+                # A dropped Postgres connection (restart, idle timeout): one retry.
+                try:
+                    self._conn.close()
+                except Exception:
+                    pass
+                self._connect()
+                return self._run(sql, params)
+
+    def executemany(self, sql: str, rows: list[tuple]) -> None:
+        if not rows:
+            return
+        with self._lock:
+            if self.postgres:
+                with self._conn.cursor() as cur:
+                    cur.executemany(sql.replace("?", "%s"), rows)
+            else:
+                self._conn.executemany(sql, rows)
+
+    def close(self):
+        with self._lock:
+            try:
+                self._conn.close()
+            except Exception:
+                pass
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Helpers: day, salt, hash, country, device
+# ───────────────────────────────────────────────────────────────────────
+
+def local_now(now: Optional[float] = None) -> datetime:
+    return datetime.fromtimestamp(time.time() if now is None else now, TZ)
+
+
+def day_of(ts: float) -> str:
+    return local_now(ts).strftime("%Y-%m-%d")
+
+
+class Salts:
+    """The day's salt: made the first time it is needed, kept in the
+    database so a restart during the day keeps counting the same visitors,
+    and deleted as soon as the day is over."""
+
+    def __init__(self, store: Store):
+        self.store = store
+        self._cache: dict[str, str] = {}
+        self._lock = threading.Lock()
+
+    def get(self, day: str) -> str:
+        with self._lock:
+            salt = self._cache.get(day)
+            if salt:
+                return salt
+            self.store.execute("DELETE FROM salts WHERE day < ?", (day,))
+            rows = self.store.execute("SELECT salt FROM salts WHERE day = ?", (day,))
+            if not rows:
+                self.store.execute(
+                    "INSERT INTO salts (day, salt) VALUES (?, ?) ON CONFLICT (day) DO NOTHING",
+                    (day, secrets.token_hex(32)),
+                )
+                rows = self.store.execute("SELECT salt FROM salts WHERE day = ?", (day,))
+            salt = rows[0][0]
+            self._cache = {day: salt}  # older days' salts leave memory too
+            return salt
+
+    def drop_old(self, today: str) -> None:
+        with self._lock:
+            self.store.execute("DELETE FROM salts WHERE day < ?", (today,))
+            self._cache = {d: s for d, s in self._cache.items() if d >= today}
+
+
+def visitor_day_hash(salt: str, ip: str, user_agent: str) -> str:
+    return hashlib.sha256(f"{salt}|{ip}|{user_agent}".encode("utf-8", "replace")).hexdigest()
+
+
+class Geo:
+    def __init__(self, path: str = GEOIP_PATH):
+        self.reader = None
+        try:
+            import maxminddb
+
+            if os.path.exists(path):
+                self.reader = maxminddb.open_database(path)
+        except Exception as exc:  # never with the address: only the error type
+            log.warning("analytics: country database not loaded (%s)", type(exc).__name__)
+
+    def country(self, ip: str) -> str:
+        if self.reader is None:
+            return ""
+        try:
+            addr = ipaddress.ip_address(ip)
+            if not addr.is_global:
+                return ""
+            rec = self.reader.get(str(addr))
+        except Exception:
+            return ""  # the exception text would contain the address: dropped
+        code = (rec or {}).get("country_code") or ""
+        return code.upper() if re.fullmatch(r"[A-Za-z]{2}", code) else ""
+
+
+def device_of(user_agent: str, touch_mac: bool = False) -> str:
+    ua = user_agent.lower()
+    if "ipad" in ua or "tablet" in ua or ("android" in ua and "mobile" not in ua):
+        return "tablet"
+    if "macintosh" in ua and touch_mac:  # iPadOS asks for the desktop site
+        return "tablet"
+    if "mobi" in ua or "iphone" in ua or "android" in ua:
+        return "mobile"
+    return "desktop"
+
+
+def is_bot(user_agent: str) -> bool:
+    return not user_agent or bool(_BOT_RE.search(user_agent))
+
+
+def _clean_token(v: Any) -> str:
+    if not isinstance(v, str):
+        return ""
+    v = v.strip().lower()
+    return v if _TOKEN_RE.fullmatch(v) else ""
+
+
+def _clean_domain(v: Any) -> str:
+    if not isinstance(v, str):
+        return ""
+    v = v.strip().lower().rstrip(".")
+    if v.startswith("www."):
+        v = v[4:]
+    return v if _DOMAIN_RE.fullmatch(v) else ""
+
+
+def _clean_path(v: Any) -> str:
+    if not isinstance(v, str):
+        return ""
+    v = v.split("?", 1)[0].split("#", 1)[0]
+    return v if _PATH_RE.fullmatch(v) else ""
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Counting one hit
+# ───────────────────────────────────────────────────────────────────────
+
+class RateLimiter:
+    def __init__(self, max_events: int = RATE_MAX_EVENTS, window: int = RATE_WINDOW_SECONDS):
+        self.max_events, self.window = max_events, window
+        self._hits: dict[str, deque] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def allow(self, key: str, now: float) -> bool:
+        with self._lock:
+            if len(self._hits) > 50_000:  # forget idle visitors
+                self._hits = defaultdict(deque, {k: q for k, q in self._hits.items() if q and q[-1] > now - self.window})
+            q = self._hits[key]
+            while q and q[0] <= now - self.window:
+                q.popleft()
+            if len(q) >= self.max_events:
+                return False
+            q.append(now)
+            return True
+
+
+class Analytics:
+    def __init__(self, store: Store, geo: Optional[Geo] = None):
+        self.store = store
+        self.salts = Salts(store)
+        self.geo = geo if geo is not None else Geo()
+        self.limiter = RateLimiter()
+
+    # -- ingest -----------------------------------------------------------
+    def accept(self, origin: str, user_agent: str) -> bool:
+        """Cheap checks that need no body: the real site only, no bots."""
+        return origin in ALLOWED_ORIGINS and not is_bot(user_agent)
+
+    def record(self, body: bytes, ip: str, user_agent: str, now: Optional[float] = None) -> bool:
+        """Stores one event. Returns False (and stores nothing) for anything
+        malformed, over the rate limit, or without a usable address."""
+        now = time.time() if now is None else now
+        if not ip or len(body) > MAX_BODY_BYTES:
+            return False
+        try:
+            data = json.loads(body.decode("utf-8"))
+        except Exception:
+            return False
+        if not isinstance(data, dict):
+            return False
+        etype = data.get("t")
+        if etype not in EVENT_TYPES:
+            return False
+        path = _clean_path(data.get("p"))
+        tool = data.get("tool") if isinstance(data.get("tool"), str) and _TOOL_RE.fullmatch(data.get("tool")) else ""
+        if etype == "pageview" and not path:
+            return False
+        if etype != "pageview" and not tool:
+            return False
+        day = day_of(now)
+        vhash = visitor_day_hash(self.salts.get(day), ip, user_agent)
+        if not self.limiter.allow(vhash, now):
+            return False
+        row = (
+            int(now), day, local_now(now).hour, etype, path, tool,
+            _clean_domain(data.get("r")),
+            _clean_token(data.get("us")), _clean_token(data.get("um")), _clean_token(data.get("uc")),
+            self.geo.country(ip), device_of(user_agent, data.get("tm") is True), vhash,
+            _clean_token(data.get("et")) if etype == "tool_error" else "",
+            _clean_token(data.get("en")) if etype == "tool_success" else "",
+        )
+        self.store.execute(
+            f"INSERT INTO events ({', '.join(EVENT_COLUMNS)}) VALUES ({', '.join('?' * len(EVENT_COLUMNS))})", row
+        )
+        return True
+
+    # -- daily roll-up ----------------------------------------------------
+    def summarize_day(self, day: str) -> list[tuple[str, str, int]]:
+        """(kind, key, value) counts for one day, from its raw events."""
+        q = self.store.execute
+        out: list[tuple[str, str, int]] = []
+        pv = q("SELECT COUNT(*) FROM events WHERE day = ? AND type = 'pageview'", (day,))[0][0]
+        visitors = q("SELECT COUNT(DISTINCT vhash) FROM events WHERE day = ?", (day,))[0][0]
+        if not visitors:
+            return []
+        out += [("total", "pageviews", pv), ("total", "visitors", visitors)]
+        for path, n in q("SELECT path, COUNT(*) FROM events WHERE day = ? AND type = 'pageview' GROUP BY path", (day,)):
+            out.append(("path", path, n))
+        for hour, n, v in q(
+            "SELECT hour, COUNT(*), COUNT(DISTINCT vhash) FROM events WHERE day = ? AND type = 'pageview' GROUP BY hour",
+            (day,),
+        ):
+            out += [("hour_pv", f"{int(hour):02d}", n), ("hour_v", f"{int(hour):02d}", v)]
+        # The first event of each visitor that day says where they came from.
+        first: dict[str, tuple] = {}
+        for vh, ts, etype, ref, us, uc, country, device in q(
+            "SELECT vhash, ts, type, ref, utm_source, utm_campaign, country, device FROM events WHERE day = ? ORDER BY ts",
+            (day,),
+        ):
+            if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
+                first[vh] = (ts, etype, ref, us, uc, country, device)
+        success = Counter(vh for (vh,) in q("SELECT vhash FROM events WHERE day = ? AND type = 'tool_success'", (day,)))
+        src_v, src_s, camp_v, camp_s, ctry, dev = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
+        for vh, (_, _, ref, us, uc, country, device) in first.items():
+            src = source_of(us, ref)
+            src_v[src] += 1
+            src_s[src] += success.get(vh, 0)
+            if uc:
+                camp_v[uc] += 1
+                camp_s[uc] += success.get(vh, 0)
+            ctry[country or "??"] += 1
+            dev[device or "desktop"] += 1
+        for kind, counter in (("source_v", src_v), ("source_s", src_s), ("campaign_v", camp_v),
+                              ("campaign_s", camp_s), ("country", ctry), ("device", dev)):
+            out += [(kind, k, n) for k, n in counter.items() if n]
+        for tool, etype, n in q(
+            "SELECT tool, type, COUNT(*) FROM events WHERE day = ? AND type <> 'pageview' GROUP BY tool, type", (day,)
+        ):
+            out.append(("tool", f"{tool}|{etype}", n))
+        for tool, err, n in q(
+            "SELECT tool, error_type, COUNT(*) FROM events WHERE day = ? AND type = 'tool_error' GROUP BY tool, error_type",
+            (day,),
+        ):
+            out.append(("error", f"{tool}|{err or 'unknown'}", n))
+        return out
+
+    def maintain(self, now: Optional[float] = None) -> dict:
+        """Hourly: drop old salts, roll finished days into `daily`, delete
+        raw events older than RAW_RETENTION_DAYS."""
+        now = time.time() if now is None else now
+        today = day_of(now)
+        self.salts.drop_old(today)
+        recent = (local_now(now).date() - timedelta(days=2)).isoformat()
+        raw_days = [d for (d,) in self.store.execute("SELECT DISTINCT day FROM events WHERE day < ?", (today,))]
+        have = {d for (d,) in self.store.execute("SELECT DISTINCT day FROM daily")}
+        rolled = 0
+        for d in sorted(raw_days):
+            # The last two days are redone (a late beacon from just before
+            # midnight); older ones only if they were never rolled up.
+            if d in have and d < recent:
+                continue
+            rows = self.summarize_day(d)
+            self.store.execute("DELETE FROM daily WHERE day = ?", (d,))
+            self.store.executemany("INSERT INTO daily (day, kind, key, value) VALUES (?, ?, ?, ?)",
+                                   [(d, k, key, v) for k, key, v in rows])
+            rolled += 1
+        cutoff = (local_now(now).date() - timedelta(days=RAW_RETENTION_DAYS)).isoformat()
+        stale = self.store.execute("SELECT COUNT(*) FROM events WHERE day < ?", (cutoff,))[0][0]
+        if stale:
+            self.store.execute("DELETE FROM events WHERE day < ?", (cutoff,))
+        return {"rolled_up_days": rolled, "deleted_raw_events": stale}
+
+    # -- reading ----------------------------------------------------------
+    def _day_rows(self, day: str, today: str) -> list[tuple[str, str, int]]:
+        if day >= today:
+            return self.summarize_day(day)
+        rows = self.store.execute("SELECT kind, key, value FROM daily WHERE day = ?", (day,))
+        return [(k, key, int(v)) for k, key, v in rows] if rows else self.summarize_day(day)
+
+    def _period(self, start: date, end: date, today: str) -> dict:
+        totals: Counter = Counter()
+        by_day = []
+        kinds: dict[str, Counter] = defaultdict(Counter)
+        d = start
+        while d <= end:
+            ds = d.isoformat()
+            rows = self._day_rows(ds, today) if ds <= today else []
+            day_tot = {key: v for k, key, v in rows if k == "total"}
+            by_day.append({"day": ds, "visitors": day_tot.get("visitors", 0), "pageviews": day_tot.get("pageviews", 0)})
+            for k, key, v in rows:
+                if k == "total":
+                    totals[key] += v
+                else:
+                    kinds[k][key] += v
+            d += timedelta(days=1)
+        tools = defaultdict(lambda: {"upload": 0, "success": 0, "download": 0, "error": 0})
+        for key, v in kinds["tool"].items():
+            tool, etype = key.split("|", 1)
+            tools[tool][etype.replace("tool_", "")] += v
+        tool_rows = []
+        for tool, c in tools.items():
+            tried = c["success"] + c["error"]
+            tool_rows.append({"tool": tool, **c, "success_rate": round(100 * c["success"] / tried, 1) if tried else None})
+        tool_rows.sort(key=lambda r: (-r["upload"] - r["success"], r["tool"]))
+        totals["tool_success"] = sum(r["success"] for r in tool_rows)
+        totals["tool_upload"] = sum(r["upload"] for r in tool_rows)
+        totals["tool_error"] = sum(r["error"] for r in tool_rows)
+
+        def top(kind, n=20):
+            return [{"key": k, "value": v} for k, v in kinds[kind].most_common(n)]
+
+        sources = [{"source": k, "visitors": v, "tool_success": kinds["source_s"].get(k, 0)}
+                   for k, v in kinds["source_v"].most_common()]
+        campaigns = [{"campaign": k, "visitors": v, "tool_success": kinds["campaign_s"].get(k, 0)}
+                     for k, v in kinds["campaign_v"].most_common()]
+        hours = [{"hour": f"{h:02d}", "pageviews": kinds["hour_pv"].get(f"{h:02d}", 0),
+                  "visitors": kinds["hour_v"].get(f"{h:02d}", 0)} for h in range(24)]
+        return {
+            "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
+                       "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
+                       "tool_error": totals["tool_error"]},
+            "by_day": by_day,
+            "by_hour": hours,
+            "pages": top("path"),
+            "sources": sources,
+            "campaigns": campaigns,
+            "countries": top("country", 50),
+            "devices": top("device", 5),
+            "tools": tool_rows,
+            "errors": top("error", 20),
+        }
+
+    def summary(self, start: date, end: date, now: Optional[float] = None) -> dict:
+        now = time.time() if now is None else now
+        today = day_of(now)
+        cur = self._period(start, end, today)
+        length = (end - start).days + 1
+        prev_end = start - timedelta(days=1)
+        prev = self._period(prev_end - timedelta(days=length - 1), prev_end, today)
+        since = int(now) - 30 * 60
+        live = self.store.execute(
+            "SELECT COUNT(DISTINCT vhash), COUNT(*) FROM events WHERE ts >= ? AND type = 'pageview'", (since,)
+        )[0]
+        return {
+            "from": start.isoformat(), "to": end.isoformat(), "timezone": str(TZ),
+            "persistent_storage": self.store.persistent,
+            "current": {"visitors": live[0], "pageviews": live[1]},
+            **cur,
+            "previous": {"from": (prev_end - timedelta(days=length - 1)).isoformat(), "to": prev_end.isoformat(),
+                         "totals": prev["totals"]},
+        }
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Where a visitor came from
+# ───────────────────────────────────────────────────────────────────────
+
+_UTM_SOURCES = {
+    "facebook": "facebook", "fb": "facebook", "meta": "facebook", "facebook_ads": "facebook", "fbads": "facebook",
+    "instagram": "instagram", "ig": "instagram",
+    "google": "google", "googleads": "google", "adwords": "google", "google_ads": "google",
+    "whatsapp": "whatsapp", "wa": "whatsapp", "tiktok": "tiktok", "youtube": "youtube",
+    "twitter": "x", "x": "x", "telegram": "telegram", "bing": "bing",
+}
+_REF_SOURCES = [
+    (re.compile(r"(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$"), "facebook"),
+    (re.compile(r"(^|\.)instagram\.com$"), "instagram"),
+    (re.compile(r"(^|\.)google\.[a-z.]{2,6}$|(^|\.)googleadservices\.com$|(^|\.)googlesyndication\.com$"), "google"),
+    (re.compile(r"(^|\.)bing\.com$"), "bing"),
+    (re.compile(r"(^|\.)(yahoo\.com|duckduckgo\.com|yandex\.[a-z]{2,3})$"), "other_search"),
+    (re.compile(r"(^|\.)(whatsapp\.com|wa\.me)$"), "whatsapp"),
+    (re.compile(r"(^|\.)(t\.co|twitter\.com|x\.com)$"), "x"),
+    (re.compile(r"(^|\.)youtube\.com$"), "youtube"),
+    (re.compile(r"(^|\.)tiktok\.com$"), "tiktok"),
+    (re.compile(r"(^|\.)(t\.me|telegram\.org)$"), "telegram"),
+    (re.compile(r"(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai)$"), "ai"),
+]
+
+
+def source_of(utm_source: str, ref: str) -> str:
+    if utm_source:
+        return _UTM_SOURCES.get(utm_source, f"utm:{utm_source}")
+    if not ref or ref == "pdfmasry.com" or ref.endswith(".pdfmasry.com"):
+        return "direct"
+    for rx, name in _REF_SOURCES:
+        if rx.search(ref):
+            return name
+    return ref
+
+
+def parse_range(rng: Optional[str], start: Optional[str], end: Optional[str], now: Optional[float] = None) -> tuple[date, date]:
+    today = local_now(now).date()
+    if start and end and _DAY_RE.fullmatch(start) and _DAY_RE.fullmatch(end):
+        a, b = date.fromisoformat(start), date.fromisoformat(end)
+        if a > b:
+            a, b = b, a
+        b = min(b, today)
+        a = max(a, b - timedelta(days=730))
+        return a, b
+    if rng == "yesterday":
+        y = today - timedelta(days=1)
+        return y, y
+    if rng == "7d":
+        return today - timedelta(days=6), today
+    if rng == "30d":
+        return today - timedelta(days=29), today
+    return today, today
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Process-wide instance
+# ───────────────────────────────────────────────────────────────────────
+
+_instance: Optional[Analytics] = None
+
+
+def init() -> Optional[Analytics]:
+    """Opens the store at startup. A failure (database down, bad URL) turns
+    the counter off; it never stops the API from serving."""
+    global _instance
+    url = os.environ.get("ANALYTICS_DATABASE_URL") or os.environ.get("DATABASE_URL")
+    sqlite_path = os.environ.get("ANALYTICS_SQLITE_PATH", os.path.join("cache", "analytics.sqlite3"))
+    try:
+        store = Store(url=url, sqlite_path=sqlite_path)
+        _instance = Analytics(store)
+        log.info("analytics: on (%s storage)", "postgres" if store.postgres else "temporary sqlite")
+    except Exception as exc:
+        _instance = None
+        log.warning("analytics: off, storage unavailable (%s)", type(exc).__name__)
+    return _instance
+
+
+def get() -> Optional[Analytics]:
+    return _instance
+
+
+def set_instance(a: Optional[Analytics]) -> None:
+    global _instance
+    _instance = a

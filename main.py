@@ -91,7 +91,9 @@ from adobe.pdfservices.operation.pdfjobs.result.export_pdf_result import ExportP
 # behavior is identical to the pre-cache codebase. Rollback = env var.
 import cache as pdf_cache
 import cache_stats
+import analytics
 import docai
+import stats_web
 import text_table
 import loop_watchdog
 import xlsx_builder
@@ -123,6 +125,16 @@ if not log.handlers:
     log.addHandler(_handler)
     log.setLevel(logging.INFO)
     log.propagate = False
+
+# The private counter's beacon (/api/hit) must not leave a trace of who
+# sent it: no access-log line at all for that path. (uvicorn sets up its
+# loggers before importing this module, so the filter stays in place.)
+class _DropAnalyticsBeacon(logging.Filter):
+    def filter(self, record: logging.LogRecord) -> bool:
+        return "/api/hit" not in record.getMessage()
+
+
+logging.getLogger("uvicorn.access").addFilter(_DropAnalyticsBeacon())
 
 # ───────────────────────────────────────────────────────────────────────
 # Rate limiter — one bucket per visitor, not one for the whole site
@@ -235,6 +247,18 @@ def _assert_writable(directory: str) -> None:
     os.remove(probe)
 
 
+async def _analytics_forever():
+    """Hourly: roll finished days up and delete raw events past 90 days."""
+    while True:
+        a = analytics.get()
+        if a is not None:
+            try:
+                await run_in_threadpool(a.maintain)
+            except Exception as exc:
+                log.warning("analytics: maintenance failed (%s)", type(exc).__name__)
+        await asyncio.sleep(3600)
+
+
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     _assert_writable(UPLOAD_DIR)
@@ -242,6 +266,9 @@ async def _lifespan(_app: FastAPI):
         _assert_writable(pdf_cache.CACHE_DIR)
     await run_in_threadpool(_sweep_once)
     sweeper = asyncio.create_task(_sweep_forever()) if SWEEP_INTERVAL_SECONDS > 0 else None
+    if analytics.get() is None:
+        await run_in_threadpool(analytics.init)
+    analytics_task = asyncio.create_task(_analytics_forever())
     watchdog = None
     if loop_watchdog.STALL_SECONDS > 0:
         watchdog = loop_watchdog.EventLoopWatchdog(loop_watchdog.STALL_SECONDS)
@@ -249,6 +276,7 @@ async def _lifespan(_app: FastAPI):
     try:
         yield
     finally:
+        analytics_task.cancel()
         if sweeper is not None:
             sweeper.cancel()
         if watchdog is not None:
@@ -269,6 +297,7 @@ app = FastAPI(
 )
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+stats_web.register(app, _client_ip)
 
 GENERIC_ERROR_DETAIL = "حدث خطأ أثناء معالجة الملف. أعد المحاولة بعد قليل."
 
@@ -725,7 +754,12 @@ def health_check():
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    # "analytics" says only where the private counter keeps its data
+    # (postgres / temporary / off), so a deploy can be checked without the
+    # Railway logs. No counts, nothing about visitors.
+    a = analytics.get()
+    storage = "off" if a is None else ("postgres" if a.store.persistent else "temporary")
+    return {"status": "ok", "analytics": storage}
 
 
 # ───────────────────────────────────────────────────────────────────────
