@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Production checks after each merge. Step name in step.txt. Prints PASS/FAIL lines.
+set -u
+STEP="$(cat step.txt | awk '{print $1}')"
+API=https://pdfmasry-api-production.up.railway.app
+SITE=https://pdfmasry.com
+mkdir -p out
+pass() { echo "PASS | $*"; }
+fail() { echo "FAIL | $*"; }
+check() { if eval "$1"; then pass "$2"; else fail "$2"; fi; }
+post() { # tool file [password]
+  local args=(-s -o out/resp.json -w '%{http_code}' -F "file=@$2")
+  [ $# -ge 3 ] && args+=(-F "password=$3")
+  curl "${args[@]}" "$API/api/$1"
+}
+download() { curl -s -o "$1" "$API$(python3 -c 'import json;print(json.load(open("out/resp.json"))["download_url"])')"; }
+mkpdfs() {
+  python3 -c "import fitz;d=fitz.open();d.new_page().insert_text((72,72),'production unlock check');d.save('out/plain.pdf')"
+  qpdf --encrypt Masry-2026 Masry-2026 256 -- out/plain.pdf out/locked.pdf
+  qpdf --encrypt "" owner-secret 256 --print=none --modify=none --extract=n -- out/plain.pdf out/owneronly.pdf
+}
+{
+echo "== step $STEP ($(date -u +%FT%TZ))"
+echo "health: $(curl -s $API/health)"
+case "$STEP" in
+api21)
+  mkpdfs
+  c=$(post unlock out/locked.pdf Masry-2026); [ "$c" = 200 ] && download out/u1.pdf
+  check '[ "$c" = 200 ] && ! qpdf --is-encrypted out/u1.pdf' "right password -> 200 and the file is decrypted ($c)"
+  c=$(post unlock out/locked.pdf wrong-pass); d=$(cat out/resp.json)
+  check '[ "$c" = 403 ] && grep -q wrong_password out/resp.json' "wrong password -> 403 wrong_password ($c: ${d:0:120})"
+  c=$(post unlock out/locked.pdf ""); check '[ "$c" = 403 ] && grep -q password_required out/resp.json' "no password for a locked file -> 403 password_required ($c)"
+  c=$(post unlock out/owneronly.pdf ""); [ "$c" = 200 ] && download out/u2.pdf
+  check '[ "$c" = 200 ] && ! qpdf --is-encrypted out/u2.pdf' "edit limits only, empty password -> 200 decrypted ($c)"
+  c=$(post unlock out/owneronly.pdf typed-something); [ "$c" = 200 ] && download out/u3.pdf
+  check '[ "$c" = 200 ] && ! qpdf --is-encrypted out/u3.pdf' "edit limits only, a typed password -> 200 decrypted ($c)"
+  c=$(post unlock out/plain.pdf ""); check '[ "$c" = 400 ] && grep -q not_encrypted out/resp.json' "not protected -> 400 not_encrypted ($c)"
+  c=$(post protect out/plain.pdf Masry-2026); check '[ "$c" = 200 ]' "protect still works ($c)"
+  ;;
+site32)
+  mkpdfs
+  n=$(curl -s "$SITE/tools/unlock/" | grep -c 'سيب الخانة فاضية'); check '[ "$n" -gt 0 ]' "live unlock page has the new help text ($n)"
+  node site.mjs unlock | grep -E '^(PASS|FAIL)'
+  ;;
+api22)
+  for f in wide-fit wide; do
+    c=$(post excel-to-pdf files/$f.xlsx); [ "$c" = 200 ] && download out/$f.pdf
+    sz=$(pdfinfo out/$f.pdf 2>/dev/null | grep 'Page size'); pg=$(pdfinfo out/$f.pdf 2>/dev/null | awk '/^Pages/{print $2}')
+    echo "INFO | $f.xlsx -> $c | pages $pg | $sz"
+    check 'echo "$sz" | grep -q "(A4)"' "$f.xlsx comes out on A4"
+  done
+  check '[ "$(pdfinfo out/wide-fit.pdf | awk "/^Pages/{print \$2}")" = 1 ]' "Fit to 1 page wide is still one page"
+  c=$(post word-to-pdf files/report-arial.docx); check '[ "$c" = 200 ]' "Word to PDF still works ($c)"
+  ;;
+api23)
+  check 'curl -sf $API/health | grep -q ok' "/health answers ok"
+  for f in arial simplified traditional cairo; do
+    c=$(post word-to-pdf files/report-$f.docx); [ "$c" = 200 ] && download out/w-$f.pdf
+    fonts=$(pdffonts out/w-$f.pdf 2>/dev/null | tail -n +3 | awk '{print $1"("$2")"}' | sed 's/^[A-Z]*+//' | sort -u | tr '\n' ' ')
+    echo "INFO | report-$f.docx -> $c | $fonts"
+    case $f in arial) want=NotoSansArabic;; simplified) want=NotoNaskhArabic;; traditional) want=Amiri;; cairo) want=Cairo;; esac
+    check 'echo "$fonts" | grep -q "$want" && ! echo "$fonts" | grep -q DejaVu && ! echo "$fonts" | grep -q Type' "Word ($f) to PDF: Arabic in $want, no DejaVu, no Type 3"
+    pdftoppm -r 60 -png -singlefile out/w-$f.pdf out/w-$f
+  done
+  for f in report-arial report-noto-naskh; do
+    c=$(post pdf-to-word files/$f.pdf); [ "$c" = 200 ] && download out/$f.docx
+    info=$(python3 - out/$f.docx <<'PY'
+import sys, docx, collections
+d = docx.Document(sys.argv[1]); text = '\n'.join(p.text for p in d.paragraphs)
+fonts = collections.Counter()
+for p in d.paragraphs:
+    for r in p.runs:
+        el = r._r.rPr.rFonts if r._r.rPr is not None and r._r.rPr.rFonts is not None else None
+        if el is not None: fonts[(el.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}cs') or el.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ascii'))] += 1
+print(f"chars {len(text)} | arabic title {'تقرير المبيعات الشهري' in text} | run fonts {dict(fonts)}")
+PY
+)
+    echo "INFO | PDF to Word $f.pdf -> $c | $info"
+    check '[ "$c" = 200 ] && echo "$info" | grep -q "arabic title True"' "PDF to Word ($f) gives readable Arabic"
+  done
+  ;;
+site33)
+  n=$(curl -s "$SITE/tools/pdf-info/" | grep -oE '/_astro/[^"]+\.js' | sort -u | while read j; do curl -s "$SITE$j"; done | grep -c 'updateMetadata'); check '[ "$n" -gt 0 ]' "live pdf-info script loads files without rewriting metadata ($n)"
+  node site.mjs pdfinfo | grep -E '^(PASS|FAIL|INFO)'
+  ;;
+site34)
+  n=$(curl -s "$SITE/tools/pdf-to-excel/" | grep -c 'طلعت ٥ صح'); check '[ "$n" -gt 0 ]' "pdf-to-excel page says the 5 is fixed ($n)"
+  n=$(curl -s "$SITE/blog/pdf-to-excel-tables/" | grep -c 'Fit to page'); check '[ "$n" -gt 0 ]' "tables article explains the balance column ($n)"
+  n=$(curl -s "$SITE/blog/arabic-numbers-pdf-conversion/" | grep -c 'صلّحنا ده'); check '[ "$n" -gt 0 ]' "numbers article says the digits are fixed ($n)"
+  ;;
+esac
+} > report.txt 2>&1
+cat report.txt
