@@ -1,13 +1,8 @@
-== step site36 (2026-12-23T07:00:09Z)
-INFO | live after ~15s: https://pdfmasry.com/tools/unlock/
+== step api22 (2026-12-23T07:03:30Z)
 health: {"status":"ok"}
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | unlock page has the new help text (1)
-PASS | unlock page sends the wrong-password message to the browser (1)
-PASS | wrong password shows: «كلمة المرور غير صحيحة. اتأكد من الحروف الكبيرة والصغيرة ولغة الكيبورد، وجرّب تان»
-PASS | edit-limits-only file, empty password: unlocked
-PASS | right password: unlocked
-PASS | locked file, empty password shows: «الملف ده محتاج كلمة مرور عشان يتفتح. اكتبها وجرّب تاني.»
-PASS | file that is not protected shows: «الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.»
-PASS | protect still needs a password: «يرجى إدخال كلمة المرور!»
+INFO | wide-fit.xlsx -> 200 | pages 1 | Page size:       841.89 x 595.304 pts (A4)
+PASS | wide-fit.xlsx comes out on A4
+INFO | wide.xlsx -> 200 | pages 2 | Page size:       595.304 x 841.89 pts (A4)
+PASS | wide.xlsx comes out on A4
+PASS | Fit to 1 page wide is still one page
+PASS | Word to PDF still works (200)
