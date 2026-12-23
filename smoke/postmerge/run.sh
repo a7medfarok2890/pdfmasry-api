@@ -105,6 +105,36 @@ dcbefore)
     sleep 3
   done
   ;;
+api24)
+  P=https://deploy-preview-36--pdfmasry-staging.netlify.app
+  for o in "$P" https://pdfmasry.com; do
+    h=$(curl -s -D - -o /dev/null -H "Origin: $o" $API/health | tr -d '\r' | grep -i '^access-control-allow-origin:' | cut -d' ' -f2)
+    check '[ "$h" = "$o" ]' "browser call from $o allowed ($h)"
+  done
+  for o in https://deploy-preview-36--evil-site.netlify.app https://pdfmasry-staging.netlify.app http://deploy-preview-36--pdfmasry-staging.netlify.app https://deploy-preview-36--pdfmasry-staging.netlify.app.evil.example; do
+    h=$(curl -s -D - -o /dev/null -H "Origin: $o" $API/health | tr -d '\r' | grep -ci '^access-control-allow-origin:')
+    check '[ "$h" = 0 ]' "browser call from $o refused"
+  done
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $P" -H "Access-Control-Request-Method: POST" $API/api/unlock)
+  check '[ "$c" = 200 ]' "upload preflight from the preview allowed ($c)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  ;;
+api25)
+  git clone -q --depth 1 https://github.com/a7medfarok2890/pdfmasry-api /tmp/api 2>/dev/null || true
+  mkdir -p out/dc25
+  for f in statement statement-borders stmt_rtl_full stmt_ltr_english stmt_hindi_digits; do
+    c=$(post pdf-to-excel files/dc/$f.pdf); [ "$c" = 200 ] && download out/dc25/$f.xlsx
+    eng=$(python3 -c 'import json;print(json.load(open("out/resp.json")).get("engine"))')
+    t=files/dc/$f.json; n=""; case $f in statement*) t=files/dc/statement-truth.json; n=4;; esac
+    sc=$(python3 score_xlsx.py out/dc25/$f.xlsx $t $n 2>/dev/null)
+    echo "INFO | $f -> $c engine=$eng | $sc"
+    check '[ "$eng" = textlayer ] && echo "$sc" | grep -q "\"separate_debit_credit\": true" && python3 -c "import json,sys;a,b=json.loads(sys.argv[1])[\"cells\"].split(\"/\");sys.exit(a!=b)" "$sc"' "$f: textlayer, debit/credit apart, every cell right"
+    sleep 3
+  done
+  c=$(post pdf-to-excel files/dc-other-english_table.pdf); eng=$(python3 -c 'import json;print(json.load(open("out/resp.json")).get("engine"))')
+  check '[ "$c" = 200 ] && [ "$eng" = docai ]' "a report table (not a statement) still goes to Document AI ($c $eng)"
+  c=$(post pdf-to-word files/report-arial.pdf); check '[ "$c" = 200 ]' "PDF to Word still works ($c)"
+  ;;
 revert32)
   mkpdfs
   n=$(curl -s "$SITE/tools/unlock/" | grep -c 'سيب الخانة فاضية'); check '[ "$n" = 0 ]' "unlock page is back to the old version ($n)"
