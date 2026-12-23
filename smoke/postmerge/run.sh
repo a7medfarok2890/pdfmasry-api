@@ -71,7 +71,7 @@ api23)
     fonts=$(pdffonts out/w-$f.pdf 2>/dev/null | tail -n +3 | awk '{print $1"("$2")"}' | sed 's/^[A-Z]*+//' | sort -u | tr '\n' ' ')
     echo "INFO | report-$f.docx -> $c | $fonts"
     case $f in arial) want=NotoSansArabic;; simplified) want=NotoNaskhArabic;; traditional) want=Amiri;; cairo) want=Cairo;; esac
-    check 'echo "$fonts" | grep -q "$want" && ! echo "$fonts" | grep -q DejaVu && ! echo "$fonts" | grep -q Type' "Word ($f) to PDF: Arabic in $want, no DejaVu, no Type 3"
+    check 'echo "$fonts" | grep -q "$want" && ! echo "$fonts" | grep -q DejaVu && ! echo "$fonts" | grep -q "(Type)"' "Word ($f) to PDF: Arabic in $want, no DejaVu, no Type 3"
     pdftoppm -r 60 -png -singlefile out/w-$f.pdf out/w-$f
   done
   for f in report-arial report-noto-naskh; do
@@ -79,16 +79,14 @@ api23)
     info=$(python3 - out/$f.docx <<'PY'
 import sys, docx, collections
 d = docx.Document(sys.argv[1]); text = '\n'.join(p.text for p in d.paragraphs)
-fonts = collections.Counter()
-for p in d.paragraphs:
-    for r in p.runs:
-        el = r._r.rPr.rFonts if r._r.rPr is not None and r._r.rPr.rFonts is not None else None
-        if el is not None: fonts[(el.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}cs') or el.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ascii'))] += 1
-print(f"chars {len(text)} | arabic title {'تقرير المبيعات الشهري' in text} | run fonts {dict(fonts)}")
+import zipfile, re
+xml = zipfile.ZipFile(sys.argv[1]).read('word/document.xml').decode() + zipfile.ZipFile(sys.argv[1]).read('word/styles.xml').decode()
+fonts = collections.Counter(re.findall(r'w:(?:cs|ascii)="([^"]+)"', xml))
+print(f"chars {len(text)} | arabic title {'تقرير المبيعات الشهري' in text} | named fonts {dict(fonts)}")
 PY
 )
     echo "INFO | PDF to Word $f.pdf -> $c | $info"
-    check '[ "$c" = 200 ] && echo "$info" | grep -q "arabic title True"' "PDF to Word ($f) gives readable Arabic"
+    check '[ "$c" = 200 ] && echo "$info" | grep -q "arabic title True" && ! echo "$info" | grep -q DejaVu' "PDF to Word ($f) gives readable Arabic, no DejaVu"
   done
   ;;
 preview36|site36)
