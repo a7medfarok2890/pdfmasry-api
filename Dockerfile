@@ -10,7 +10,19 @@ RUN apt-get update && apt-get install -y \
     qpdf \
     ghostscript \
     libreoffice \
+    fonts-noto-core \
+    fonts-hosny-amiri \
     && rm -rf /var/lib/apt/lists/*
+
+# Arabic fonts for Word/Excel to PDF. Word files name Windows fonts the server
+# does not have (Simplified Arabic, Traditional Arabic, Arial...), and without
+# this LibreOffice drew all Arabic text in DejaVu Sans. Noto Naskh/Sans Arabic
+# and Amiri come from Debian above; Cairo is not packaged, so its Regular and
+# Bold (static instances of the Google Fonts release, SIL OFL 1.1) are in
+# fonts/. The .conf maps each Windows font to the closest of these.
+COPY fonts/Cairo-Regular.ttf fonts/Cairo-Bold.ttf fonts/Cairo-OFL.txt /usr/local/share/fonts/cairo/
+COPY fonts/99-pdfmasry-arabic.conf /etc/fonts/conf.d/99-pdfmasry-arabic.conf
+RUN fc-cache -f
 
 # نسخ ملف المتطلبات وتثبيت المكتبات
 COPY requirements.txt .
