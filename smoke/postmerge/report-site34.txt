@@ -1,0 +1,6 @@
+== step site34 (2026-12-23T07:15:33Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/pdf-to-excel/
+health: {"status":"ok"}
+PASS | pdf-to-excel page says the 5 is fixed (1)
+PASS | tables article explains the balance column (1)
+PASS | numbers article says the digits are fixed (2)
