@@ -42,6 +42,14 @@ if (what === 'unlock') {
   r = await run('protect', 'out/plain.pdf', '');
   report(r.error && r.error.includes('يرجى إدخال كلمة المرور'), `protect still needs a password: «${(r.error ?? '').slice(0, 60)}»`);
 }
+if (what === 'revert32') {
+  let r = await run('unlock', 'out/locked.pdf', 'Masry-2026');
+  report(!!r.ok, `right password: ${r.ok ? 'unlocked' : r.error}`);
+  r = await run('unlock', 'out/locked.pdf', 'wrong-pass');
+  console.log(`INFO | wrong password now shows: «${(r.error ?? r.text ?? '').slice(0, 100)}»`);
+  r = await run('protect', 'out/plain.pdf', 'Masry-2026');
+  report(!!r.ok, `protect works: ${r.ok ? 'ok' : r.error}`);
+}
 if (what === 'pdfinfo') {
   const r = await run('pdf-info', 'files/pdfinfo-sample.pdf');
   const page = await ctx.newPage();

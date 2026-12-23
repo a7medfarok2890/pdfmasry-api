@@ -29,6 +29,7 @@ case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
+revert32) for i in $(seq 1 60); do curl -s "$SITE/tools/unlock/?r=$i" | grep -q 'سيب الخانة فاضية' || { echo "INFO | old unlock page live after ~$((i*15))s"; break; }; sleep 15; done ;;
 esac
 echo "health: $(curl -s $API/health)"
 case "$STEP" in
@@ -87,6 +88,11 @@ PY
     echo "INFO | PDF to Word $f.pdf -> $c | $info"
     check '[ "$c" = 200 ] && echo "$info" | grep -q "arabic title True"' "PDF to Word ($f) gives readable Arabic"
   done
+  ;;
+revert32)
+  mkpdfs
+  n=$(curl -s "$SITE/tools/unlock/" | grep -c 'سيب الخانة فاضية'); check '[ "$n" = 0 ]' "unlock page is back to the old version ($n)"
+  node site.mjs revert32 | grep -E '^(PASS|FAIL|INFO)'
   ;;
 site33)
   n=$(curl -s "$SITE/tools/pdf-info/" | grep -oE '/_astro/[^"]+\.js' | sort -u | while read j; do curl -s "$SITE$j"; done | grep -c 'updateMetadata'); check '[ "$n" -gt 0 ]' "live pdf-info script loads files without rewriting metadata ($n)"
