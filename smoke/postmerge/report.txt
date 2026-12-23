@@ -1,6 +1,12 @@
-== step site34 (2026-12-23T07:15:33Z)
-INFO | live after ~15s: https://pdfmasry.com/tools/pdf-to-excel/
+== step dcbefore (2026-12-23T07:44:58Z)
 health: {"status":"ok"}
-PASS | pdf-to-excel page says the 5 is fixed (1)
-PASS | tables article explains the balance column (1)
-PASS | numbers article says the digits are fixed (2)
+INFO | statement-borders -> 200 | engine docai None
+PASS | pdf-to-excel statement-borders answered 200
+INFO | statement -> 200 | engine docai None
+PASS | pdf-to-excel statement answered 200
+INFO | stmt_hindi_digits -> 200 | engine docai None
+PASS | pdf-to-excel stmt_hindi_digits answered 200
+INFO | stmt_ltr_english -> 200 | engine docai None
+PASS | pdf-to-excel stmt_ltr_english answered 200
+INFO | stmt_rtl_full -> 200 | engine docai None
+PASS | pdf-to-excel stmt_rtl_full answered 200
