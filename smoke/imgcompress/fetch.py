@@ -42,9 +42,27 @@ def usable(p, phone=False):
         return any(x in make for x in PHONES)
     return True
 
+def download(url):
+    """Fetch an image, retrying on 429/5xx and on anything that is not a decodable image."""
+    for attempt in range(6):
+        time.sleep(2 + attempt * 4)
+        try:
+            r = requests.get(url, headers=UA, timeout=180)
+            if r.status_code == 200:
+                Image.open(io.BytesIO(r.content)).verify()
+                return r.content
+            print('download', r.status_code, url, 'retry-after', r.headers.get('retry-after'))
+            if r.headers.get('retry-after', '').isdigit():
+                time.sleep(min(int(r.headers['retry-after']), 60))
+        except Exception as e:
+            print('download error', type(e).__name__, url)
+    return None
+
 def get(p, name):
     ii = p['imageinfo'][0]
-    data = requests.get(ii['url'], headers=UA, timeout=180).content
+    data = download(ii['url'])
+    if data is None:
+        print('skip', name, p['title']); return None
     open(f'in/{name}', 'wb').write(data)
     l, artist = lic(ii)
     import re
@@ -64,22 +82,34 @@ for p in phones:
         seen.add(p['title']); uniq.append(p)
 print('phone candidates', len(uniq))
 uniq.sort(key=lambda p: abs(p['imageinfo'][0]['size'] - 8_000_000))
-get(uniq[0], 'phone.jpg')
-rot = next((p for p in uniq[1:] if str(meta(p['imageinfo'][0], 'Orientation')) in ('6', '8')), None)
-if rot:
-    get(rot, 'portrait-rotated.jpg')
-batch = [p for p in uniq[1:] if p is not rot][:20]
-for i, p in enumerate(batch):
-    get(p, f'batch{i:02d}.jpg')
+for i, p in enumerate(uniq):
+    if get(p, 'phone.jpg'):
+        uniq = uniq[i + 1:]; break
+rot = next((p for p in uniq if str(meta(p['imageinfo'][0], 'Orientation')) in ('6', '8')), None)
+if rot and not get(rot, 'portrait-rotated.jpg'):
+    rot = None
+n = 0
+for p in uniq:
+    if n == 20: break
+    if p is not rot and get(p, f'batch{n:02d}.jpg'):
+        n += 1
+assert n == 20, f'only {n} batch photos'
 
 # 2. a head-and-shoulders portrait
-port = [p for p in search('filemime:image/jpeg filesize:400,6000 portrait headshot') if usable(p)]
-get(port[0], 'portrait.jpg')
+def first(queries, name, **kw):
+    for q in queries:
+        for p in search(q):
+            if usable(p, **kw) and get(p, name):
+                return True
+    return False
+
+assert first(['filemime:image/jpeg filesize:400,6000 headshot', 'filemime:image/jpeg filesize:400,6000 portrait photograph',
+              'filemime:image/jpeg filesize:300,8000 portrait'], 'portrait.jpg'), 'no portrait'
 
 # 3. a big photo for 6000×4000
-big = [p for p in search('filemime:image/jpeg filew:>6000 fileh:>4000 landscape') if usable(p)]
-data = get(big[0], 'big-src.jpg')
-im = Image.open(io.BytesIO(data)).convert('RGB')
+assert first(['filemime:image/jpeg filew:>6000 fileh:>4000 landscape', 'filemime:image/jpeg filew:>6000 fileh:>4000',
+              'filemime:image/jpeg filesize:8000,25000 landscape'], 'big-src.jpg'), 'no big photo'
+im = Image.open('in/big-src.jpg').convert('RGB')
 w, h = im.size
 s = max(6000 / w, 4000 / h)
 im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
@@ -87,15 +117,18 @@ l, t = (im.width - 6000) // 2, (im.height - 4000) // 2
 im.crop((l, t, l + 6000, t + 4000)).save('in/huge.jpg', quality=90)
 
 # 4. a transparent PNG
-pngs = [p for p in search('filemime:image/png filesize:150,3000 transparent background logo') if usable(p)]
+pngs = [p for q in ('filemime:image/png filesize:150,3000 transparent background', 'filemime:image/png filesize:150,3000 cutout',
+                    'filemime:image/png filesize:100,3000 isolated') for p in search(q) if usable(p)]
 for p in pngs:
-    d = requests.get(p['imageinfo'][0]['url'], headers=UA, timeout=120).content
+    d = download(p['imageinfo'][0]['url'])
+    if d is None: continue
     im = Image.open(io.BytesIO(d))
     if im.mode in ('RGBA', 'LA', 'P') and 'A' in im.convert('RGBA').getbands() and min(im.convert('RGBA').getchannel('A').getextrema()) < 10:
         open('in/transparent.png', 'wb').write(d)
         l, artist = lic(p['imageinfo'][0])
         sources.append({'file': 'transparent.png', 'title': p['title'], 'licence': l, 'url': p['imageinfo'][0].get('descriptionurl'), 'bytes': len(d)})
         print('got transparent.png', p['title'], len(d)); break
+assert os.path.exists('in/transparent.png'), 'no transparent png'
 
 # 5. a ~30 KB photo, made from the portrait
 src = Image.open('in/portrait.jpg').convert('RGB')
