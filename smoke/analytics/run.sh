@@ -15,6 +15,7 @@ hit() { curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/api/hit -H
 start; check '[ $? = 0 ]' "image starts with DATABASE_URL set"
 check 'docker exec api python -c "import os;assert os.path.getsize(\"/app/geo/dbip-country.mmdb\")>5e6"' "DB-IP country database is in the image"
 check 'docker logs api 2>&1 | grep -q "analytics: on (postgres storage)"' "counter uses Postgres"
+check 'curl -s localhost:8000/health | grep -q "\"analytics\":\"postgres\""' "/health says analytics: postgres"
 c=$(hit https://pdfmasry.com "$UA" 41.33.187.204 '{"t":"pageview","p":"/tools/id-card-a4/","r":"l.facebook.com","us":"facebook","uc":"idcard_eg"}'); check '[ "$c" = 204 ]' "beacon answers 204"
 hit https://pdfmasry.com "$UA" 41.33.187.204 '{"t":"tool_success","p":"/tools/id-card-a4/","tool":"id-card-a4"}' >/dev/null
 hit https://pdfmasry.com "$UA" 2.88.14.9 '{"t":"pageview","p":"/tools/hijri-converter/","us":"facebook","uc":"hijri_sa"}' >/dev/null
