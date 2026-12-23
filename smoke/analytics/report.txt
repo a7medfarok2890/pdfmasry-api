@@ -1,0 +1,17 @@
+PASS | image starts with DATABASE_URL set
+PASS | DB-IP country database is in the image
+PASS | counter uses Postgres
+PASS | beacon answers 204
+INFO | stored: pageview,EG,mobile,idcard_eg tool_success,EG,mobile, pageview,SA,mobile,hijri_sa
+PASS | 3 events stored (preview and bot left out)
+PASS | country EG/SA from the image's own database
+PASS | no IP anywhere in the database dump
+PASS | no IP and no beacon line in the container logs
+PASS | summary refused without a session (401)
+PASS | wrong password refused (401)
+PASS | right password gives a session cookie
+PASS | container restarted (as a redeploy would)
+INFO | after restart: {'visitors': 2, 'pageviews': 2, 'tool_upload': 0, 'tool_success': 1, 'tool_error': 0} [{'campaign': 'idcard_eg', 'visitors': 1, 'tool_success': 1}, {'campaign': 'hijri_sa', 'visitors': 1, 'tool_success': 0}] [{'key': 'EG', 'value': 1}, {'key': 'SA', 'value': 1}] persistent True
+PASS | numbers survive the restart, session still valid
+PASS | dashboard opens with the session
+== 14 passed, 0 failed
