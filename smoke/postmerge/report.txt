@@ -1,0 +1,11 @@
+== step api21 (2026-12-23T05:57:39Z)
+health: {"status":"ok"}
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | right password -> 200 and the file is decrypted (200)
+FAIL | wrong password -> 403 wrong_password (500: {"detail":"فشل فك الحماية، قد تكون كلمة المرور خاطئة"})
+FAIL | no password for a locked file -> 403 password_required (500)
+FAIL | edit limits only, empty password -> 200 decrypted (500)
+FAIL | edit limits only, a typed password -> 200 decrypted (500)
+FAIL | not protected -> 400 not_encrypted (200)
+PASS | protect still works (200)
