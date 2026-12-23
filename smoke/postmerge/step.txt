@@ -1,1 +1,1 @@
-preview36 29aec90 via-proxy-2
+preview36 29aec90 no-cors-browser

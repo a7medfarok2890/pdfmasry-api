@@ -3,22 +3,12 @@ import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 const what = process.argv[2];
 const base = process.env.BASE ?? 'https://pdfmasry.com';
-const b = await chromium.launch();
+const b = await chromium.launch(process.env.PROXY_API ? { args: ['--disable-web-security'] } : {});
 const ctx = await b.newContext({ locale: 'ar', viewport: { width: 1100, height: 900 } });
 await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
 await ctx.route('**/*', (r) => (/googletagmanager|google-analytics|doubleclick|googlesyndication|googleadservices|facebook|clarity|saashub|turbo0/.test(r.request().url()) ? r.abort() : r.continue()));
-// Previews are not on the API's CORS list. With PROXY_API=1 the API calls go
-// through Playwright to the same production API, and only a CORS header is added.
-if (process.env.PROXY_API) {
-  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, HEAD', 'access-control-allow-headers': '*', 'access-control-expose-headers': 'Content-Disposition' };
-  await ctx.route('https://pdfmasry-api-production.up.railway.app/**', async (route) => {
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
-    const req = route.request();
-    const body = req.postDataBuffer();
-    const resp = await route.fetch(body ? { postData: body, headers: req.headers() } : undefined);
-    await route.fulfill({ response: resp, headers: { ...resp.headers(), ...cors } });
-  });
-}
+// Previews are not on the API's CORS list: with PROXY_API=1 the browser runs
+// without CORS checks (web security off), talking to the same production API.
 const report = (ok, msg) => console.log(`${ok ? 'PASS' : 'FAIL'} | ${msg}`);
 async function run(tool, file, password) {
   const page = await ctx.newPage();
