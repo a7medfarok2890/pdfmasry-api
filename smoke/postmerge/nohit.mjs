@@ -1,0 +1,21 @@
+// On BASE (a preview): pages and a tool work, and nothing is sent to /api/hit.
+import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
+const base = process.env.BASE;
+const b = await chromium.launch();
+const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
+await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+const hits = [], errors = [];
+const p = await ctx.newPage();
+p.on('request', (r) => { if (r.url().includes('/api/hit')) hits.push(r.url()); });
+p.on('pageerror', (e) => errors.push(String(e)));
+for (const path of ['/', '/privacy/', '/tools/merge/']) await p.goto(base + path, { waitUntil: 'networkidle' });
+const pdf = readFileSync('files/dc-other-english_table.pdf');
+await p.setInputFiles('#file-input', [{ name: 'a.pdf', mimeType: 'application/pdf', buffer: pdf }, { name: 'b.pdf', mimeType: 'application/pdf', buffer: pdf }]);
+await p.waitForTimeout(600); await p.click('#start-process-btn');
+await p.waitForSelector('#result-zone:not(.hidden)', { timeout: 60000 }).catch(() => {});
+const ok = await p.isVisible('#result-zone');
+console.log(`${ok ? 'PASS' : 'FAIL'} | merge works on the preview`);
+console.log(`${hits.length === 0 ? 'PASS' : 'FAIL'} | no request to /api/hit from the preview (${hits.length})`);
+console.log(`${errors.length === 0 ? 'PASS' : 'FAIL'} | no page errors ${errors.join(' / ')}`);
+await b.close();

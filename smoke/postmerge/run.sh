@@ -38,6 +38,7 @@ site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
 preview37) SITE=https://deploy-preview-37--pdfmasry-staging.netlify.app ;;
+preview38) SITE=https://deploy-preview-38--pdfmasry-staging.netlify.app ;;
 revert32) for i in $(seq 1 60); do curl -s "$SITE/tools/unlock/?r=$i" | grep -q 'سيب الخانة فاضية' || { echo "INFO | old unlock page live after ~$((i*15))s"; break; }; sleep 15; done ;;
 esac
 echo "health: $(curl -s $API/health)"
@@ -144,6 +145,11 @@ api25)
   ;;
 preview37|ga4before|site37)
   BASE="$SITE" node ga4engine.mjs
+  ;;
+preview38)
+  n=$(curl -s "$SITE/privacy/" | grep -c 'عدّاد الزيارات الخاص بنا'); check '[ "$n" -gt 0 ]' "privacy policy has the counter section ($n)"
+  n=$(curl -s "$SITE/privacy/" | grep -c 'لا نحفظ عنوان IP'); check '[ "$n" -gt 0 ]' "privacy policy says the IP is not kept ($n)"
+  BASE="$SITE" node nohit.mjs
   ;;
 revert32)
   mkpdfs
