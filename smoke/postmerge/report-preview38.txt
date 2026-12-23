@@ -1,0 +1,7 @@
+== step preview38 (2026-12-23T09:58:28Z)
+health: {"status":"ok"}
+PASS | privacy policy has the counter section (2)
+PASS | privacy policy says the IP is not kept (1)
+PASS | merge works on the preview
+PASS | no request to /api/hit from the preview (0)
+PASS | no page errors 

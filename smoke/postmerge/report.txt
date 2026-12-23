@@ -1,7 +1,7 @@
-== step site37 (2026-12-23T09:23:21Z)
-INFO | new build live after ~15s
+== step preview38 (2026-12-23T09:58:28Z)
 health: {"status":"ok"}
-INFO | statement.pdf: done | tool_success {"tool_name":"pdf-to-excel","processing_side":"server","engine":"textlayer"}
-PASS | statement.pdf: converted in a normal browser, GA4 tool_success engine=textlayer
-INFO | dc-other-english_table.pdf: done | tool_success {"tool_name":"pdf-to-excel","processing_side":"server","engine":"docai"}
-PASS | dc-other-english_table.pdf: converted in a normal browser, GA4 tool_success engine=docai
+PASS | privacy policy has the counter section (2)
+PASS | privacy policy says the IP is not kept (1)
+PASS | merge works on the preview
+PASS | no request to /api/hit from the preview (0)
+PASS | no page errors 
