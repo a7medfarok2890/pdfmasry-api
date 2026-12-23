@@ -301,9 +301,14 @@ async def _unhandled_error(request: Request, exc: Exception):
 CORS_ORIGINS = ["https://pdfmasry.com", "https://www.pdfmasry.com"] + [
     o.strip() for o in os.environ.get("CORS_EXTRA_ORIGINS", "").split(",") if o.strip()
 ]
+# Netlify deploy previews of the site's pull requests, and nothing else on
+# netlify.app: https://deploy-preview-<PR number>--pdfmasry-staging.netlify.app
+# Starlette matches this against the whole Origin (fullmatch).
+CORS_PREVIEW_ORIGIN_REGEX = r"^https://deploy-preview-[0-9]+--pdfmasry-staging\.netlify\.app$"
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=CORS_PREVIEW_ORIGIN_REGEX,
     allow_credentials=False,  # the site sends no cookies or auth to this API
     allow_methods=["GET", "POST", "HEAD"],
     allow_headers=["*"],
