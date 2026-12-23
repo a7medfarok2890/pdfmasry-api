@@ -94,7 +94,7 @@ preview36|site36)
   mkpdfs
   n=$(curl -s "$SITE/tools/unlock/" | grep -c 'سيب الخانة فاضية'); check '[ "$n" -gt 0 ]' "unlock page has the new help text ($n)"
   n=$(curl -s "$SITE/tools/unlock/" | grep -c 'err_wrong_password'); check '[ "$n" -gt 0 ]' "unlock page sends the wrong-password message to the browser ($n)"
-  BASE="$SITE" node site.mjs unlock | grep -E '^(PASS|FAIL)'
+  if [ "$STEP" = preview36 ]; then PROXY_API=1 BASE="$SITE" node site.mjs unlock | grep -E '^(PASS|FAIL)'; else BASE="$SITE" node site.mjs unlock | grep -E '^(PASS|FAIL)'; fi
   ;;
 revert32)
   mkpdfs
