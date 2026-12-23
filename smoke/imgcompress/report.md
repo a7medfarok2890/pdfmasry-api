@@ -1,24 +1,24 @@
 | الحالة | الأصلي | المطلوب | الناتج | الأبعاد | الوقت | فحص |
 |---|---|---|---|---|---|---|
-| phone-200k | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| png-to-jpg | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| heic | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| batch20 | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة 1 من 20…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| small-200k | 30 KB | 200 KB | 30 KB (0%-) | 480×480 → 480×480 | 0.0 ث | ✅ اتسابت زي ما هي, EXIF اتمسح |
-| huge-10k | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| rotated | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-phone-light | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-phone-rec | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-phone-strong | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-phone-1920 | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-phone-webp | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-portrait-200 | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-portrait-100 | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-portrait-50 | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-shot-same | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-shot-jpg | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
-| a-shot-webp | — | — | — | — | — | ❌ Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allow {'progress': 'جاري ضغط الصورة…', 'list': 0, 'status': 'تعالج محلياً في متصفحك — ملفك لا يغادر جهازك'} ['console: Failed to load resource: net::ERR_FAILED', 'console: Failed to load resource: net::ERR_FAILED'] |
+| phone-200k | 7.38 MB | 200 KB | 198 KB (97%-) | 4032×3024 → 1956×1467 | 0.9 ث | ✅ ≤ المطلوب, EXIF اتمسح |
+| png-to-jpg | 3.25 MB | recommended + jpeg | 236 KB (93%-) | 1200×1600 → 1200×1600 | 0.2 ث | ✅ خلفية (255, 255, 255), تنبيه ✓, EXIF اتمسح |
+| heic | 6.18 MB | recommended | 3.47 MB (44%-) | 3024×4032 → 3024×4032 | 4.9 ث | ✅ JPG, EXIF اتمسح |
+| batch20 (20 صورة) | 106.15 MB | 200 KB للصورة | 3.94 MB (أكبر صورة 200 KB) | — | 25.4 ث | ✅ ZIP سليم فيه 20 |
+| small-200k | 23 KB | 200 KB | 23 KB (0%-) | 319×480 → 319×480 | 0.0 ث | ✅ اتسابت زي ما هي, EXIF اتمسح |
+| huge-10k | 12.06 MB | 10 KB | 22 KB (100%-) | 6016×4016 → 640×427 | 1.1 ث | ✅ قال مستحيل, EXIF اتمسح |
+| rotated | 22.97 MB | recommended | 1.53 MB (93%-) | 3024×4032 → 3024×4032 | 0.5 ث | ✅ الاتجاه صح, EXIF اتمسح |
+| a-phone-light | 7.38 MB | light | 1.35 MB (82%-) | 4032×3024 → 4032×3024 | 0.3 ث | ✅ EXIF اتمسح |
+| a-phone-rec | 7.38 MB | recommended | 853 KB (88%-) | 4032×3024 → 4032×3024 | 0.3 ث | ✅ EXIF اتمسح |
+| a-phone-strong | 7.38 MB | strong | 172 KB (98%-) | 4032×3024 → 1920×1440 | 0.3 ث | ✅ EXIF اتمسح |
+| a-phone-1920 | 7.38 MB | recommended + 1920px | 241 KB (97%-) | 4032×3024 → 1920×1440 | 0.4 ث | ✅ EXIF اتمسح |
+| a-phone-webp | 7.38 MB | recommended + webp + 1920px | 143 KB (98%-) | 4032×3024 → 1920×1440 | 0.5 ث | ✅ EXIF اتمسح |
+| a-portrait-200 | 593 KB | 200 KB | 199 KB (66%-) | 1920×2885 → 1830×2750 | 0.9 ث | ✅ ≤ المطلوب, EXIF اتمسح |
+| a-portrait-100 | 593 KB | 100 KB | 97 KB (84%-) | 1920×2885 → 1267×1904 | 0.7 ث | ✅ ≤ المطلوب, EXIF اتمسح |
+| a-portrait-50 | 593 KB | 50 KB | 50 KB (92%-) | 1920×2885 → 893×1342 | 0.5 ث | ✅ ≤ المطلوب, EXIF اتمسح |
+| a-shot-same | 137 KB | recommended | 137 KB (0%-) | 1170×1992 → 1170×1992 | 0.2 ث | ✅ EXIF اتمسح |
+| a-shot-jpg | 137 KB | recommended + jpeg | 123 KB (10%-) | 1170×1992 → 1170×1992 | 0.2 ث | ✅ EXIF اتمسح |
+| a-shot-webp | 137 KB | recommended + webp | 56 KB (59%-) | 1170×1992 → 1170×1992 | 0.3 ث | ✅ EXIF اتمسح |
 
-أخطاء في الصفحة: 54
+أخطاء في الصفحة: 18
 
-== 1/18 passed
+== 18/18 passed

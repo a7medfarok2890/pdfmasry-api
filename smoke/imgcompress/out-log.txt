@@ -1,113 +1,34 @@
-case phone-200k 2026-12-23T13:57:25.392Z
-FAIL phone-200k Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case png-to-jpg 2026-12-23T13:57:26.570Z
-FAIL png-to-jpg Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case heic 2026-12-23T13:57:27.265Z
-FAIL heic Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case batch20 2026-12-23T13:57:28.031Z
-FAIL batch20 Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة 1 من 20…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case small-200k 2026-12-23T13:57:28.657Z
-case huge-10k 2026-12-23T13:57:30.065Z
-FAIL huge-10k Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case rotated 2026-12-23T13:57:30.999Z
-FAIL rotated Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-phone-light 2026-12-23T13:57:31.770Z
-FAIL a-phone-light Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-phone-rec 2026-12-23T13:57:32.178Z
-FAIL a-phone-rec Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-phone-strong 2026-12-23T13:57:32.846Z
-FAIL a-phone-strong Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-phone-1920 2026-12-23T13:57:33.446Z
-FAIL a-phone-1920 Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-phone-webp 2026-12-23T13:57:33.944Z
-FAIL a-phone-webp Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-portrait-200 2026-12-23T13:57:34.584Z
-FAIL a-portrait-200 Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-portrait-100 2026-12-23T13:57:35.034Z
-FAIL a-portrait-100 Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-portrait-50 2026-12-23T13:57:35.670Z
-FAIL a-portrait-50 Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-shot-same 2026-12-23T13:57:36.089Z
-FAIL a-shot-same Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-shot-jpg 2026-12-23T13:57:36.575Z
-FAIL a-shot-jpg Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
-case a-shot-webp 2026-12-23T13:57:37.561Z
-FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net". {"progress":"جاري ضغط الصورة…","list":0,"status":"تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"} [
-  'console: Failed to load resource: net::ERR_FAILED',
-  'console: Failed to load resource: net::ERR_FAILED',
-  `console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: "frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com".\n`
-]
+case phone-200k 2026-12-23T14:00:55.749Z
+case png-to-jpg 2026-12-23T14:00:57.761Z
+case heic 2026-12-23T14:00:58.757Z
+case batch20 2026-12-23T14:01:04.383Z
+case small-200k 2026-12-23T14:01:30.519Z
+case huge-10k 2026-12-23T14:01:31.807Z
+case rotated 2026-12-23T14:01:33.889Z
+case a-phone-light 2026-12-23T14:01:35.142Z
+case a-phone-rec 2026-12-23T14:01:36.707Z
+case a-phone-strong 2026-12-23T14:01:37.774Z
+case a-phone-1920 2026-12-23T14:01:38.855Z
+case a-phone-webp 2026-12-23T14:01:39.922Z
+case a-portrait-200 2026-12-23T14:01:41.038Z
+case a-portrait-100 2026-12-23T14:01:42.639Z
+case a-portrait-50 2026-12-23T14:01:44.037Z
+case a-shot-same 2026-12-23T14:01:45.188Z
+case a-shot-jpg 2026-12-23T14:01:46.056Z
+case a-shot-webp 2026-12-23T14:01:46.937Z
 [
  {
   "id": "phone-200k",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.885,
+  "summary": "الصورة: 7.38 MB ← 198 KB وفّرنا 97% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 198 KB (وفّرنا 97%) 4032×3024 ← 1956×1467 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\",\"target_bucket\":\"200k\"}",
+   "tool_download {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -116,10 +37,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "png-to-jpg",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.193,
+  "summary": "الصورة: 3.25 MB ← 236 KB وفّرنا 93% من الحجم.",
+  "items": [
+   "قبل بعد transparent-مضغوط.jpg 3.25 MB ← 236 KB (وفّرنا 93%) 1200×1600 الصورة كان فيها خلفية شفافة، وبقت بيضا في JPG. تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -128,10 +55,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "heic",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 4.922,
+  "summary": "الصورة: 6.18 MB ← 3.47 MB وفّرنا 44% من الحجم.",
+  "items": [
+   "قبل بعد iphone-مضغوط.jpg 6.18 MB ← 3.47 MB (وفّرنا 44%) 3024×4032 صور HEIC بتتحفظ JPG. تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -140,10 +73,17 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "batch20",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 25.35,
+  "summary": "20 صور: 106.1 MB ← 3.94 MB وفّرنا 96% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
+  "items": [
+   "قبل بعد batch00-مضغوط.jpg 3.68 MB ← 194 KB (وفّرنا 95%) 2448×3264 ← 921×1228 تحميل",
+   "قبل بعد batch01-مضغوط.jpg 2.59 MB ← 197 KB (وفّرنا 92%) 3264×2448 ← 1485×1114 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"6+\"}",
+   "tool_success {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_count_bucket\":\"6+\",\"target_bucket\":\"200k\"}",
+   "tool_download {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"method\":\"zip\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -152,10 +92,10 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "small-200k",
-  "seconds": 0.048,
-  "summary": "الصورة: 30 KB ← 30 KB وفّرنا 0% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة. صورة واحدة اتسابت زي ما هي.",
+  "seconds": 0.043,
+  "summary": "الصورة: 23 KB ← 23 KB وفّرنا 0% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة. صورة واحدة اتسابت زي ما هي.",
   "items": [
-   "قبل بعد small30k.jpg 30 KB ← 30 KB 480×480 الصورة أصلاً 30 KB، أصغر من 200 KB، فسبناها زي ما هي. تحميل"
+   "قبل بعد small30k.jpg 23 KB ← 23 KB 319×480 الصورة أصلاً 23 KB، أصغر من 200 KB، فسبناها زي ما هي. تحميل"
   ],
   "events": [
    "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
@@ -170,10 +110,17 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "huge-10k",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 1.138,
+  "summary": "الصورة: 12.1 MB ← 22 KB وفّرنا 99% من الحجم. الحجم المطلوب: أقل من 10 KB للصورة. صورة واحدة ماوصلتش للحجم المطلوب (التفاصيل تحت).",
+  "items": [
+   "قبل بعد huge-مضغوط.jpg 12.1 MB ← 22 KB (وفّرنا 99%) 6016×4016 ← 640×427 مقدرناش نوصل لـ 10 KB: أقل حجم وصلناله 22 KB، ولو صغّرناها أكتر من 640 بكسل هتبقى صغيرة أوي. اختار حجم أكبر، أو اكتب عرض أصغر في «تصغير الأبعاد» لو الموقع بيقبل كده. تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\",\"target_bucket\":\"other\"}",
+   "tool_error {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"error_type\":\"target_unreachable\",\"target_bucket\":\"other\"}",
+   "tool_download {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -182,10 +129,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "rotated",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.537,
+  "summary": "الصورة: 23 MB ← 1.53 MB وفّرنا 93% من الحجم.",
+  "items": [
+   "قبل بعد portrait-rotated-مضغوط.jpg 23 MB ← 1.53 MB (وفّرنا 93%) 3024×4032 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -194,10 +147,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-phone-light",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.345,
+  "summary": "الصورة: 7.38 MB ← 1.35 MB وفّرنا 82% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 1.35 MB (وفّرنا 82%) 4032×3024 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -206,10 +165,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-phone-rec",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.349,
+  "summary": "الصورة: 7.38 MB ← 853 KB وفّرنا 88% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 853 KB (وفّرنا 88%) 4032×3024 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -218,10 +183,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-phone-strong",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.343,
+  "summary": "الصورة: 7.38 MB ← 172 KB وفّرنا 98% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 172 KB (وفّرنا 98%) 4032×3024 ← 1920×1440 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -230,10 +201,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-phone-1920",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.354,
+  "summary": "الصورة: 7.38 MB ← 241 KB وفّرنا 97% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 241 KB (وفّرنا 97%) 4032×3024 ← 1920×1440 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -242,10 +219,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-phone-webp",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.487,
+  "summary": "الصورة: 7.38 MB ← 143 KB وفّرنا 98% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.webp 7.38 MB ← 143 KB (وفّرنا 98%) 4032×3024 ← 1920×1440 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -254,10 +237,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-portrait-200",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.921,
+  "summary": "الصورة: 593 KB ← 199 KB وفّرنا 66% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
+  "items": [
+   "قبل بعد portrait-مضغوط.jpg 593 KB ← 199 KB (وفّرنا 66%) 1920×2885 ← 1830×2750 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\",\"target_bucket\":\"200k\"}",
+   "tool_download {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -266,10 +255,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-portrait-100",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.699,
+  "summary": "الصورة: 593 KB ← 97 KB وفّرنا 84% من الحجم. الحجم المطلوب: أقل من 100 KB للصورة.",
+  "items": [
+   "قبل بعد portrait-مضغوط.jpg 593 KB ← 97 KB (وفّرنا 84%) 1920×2885 ← 1267×1904 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\",\"target_bucket\":\"100k\"}",
+   "tool_download {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -278,10 +273,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-portrait-50",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.525,
+  "summary": "الصورة: 593 KB ← 50 KB وفّرنا 92% من الحجم. الحجم المطلوب: أقل من 50 KB للصورة.",
+  "items": [
+   "قبل بعد portrait-مضغوط.jpg 593 KB ← 50 KB (وفّرنا 92%) 1920×2885 ← 893×1342 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\",\"target_bucket\":\"50k\"}",
+   "tool_download {\"tool_name\":\"compress-image-to-kb\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -290,10 +291,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-shot-same",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.178,
+  "summary": "الصورة: 137 KB ← 137 KB وفّرنا 0% من الحجم. صورة واحدة اتسابت زي ما هي.",
+  "items": [
+   "قبل بعد screenshot.png 137 KB ← 137 KB 1170×1992 الضغط كان هيكبّر حجم الصورة، فسبناها زي ما هي. صور PNG بتصغر أكتر لو اخترت صيغة WebP أو JPG. تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -302,10 +309,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-shot-jpg",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.191,
+  "summary": "الصورة: 137 KB ← 123 KB وفّرنا 10% من الحجم.",
+  "items": [
+   "قبل بعد screenshot-مضغوط.jpg 137 KB ← 123 KB (وفّرنا 10%) 1170×1992 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -314,10 +327,16 @@ FAIL a-shot-webp Error: page.waitForFunction: EvalError: Refused to evaluate a s
  },
  {
   "id": "a-shot-webp",
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "events": [],
+  "seconds": 0.331,
+  "summary": "الصورة: 137 KB ← 56 KB وفّرنا 59% من الحجم.",
+  "items": [
+   "قبل بعد screenshot-مضغوط.webp 137 KB ← 56 KB (وفّرنا 59%) 1170×1992 تحميل"
+  ],
+  "events": [
+   "tool_upload {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_type\":\"image\",\"file_count_bucket\":\"1\"}",
+   "tool_success {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"file_count_bucket\":\"1\"}",
+   "tool_download {\"tool_name\":\"compress-image\",\"processing_side\":\"client\",\"method\":\"file\"}"
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",

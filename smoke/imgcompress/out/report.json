@@ -1,17 +1,42 @@
 [
  {
   "id": "phone-200k",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.885,
+  "summary": "الصورة: 7.38 MB ← 198 KB وفّرنا 97% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 198 KB (وفّرنا 97%) 4032×3024 ← 1956×1467 تحميل"
+  ],
+  "saved": [
+   "out/phone-200k-0-phone-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "1",
+     "target_bucket": "200k"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -20,17 +45,41 @@
  },
  {
   "id": "png-to-jpg",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.193,
+  "summary": "الصورة: 3.25 MB ← 236 KB وفّرنا 93% من الحجم.",
+  "items": [
+   "قبل بعد transparent-مضغوط.jpg 3.25 MB ← 236 KB (وفّرنا 93%) 1200×1600 الصورة كان فيها خلفية شفافة، وبقت بيضا في JPG. تحميل"
+  ],
+  "saved": [
+   "out/png-to-jpg-0-transparent-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -39,17 +88,41 @@
  },
  {
   "id": "heic",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 4.922,
+  "summary": "الصورة: 6.18 MB ← 3.47 MB وفّرنا 44% من الحجم.",
+  "items": [
+   "قبل بعد iphone-مضغوط.jpg 6.18 MB ← 3.47 MB (وفّرنا 44%) 3024×4032 صور HEIC بتتحفظ JPG. تحميل"
+  ],
+  "saved": [
+   "out/heic-0-iphone-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -58,17 +131,61 @@
  },
  {
   "id": "batch20",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة 1 من 20…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 25.35,
+  "summary": "20 صور: 106.1 MB ← 3.94 MB وفّرنا 96% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
+  "items": [
+   "قبل بعد batch00-مضغوط.jpg 3.68 MB ← 194 KB (وفّرنا 95%) 2448×3264 ← 921×1228 تحميل",
+   "قبل بعد batch01-مضغوط.jpg 2.59 MB ← 197 KB (وفّرنا 92%) 3264×2448 ← 1485×1114 تحميل",
+   "قبل بعد batch02-مضغوط.jpg 2.37 MB ← 199 KB (وفّرنا 92%) 3264×2448 ← 1754×1316 تحميل",
+   "قبل بعد batch03-مضغوط.jpg 4.03 MB ← 199 KB (وفّرنا 95%) 2448×3264 ← 942×1257 تحميل",
+   "قبل بعد batch04-مضغوط.jpg 5.62 MB ← 198 KB (وفّرنا 96%) 4160×2340 ← 1331×749 تحميل",
+   "قبل بعد batch05-مضغوط.jpg 5.53 MB ← 199 KB (وفّرنا 96%) 4000×3000 ← 1340×1005 تحميل",
+   "قبل بعد batch06-مضغوط.jpg 1.91 MB ← 200 KB (وفّرنا 90%) 3264×2448 ← 2377×1782 تحميل",
+   "قبل بعد batch07-مضغوط.jpg 4.17 MB ← 199 KB (وفّرنا 95%) 4032×3024 ← 2218×1663 تحميل",
+   "قبل بعد batch08-مضغوط.jpg 6.48 MB ← 195 KB (وفّرنا 97%) 5312×2988 ← 2138×1203 تحميل",
+   "قبل بعد batch09-مضغوط.jpg 3.97 MB ← 199 KB (وفّرنا 95%) 4128×2322 ← 1553×874 تحميل",
+   "قبل بعد batch10-مضغوط.jpg 5.01 MB ← 191 KB (وفّرنا 96%) 5312×2988 ← 1819×1023 تحميل",
+   "قبل بعد batch11-مضغوط.jpg 4.36 MB ← 199 KB (وفّرنا 95%) 4608×2592 ← 2074×1166 تحميل",
+   "قبل بعد batch12-مضغوط.jpg 1.94 MB ← 191 KB (وفّرنا 90%) 4128×2322 ← 2941×1654 تحميل",
+   "قبل بعد batch13-مضغوط.jpg 5.21 MB ← 199 KB (وفّرنا 96%) 3264×2448 ← 1469×1102 تحميل",
+   "قبل بعد batch14-مضغوط.jpg 7.92 MB ← 199 KB (وفّرنا 97%) 5184×3888 ← 1478×1108 تحميل",
+   "قبل بعد batch15-مضغوط.jpg 5.31 MB ← 199 KB (وفّرنا 96%) 4608×3456 ← 2166×1624 تحميل",
+   "قبل بعد batch16-مضغوط.jpg 6.23 MB ← 198 KB (وفّرنا 97%) 4000×6000 ← 2404×3606 تحميل",
+   "قبل بعد batch17-مضغوط.jpg 5.57 MB ← 191 KB (وفّرنا 97%) 3632×5456 ← 1342×2016 تحميل",
+   "قبل بعد batch18-مضغوط.jpg 18.6 MB ← 194 KB (وفّرنا 99%) 7360×4912 ← 3488×2328 تحميل",
+   "قبل بعد batch19-مضغوط.jpg 5.68 MB ← 197 KB (وفّرنا 97%) 3840×5760 ← 2204×3306 تحميل"
+  ],
+  "saved": [
+   "out/batch20.zip"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "6+"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "6+",
+     "target_bucket": "200k"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "zip"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -77,10 +194,10 @@
  },
  {
   "id": "small-200k",
-  "seconds": 0.048,
-  "summary": "الصورة: 30 KB ← 30 KB وفّرنا 0% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة. صورة واحدة اتسابت زي ما هي.",
+  "seconds": 0.043,
+  "summary": "الصورة: 23 KB ← 23 KB وفّرنا 0% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة. صورة واحدة اتسابت زي ما هي.",
   "items": [
-   "قبل بعد small30k.jpg 30 KB ← 30 KB 480×480 الصورة أصلاً 30 KB، أصغر من 200 KB، فسبناها زي ما هي. تحميل"
+   "قبل بعد small30k.jpg 23 KB ← 23 KB 319×480 الصورة أصلاً 23 KB، أصغر من 200 KB، فسبناها زي ما هي. تحميل"
   ],
   "saved": [
    "out/small-200k-0-small30k.jpg"
@@ -121,17 +238,51 @@
  },
  {
   "id": "huge-10k",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 1.138,
+  "summary": "الصورة: 12.1 MB ← 22 KB وفّرنا 99% من الحجم. الحجم المطلوب: أقل من 10 KB للصورة. صورة واحدة ماوصلتش للحجم المطلوب (التفاصيل تحت).",
+  "items": [
+   "قبل بعد huge-مضغوط.jpg 12.1 MB ← 22 KB (وفّرنا 99%) 6016×4016 ← 640×427 مقدرناش نوصل لـ 10 KB: أقل حجم وصلناله 22 KB، ولو صغّرناها أكتر من 640 بكسل هتبقى صغيرة أوي. اختار حجم أكبر، أو اكتب عرض أصغر في «تصغير الأبعاد» لو الموقع بيقبل كده. تحميل"
+  ],
+  "saved": [
+   "out/huge-10k-0-huge-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "1",
+     "target_bucket": "other"
+    }
+   },
+   {
+    "name": "tool_error",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "error_type": "target_unreachable",
+     "target_bucket": "other"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -140,17 +291,41 @@
  },
  {
   "id": "rotated",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.537,
+  "summary": "الصورة: 23 MB ← 1.53 MB وفّرنا 93% من الحجم.",
+  "items": [
+   "قبل بعد portrait-rotated-مضغوط.jpg 23 MB ← 1.53 MB (وفّرنا 93%) 3024×4032 تحميل"
+  ],
+  "saved": [
+   "out/rotated-0-portrait-rotated-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -159,17 +334,41 @@
  },
  {
   "id": "a-phone-light",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.345,
+  "summary": "الصورة: 7.38 MB ← 1.35 MB وفّرنا 82% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 1.35 MB (وفّرنا 82%) 4032×3024 تحميل"
+  ],
+  "saved": [
+   "out/a-phone-light-0-phone-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -178,17 +377,41 @@
  },
  {
   "id": "a-phone-rec",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.349,
+  "summary": "الصورة: 7.38 MB ← 853 KB وفّرنا 88% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 853 KB (وفّرنا 88%) 4032×3024 تحميل"
+  ],
+  "saved": [
+   "out/a-phone-rec-0-phone-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -197,17 +420,41 @@
  },
  {
   "id": "a-phone-strong",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.343,
+  "summary": "الصورة: 7.38 MB ← 172 KB وفّرنا 98% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 172 KB (وفّرنا 98%) 4032×3024 ← 1920×1440 تحميل"
+  ],
+  "saved": [
+   "out/a-phone-strong-0-phone-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -216,17 +463,41 @@
  },
  {
   "id": "a-phone-1920",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.354,
+  "summary": "الصورة: 7.38 MB ← 241 KB وفّرنا 97% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.jpg 7.38 MB ← 241 KB (وفّرنا 97%) 4032×3024 ← 1920×1440 تحميل"
+  ],
+  "saved": [
+   "out/a-phone-1920-0-phone-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -235,17 +506,41 @@
  },
  {
   "id": "a-phone-webp",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.487,
+  "summary": "الصورة: 7.38 MB ← 143 KB وفّرنا 98% من الحجم.",
+  "items": [
+   "قبل بعد phone-مضغوط.webp 7.38 MB ← 143 KB (وفّرنا 98%) 4032×3024 ← 1920×1440 تحميل"
+  ],
+  "saved": [
+   "out/a-phone-webp-0-phone-مضغوط.webp"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -254,17 +549,42 @@
  },
  {
   "id": "a-portrait-200",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.921,
+  "summary": "الصورة: 593 KB ← 199 KB وفّرنا 66% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
+  "items": [
+   "قبل بعد portrait-مضغوط.jpg 593 KB ← 199 KB (وفّرنا 66%) 1920×2885 ← 1830×2750 تحميل"
+  ],
+  "saved": [
+   "out/a-portrait-200-0-portrait-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "1",
+     "target_bucket": "200k"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -273,17 +593,42 @@
  },
  {
   "id": "a-portrait-100",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.699,
+  "summary": "الصورة: 593 KB ← 97 KB وفّرنا 84% من الحجم. الحجم المطلوب: أقل من 100 KB للصورة.",
+  "items": [
+   "قبل بعد portrait-مضغوط.jpg 593 KB ← 97 KB (وفّرنا 84%) 1920×2885 ← 1267×1904 تحميل"
+  ],
+  "saved": [
+   "out/a-portrait-100-0-portrait-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "1",
+     "target_bucket": "100k"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -292,17 +637,42 @@
  },
  {
   "id": "a-portrait-50",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.525,
+  "summary": "الصورة: 593 KB ← 50 KB وفّرنا 92% من الحجم. الحجم المطلوب: أقل من 50 KB للصورة.",
+  "items": [
+   "قبل بعد portrait-مضغوط.jpg 593 KB ← 50 KB (وفّرنا 92%) 1920×2885 ← 893×1342 تحميل"
+  ],
+  "saved": [
+   "out/a-portrait-50-0-portrait-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "1",
+     "target_bucket": "50k"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -311,17 +681,41 @@
  },
  {
   "id": "a-shot-same",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.178,
+  "summary": "الصورة: 137 KB ← 137 KB وفّرنا 0% من الحجم. صورة واحدة اتسابت زي ما هي.",
+  "items": [
+   "قبل بعد screenshot.png 137 KB ← 137 KB 1170×1992 الضغط كان هيكبّر حجم الصورة، فسبناها زي ما هي. صور PNG بتصغر أكتر لو اخترت صيغة WebP أو JPG. تحميل"
+  ],
+  "saved": [
+   "out/a-shot-same-0-screenshot.png"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -330,17 +724,41 @@
  },
  {
   "id": "a-shot-jpg",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.191,
+  "summary": "الصورة: 137 KB ← 123 KB وفّرنا 10% من الحجم.",
+  "items": [
+   "قبل بعد screenshot-مضغوط.jpg 137 KB ← 123 KB (وفّرنا 10%) 1170×1992 تحميل"
+  ],
+  "saved": [
+   "out/a-shot-jpg-0-screenshot-مضغوط.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
@@ -349,17 +767,41 @@
  },
  {
   "id": "a-shot-webp",
-  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
-  "state": {
-   "progress": "جاري ضغط الصورة…",
-   "list": 0,
-   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
-  },
-  "seconds": 0,
-  "summary": "",
-  "items": [],
-  "saved": [],
-  "events": [],
+  "seconds": 0.331,
+  "summary": "الصورة: 137 KB ← 56 KB وفّرنا 59% من الحجم.",
+  "items": [
+   "قبل بعد screenshot-مضغوط.webp 137 KB ← 56 KB (وفّرنا 59%) 1170×1992 تحميل"
+  ],
+  "saved": [
+   "out/a-shot-webp-0-screenshot-مضغوط.webp"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
    "console: Failed to load resource: net::ERR_FAILED",
