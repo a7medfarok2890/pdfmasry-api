@@ -34,6 +34,12 @@ site37) for i in $(seq 1 60); do
     hit=0; for j in $deps; do curl -s "$SITE/_astro/$j" | grep -q textlayer && hit=1; done
     [ $hit = 1 ] && { echo "INFO | new build live after ~$((i*15))s"; break; }; sleep 15
   done; [ $hit = 1 ] || echo "FAIL | build not live after 15 min" ;;
+api26) for i in $(seq 1 60); do curl -s "$API/health" | grep -q '"analytics":"postgres"' && { echo "INFO | new API live after ~$((i*15))s"; break; }; sleep 15; done ;;
+site38) for i in $(seq 1 60); do
+    js=$(curl -s "$SITE/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u); hit=0
+    for j in $js; do curl -s "$SITE$j" | grep -q 'api/hit' && hit=1; deps=$(curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*private-hit[A-Za-z0-9_.-]*\.js'); for d in $deps; do curl -s "$SITE/_astro/$d" | grep -q 'api/hit' && hit=1; done; done
+    [ $hit = 1 ] && { echo "INFO | new site live after ~$((i*15))s"; break; }; sleep 15
+  done; [ $hit = 1 ] || echo "FAIL | site build not live after 15 min" ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
@@ -150,6 +156,27 @@ preview38)
   n=$(curl -s "$SITE/privacy/" | grep -c 'عدّاد الزيارات الخاص بنا'); check '[ "$n" -gt 0 ]' "privacy policy has the counter section ($n)"
   n=$(curl -s "$SITE/privacy/" | grep -c 'لا نحفظ عنوان IP'); check '[ "$n" -gt 0 ]' "privacy policy says the IP is not kept ($n)"
   BASE="$SITE" node nohit.mjs
+  ;;
+cookiebase)
+  MODE=baseline node beacons.mjs
+  ;;
+api26)
+  h=$(curl -s $API/health); echo "INFO | /health: $h"
+  check 'echo "$h" | grep -q "\"analytics\":\"postgres\""' "/health says analytics: postgres"
+  UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+  c=$(curl -s -D out/hit-headers.txt -o /dev/null -w '%{http_code}' -X POST $API/api/hit -H 'origin: https://pdfmasry.com' -H "user-agent: $UA" -H 'content-type: text/plain' --data '{"t":"pageview","p":"/ci-check/"}')
+  check '[ "$c" = 204 ]' "test pageview on /ci-check/ from origin pdfmasry.com answered 204"
+  check '! grep -qi "^set-cookie" out/hit-headers.txt' "beacon response sets no cookie"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q k-visitors' "/stats shows only the sign-in form"
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/stats/login -d password=not-the-password); check '[ "$c" = 401 ]' "wrong password refused ($c)"
+  hdr=$(curl -s -D - -o /dev/null $API/stats | tr -d '\r'); check 'echo "$hdr" | grep -qi "x-robots-tag: noindex"' "/stats is noindex"
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/api/hit -H 'origin: https://deploy-preview-38--pdfmasry-staging.netlify.app' -H "user-agent: $UA" --data '{"t":"pageview","p":"/ci-check-preview/"}'); check '[ "$c" = 204 ]' "preview beacon answered 204 (and dropped)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  c=$(post pdf-to-excel files/dc/statement.pdf); check '[ "$c" = 200 ]' "PDF to Excel still works ($c)"
+  ;;
+site38)
+  node beacons.mjs
   ;;
 revert32)
   mkpdfs
