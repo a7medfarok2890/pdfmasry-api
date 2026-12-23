@@ -31,6 +31,7 @@ site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
+preview37) SITE=https://deploy-preview-37--pdfmasry-staging.netlify.app ;;
 revert32) for i in $(seq 1 60); do curl -s "$SITE/tools/unlock/?r=$i" | grep -q 'سيب الخانة فاضية' || { echo "INFO | old unlock page live after ~$((i*15))s"; break; }; sleep 15; done ;;
 esac
 echo "health: $(curl -s $API/health)"
@@ -134,6 +135,9 @@ api25)
   c=$(post pdf-to-excel files/dc-other-english_table.pdf); eng=$(python3 -c 'import json;print(json.load(open("out/resp.json")).get("engine"))')
   check '[ "$c" = 200 ] && [ "$eng" = docai ]' "a report table (not a statement) still goes to Document AI ($c $eng)"
   c=$(post pdf-to-word files/report-arial.pdf); check '[ "$c" = 200 ]' "PDF to Word still works ($c)"
+  ;;
+preview37)
+  BASE="$SITE" node ga4engine.mjs
   ;;
 revert32)
   mkpdfs
