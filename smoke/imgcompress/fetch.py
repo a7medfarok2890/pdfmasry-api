@@ -11,13 +11,19 @@ PHONES = ('apple', 'samsung', 'google', 'huawei', 'xiaomi', 'oneplus', 'motorola
 os.makedirs('in', exist_ok=True)
 sources = []
 
-def search(q, n=50):
+def search(q, n=50, exif=False):
+    # Without EXIF metadata, and in pages of 20, so the API does not cut imageinfo off (it continues instead).
+    n = n if exif else 20
     for attempt in range(3):
         try:
             r = requests.get(API, params=dict(action='query', format='json', generator='search', gsrnamespace=6, gsrsearch=q,
-                             gsrlimit=n, prop='imageinfo', iiprop='url|size|mime|extmetadata|metadata'), headers=UA, timeout=60)
-            pages = r.json().get('query', {}).get('pages', {})
-            return [p for p in pages.values() if p.get('imageinfo')]
+                             gsrlimit=n, prop='imageinfo', iiprop='url|size|mime|extmetadata' + ('|metadata' if exif else '')),
+                             headers=UA, timeout=60)
+            j = r.json()
+            pages = j.get('query', {}).get('pages', {})
+            out = [p for p in pages.values() if p.get('imageinfo')]
+            print(f'search {q!r}: {len(pages)} pages, {len(out)} with info', j.get('error', ''), r.status_code)
+            return out
         except Exception as e:
             print('search retry', e); time.sleep(5)
     return []
@@ -75,7 +81,7 @@ def get(p, name):
 # 1. phone photos 3.5–9.5 MB (one near 8 MB is "phone.jpg"; 20 more for the batch)
 phones = [p for q in ('filemime:image/jpeg filesize:3500,9500 iPhone', 'filemime:image/jpeg filesize:3500,9500 Samsung Galaxy',
                       'filemime:image/jpeg filesize:2000,9500 smartphone photo', 'filemime:image/jpeg filesize:2000,9500 Pixel phone', 'filemime:image/jpeg filesize:6000,9500 Xiaomi', 'filemime:image/jpeg filesize:6000,9500 iPhone 13')
-          for p in search(q)]
+          for p in search(q, exif=True)]
 seen, uniq = set(), []
 for p in phones:
     if p['title'] not in seen and usable(p, phone=True):
@@ -92,7 +98,9 @@ if rot and not get(rot, 'portrait-rotated.jpg'):
 # 2. a head-and-shoulders portrait
 def first(queries, name, **kw):
     for q in queries:
-        for p in search(q):
+        found = search(q)
+        print('  usable:', sum(usable(p, **kw) for p in found), [lic(p['imageinfo'][0])[0] for p in found][:8])
+        for p in found:
             if usable(p, **kw) and get(p, name):
                 return True
     return False
