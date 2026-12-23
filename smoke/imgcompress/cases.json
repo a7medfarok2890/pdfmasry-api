@@ -1,0 +1,20 @@
+[
+ {"id":"phone-200k","page":"compress-image-to-kb","query":"?size=200","files":["phone.jpg"]},
+ {"id":"png-to-jpg","page":"compress-image","files":["transparent.png"],"format":"jpeg"},
+ {"id":"heic","page":"compress-image","files":["iphone.heic"]},
+ {"id":"batch20","page":"compress-image-to-kb","query":"?size=200","files":"*batch","zip":true},
+ {"id":"small-200k","page":"compress-image-to-kb","query":"?size=200","files":["small30k.jpg"]},
+ {"id":"huge-10k","page":"compress-image-to-kb","files":["huge.jpg"],"custom":"10"},
+ {"id":"rotated","page":"compress-image","files":["portrait-rotated.jpg"]},
+ {"id":"a-phone-light","page":"compress-image","files":["phone.jpg"],"level":"light"},
+ {"id":"a-phone-rec","page":"compress-image","files":["phone.jpg"],"level":"recommended"},
+ {"id":"a-phone-strong","page":"compress-image","files":["phone.jpg"],"level":"strong"},
+ {"id":"a-phone-1920","page":"compress-image","files":["phone.jpg"],"level":"recommended","width":"1920"},
+ {"id":"a-phone-webp","page":"compress-image","files":["phone.jpg"],"level":"recommended","width":"1920","format":"webp"},
+ {"id":"a-portrait-200","page":"compress-image-to-kb","query":"?size=200","files":["portrait.jpg"]},
+ {"id":"a-portrait-100","page":"compress-image-to-kb","query":"?size=100","files":["portrait.jpg"]},
+ {"id":"a-portrait-50","page":"compress-image-to-kb","query":"?size=50","files":["portrait.jpg"]},
+ {"id":"a-shot-same","page":"compress-image","files":["screenshot.png"]},
+ {"id":"a-shot-jpg","page":"compress-image","files":["screenshot.png"],"format":"jpeg"},
+ {"id":"a-shot-webp","page":"compress-image","files":["screenshot.png"],"format":"webp"}
+]

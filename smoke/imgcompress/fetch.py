@@ -1,0 +1,125 @@
+"""Real test photos from Wikimedia Commons (free licences only), plus files
+made from them. Writes in/ and sources.json (title, author, licence, URL)."""
+import io, json, os, subprocess, sys, time
+import requests
+from PIL import Image
+
+API = 'https://commons.wikimedia.org/w/api.php'
+UA = {'User-Agent': 'pdfmasry-ci-image-test/1.0 (automated test fixtures)'}
+OK = ('CC0', 'Public domain', 'CC BY 4.0', 'CC BY-SA 4.0', 'CC BY 3.0', 'CC BY-SA 3.0', 'CC BY 2.0', 'CC BY-SA 2.0')
+PHONES = ('apple', 'samsung', 'google', 'huawei', 'xiaomi', 'oneplus', 'motorola', 'sony', 'oppo', 'vivo', 'nokia', 'lg')
+os.makedirs('in', exist_ok=True)
+sources = []
+
+def search(q, n=50):
+    for attempt in range(3):
+        try:
+            r = requests.get(API, params=dict(action='query', format='json', generator='search', gsrnamespace=6, gsrsearch=q,
+                             gsrlimit=n, prop='imageinfo', iiprop='url|size|mime|extmetadata|metadata'), headers=UA, timeout=60)
+            pages = r.json().get('query', {}).get('pages', {})
+            return [p for p in pages.values() if p.get('imageinfo')]
+        except Exception as e:
+            print('search retry', e); time.sleep(5)
+    return []
+
+def meta(ii, key):
+    for m in ii.get('metadata') or []:
+        if m.get('name') == key:
+            return m.get('value')
+    return None
+
+def lic(ii):
+    em = ii.get('extmetadata', {})
+    return (em.get('LicenseShortName', {}).get('value') or '').strip(), em.get('Artist', {}).get('value', '')
+
+def usable(p, phone=False):
+    ii = p['imageinfo'][0]
+    l, _ = lic(ii)
+    if not any(l.startswith(x) for x in OK):
+        return False
+    if phone:
+        make = str(meta(ii, 'Make') or '').lower()
+        return any(x in make for x in PHONES)
+    return True
+
+def get(p, name):
+    ii = p['imageinfo'][0]
+    data = requests.get(ii['url'], headers=UA, timeout=180).content
+    open(f'in/{name}', 'wb').write(data)
+    l, artist = lic(ii)
+    import re
+    sources.append({'file': name, 'title': p['title'], 'licence': l, 'author': re.sub('<[^>]+>', '', artist).strip(),
+                    'url': ii.get('descriptionurl'), 'bytes': len(data), 'make': meta(ii, 'Make'), 'model': meta(ii, 'Model'),
+                    'orientation': meta(ii, 'Orientation')})
+    print('got', name, p['title'], len(data), l)
+    return data
+
+# 1. phone photos 3.5–9.5 MB (one near 8 MB is "phone.jpg"; 20 more for the batch)
+phones = [p for q in ('filemime:image/jpeg filesize:3500,9500 iPhone', 'filemime:image/jpeg filesize:3500,9500 Samsung Galaxy',
+                      'filemime:image/jpeg filesize:2000,9500 smartphone photo', 'filemime:image/jpeg filesize:2000,9500 Pixel phone')
+          for p in search(q)]
+seen, uniq = set(), []
+for p in phones:
+    if p['title'] not in seen and usable(p, phone=True):
+        seen.add(p['title']); uniq.append(p)
+print('phone candidates', len(uniq))
+uniq.sort(key=lambda p: abs(p['imageinfo'][0]['size'] - 8_000_000))
+get(uniq[0], 'phone.jpg')
+rot = next((p for p in uniq[1:] if str(meta(p['imageinfo'][0], 'Orientation')) in ('6', '8')), None)
+if rot:
+    get(rot, 'portrait-rotated.jpg')
+batch = [p for p in uniq[1:] if p is not rot][:20]
+for i, p in enumerate(batch):
+    get(p, f'batch{i:02d}.jpg')
+
+# 2. a head-and-shoulders portrait
+port = [p for p in search('filemime:image/jpeg filesize:400,6000 portrait headshot') if usable(p)]
+get(port[0], 'portrait.jpg')
+
+# 3. a big photo for 6000×4000
+big = [p for p in search('filemime:image/jpeg filew:>6000 fileh:>4000 landscape') if usable(p)]
+data = get(big[0], 'big-src.jpg')
+im = Image.open(io.BytesIO(data)).convert('RGB')
+w, h = im.size
+s = max(6000 / w, 4000 / h)
+im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+l, t = (im.width - 6000) // 2, (im.height - 4000) // 2
+im.crop((l, t, l + 6000, t + 4000)).save('in/huge.jpg', quality=90)
+
+# 4. a transparent PNG
+pngs = [p for p in search('filemime:image/png filesize:150,3000 transparent background logo') if usable(p)]
+for p in pngs:
+    d = requests.get(p['imageinfo'][0]['url'], headers=UA, timeout=120).content
+    im = Image.open(io.BytesIO(d))
+    if im.mode in ('RGBA', 'LA', 'P') and 'A' in im.convert('RGBA').getbands() and min(im.convert('RGBA').getchannel('A').getextrema()) < 10:
+        open('in/transparent.png', 'wb').write(d)
+        l, artist = lic(p['imageinfo'][0])
+        sources.append({'file': 'transparent.png', 'title': p['title'], 'licence': l, 'url': p['imageinfo'][0].get('descriptionurl'), 'bytes': len(d)})
+        print('got transparent.png', p['title'], len(d)); break
+
+# 5. a ~30 KB photo, made from the portrait
+src = Image.open('in/portrait.jpg').convert('RGB')
+src.thumbnail((480, 480))
+for q in range(90, 30, -5):
+    b = io.BytesIO(); src.save(b, 'JPEG', quality=q)
+    if b.tell() <= 32_000:
+        open('in/small30k.jpg', 'wb').write(b.getvalue()); break
+
+# 6. HEIC: the phone photo saved the way an iPhone stores it
+try:
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+    ph = Image.open('in/phone.jpg')
+    from PIL import ImageOps
+    ImageOps.exif_transpose(ph).save('in/iphone.heic', quality=85)
+    print('made iphone.heic', os.path.getsize('in/iphone.heic'))
+except Exception as e:
+    print('heic failed', e)
+
+# 7. a portrait photo stored sideways with an EXIF Orientation tag (as phones do), if none was found
+if not rot:
+    subprocess.run(['cp', 'in/batch00.jpg', 'in/portrait-rotated.jpg'], check=True)
+    subprocess.run(['exiftool', '-overwrite_original', '-n', '-Orientation=6', 'in/portrait-rotated.jpg'], check=True)
+    sources.append({'file': 'portrait-rotated.jpg', 'note': 'batch00.jpg with EXIF Orientation=6 set losslessly (exiftool)'})
+
+json.dump(sources, open('sources.json', 'w'), ensure_ascii=False, indent=1)
