@@ -25,7 +25,7 @@ PASS | [desktop] ✓ button toggles into an active tool
 PASS | [desktop] two ✓ marks centred in the tapped squares [866,639→pf-overlay sy=453 ; 723,639→pf-overlay sy=453] (off by 1.27, 1.26 pt; size 8.8, 8.8 pt)
 PASS | [desktop] ✓ tool stays active for the next square
 PASS | [desktop] Escape leaves the ✓ tool
-PASS | [desktop] date tool writes today's date where tapped: "٢٢ ديسمبر ٢٠٢٦"
+PASS | [desktop] date tool writes today's date where tapped: "٢٣ ديسمبر ٢٠٢٦"
 PASS | [desktop] two downloads in a row both succeed (2/2)
 PASS | [desktop] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
 PASS | [desktop] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
@@ -42,7 +42,7 @@ PASS | [mobile] ✓ button toggles into an active tool
 PASS | [mobile] two ✓ marks centred in the tapped squares [299,419→pf-overlay sy=854 ; 233,419→pf-overlay sy=854] (off by 1.04, 0.98 pt; size 8.9, 8.1 pt)
 PASS | [mobile] ✓ tool stays active for the next square
 PASS | [mobile] Escape leaves the ✓ tool
-PASS | [mobile] date tool writes today's date where tapped: "٢٢ ديسمبر ٢٠٢٦"
+PASS | [mobile] date tool writes today's date where tapped: "٢٣ ديسمبر ٢٠٢٦"
 PASS | [mobile] two downloads in a row both succeed (2/2)
 PASS | [mobile] font failure → "تعذّر تحميل الخط اللازم لكتابة النص في الملف. تأكد من اتصالك…", event tool_upload: (gtag),tool_error:export_font (gtag)
 PASS | [mobile] field labels: حقل 1 name | حقل 2 phone | حقل 3 city | البريد الإلكتروني | حقل 5 type_new | حقل 6 type_renew | حقل 7 type_lost
@@ -117,7 +117,7 @@ PASS [phone 390px] the file downloads
 PASS [phone 390px] the PDF has the signature at the same place and size (Δx 0.02, Δy 0.01, Δw 0.02, Δh 0.02 pt; limit 0.5)
 PASS [phone 390px] the signature keeps its transparent background (image has a soft mask)
 == date converter (same script as scripts/e2e/hijri-converter.mjs on main)
-PASS [desktop] today shows both dates: 13 رجب 1448 هـ | 22 ديسمبر 2026 م
+PASS [desktop] today shows both dates: 14 رجب 1448 هـ | 23 ديسمبر 2026 م
 PASS [desktop] no horizontal scrolling
 PASS [desktop] 15 رمضان 1447 هـ → الأربعاء 4 مارس 2026 م (expected الأربعاء 4 مارس 2026 م)
 PASS [desktop] the result is on screen after converting, without scrolling
@@ -134,10 +134,10 @@ PASS [desktop] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 1447 �
 PASS [desktop] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
 PASS [desktop] shared link ?h=1448-09-30: message on screen "شهر رمضان 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوم…", fields 30/9/1448
 PASS [desktop] shared link ?g=2025-02-29: message on screen "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28.…", fields 29/2/2025
-PASS [desktop] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 13/7/1448
-PASS [desktop] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 13/7/1448
+PASS [desktop] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 14/7/1448
+PASS [desktop] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 14/7/1448
 PASS [desktop] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
-PASS [phone 390px] today shows both dates: 13 رجب 1448 هـ | 22 ديسمبر 2026 م
+PASS [phone 390px] today shows both dates: 14 رجب 1448 هـ | 23 ديسمبر 2026 م
 PASS [phone 390px] no horizontal scrolling
 PASS [phone 390px] 15 رمضان 1447 هـ → الأربعاء 4 مارس 2026 م (expected الأربعاء 4 مارس 2026 م)
 PASS [phone 390px] the result is on screen after converting, without scrolling
@@ -154,8 +154,8 @@ PASS [phone 390px] opening ?g=2026-03-04 shows الأربعاء 15 رمضان 14
 PASS [phone 390px] a date outside 1318–1500 is marked approximate: "هذا التاريخ خارج جدول تقويم أم القرى الرسمي (1318–1500 هـ)، …"
 PASS [phone 390px] shared link ?h=1448-09-30: message on screen "شهر رمضان 1448 هـ عدد أيامه 29 يوماً فقط حسب تقويم أم القرى — اختر يوم…", fields 30/9/1448
 PASS [phone 390px] shared link ?g=2025-02-29: message on screen "شهر فبراير 2025 م عدد أيامه 28 يوماً فقط — اختر يوماً من 1 إلى 28.…", fields 29/2/2025
-PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 13/7/1448
-PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 13/7/1448
+PASS [phone 390px] shared link ?h=1448-13-01: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 14/7/1448
+PASS [phone 390px] shared link ?h=abc: message on screen "رابط المشاركة يحتوي على تاريخ غير صحيح، لذلك عرضنا تاريخ اليوم. اختر ا…", fields 14/7/1448
 PASS [phone 390px] month table for 1448 هـ: 12 rows, 1 محرم = الثلاثاء 16 يونيو 2026
 == tafqeet (scripts/e2e/tafqeet.mjs)
 PASS [desktop] time zone Africa/Cairo → starts on EGP (expected EGP)
@@ -256,15 +256,15 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 554f83080996…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 67d92b9c0fb9…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
 PASS [desktop] «سند جديد»: number RV-0002, fields cleared
 PASS [desktop] payment vouchers have their own numbering (PV-0001)
 PASS [desktop] switching to «سند صرف» changes the wording (صرفنا إلى)
-PASS [desktop] header and footer images at full width; content starts below the header (y=107pt)
-PASS [desktop] images: the downloaded PDF is the previewed PDF
+FAIL [desktop] header and footer images at full width; content starts below the header (y=107pt)
+FAIL [desktop] images: the downloaded PDF is the previewed PDF
 PASS [desktop] letterhead PDF drawn under the voucher
 PASS [desktop] typed margins 36/22 mm: content from 38.0 mm to 273.0 mm
 PASS [desktop] no voucher line overlaps the letterhead's header or footer (24 lines checked)
@@ -309,15 +309,15 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 209731eab7a7…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 a727a9722a0b…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
 PASS [phone 390px] «سند جديد»: number RV-0002, fields cleared
 PASS [phone 390px] payment vouchers have their own numbering (PV-0001)
 PASS [phone 390px] switching to «سند صرف» changes the wording (صرفنا إلى)
-PASS [phone 390px] header and footer images at full width; content starts below the header (y=107pt)
-PASS [phone 390px] images: the downloaded PDF is the previewed PDF
+FAIL [phone 390px] header and footer images at full width; content starts below the header (y=107pt)
+FAIL [phone 390px] images: the downloaded PDF is the previewed PDF
 PASS [phone 390px] letterhead PDF drawn under the voucher
 PASS [phone 390px] typed margins 36/22 mm: content from 38.0 mm to 273.0 mm
 PASS [phone 390px] no voucher line overlaps the letterhead's header or footer (24 lines checked)
@@ -365,7 +365,7 @@ PASS [phone 390px] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 3
 PASS [phone 390px] print: one A4 page (210 × 297 mm)
 PASS [phone 390px] black and white: grey pixels (r 220, g 220, b 220)
 PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.4 s, kept at 3000×2250
+PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 2.0 s, kept at 3000×2250
 PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [phone 390px] «مسح الصور» removes both photos from the page
 PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
@@ -389,7 +389,7 @@ PASS [desktop] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 d
 PASS [desktop] print: one A4 page (210 × 297 mm)
 PASS [desktop] black and white: grey pixels (r 220, g 220, b 220)
 PASS [desktop] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.4 s, kept at 3000×2250
+PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 2.0 s, kept at 3000×2250
 PASS [desktop] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [desktop] «مسح الصور» removes both photos from the page
 PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
@@ -503,11 +503,11 @@ PASS phone: 496 KB ≤ 500 KB in 4 attempts
 PASS phone: no console errors 
 | الحالة | الأصلي | المطلوب | الناتج | النتيجة | المحاولات | الوقت | الإعدادات |
 |---|---|---|---|---|---|---|---|
-| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 7.0 ث | 72 DPI، جودة 30% |
-| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.3 ث | — |
-| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 8.1 ث | 96 DPI، جودة 40% |
-| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 12.3 ث | 72 DPI، جودة 30%، أبيض وأسود |
-| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 7.1 ث | 100 DPI، جودة 45%، أبيض وأسود |
+| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 8.4 ث | 72 DPI، جودة 30% |
+| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.4 ث | — |
+| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 10.7 ث | 96 DPI، جودة 40% |
+| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 15.9 ث | 72 DPI، جودة 30%، أبيض وأسود |
+| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 8.4 ث | 100 DPI، جودة 45%، أبيض وأسود |
 == file previews (scripts/e2e/pdf-preview.mjs)
 PASS CSP frame-src allows blob: (blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com)
 PASS merge: PDF preview draws (blob frame true, viewer 34%, page 61%, text 4.2%)
@@ -547,7 +547,7 @@ PASS image-to-pdf: no CSP errors
 PASS ocr: image preview shows (300px wide)
 PASS ocr: no CSP errors 
 == sitemap
-PASS | live sitemap: 77 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
+PASS | live sitemap: 78 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
 == icons as served
 PASS | pages reference no un-hashed /fonts/fa/ font []
 PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.EWtmdQJy.woff2
