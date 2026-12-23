@@ -303,7 +303,8 @@ def test_summary_sources_campaigns_tools_and_comparison(a):
     assert {x["key"]: x["value"] for x in s["devices"]} == {"mobile": 3, "desktop": 1}
     assert s["pages"][0] == {"key": "/tools/id-card-a4/", "value": 2}
     assert s["by_hour"][12]["pageviews"] == 5
-    assert s["current"] == {"visitors": 4, "pageviews": 5}
+    assert {k: s["current"][k] for k in ("visitors", "pageviews")} == {"visitors": 4, "pageviews": 5}
+    assert s["first_event_today"] == "12:00"
     assert s["previous"]["totals"]["visitors"] == 1
     assert s["errors"] == [{"key": "id-card-a4|invalid_input", "value": 1}]
 
@@ -390,6 +391,77 @@ def test_no_password_set_means_no_way_in(monkeypatch):
 
 def test_health_says_where_the_counter_keeps_its_data(a):
     r = _http(lambda c: c.get("/health"))
-    assert r.json() == {"status": "ok", "analytics": "temporary"}  # SQLite here; "postgres" on Railway
+    assert r.json() == {"status": "ok", "analytics": "postgres" if a.store.postgres else "temporary"}
     analytics.set_instance(None)
     assert _http(lambda c: c.get("/health")).json() == {"status": "ok", "analytics": "off"}
+
+
+# ── live visitors, every page listed, 404s apart ──────────────────────
+
+def test_live_counts_only_the_last_30_minutes(a):
+    now = NOON + 3 * 3600
+    for i, ago in enumerate([3 * 3600, 2 * 3600, 3600, 31 * 60, 29 * 60, 60]):
+        hit(a, now=now - ago, ip=f"41.33.2.{i + 1}")
+    day = date.fromisoformat(analytics.day_of(now))
+    s = a.summary(day, day, now=now)
+    assert s["totals"]["visitors"] == 6
+    assert s["current"]["visitors"] == 2
+    assert (s["current"]["since"], s["current"]["until"]) == ("14:30", "15:00")
+    assert s["first_event_today"] == "12:00"
+
+
+def test_a_page_seen_once_is_listed_even_with_many_pages(a):
+    for i in range(40):
+        for _ in range(3):
+            hit(a, now=NOON + i, ip=f"41.33.3.{i + 1}", p=f"/blog/post-{i}/")
+    hit(a, now=NOON + 100, ip="41.33.4.1", p="/ci-check/")
+    s = a.summary(date(2026, 12, 20), date(2026, 12, 20), now=NOON + 200)
+    assert {"key": "/ci-check/", "value": 1} in s["pages"]
+    assert s["pages_count"] == 41
+    assert s["pages"][-1]["key"] == "/ci-check/"  # least seen last, ties in a stable order
+
+
+def test_404_pages_are_counted_apart_and_404_only_visitors_are_not_visitors(a):
+    uuid = "/e9a298cf-d785-4180-a9c5-84037f180da6"
+    hit(a, now=NOON, ip="41.33.5.1", p=uuid)                              # scanner: random id, no flag
+    hit(a, now=NOON + 1, ip="41.33.5.2", p="/tools/old-name/", nf=True)   # broken link, flagged by the site
+    hit(a, now=NOON + 2, ip="41.33.5.2", p="/tools/merge/")               # ...then found a real page
+    hit(a, now=NOON + 3, ip="41.33.5.3", p="/")
+    s = a.summary(date(2026, 12, 20), date(2026, 12, 20), now=NOON + 60)
+    assert s["totals"] == {"visitors": 2, "pageviews": 2, "tool_upload": 0, "tool_success": 0, "tool_error": 0}
+    assert [p["key"] for p in s["pages"]] == ["/", "/tools/merge/"]
+    assert s["not_found"]["pageviews"] == 2
+    assert s["not_found"]["visitors_only_404"] == 1
+    assert {p["key"] for p in s["not_found"]["paths"]} == {uuid, "/tools/old-name/"}
+    assert s["current"]["visitors"] == 2
+    assert sum(x["visitors"] for x in s["sources"]) == 2
+    # the same split survives the daily roll-up
+    a.maintain(now=NOON + 86400)
+    s2 = a.summary(date(2026, 12, 20), date(2026, 12, 20), now=NOON + 86400)
+    assert s2["totals"] == s["totals"] and s2["not_found"]["pageviews"] == 2
+
+
+def test_nf_flag_counts_only_on_pageviews(a):
+    hit(a, "tool_success", now=NOON, tool="merge", nf=True)
+    assert a.store.execute("SELECT nf FROM events")[0][0] == 0
+
+
+def test_is_not_found():
+    assert analytics.is_not_found("/e9a298cf-d785-4180-a9c5-84037f180da6")
+    assert analytics.is_not_found("/x/0123456789abcdef0123/")
+    assert analytics.is_not_found("/tools/merge/", 1)
+    assert not analytics.is_not_found("/tools/merge/")
+    assert not analytics.is_not_found("/blog/pdf-to-excel-tables/")
+    assert not analytics.is_not_found("/tools/hijri-converter/")
+
+
+def test_old_table_without_nf_gets_the_column(tmp_path):
+    import sqlite3
+    path = str(tmp_path / "old.sqlite3")
+    con = sqlite3.connect(path)
+    con.execute(analytics.SCHEMA[0].replace(",\n        nf SMALLINT NOT NULL DEFAULT 0", ""))
+    con.execute("INSERT INTO events (ts, day, hour, type, path, vhash) VALUES (1, '2026-12-20', 12, 'pageview', '/', 'h')")
+    con.commit(); con.close()
+    store = analytics.Store(sqlite_path=path)
+    assert store.execute("SELECT nf FROM events") == [(0,)]
+    store.close()

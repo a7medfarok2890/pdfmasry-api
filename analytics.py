@@ -87,7 +87,8 @@ SCHEMA = [
         device TEXT NOT NULL DEFAULT '',
         vhash TEXT NOT NULL,
         error_type TEXT NOT NULL DEFAULT '',
-        engine TEXT NOT NULL DEFAULT ''
+        engine TEXT NOT NULL DEFAULT '',
+        nf SMALLINT NOT NULL DEFAULT 0
     )""",
     "CREATE INDEX IF NOT EXISTS events_day ON events (day)",
     "CREATE INDEX IF NOT EXISTS events_ts ON events (ts)",
@@ -102,7 +103,7 @@ SCHEMA = [
 ]
 
 EVENT_COLUMNS = ("ts", "day", "hour", "type", "path", "tool", "ref", "utm_source", "utm_medium",
-                 "utm_campaign", "country", "device", "vhash", "error_type", "engine")
+                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf")
 
 
 class Store:
@@ -121,6 +122,15 @@ class Store:
         with self._lock:
             for stmt in SCHEMA:
                 self._run(stmt, ())
+            self._migrate()
+
+    def _migrate(self):
+        """Columns added after the first release (nf: the page was the
+        site's 404 page)."""
+        if self.postgres:
+            self._run("ALTER TABLE events ADD COLUMN IF NOT EXISTS nf SMALLINT NOT NULL DEFAULT 0", ())
+        elif "nf" not in {row[1] for row in self._run("PRAGMA table_info(events)", ())}:
+            self._run("ALTER TABLE events ADD COLUMN nf SMALLINT NOT NULL DEFAULT 0", ())
 
     def _connect(self):
         if self.postgres:
@@ -250,6 +260,20 @@ class Geo:
         return code.upper() if re.fullmatch(r"[A-Za-z]{2}", code) else ""
 
 
+_RANDOM_SEGMENT_RE = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^[0-9a-f]{16,}$", re.IGNORECASE
+)
+
+
+def is_not_found(path: str, nf: Any = 0) -> bool:
+    """The site said it served its 404 page, or the path is a random id
+    (a UUID or a long hex string) that no page on the site has: scanners
+    and broken links, recorded before the site sent the 404 flag."""
+    if nf:
+        return True
+    return any(_RANDOM_SEGMENT_RE.match(seg) for seg in path.split("/") if seg)
+
+
 def device_of(user_agent: str, touch_mac: bool = False) -> str:
     ua = user_agent.lower()
     if "ipad" in ua or "tablet" in ua or ("android" in ua and "mobile" not in ua):
@@ -355,6 +379,7 @@ class Analytics:
             self.geo.country(ip), device_of(user_agent, data.get("tm") is True), vhash,
             _clean_token(data.get("et")) if etype == "tool_error" else "",
             _clean_token(data.get("en")) if etype == "tool_success" else "",
+            1 if etype == "pageview" and data.get("nf") is True else 0,
         )
         self.store.execute(
             f"INSERT INTO events ({', '.join(EVENT_COLUMNS)}) VALUES ({', '.join('?' * len(EVENT_COLUMNS))})", row
@@ -363,32 +388,52 @@ class Analytics:
 
     # -- daily roll-up ----------------------------------------------------
     def summarize_day(self, day: str) -> list[tuple[str, str, int]]:
-        """(kind, key, value) counts for one day, from its raw events."""
-        q = self.store.execute
-        out: list[tuple[str, str, int]] = []
-        pv = q("SELECT COUNT(*) FROM events WHERE day = ? AND type = 'pageview'", (day,))[0][0]
-        visitors = q("SELECT COUNT(DISTINCT vhash) FROM events WHERE day = ?", (day,))[0][0]
-        if not visitors:
+        """(kind, key, value) counts for one day, from its raw events.
+
+        A pageview of the site's 404 page (flagged by the site, or a path
+        that is plainly a random id such as a UUID) is counted apart, under
+        "404", not among the pages. A visitor who saw nothing but 404 pages
+        that day (a scanner, or someone with a broken link) is not counted
+        as a visitor: they show up only in the 404 numbers."""
+        rows = self.store.execute(
+            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf "
+            "FROM events WHERE day = ? ORDER BY ts",
+            (day,),
+        )
+        if not rows:
             return []
-        out += [("total", "pageviews", pv), ("total", "visitors", visitors)]
-        for path, n in q("SELECT path, COUNT(*) FROM events WHERE day = ? AND type = 'pageview' GROUP BY path", (day,)):
-            out.append(("path", path, n))
-        for hour, n, v in q(
-            "SELECT hour, COUNT(*), COUNT(DISTINCT vhash) FROM events WHERE day = ? AND type = 'pageview' GROUP BY hour",
-            (day,),
-        ):
-            out += [("hour_pv", f"{int(hour):02d}", n), ("hour_v", f"{int(hour):02d}", v)]
-        # The first event of each visitor that day says where they came from.
+        out: list[tuple[str, str, int]] = []
+        real = {r[10] for r in rows if not (r[2] == "pageview" and is_not_found(r[3], r[12]))}
+        lost = {r[10] for r in rows} - real
+        pages, pages404, hour_pv = Counter(), Counter(), Counter()
+        hour_v: dict[int, set] = defaultdict(set)
         first: dict[str, tuple] = {}
-        for vh, ts, etype, ref, us, uc, country, device in q(
-            "SELECT vhash, ts, type, ref, utm_source, utm_campaign, country, device FROM events WHERE day = ? ORDER BY ts",
-            (day,),
-        ):
+        success, tools, errors = Counter(), Counter(), Counter()
+        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf in rows:
             if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
                 first[vh] = (ts, etype, ref, us, uc, country, device)
-        success = Counter(vh for (vh,) in q("SELECT vhash FROM events WHERE day = ? AND type = 'tool_success'", (day,)))
+            if etype == "pageview":
+                if is_not_found(path, nf):
+                    pages404[path] += 1
+                    continue
+                pages[path] += 1
+                hour_pv[int(hour)] += 1
+                hour_v[int(hour)].add(vh)
+                continue
+            tools[f"{tool}|{etype}"] += 1
+            if etype == "tool_success":
+                success[vh] += 1
+            elif etype == "tool_error":
+                errors[f"{tool}|{err or 'unknown'}"] += 1
+        out += [("total", "pageviews", sum(pages.values())), ("total", "visitors", len(real)),
+                ("total", "pageviews_404", sum(pages404.values())), ("total", "visitors_404_only", len(lost))]
+        out += [("path", k, n) for k, n in pages.items()]
+        out += [("path404", k, n) for k, n in pages404.items()]
+        for h in hour_pv:
+            out += [("hour_pv", f"{h:02d}", hour_pv[h]), ("hour_v", f"{h:02d}", len(hour_v[h]))]
         src_v, src_s, camp_v, camp_s, ctry, dev = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
-        for vh, (_, _, ref, us, uc, country, device) in first.items():
+        for vh in real:
+            _, _, ref, us, uc, country, device = first[vh]
             src = source_of(us, ref)
             src_v[src] += 1
             src_s[src] += success.get(vh, 0)
@@ -398,17 +443,9 @@ class Analytics:
             ctry[country or "??"] += 1
             dev[device or "desktop"] += 1
         for kind, counter in (("source_v", src_v), ("source_s", src_s), ("campaign_v", camp_v),
-                              ("campaign_s", camp_s), ("country", ctry), ("device", dev)):
+                              ("campaign_s", camp_s), ("country", ctry), ("device", dev),
+                              ("tool", tools), ("error", errors)):
             out += [(kind, k, n) for k, n in counter.items() if n]
-        for tool, etype, n in q(
-            "SELECT tool, type, COUNT(*) FROM events WHERE day = ? AND type <> 'pageview' GROUP BY tool, type", (day,)
-        ):
-            out.append(("tool", f"{tool}|{etype}", n))
-        for tool, err, n in q(
-            "SELECT tool, error_type, COUNT(*) FROM events WHERE day = ? AND type = 'tool_error' GROUP BY tool, error_type",
-            (day,),
-        ):
-            out.append(("error", f"{tool}|{err or 'unknown'}", n))
         return out
 
     def maintain(self, now: Optional[float] = None) -> dict:
@@ -476,6 +513,11 @@ class Analytics:
         def top(kind, n=20):
             return [{"key": k, "value": v} for k, v in kinds[kind].most_common(n)]
 
+        # Ties (many pages with 1 view) in a stable order, so a page doesn't
+        # come and go between reloads.
+        pages = sorted(kinds["path"].items(), key=lambda kv: (-kv[1], kv[0]))
+        pages404 = sorted(kinds["path404"].items(), key=lambda kv: (-kv[1], kv[0]))
+
         sources = [{"source": k, "visitors": v, "tool_success": kinds["source_s"].get(k, 0)}
                    for k, v in kinds["source_v"].most_common()]
         campaigns = [{"campaign": k, "visitors": v, "tool_success": kinds["campaign_s"].get(k, 0)}
@@ -486,9 +528,12 @@ class Analytics:
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},
+            "not_found": {"pageviews": totals["pageviews_404"], "visitors_only_404": totals["visitors_404_only"],
+                          "paths": [{"key": k, "value": v} for k, v in pages404[:50]]},
             "by_day": by_day,
             "by_hour": hours,
-            "pages": top("path"),
+            "pages": [{"key": k, "value": v} for k, v in pages[:500]],
+            "pages_count": len(pages),
             "sources": sources,
             "campaigns": campaigns,
             "countries": top("country", 50),
@@ -505,13 +550,17 @@ class Analytics:
         prev_end = start - timedelta(days=1)
         prev = self._period(prev_end - timedelta(days=length - 1), prev_end, today)
         since = int(now) - 30 * 60
-        live = self.store.execute(
-            "SELECT COUNT(DISTINCT vhash), COUNT(*) FROM events WHERE ts >= ? AND type = 'pageview'", (since,)
-        )[0]
+        recent = [(vh, path) for vh, path, nf in self.store.execute(
+            "SELECT vhash, path, nf FROM events WHERE ts >= ? AND type = 'pageview'", (since,)
+        ) if not is_not_found(path, nf)]
+        live = (len({vh for vh, _ in recent}), len(recent))
+        first_ts = self.store.execute("SELECT MIN(ts) FROM events WHERE day = ?", (today,))[0][0]
         return {
             "from": start.isoformat(), "to": end.isoformat(), "timezone": str(TZ),
             "persistent_storage": self.store.persistent,
-            "current": {"visitors": live[0], "pageviews": live[1]},
+            "current": {"visitors": live[0], "pageviews": live[1],
+                        "since": local_now(since).strftime("%H:%M"), "until": local_now(now).strftime("%H:%M")},
+            "first_event_today": local_now(first_ts).strftime("%H:%M") if first_ts else None,
             **cur,
             "previous": {"from": (prev_end - timedelta(days=length - 1)).isoformat(), "to": prev_end.isoformat(),
                          "totals": prev["totals"]},
