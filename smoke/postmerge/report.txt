@@ -1,4 +1,5 @@
-== step preview36 (2026-12-23T06:35:45Z)
+== step site36 (2026-12-23T07:00:09Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/unlock/
 health: {"status":"ok"}
 /home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
   warnings.warn(
