@@ -41,6 +41,7 @@ site38) for i in $(seq 1 60); do
     [ $hit = 1 ] && { echo "INFO | new site live after ~$((i*15))s"; break; }; sleep 15
   done; [ $hit = 1 ] || echo "FAIL | site build not live after 15 min" ;;
 site39) for i in $(seq 1 60); do curl -s "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6?v=$i" | grep -q '__pdfmasryNotFound' && { echo "INFO | new site live after ~$((i*15))s"; break; }; sleep 15; done ;;
+site40) for i in $(seq 1 60); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/?v=$i")" = 200 ] && { echo "INFO | /tools/ live after ~$((i*15))s"; break; }; sleep 15; done ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
