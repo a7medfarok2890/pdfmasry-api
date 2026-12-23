@@ -423,6 +423,14 @@ def _describe_failure(exc: BaseException) -> str:
     return repr(exc)
 
 
+def _qpdf_requires_password(path: str) -> int:
+    """qpdf --requires-password exit code: 0 needs a password to open,
+    2 not encrypted, 3 encrypted but opens without one."""
+    return subprocess.run(
+        ["qpdf", "--requires-password", path], capture_output=True, timeout=_remaining_seconds()
+    ).returncode
+
+
 def _run_cmd(cmd: list[str], env: dict | None = None) -> None:
     # Own process group, so a timeout kills the whole tree: `libreoffice` is
     # a launcher script whose real worker (soffice.bin) would otherwise keep
@@ -1178,14 +1186,29 @@ async def unlock_pdf(
     request: Request,
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
-    password: str = Form("pdfmasry"),
+    password: str = Form(""),
 ):
     job_id, jdir, orig = await _save_upload_to_job(file, {"pdf"})
     input_path = os.path.join(jdir, "input.bin")
     output_path = os.path.join(jdir, "unlocked.pdf")
     try:
-        cmd = ["qpdf", f"--password={password}", "--decrypt", input_path, output_path]
-        await _run_blocking(_run_cmd, cmd)
+        # qpdf --requires-password: 0 = needs a password to open, 2 = not
+        # encrypted, 3 = opens without one (only owner limits: no printing,
+        # copying, editing). Those limits come off with an empty password,
+        # and would fail with whatever the visitor typed.
+        needs = await _run_blocking(_qpdf_requires_password, input_path)
+        if needs == 2:
+            raise HTTPException(status_code=400, detail="الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو. (not_encrypted)")
+        if needs == 0 and not password:
+            raise HTTPException(status_code=403, detail="الملف ده محتاج كلمة مرور عشان يتفتح. اكتبها وجرّب تاني. (password_required)")
+        use = password if needs == 0 else ""
+        cmd = ["qpdf", f"--password={use}", "--decrypt", input_path, output_path]
+        try:
+            await _run_blocking(_run_cmd, cmd)
+        except subprocess.CalledProcessError as exc:
+            if b"invalid password" in (exc.stderr or b""):
+                raise HTTPException(status_code=403, detail="كلمة المرور غير صحيحة. اتأكد من الحروف الكبيرة والصغيرة ولغة الكيبورد. (wrong_password)")
+            raise
         response_data = _make_response(job_id, output_path, f"unlocked_{orig}", "application/pdf")
         background_tasks.add_task(_delete_job_after_delay, job_id)
         return response_data
