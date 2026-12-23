@@ -40,6 +40,7 @@ site38) for i in $(seq 1 60); do
     for j in $js; do curl -s "$SITE$j" | grep -q 'api/hit' && hit=1; deps=$(curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*private-hit[A-Za-z0-9_.-]*\.js'); for d in $deps; do curl -s "$SITE/_astro/$d" | grep -q 'api/hit' && hit=1; done; done
     [ $hit = 1 ] && { echo "INFO | new site live after ~$((i*15))s"; break; }; sleep 15
   done; [ $hit = 1 ] || echo "FAIL | site build not live after 15 min" ;;
+site39) for i in $(seq 1 60); do curl -s "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6?v=$i" | grep -q '__pdfmasryNotFound' && { echo "INFO | new site live after ~$((i*15))s"; break; }; sleep 15; done ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
@@ -177,6 +178,21 @@ api26)
   ;;
 site38)
   node beacons.mjs
+  ;;
+api27)
+  h=$(curl -s $API/health); echo "INFO | /health: $h"
+  check 'echo "$h" | grep -q "\"analytics\":\"postgres\""' "/health says analytics: postgres (start-up and the nf column migration worked)"
+  UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/api/hit -H 'origin: https://pdfmasry.com' -H "user-agent: $UA" -H 'content-type: text/plain' --data '{"t":"pageview","p":"/ci-check-404/","nf":true}')
+  check '[ "$c" = 204 ]' "a 404-flagged test pageview (/ci-check-404/) answered 204"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q k-visitors' "/stats shows only the sign-in form"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  c=$(post pdf-to-excel files/dc/statement.pdf); check '[ "$c" = 200 ]' "PDF to Excel still works ($c)"
+  ;;
+site39)
+  n=$(curl -s "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6" | grep -c '__pdfmasryNotFound'); check '[ "$n" -gt 0 ]' "the live 404 page sets the 404 flag ($n)"
+  CHECK_404=1 node beacons.mjs
   ;;
 revert32)
   mkpdfs

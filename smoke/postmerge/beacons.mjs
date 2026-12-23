@@ -31,6 +31,15 @@ async function visit(consent) {
     await p.waitForTimeout(500);
     perPage[path] = hits.slice(before).filter((h) => h.body.t === 'pageview').length;
   }
+  // a missing page: its pageview must carry nf (site PR #39), real pages must not
+  let nfHit = null;
+  if (process.env.CHECK_404) {
+    const before = hits.length;
+    await p.goto(base + '/e9a298cf-d785-4180-a9c5-84037f180da6', { waitUntil: 'networkidle' });
+    await p.waitForTimeout(500);
+    nfHit = hits.slice(before).find((h) => h.body.t === 'pageview') || null;
+    await p.goto(base + '/tools/merge/', { waitUntil: 'networkidle' });
+  }
   let toolHits = [];
   if (mode !== 'baseline') {
     const pdf = readFileSync('files/dc-other-english_table.pdf');
@@ -44,7 +53,7 @@ async function visit(consent) {
   }
   const cookies = (await ctx.cookies()).map((c) => `${c.domain}:${c.name}`).sort();
   await ctx.close();
-  return { hits, perPage, toolHits, cookies, errors };
+  return { hits, perPage, toolHits, cookies, errors, nfHit };
 }
 const results = { fresh: await visit(false), declined: await visit(true) };
 if (mode === 'baseline') {
@@ -66,6 +75,11 @@ if (mode === 'baseline') {
     out.push(`INFO | ${k}: cookies now ${r.cookies.join(', ') || '(none)'}`);
     P(added.length === 0, `${k}: no new cookies compared with before the change ${added.length ? '(new: ' + added.join(', ') + ')' : ''}`);
     P(r.errors.length === 0, `${k}: no page errors ${r.errors.join(' / ')}`);
+    if (process.env.CHECK_404) {
+      out.push(`INFO | ${k}: 404 page beacon ${JSON.stringify(r.nfHit && r.nfHit.body)}`);
+      P(!!r.nfHit && r.nfHit.body.nf === true, `${k}: the 404 page's pageview carries nf: true`);
+      P(r.hits.filter((h) => h.body.nf).length === 1, `${k}: no other beacon carries nf`);
+    }
   }
 }
 await b.close();
