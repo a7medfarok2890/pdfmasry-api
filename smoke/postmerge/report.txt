@@ -1,15 +1,9 @@
-== step api23 (2026-12-23T07:11:28Z)
+== step site33 (2026-12-23T07:13:22Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/pdf-info/
 health: {"status":"ok"}
-PASS | /health answers ok
-INFO | report-arial.docx -> 200 | LiberationSans(TrueType) LiberationSans-Bold(TrueType) NotoSansArabic-Bold(TrueType) NotoSansArabic-Regular(TrueType) OpenSymbol(TrueType) 
-PASS | Word (arial) to PDF: Arabic in NotoSansArabic, no DejaVu, no Type 3
-INFO | report-simplified.docx -> 200 | NotoNaskhArabic-Bold(TrueType) NotoNaskhArabic-Regular(TrueType) OpenSymbol(TrueType) 
-PASS | Word (simplified) to PDF: Arabic in NotoNaskhArabic, no DejaVu, no Type 3
-INFO | report-traditional.docx -> 200 | Amiri-Bold(TrueType) Amiri-Regular(TrueType) OpenSymbol(TrueType) 
-PASS | Word (traditional) to PDF: Arabic in Amiri, no DejaVu, no Type 3
-INFO | report-cairo.docx -> 200 | Cairo-Bold(TrueType) Cairo-Regular(TrueType) 
-PASS | Word (cairo) to PDF: Arabic in Cairo, no DejaVu, no Type 3
-INFO | PDF to Word report-arial.pdf -> 200 | chars 238 | arabic title True | named fonts {'Courier': 2, 'Arial': 4}
-PASS | PDF to Word (report-arial) gives readable Arabic, no DejaVu
-INFO | PDF to Word report-noto-naskh.pdf -> 200 | chars 238 | arabic title True | named fonts {'Courier': 2, 'Arial': 4}
-PASS | PDF to Word (report-noto-naskh) gives readable Arabic, no DejaVu
+PASS | live pdf-info script loads files without rewriting metadata (1)
+INFO | بيانات الملف / اسم الملف: pdfinfo-sample.pdf / حجم الملف: 27 KB / عدد الصفحات: 1 / مقاس الصفحة الأولى: A4 بالطول (210 × 297 مم) / عنوان المستند: غير متوفر / المؤلف: openpyxl / البرنامج اللي اتعمل بيه: Calc / البرنامج اللي طلّع الـ PDF: LibreOffice 24.2 / تاريخ الإنشاء: 2026-12-22 / آخر تعديل: غير متوفر
+PASS | Author shows openpyxl (the Author field)
+PASS | Creator shows Calc
+PASS | Producer shows LibreOffice 24.2, not pdf-lib
+PASS | first page size A4
