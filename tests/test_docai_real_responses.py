@@ -10,8 +10,10 @@ they showed, and what these tests pin down:
   - a duplicated cell shifted a row of the English table by one column;
   - a 6-column table came back with rows of 4/8/11/13 cells and the
     sentence under it pulled in as one more row.
-Known reading errors in Google's own text, not fixable here: "٨٫٥٪" read
-as "۸۵", and "كود INV-1001" read as "INV-1001کود".
+Known reading errors in Google's own text: "٨٫٥٪" read as "۸۵" (not fixable
+here: the number lost a character), and "كود INV-1001" read as
+"INV-1001کود" (the Persian letters and digits are now replaced, see
+test_arabic_script_cleanup.py).
 """
 from __future__ import annotations
 
