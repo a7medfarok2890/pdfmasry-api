@@ -1,0 +1,11 @@
+== step api27 (2026-12-23T11:31:40Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | /health: {"status":"ok","analytics":"postgres"}
+PASS | /health says analytics: postgres (start-up and the nf column migration worked)
+PASS | a 404-flagged test pageview (/ci-check-404/) answered 204
+PASS | /stats/api/summary still refuses without signing in (401)
+PASS | /stats shows only the sign-in form
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock still works (200)
+PASS | PDF to Excel still works (200)
