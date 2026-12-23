@@ -403,6 +403,25 @@ def test_unexpected_exception_gets_a_fixed_arabic_message(monkeypatch, pdfmasry_
         ("https://taupe-rugelach-921837.netlify.app", False),
         ("http://localhost:4321", False),
         ("https://evil.example", False),
+        # Netlify deploy previews of the site: only this exact shape
+        ("https://deploy-preview-36--pdfmasry-staging.netlify.app", True),
+        ("https://deploy-preview-1--pdfmasry-staging.netlify.app", True),
+        ("https://pdfmasry-staging.netlify.app", False),
+        ("https://main--pdfmasry-staging.netlify.app", False),
+        ("https://fix-unlock--pdfmasry-staging.netlify.app", False),
+        ("https://deploy-preview---pdfmasry-staging.netlify.app", False),
+        ("https://deploy-preview-abc--pdfmasry-staging.netlify.app", False),
+        ("https://deploy-preview-36--evil-site.netlify.app", False),
+        ("https://deploy-preview-36--pdfmasry-staging-evil.netlify.app", False),
+        ("https://xdeploy-preview-36--pdfmasry-staging.netlify.app", False),
+        ("https://deploy-preview-36--pdfmasry-staging.netlify.app.evil.example", False),
+        ("https://deploy-preview-36--pdfmasry-stagingxnetlify.app", False),
+        ("https://deploy-preview-36--pdfmasry-staging.netlifyxapp", False),
+        ("https://deploy-preview-36--pdfmasry-staging.netlify.app:8443", False),
+        ("https://deploy-preview-36--pdfmasry-staging.netlify.app/", False),
+        ("http://deploy-preview-36--pdfmasry-staging.netlify.app", False),
+        ("https://DEPLOY-PREVIEW-36--pdfmasry-staging.netlify.app", False),
+        ("https://evil.example/https://deploy-preview-36--pdfmasry-staging.netlify.app", False),
     ],
 )
 def test_only_the_real_site_may_call_the_api_from_a_browser(origin, allowed):
@@ -436,3 +455,16 @@ def test_dockerfile_drops_root_before_starting_the_server():
     user_at = max(i for i, l in enumerate(lines) if l.startswith("USER "))
     cmd_at = max(i for i, l in enumerate(lines) if l.startswith("CMD "))
     assert lines[user_at] != "USER root" and user_at < cmd_at
+
+
+def test_preflight_from_a_site_preview_is_allowed_but_not_from_another_netlify_site():
+    def preflight(origin):
+        return _run(_client_requests(lambda c: c.options(
+            "/api/unlock",
+            headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+        )))
+
+    ok = preflight("https://deploy-preview-36--pdfmasry-staging.netlify.app")
+    assert ok.status_code == 200
+    assert ok.headers["access-control-allow-origin"] == "https://deploy-preview-36--pdfmasry-staging.netlify.app"
+    assert preflight("https://deploy-preview-36--evil-site.netlify.app").status_code == 400
