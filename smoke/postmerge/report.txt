@@ -1,12 +1,12 @@
-== step dcbefore (2026-12-23T07:53:11Z)
+== step api24 (2026-12-23T09:04:43Z)
 health: {"status":"ok"}
-INFO | statement-borders -> 200 | engine docai None
-PASS | pdf-to-excel statement-borders answered 200
-INFO | statement -> 200 | engine docai None
-PASS | pdf-to-excel statement answered 200
-INFO | stmt_hindi_digits -> 200 | engine docai None
-PASS | pdf-to-excel stmt_hindi_digits answered 200
-INFO | stmt_ltr_english -> 200 | engine docai None
-PASS | pdf-to-excel stmt_ltr_english answered 200
-INFO | stmt_rtl_full -> 200 | engine docai None
-PASS | pdf-to-excel stmt_rtl_full answered 200
+PASS | browser call from https://deploy-preview-36--pdfmasry-staging.netlify.app allowed (https://deploy-preview-36--pdfmasry-staging.netlify.app)
+PASS | browser call from https://pdfmasry.com allowed (https://pdfmasry.com)
+PASS | browser call from https://deploy-preview-36--evil-site.netlify.app refused
+PASS | browser call from https://pdfmasry-staging.netlify.app refused
+PASS | browser call from http://deploy-preview-36--pdfmasry-staging.netlify.app refused
+PASS | browser call from https://deploy-preview-36--pdfmasry-staging.netlify.app.evil.example refused
+PASS | upload preflight from the preview allowed (200)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock still works (200)
