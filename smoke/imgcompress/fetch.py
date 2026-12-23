@@ -44,8 +44,8 @@ def usable(p, phone=False):
 
 def download(url):
     """Fetch an image, retrying on 429/5xx and on anything that is not a decodable image."""
-    for attempt in range(6):
-        time.sleep(2 + attempt * 4)
+    for attempt in range(4):
+        time.sleep(3)
         try:
             r = requests.get(url, headers=UA, timeout=180)
             if r.status_code == 200:
@@ -53,7 +53,7 @@ def download(url):
                 return r.content
             print('download', r.status_code, url, 'retry-after', r.headers.get('retry-after'))
             if r.headers.get('retry-after', '').isdigit():
-                time.sleep(min(int(r.headers['retry-after']), 60))
+                time.sleep(min(int(r.headers['retry-after']), 620) if attempt < 2 else 60)
         except Exception as e:
             print('download error', type(e).__name__, url)
     return None
@@ -74,7 +74,7 @@ def get(p, name):
 
 # 1. phone photos 3.5–9.5 MB (one near 8 MB is "phone.jpg"; 20 more for the batch)
 phones = [p for q in ('filemime:image/jpeg filesize:3500,9500 iPhone', 'filemime:image/jpeg filesize:3500,9500 Samsung Galaxy',
-                      'filemime:image/jpeg filesize:2000,9500 smartphone photo', 'filemime:image/jpeg filesize:2000,9500 Pixel phone')
+                      'filemime:image/jpeg filesize:2000,9500 smartphone photo', 'filemime:image/jpeg filesize:2000,9500 Pixel phone', 'filemime:image/jpeg filesize:6000,9500 Xiaomi', 'filemime:image/jpeg filesize:6000,9500 iPhone 13')
           for p in search(q)]
 seen, uniq = set(), []
 for p in phones:
@@ -88,12 +88,6 @@ for i, p in enumerate(uniq):
 rot = next((p for p in uniq if str(meta(p['imageinfo'][0], 'Orientation')) in ('6', '8')), None)
 if rot and not get(rot, 'portrait-rotated.jpg'):
     rot = None
-n = 0
-for p in uniq:
-    if n == 20: break
-    if p is not rot and get(p, f'batch{n:02d}.jpg'):
-        n += 1
-assert n == 20, f'only {n} batch photos'
 
 # 2. a head-and-shoulders portrait
 def first(queries, name, **kw):
@@ -149,10 +143,25 @@ try:
 except Exception as e:
     print('heic failed', e)
 
-# 7. a portrait photo stored sideways with an EXIF Orientation tag (as phones do), if none was found
+# 7. the 20-photo batch: crops of the real photos above (Wikimedia rate-limits original downloads),
+#    each saved as a camera-like JPEG (quality 92, 2–4 MB)
+import random
+random.seed(7)
+srcs = [Image.open(f'in/{f}').convert('RGB') for f in ('big-src.jpg', 'phone.jpg') if os.path.exists(f'in/{f}')]
+for i in range(20):
+    im = srcs[i % len(srcs)]
+    portrait = i % 3 == 0
+    cw, ch = (3000, 4000) if portrait else (4000, 3000)
+    k = min(1, im.width / cw, im.height / ch) * random.uniform(0.75, 1)
+    cw, ch = int(cw * k), int(ch * k)
+    x, y = random.randint(0, im.width - cw), random.randint(0, im.height - ch)
+    im.crop((x, y, x + cw, y + ch)).save(f'in/batch{i:02d}.jpg', quality=92)
+sources.append({'file': 'batch00..19.jpg', 'note': 'crops of big-src.jpg and phone.jpg saved at JPEG quality 92'})
+
+# 8. a portrait photo stored sideways with an EXIF Orientation tag (as phones do), if none was found
 if not rot:
-    subprocess.run(['cp', 'in/batch00.jpg', 'in/portrait-rotated.jpg'], check=True)
+    subprocess.run(['cp', 'in/batch01.jpg', 'in/portrait-rotated.jpg'], check=True)
     subprocess.run(['exiftool', '-overwrite_original', '-n', '-Orientation=6', 'in/portrait-rotated.jpg'], check=True)
-    sources.append({'file': 'portrait-rotated.jpg', 'note': 'batch00.jpg with EXIF Orientation=6 set losslessly (exiftool)'})
+    sources.append({'file': 'portrait-rotated.jpg', 'note': 'batch01.jpg (landscape crop) with EXIF Orientation=6 set losslessly (exiftool)'})
 
 json.dump(sources, open('sources.json', 'w'), ensure_ascii=False, indent=1)
