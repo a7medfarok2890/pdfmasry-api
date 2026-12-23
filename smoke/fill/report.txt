@@ -256,7 +256,7 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 f43f1917133d…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 d5f41a0ab5a0…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -309,7 +309,7 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 989cd76bfbd7…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 9a5ae6187a95…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -503,11 +503,11 @@ PASS phone: 496 KB ≤ 500 KB in 4 attempts
 PASS phone: no console errors 
 | الحالة | الأصلي | المطلوب | الناتج | النتيجة | المحاولات | الوقت | الإعدادات |
 |---|---|---|---|---|---|---|---|
-| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 7.1 ث | 72 DPI، جودة 30% |
-| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.3 ث | — |
+| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 6.8 ث | 72 DPI، جودة 30% |
+| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.1 ث | — |
 | 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 8.1 ث | 96 DPI، جودة 40% |
-| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 12.3 ث | 72 DPI، جودة 30%، أبيض وأسود |
-| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 7.3 ث | 100 DPI، جودة 45%، أبيض وأسود |
+| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 12.2 ث | 72 DPI، جودة 30%، أبيض وأسود |
+| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 7.1 ث | 100 DPI، جودة 45%، أبيض وأسود |
 == file previews (scripts/e2e/pdf-preview.mjs)
 PASS CSP frame-src allows blob: (blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com)
 PASS merge: PDF preview draws (blob frame true, viewer 34%, page 61%, text 4.2%)
