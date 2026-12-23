@@ -32,7 +32,13 @@ for (const c of CASES) {
   if (c.width) await p.selectOption('#ci-width', c.width);
   const t0 = Date.now();
   await p.click('#ci-go');
-  await p.waitForFunction(() => document.getElementById('ci-progress')?.classList.contains('hidden') && document.querySelectorAll('#ci-list li').length > 0, null, { timeout: 180000 });
+  // The site's CSP has no 'unsafe-eval', so waitForFunction cannot run there: poll with evaluate instead.
+  for (const end = Date.now() + 180000; ; ) {
+    const done = await p.evaluate(() => document.getElementById('ci-progress')?.classList.contains('hidden') && document.querySelectorAll('#ci-list li').length > 0);
+    if (done) break;
+    if (Date.now() > end) throw new Error('timeout waiting for results');
+    await p.waitForTimeout(150);
+  }
   const seconds = (Date.now() - t0) / 1000;
   const items = await p.$$eval('#ci-list li', (lis) => lis.map((li) => li.innerText.replace(/\s+/g, ' ').trim()));
   const summary = await p.$eval('#ci-summary', (e) => e.innerText.replace(/\s+/g, ' ').trim());

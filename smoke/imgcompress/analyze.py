@@ -57,6 +57,6 @@ for r in rep:
         notes.append('EXIF اتمسح')
     lines.append(f"| {r['id']} | {kb(ob)} | {want} | {kb(nb)} ({round((1-nb/ob)*100)}%-) | {ow}×{oh} → {nw}×{nh} | {r['seconds']:.1f} ث | {'✅' if ok else '❌'} {', '.join(notes)} |")
     checks.append(ok)
-errs = [e for r in rep for e in r['errors']]
+errs = [e for r in rep for e in r['errors'] if 'Failed to load resource' not in e]  # blocked analytics/badges
 open('report.md', 'w').write('\n'.join(lines) + f"\n\nأخطاء في الصفحة: {len(errs)}\n" + f"\n== {sum(checks)}/{len(checks)} passed\n")
 print(open('report.md').read())

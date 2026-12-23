@@ -86,8 +86,10 @@ def commons_portrait():
     import re, requests
     ua = {'User-Agent': 'image-compress-ci-test/1.0 (automated test fixtures)'}
     ok = ('CC0', 'Public domain', 'CC BY 4.0', 'CC BY-SA 4.0', 'CC BY 3.0', 'CC BY-SA 3.0', 'CC BY 2.0', 'CC BY-SA 2.0')
-    for q in ('filemime:image/jpeg filesize:300,8000 headshot', 'filemime:image/jpeg filesize:300,8000 portrait photograph woman',
-              'filemime:image/jpeg filesize:300,8000 portrait photograph man'):
+    # haswbstatement:P180=Q5 = "depicts: human" in Commons structured data
+    for q in ('filemime:image/jpeg filesize:300,8000 haswbstatement:P180=Q5 headshot',
+              'filemime:image/jpeg filesize:300,8000 haswbstatement:P180=Q5 portrait photograph',
+              'filemime:image/jpeg filesize:300,8000 haswbstatement:P180=Q5 portrait'):
         for attempt in range(4):
             try:
                 j = requests.get('https://commons.wikimedia.org/w/api.php', headers=ua, timeout=60, params=dict(
