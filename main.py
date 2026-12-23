@@ -35,6 +35,7 @@ import hmac
 import ipaddress
 import logging
 import os
+import io
 import re
 import secrets
 import shutil
@@ -1229,6 +1230,46 @@ async def pdf_to_image(request: Request, background_tasks: BackgroundTasks, file
         raise HTTPException(status_code=500, detail="فشل تحويل الملف إلى صور")
 
 
+_PAGE_SETUP = re.compile(rb"<((?:\w+:)?pageSetup)\b([^>]*?)(/?)>")
+_PAPER_SIZE = re.compile(rb'\spaperSize="(\d+)"')
+
+
+def _a4_instead_of_letter(xlsx: bytes) -> bytes:
+    """Sheets that print on Letter print on A4 instead.
+
+    In an .xlsx a <pageSetup> without paperSize means Letter, and so does
+    paperSize="1"; openpyxl, Google Sheets exports and US-locale Excel write
+    one or the other, and LibreOffice then prints on 8.5 x 11 in. Only that
+    attribute changes: every other byte of every part stays as it was, and
+    other paper sizes (A3, Legal…) are kept. A file that is not an .xlsx is
+    returned as it is."""
+    try:
+        src = zipfile.ZipFile(io.BytesIO(xlsx))
+        names = src.namelist()
+    except zipfile.BadZipFile:
+        return xlsx
+    if "xl/workbook.xml" not in names:
+        return xlsx
+
+    def fix(m: re.Match) -> bytes:
+        attrs = m.group(2)
+        size = _PAPER_SIZE.search(attrs)
+        if size is None:
+            attrs = b' paperSize="9"' + attrs
+        elif size.group(1) == b"1":
+            attrs = attrs[: size.start()] + b' paperSize="9"' + attrs[size.end():]
+        return b"<" + m.group(1) + attrs + m.group(3) + b">"
+
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as dst:
+        for info in src.infolist():
+            data = src.read(info.filename)
+            if info.filename.startswith("xl/worksheets/") and info.filename.endswith(".xml"):
+                data = _PAGE_SETUP.sub(fix, data)
+            dst.writestr(info, data)
+    return out.getvalue()
+
+
 @app.post("/api/word-to-pdf")
 @app.post("/api/excel-to-pdf")
 @limiter.limit("20/minute")
@@ -1242,6 +1283,13 @@ async def office_to_pdf(request: Request, background_tasks: BackgroundTasks, fil
     shutil.move(canonical_input, input_path)
 
     try:
+        if input_ext.lower() in (".xlsx", ".xlsm"):
+            with open(input_path, "rb") as fh:
+                original = fh.read()
+            fixed = _a4_instead_of_letter(original)
+            if fixed is not original:
+                with open(input_path, "wb") as fh:
+                    fh.write(fixed)
         # A private LibreOffice profile per job: with the shared one, two
         # conversions at the same time collide on its lock and one fails
         # (1 of 4 failed in each run when tested side by side). It lives
