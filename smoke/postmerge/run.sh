@@ -136,7 +136,7 @@ api25)
   check '[ "$c" = 200 ] && [ "$eng" = docai ]' "a report table (not a statement) still goes to Document AI ($c $eng)"
   c=$(post pdf-to-word files/report-arial.pdf); check '[ "$c" = 200 ]' "PDF to Word still works ($c)"
   ;;
-preview37)
+preview37|ga4before)
   BASE="$SITE" node ga4engine.mjs
   ;;
 revert32)
