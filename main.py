@@ -92,6 +92,7 @@ from adobe.pdfservices.operation.pdfjobs.result.export_pdf_result import ExportP
 import cache as pdf_cache
 import cache_stats
 import docai
+import text_table
 import loop_watchdog
 import xlsx_builder
 
@@ -934,8 +935,9 @@ def _convert_pdf_to_office(
     """Run PDF→Office conversion with cache in front, provider auto-selected.
 
     ``info`` (optional) is filled in as the conversion goes, so it is right
-    even if the conversion then fails or times out: ``engine`` is "docai"
-    or "fallback" (the self-hosted or Adobe engine), and
+    even if the conversion then fails or times out: ``engine`` is "docai",
+    "textlayer" (a statement table rebuilt from the PDF's text, see
+    text_table.py) or "fallback" (the self-hosted or Adobe engine), and
     ``fallback_reason`` is why Document AI wasn't used ("pages_over_15",
     "timeout", "quota", "error", or "not_configured"), else None.
 
@@ -964,6 +966,15 @@ def _convert_pdf_to_office(
     vars are never set — Document AI is purely additive.
     """
     info = info if info is not None else {}
+
+    # A bank statement exported from a program (not scanned) is rebuilt
+    # from its own text layer: Document AI merges its debit and credit
+    # columns. Anything else returns False here and goes on as before.
+    if target_ext == "xlsx" and text_table.process_pdf_to_xlsx(input_path, output_path):
+        info["engine"] = "textlayer"
+        info["fallback_reason"] = None
+        return False
+
     docai_available = docai.is_configured()
     primary_name = "docai" if docai_available else ("adobe" if USE_ADOBE else "selfhosted")
     provider_name, provider_version = _provider_info(primary_name, target_ext)
