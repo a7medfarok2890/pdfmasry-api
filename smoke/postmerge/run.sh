@@ -46,6 +46,7 @@ site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
 preview37) SITE=https://deploy-preview-37--pdfmasry-staging.netlify.app ;;
 preview38) SITE=https://deploy-preview-38--pdfmasry-staging.netlify.app ;;
+preview40) SITE=https://deploy-preview-40--pdfmasry-staging.netlify.app ;;
 revert32) for i in $(seq 1 60); do curl -s "$SITE/tools/unlock/?r=$i" | grep -q 'سيب الخانة فاضية' || { echo "INFO | old unlock page live after ~$((i*15))s"; break; }; sleep 15; done ;;
 esac
 echo "health: $(curl -s $API/health)"
@@ -193,6 +194,19 @@ api27)
 site39)
   n=$(curl -s "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6" | grep -c '__pdfmasryNotFound'); check '[ "$n" -gt 0 ]' "the live 404 page sets the 404 flag ($n)"
   CHECK_404=1 node beacons.mjs
+  ;;
+preview40|site40)
+  c=$(curl -s -o out/tools.html -w '%{http_code}' "$SITE/tools/"); check '[ "$c" = 200 ]' "/tools/ answers 200 ($c)"
+  n=$(grep -o 'href="/tools/[a-z0-9-]*/"' out/tools.html | sort -u | wc -l); check '[ "$n" -ge 28 ]' "/tools/ links to every tool ($n)"
+  for g in 'تحويل' 'تنظيم وتعديل' 'حماية' 'أدوات عربية ومحاسبية'; do check 'grep -q "$g" out/tools.html' "group: $g"; done
+  check 'grep -q "<title>كل أدوات PDF المجانية بالعربي | PDF مصري</title>" out/tools.html' "title"
+  check 'grep -q "rel=\"canonical\" href=\"https://pdfmasry.com/tools/\"" out/tools.html' "canonical /tools/"
+  check '! grep -q "noindex" out/tools.html' "indexable"
+  check 'curl -s "$SITE/sitemap-0.xml" | grep -q "https://pdfmasry.com/tools/</loc>"' "/tools/ is in the sitemap"
+  check 'curl -s "$SITE/" | grep -q "href=\"/tools/\"[^>]*>الأدوات المجانية"' "header 'الأدوات المجانية' points to /tools/"
+  check 'curl -s "$SITE/tools/merge/" | grep -q "href=\"/tools/\""' "tool page breadcrumb points to /tools/"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/merge/"); check '[ "$c" = 200 ]' "/tools/merge/ still 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   ;;
 revert32)
   mkpdfs
