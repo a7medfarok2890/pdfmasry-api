@@ -13,7 +13,9 @@ if (process.env.PROXY_API) {
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, HEAD', 'access-control-allow-headers': '*', 'access-control-expose-headers': 'Content-Disposition' };
   await ctx.route('https://pdfmasry-api-production.up.railway.app/**', async (route) => {
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
-    const resp = await route.fetch();
+    const req = route.request();
+    const body = req.postDataBuffer();
+    const resp = await route.fetch(body ? { postData: body, headers: req.headers() } : undefined);
     await route.fulfill({ response: resp, headers: { ...resp.headers(), ...cors } });
   });
 }
