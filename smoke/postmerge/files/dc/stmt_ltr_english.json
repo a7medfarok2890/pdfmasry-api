@@ -1,0 +1,501 @@
+{
+"header": [
+"Date",
+"Description",
+"Withdrawals",
+"Deposits",
+"Balance"
+],
+"rows": [
+[
+"01/09/2026",
+"ATM withdrawal",
+1836.9,
+null,
+7163.1
+],
+[
+"02/09/2026",
+"Salary - Nile Trading Co.",
+3700.63,
+null,
+3462.47
+],
+[
+"03/09/2026",
+"Card purchase",
+2055.97,
+null,
+1406.5
+],
+[
+"04/09/2026",
+"Service fee",
+779.41,
+null,
+627.09
+],
+[
+"05/09/2026",
+"Transfer to savings",
+2538.04,
+null,
+-1910.95
+],
+[
+"06/09/2026",
+"Cash deposit at branch",
+null,
+421.79,
+-1489.16
+],
+[
+"07/09/2026",
+"Utility bill payment",
+408.15,
+null,
+-1897.31
+],
+[
+"08/09/2026",
+"ATM withdrawal",
+null,
+2789.08,
+891.77
+],
+[
+"09/09/2026",
+"Salary - Nile Trading Co.",
+3929.66,
+null,
+-3037.89
+],
+[
+"10/09/2026",
+"Card purchase",
+2632.99,
+null,
+-5670.88
+],
+[
+"11/09/2026",
+"Service fee",
+null,
+672.1,
+-4998.78
+],
+[
+"12/09/2026",
+"Transfer to savings",
+null,
+2137.11,
+-2861.67
+],
+[
+"13/09/2026",
+"Cash deposit at branch",
+null,
+801.32,
+-2060.35
+],
+[
+"14/09/2026",
+"Utility bill payment",
+168.83,
+null,
+-2229.18
+],
+[
+"15/09/2026",
+"ATM withdrawal",
+1790.1,
+null,
+-4019.28
+],
+[
+"16/09/2026",
+"Salary - Nile Trading Co.",
+2100.54,
+null,
+-6119.82
+],
+[
+"17/09/2026",
+"Card purchase",
+2024.1,
+null,
+-8143.92
+],
+[
+"18/09/2026",
+"Service fee",
+null,
+1856.45,
+-6287.47
+],
+[
+"19/09/2026",
+"Transfer to savings",
+3990.74,
+null,
+-10278.21
+],
+[
+"20/09/2026",
+"Cash deposit at branch",
+3368.85,
+null,
+-13647.06
+],
+[
+"21/09/2026",
+"Utility bill payment",
+null,
+1295.35,
+-12351.71
+],
+[
+"22/09/2026",
+"ATM withdrawal",
+null,
+1191.71,
+-11160.0
+],
+[
+"23/09/2026",
+"Salary - Nile Trading Co.",
+3076.84,
+null,
+-14236.84
+],
+[
+"24/09/2026",
+"Card purchase",
+null,
+3394.01,
+-10842.83
+],
+[
+"25/09/2026",
+"Service fee",
+3834.27,
+null,
+-14677.1
+],
+[
+"26/09/2026",
+"Transfer to savings",
+null,
+52.15,
+-14624.95
+],
+[
+"27/09/2026",
+"Cash deposit at branch",
+3645.57,
+null,
+-18270.52
+],
+[
+"28/09/2026",
+"Utility bill payment",
+null,
+3922.42,
+-14348.1
+],
+[
+"29/09/2026",
+"ATM withdrawal",
+338.5,
+null,
+-14686.6
+],
+[
+"30/09/2026",
+"Salary - Nile Trading Co.",
+null,
+3125.12,
+-11561.48
+],
+[
+"01/10/2026",
+"Card purchase",
+null,
+394.22,
+-11167.26
+],
+[
+"02/10/2026",
+"Service fee",
+3858.1,
+null,
+-15025.36
+],
+[
+"03/10/2026",
+"Transfer to savings",
+null,
+516.07,
+-14509.29
+],
+[
+"04/10/2026",
+"Cash deposit at branch",
+null,
+449.13,
+-14060.16
+],
+[
+"05/10/2026",
+"Utility bill payment",
+null,
+3198.23,
+-10861.93
+],
+[
+"06/10/2026",
+"ATM withdrawal",
+2259.22,
+null,
+-13121.15
+],
+[
+"07/10/2026",
+"Salary - Nile Trading Co.",
+803.2,
+null,
+-13924.35
+],
+[
+"08/10/2026",
+"Card purchase",
+567.32,
+null,
+-14491.67
+],
+[
+"09/10/2026",
+"Service fee",
+510.21,
+null,
+-15001.88
+],
+[
+"10/10/2026",
+"Transfer to savings",
+null,
+890.82,
+-14111.06
+],
+[
+"11/10/2026",
+"Cash deposit at branch",
+3885.17,
+null,
+-17996.23
+],
+[
+"12/10/2026",
+"Utility bill payment",
+1251.37,
+null,
+-19247.6
+],
+[
+"13/10/2026",
+"ATM withdrawal",
+null,
+882.31,
+-18365.29
+],
+[
+"14/10/2026",
+"Salary - Nile Trading Co.",
+3424.79,
+null,
+-21790.08
+],
+[
+"15/10/2026",
+"Card purchase",
+446.31,
+null,
+-22236.39
+],
+[
+"16/10/2026",
+"Service fee",
+null,
+892.31,
+-21344.08
+],
+[
+"17/10/2026",
+"Transfer to savings",
+null,
+3102.12,
+-18241.96
+],
+[
+"18/10/2026",
+"Cash deposit at branch",
+null,
+1220.48,
+-17021.48
+],
+[
+"19/10/2026",
+"Utility bill payment",
+405.96,
+null,
+-17427.44
+],
+[
+"20/10/2026",
+"ATM withdrawal",
+1009.9,
+null,
+-18437.34
+],
+[
+"21/10/2026",
+"Salary - Nile Trading Co.",
+1518.23,
+null,
+-19955.57
+],
+[
+"22/10/2026",
+"Card purchase",
+3838.58,
+null,
+-23794.15
+],
+[
+"23/10/2026",
+"Service fee",
+2319.56,
+null,
+-26113.71
+],
+[
+"24/10/2026",
+"Transfer to savings",
+null,
+772.17,
+-25341.54
+],
+[
+"25/10/2026",
+"Cash deposit at branch",
+3638.27,
+null,
+-28979.81
+],
+[
+"26/10/2026",
+"Utility bill payment",
+null,
+1035.52,
+-27944.29
+],
+[
+"27/10/2026",
+"ATM withdrawal",
+2970.73,
+null,
+-30915.02
+],
+[
+"28/10/2026",
+"Salary - Nile Trading Co.",
+826.53,
+null,
+-31741.55
+],
+[
+"29/10/2026",
+"Card purchase",
+3534.65,
+null,
+-35276.2
+],
+[
+"30/10/2026",
+"Service fee",
+null,
+1714.76,
+-33561.44
+],
+[
+"31/10/2026",
+"Transfer to savings",
+202.85,
+null,
+-33764.29
+],
+[
+"01/11/2026",
+"Cash deposit at branch",
+991.71,
+null,
+-34756.0
+],
+[
+"02/11/2026",
+"Utility bill payment",
+1065.08,
+null,
+-35821.08
+],
+[
+"03/11/2026",
+"ATM withdrawal",
+null,
+2406.04,
+-33415.04
+],
+[
+"04/11/2026",
+"Salary - Nile Trading Co.",
+742.96,
+null,
+-34158.0
+],
+[
+"05/11/2026",
+"Card purchase",
+null,
+321.67,
+-33836.33
+],
+[
+"06/11/2026",
+"Service fee",
+2259.5,
+null,
+-36095.83
+],
+[
+"07/11/2026",
+"Transfer to savings",
+null,
+2476.5,
+-33619.33
+],
+[
+"08/11/2026",
+"Cash deposit at branch",
+null,
+3673.57,
+-29945.76
+],
+[
+"09/11/2026",
+"Utility bill payment",
+null,
+115.47,
+-29830.29
+]
+]
+}
