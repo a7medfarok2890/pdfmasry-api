@@ -2,7 +2,7 @@
 // saves what it produces. node imgtest.mjs <base> <in-dir> <out-dir>
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const [base, IN, OUT] = process.argv.slice(2);
 mkdirSync(OUT, { recursive: true });
@@ -10,6 +10,8 @@ const CASES = JSON.parse(process.env.CASES);
 const b = await chromium.launch();
 const report = [];
 for (const c of CASES) {
+  const need = c.files === '*batch' ? [] : c.files;
+  if (need.some((f) => !existsSync(join(IN, f)))) { console.log('skip', c.id, '(no input file)'); continue; }
   console.log('case', c.id, new Date().toISOString());
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 }, locale: 'ar' });
   await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
