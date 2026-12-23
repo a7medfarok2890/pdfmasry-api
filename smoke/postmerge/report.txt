@@ -1,4 +1,5 @@
-== step preview40 (2026-12-23T11:56:51Z)
+== step site40 (2026-12-23T12:06:16Z)
+INFO | /tools/ live after ~15s
 health: {"status":"ok","analytics":"postgres"}
 PASS | /tools/ answers 200 (200)
 PASS | /tools/ links to every tool (28)
