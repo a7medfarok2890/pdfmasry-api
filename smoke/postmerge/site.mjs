@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 const what = process.argv[2];
-const base = 'https://pdfmasry.com';
+const base = process.env.BASE ?? 'https://pdfmasry.com';
 const b = await chromium.launch();
 const ctx = await b.newContext({ locale: 'ar', viewport: { width: 1100, height: 900 } });
 await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
@@ -21,7 +21,8 @@ async function run(tool, file, password) {
       const z = document.getElementById('result-zone');
       if (z && !z.classList.contains('hidden')) return { ok: true, text: z.innerText };
       const e = [...document.querySelectorAll('[role="alert"]')].find((x) => !x.classList.contains('hidden') && x.textContent.trim());
-      return e ? { error: e.textContent.trim() } : {};
+      const any = [...document.querySelectorAll('[role="alert"]')].find((x) => !x.classList.contains('hidden') && x.offsetParent !== null);
+      return e ? { error: e.textContent.trim() } : any ? { error: '' , empty: true } : {};
     });
     if (r.ok || r.error) break;
     await page.waitForTimeout(250);
@@ -39,6 +40,8 @@ if (what === 'unlock') {
   report(!!r.ok, `right password: ${r.ok ? 'unlocked' : r.error}`);
   r = await run('unlock', 'out/locked.pdf', '');
   report(r.error && r.error.includes('محتاج كلمة مرور'), `locked file, empty password shows: «${(r.error ?? '').slice(0, 80)}»`);
+  r = await run('unlock', 'out/plain.pdf', '');
+  report(r.error && r.error.includes('مش محمي أصلاً'), `file that is not protected shows: «${(r.error ?? r.text ?? '').slice(0, 80)}»`);
   r = await run('protect', 'out/plain.pdf', '');
   report(r.error && r.error.includes('يرجى إدخال كلمة المرور'), `protect still needs a password: «${(r.error ?? '').slice(0, 60)}»`);
 }

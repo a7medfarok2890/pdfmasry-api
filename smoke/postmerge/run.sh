@@ -29,6 +29,7 @@ case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
+preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
 revert32) for i in $(seq 1 60); do curl -s "$SITE/tools/unlock/?r=$i" | grep -q 'سيب الخانة فاضية' || { echo "INFO | old unlock page live after ~$((i*15))s"; break; }; sleep 15; done ;;
 esac
 echo "health: $(curl -s $API/health)"
@@ -88,6 +89,12 @@ PY
     echo "INFO | PDF to Word $f.pdf -> $c | $info"
     check '[ "$c" = 200 ] && echo "$info" | grep -q "arabic title True"' "PDF to Word ($f) gives readable Arabic"
   done
+  ;;
+preview36|site36)
+  mkpdfs
+  n=$(curl -s "$SITE/tools/unlock/" | grep -c 'سيب الخانة فاضية'); check '[ "$n" -gt 0 ]' "unlock page has the new help text ($n)"
+  n=$(curl -s "$SITE/tools/unlock/" | grep -c 'err_wrong_password'); check '[ "$n" -gt 0 ]' "unlock page sends the wrong-password message to the browser ($n)"
+  BASE="$SITE" node site.mjs unlock | grep -E '^(PASS|FAIL)'
   ;;
 revert32)
   mkpdfs
