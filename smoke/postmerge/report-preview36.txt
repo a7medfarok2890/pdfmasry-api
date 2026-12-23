@@ -1,12 +1,12 @@
-== step preview36 (2026-12-23T06:34:23Z)
+== step preview36 (2026-12-23T06:35:45Z)
 health: {"status":"ok"}
 /home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
   warnings.warn(
 PASS | unlock page has the new help text (1)
 PASS | unlock page sends the wrong-password message to the browser (1)
-FAIL | wrong password shows: «الملف فارغ. اختر ملف PDF صالح غير فارغ.»
-FAIL | edit-limits-only file, empty password: الملف فارغ. اختر ملف PDF صالح غير فارغ.
-FAIL | right password: الملف فارغ. اختر ملف PDF صالح غير فارغ.
-FAIL | locked file, empty password shows: «الملف فارغ. اختر ملف PDF صالح غير فارغ.»
-FAIL | file that is not protected shows: «الملف فارغ. اختر ملف PDF صالح غير فارغ.»
+PASS | wrong password shows: «كلمة المرور غير صحيحة. اتأكد من الحروف الكبيرة والصغيرة ولغة الكيبورد، وجرّب تان»
+PASS | edit-limits-only file, empty password: unlocked
+PASS | right password: unlocked
+PASS | locked file, empty password shows: «الملف ده محتاج كلمة مرور عشان يتفتح. اكتبها وجرّب تاني.»
+PASS | file that is not protected shows: «الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.»
 PASS | protect still needs a password: «يرجى إدخال كلمة المرور!»
