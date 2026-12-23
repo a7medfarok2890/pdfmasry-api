@@ -1,14 +1,14 @@
-== step api25 (2026-12-23T09:08:11Z)
+== step api25 (2026-12-23T09:10:38Z)
 health: {"status":"ok"}
 INFO | statement -> 200 engine=textlayer | {"sheet": "جدول 1", "sheets": 2, "columns": "4/4", "separate_debit_credit": true, "cells": "300/300"}
 PASS | statement: textlayer, debit/credit apart, every cell right
 INFO | statement-borders -> 200 engine=textlayer | {"sheet": "جدول 1", "sheets": 2, "columns": "4/4", "separate_debit_credit": true, "cells": "300/300"}
 PASS | statement-borders: textlayer, debit/credit apart, every cell right
-INFO | stmt_rtl_full -> 200 engine=textlayer | 
-FAIL | stmt_rtl_full: textlayer, debit/credit apart, every cell right
-INFO | stmt_ltr_english -> 200 engine=textlayer | 
-FAIL | stmt_ltr_english: textlayer, debit/credit apart, every cell right
-INFO | stmt_hindi_digits -> 200 engine=textlayer | 
-FAIL | stmt_hindi_digits: textlayer, debit/credit apart, every cell right
+INFO | stmt_rtl_full -> 200 engine=textlayer | {"sheet": "جدول 1", "sheets": 2, "columns": "6/6", "separate_debit_credit": true, "cells": "360/360"}
+PASS | stmt_rtl_full: textlayer, debit/credit apart, every cell right
+INFO | stmt_ltr_english -> 200 engine=textlayer | {"sheet": "Table 1", "sheets": 1, "columns": "5/5", "separate_debit_credit": true, "cells": "350/350"}
+PASS | stmt_ltr_english: textlayer, debit/credit apart, every cell right
+INFO | stmt_hindi_digits -> 200 engine=textlayer | {"sheet": "جدول 1", "sheets": 1, "columns": "5/5", "separate_debit_credit": true, "cells": "125/125"}
+PASS | stmt_hindi_digits: textlayer, debit/credit apart, every cell right
 PASS | a report table (not a statement) still goes to Document AI (200 docai)
 PASS | PDF to Word still works (200)
