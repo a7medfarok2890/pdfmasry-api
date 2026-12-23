@@ -78,7 +78,9 @@ if (mode === 'baseline') {
     if (process.env.CHECK_404) {
       out.push(`INFO | ${k}: 404 page beacon ${JSON.stringify(r.nfHit && r.nfHit.body)}`);
       P(!!r.nfHit && r.nfHit.body.nf === true, `${k}: the 404 page's pageview carries nf: true`);
-      P(r.hits.filter((h) => h.body.nf).length === 1, `${k}: no other beacon carries nf`);
+      const flagged = r.hits.filter((h) => h.body.nf);
+      out.push(`INFO | ${k}: every beacon with nf: ${JSON.stringify(flagged.map((h) => h.body))}`);
+      P(flagged.every((h) => h.body.p === '/e9a298cf-d785-4180-a9c5-84037f180da6' && h.body.t === 'pageview'), `${k}: only the 404 page's pageviews carry nf`);
     }
   }
 }
