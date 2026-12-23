@@ -1,0 +1,21 @@
+== step site38 (2026-12-23T10:57:08Z)
+INFO | new site live after ~15s
+health: {"status":"ok","analytics":"postgres"}
+INFO | fresh: pageviews per page {"/":1,"/tools/":1,"/blog/pdf-to-excel-tables/":1,"/tools/merge/":1}
+PASS | fresh: one pageview beacon on every page
+INFO | fresh: tool beacons [{"t":"tool_upload","p":"/tools/merge/","tool":"merge"},{"t":"tool_success","p":"/tools/merge/","tool":"merge"},{"t":"tool_download","p":"/tools/merge/","tool":"merge"}]
+PASS | fresh: tool_upload, tool_success, tool_download sent for merge
+PASS | fresh: no file name in any beacon
+PASS | fresh: beacons carry no cookie
+INFO | fresh: cookies now (none)
+PASS | fresh: no new cookies compared with before the change 
+PASS | fresh: no page errors 
+INFO | declined: pageviews per page {"/":1,"/tools/":1,"/blog/pdf-to-excel-tables/":1,"/tools/merge/":1}
+PASS | declined: one pageview beacon on every page
+INFO | declined: tool beacons [{"t":"tool_upload","p":"/tools/merge/","tool":"merge"},{"t":"tool_success","p":"/tools/merge/","tool":"merge"},{"t":"tool_download","p":"/tools/merge/","tool":"merge"}]
+PASS | declined: tool_upload, tool_success, tool_download sent for merge
+PASS | declined: no file name in any beacon
+PASS | declined: beacons carry no cookie
+INFO | declined: cookies now (none)
+PASS | declined: no new cookies compared with before the change 
+PASS | declined: no page errors 
