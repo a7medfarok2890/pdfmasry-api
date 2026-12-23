@@ -1,4 +1,4 @@
-== step dcbefore (2026-12-23T07:44:58Z)
+== step dcbefore (2026-12-23T07:53:11Z)
 health: {"status":"ok"}
 INFO | statement-borders -> 200 | engine docai None
 PASS | pdf-to-excel statement-borders answered 200
