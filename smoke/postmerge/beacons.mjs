@@ -80,7 +80,15 @@ if (mode === 'baseline') {
       P(!!r.nfHit && r.nfHit.body.nf === true, `${k}: the 404 page's pageview carries nf: true`);
       const flagged = r.hits.filter((h) => h.body.nf);
       out.push(`INFO | ${k}: every beacon with nf: ${JSON.stringify(flagged.map((h) => h.body))}`);
-      P(flagged.every((h) => h.body.p === '/e9a298cf-d785-4180-a9c5-84037f180da6' && h.body.t === 'pageview'), `${k}: only the 404 page's pageviews carry nf`);
+      // nf must match what the server really answers for that path: 404 flagged, 200 not
+      const status = async (path) => (await fetch(base + path, { redirect: 'follow' })).status;
+      let match = true;
+      for (const h of r.hits.filter((x) => x.body.t === 'pageview')) {
+        const st = await status(h.body.p);
+        out.push(`INFO | ${k}: ${h.body.p} -> HTTP ${st}, nf=${!!h.body.nf}`);
+        if ((st === 404) !== !!h.body.nf) match = false;
+      }
+      P(match, `${k}: nf is set exactly on the pages the server answers with 404`);
     }
   }
 }
