@@ -1,6 +1,7 @@
-== step ga4before (2026-12-23T09:16:14Z)
+== step site37 (2026-12-23T09:23:21Z)
+INFO | new build live after ~15s
 health: {"status":"ok"}
-INFO | statement.pdf: done | tool_success {"tool_name":"pdf-to-excel","processing_side":"server"}
-FAIL | statement.pdf: converted in a normal browser, GA4 tool_success engine=textlayer
+INFO | statement.pdf: done | tool_success {"tool_name":"pdf-to-excel","processing_side":"server","engine":"textlayer"}
+PASS | statement.pdf: converted in a normal browser, GA4 tool_success engine=textlayer
 INFO | dc-other-english_table.pdf: done | tool_success {"tool_name":"pdf-to-excel","processing_side":"server","engine":"docai"}
 PASS | dc-other-english_table.pdf: converted in a normal browser, GA4 tool_success engine=docai
