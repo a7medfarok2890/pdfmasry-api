@@ -1,7 +1,5 @@
-== step preview38 (2026-12-23T09:58:28Z)
+== step cookiebase (2026-12-23T10:52:51Z)
 health: {"status":"ok"}
-PASS | privacy policy has the counter section (2)
-PASS | privacy policy says the IP is not kept (1)
-PASS | merge works on the preview
-PASS | no request to /api/hit from the preview (0)
-PASS | no page errors 
+INFO | baseline cookies, fresh visitor: (none)
+INFO | baseline cookies, cookies declined: (none)
+INFO | beacons before the site change: 0

@@ -1,0 +1,5 @@
+== step cookiebase (2026-12-23T10:52:51Z)
+health: {"status":"ok"}
+INFO | baseline cookies, fresh visitor: (none)
+INFO | baseline cookies, cookies declined: (none)
+INFO | beacons before the site change: 0
