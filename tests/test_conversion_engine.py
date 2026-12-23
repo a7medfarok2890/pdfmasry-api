@@ -158,3 +158,26 @@ def test_google_errors_map_to_reasons(error, reason, monkeypatch, tmp_path):
     with pytest.raises(docai.DocAIUnavailable) as caught:
         docai._process_document(str(pdf), "processor")
     assert caught.value.reason == reason
+
+
+def test_bank_statement_is_rebuilt_from_its_text_without_document_ai(monkeypatch, server_log):
+    """A statement exported from a program goes through text_table: debit and
+    credit stay separate, and no Document AI transaction is spent."""
+    import os
+
+    called = []
+    _docai(monkeypatch)
+    monkeypatch.setattr(docai, "process_pdf_to_xlsx", lambda i, o: called.append("docai"))
+    pdf = open(os.path.join(os.path.dirname(__file__), "fixtures", "text_tables", "statement.pdf"), "rb").read()
+
+    async def go():
+        transport = httpx.ASGITransport(app=main.app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.post("/api/pdf-to-excel", files={"file": (SECRET_NAME, pdf, "application/pdf")})
+
+    r = asyncio.run(go())
+    assert r.status_code == 200
+    assert r.json()["engine"] == "textlayer"
+    assert r.json()["fallback_reason"] is None
+    assert called == []
+    assert "conversion tool=pdf-to-excel engine=textlayer fallback_reason=- outcome=ok" in server_log.getvalue()
