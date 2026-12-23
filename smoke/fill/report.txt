@@ -256,7 +256,7 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 5773d7088755…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 005984020d45…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -309,7 +309,7 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 1206cc995baf…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 34574646ef02…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -365,7 +365,7 @@ PASS [phone 390px] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 3
 PASS [phone 390px] print: one A4 page (210 × 297 mm)
 PASS [phone 390px] black and white: grey pixels (r 220, g 220, b 220)
 PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.8 s, kept at 3000×2250
+PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.3 s, kept at 3000×2250
 PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [phone 390px] «مسح الصور» removes both photos from the page
 PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
@@ -389,7 +389,7 @@ PASS [desktop] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 d
 PASS [desktop] print: one A4 page (210 × 297 mm)
 PASS [desktop] black and white: grey pixels (r 220, g 220, b 220)
 PASS [desktop] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.8 s, kept at 3000×2250
+PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 1.3 s, kept at 3000×2250
 PASS [desktop] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [desktop] «مسح الصور» removes both photos from the page
 PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
@@ -503,11 +503,11 @@ PASS phone: 496 KB ≤ 500 KB in 4 attempts
 PASS phone: no console errors 
 | الحالة | الأصلي | المطلوب | الناتج | النتيجة | المحاولات | الوقت | الإعدادات |
 |---|---|---|---|---|---|---|---|
-| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 8.5 ث | 72 DPI، جودة 30% |
-| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.4 ث | — |
-| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 10.8 ث | 96 DPI، جودة 40% |
-| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 16.2 ث | 72 DPI، جودة 30%، أبيض وأسود |
-| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 8.9 ث | 100 DPI، جودة 45%، أبيض وأسود |
+| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 6.3 ث | 72 DPI، جودة 30% |
+| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.2 ث | — |
+| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 7.6 ث | 96 DPI، جودة 40% |
+| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 11.6 ث | 72 DPI، جودة 30%، أبيض وأسود |
+| scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 6.6 ث | 100 DPI، جودة 45%، أبيض وأسود |
 == file previews (scripts/e2e/pdf-preview.mjs)
 PASS CSP frame-src allows blob: (blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com)
 PASS merge: PDF preview draws (blob frame true, viewer 34%, page 61%, text 4.2%)
