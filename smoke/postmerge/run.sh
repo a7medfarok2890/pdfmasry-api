@@ -19,8 +19,17 @@ mkpdfs() {
   qpdf --encrypt Masry-2026 Masry-2026 256 -- out/plain.pdf out/locked.pdf
   qpdf --encrypt "" owner-secret 256 --print=none --modify=none --extract=n -- out/plain.pdf out/owneronly.pdf
 }
+waitfor() { # url text: wait up to 15 minutes for the new build to be live
+  for i in $(seq 1 60); do curl -s "$1?v=$i" | grep -q "$2" && { echo "INFO | live after ~$((i*15))s: $1"; return 0; }; sleep 15; done
+  echo "FAIL | build not live after 15 min: $1"; return 1
+}
 {
 echo "== step $STEP ($(date -u +%FT%TZ))"
+case "$STEP" in
+site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
+site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
+site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
+esac
 echo "health: $(curl -s $API/health)"
 case "$STEP" in
 api21)
