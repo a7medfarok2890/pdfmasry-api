@@ -1,0 +1,37 @@
+name: API image private analytics check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/analytics/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: ci-only, POSTGRES_DB: railway }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read ref
+        id: ref
+        run: echo "ref=$(cat smoke/analytics/ref.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.ref.outputs.ref }}
+          path: api
+      - name: Build image
+        run: docker build -t api:test api 2>&1 | grep -E "geoip|ERROR|naming to" | tail -5
+      - name: Run checks
+        working-directory: smoke/analytics
+        run: bash run.sh
+      - name: Save
+        if: always()
+        working-directory: smoke/analytics
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f report.txt && git commit -q -m "API image analytics output [skip ci]" && git pull -q --rebase && git push -q || true
