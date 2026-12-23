@@ -1,0 +1,15 @@
+== step api23 (2026-12-23T07:09:12Z)
+health: {"status":"ok"}
+PASS | /health answers ok
+INFO | report-arial.docx -> 200 | LiberationSans(TrueType) LiberationSans-Bold(TrueType) NotoSansArabic-Bold(TrueType) NotoSansArabic-Regular(TrueType) OpenSymbol(TrueType) 
+FAIL | Word (arial) to PDF: Arabic in NotoSansArabic, no DejaVu, no Type 3
+INFO | report-simplified.docx -> 200 | NotoNaskhArabic-Bold(TrueType) NotoNaskhArabic-Regular(TrueType) OpenSymbol(TrueType) 
+FAIL | Word (simplified) to PDF: Arabic in NotoNaskhArabic, no DejaVu, no Type 3
+INFO | report-traditional.docx -> 200 | Amiri-Bold(TrueType) Amiri-Regular(TrueType) OpenSymbol(TrueType) 
+FAIL | Word (traditional) to PDF: Arabic in Amiri, no DejaVu, no Type 3
+INFO | report-cairo.docx -> 200 | Cairo-Bold(TrueType) Cairo-Regular(TrueType) 
+FAIL | Word (cairo) to PDF: Arabic in Cairo, no DejaVu, no Type 3
+INFO | PDF to Word report-arial.pdf -> 200 | chars 238 | arabic title True | run fonts {}
+PASS | PDF to Word (report-arial) gives readable Arabic
+INFO | PDF to Word report-noto-naskh.pdf -> 200 | chars 238 | arabic title True | run fonts {}
+PASS | PDF to Word (report-noto-naskh) gives readable Arabic
