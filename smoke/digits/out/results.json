@@ -1,0 +1,38 @@
+[
+ {
+  "tool": "pdf-to-excel",
+  "file": "hindi_digits_table.pdf",
+  "outName": "hindi.xlsx",
+  "seconds": 3.535
+ },
+ {
+  "tool": "pdf-to-excel",
+  "file": "xlsx_rtl_arabic.pdf",
+  "outName": "rtl_arabic.xlsx",
+  "seconds": 3.039
+ },
+ {
+  "tool": "pdf-to-excel",
+  "file": "statement.pdf",
+  "outName": "statement.xlsx",
+  "seconds": 3.792
+ },
+ {
+  "tool": "pdf-to-word",
+  "file": "numerals_mixed.pdf",
+  "outName": "numerals.docx",
+  "seconds": 3.541
+ },
+ {
+  "tool": "pdf-to-word",
+  "file": "hindi_digits_table.pdf",
+  "outName": "hindi.docx",
+  "seconds": 3.799
+ },
+ {
+  "tool": "pdf-to-word",
+  "file": "report-arial.pdf",
+  "outName": "report.docx",
+  "seconds": 4.289
+ }
+]
