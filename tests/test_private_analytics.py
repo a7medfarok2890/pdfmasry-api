@@ -1,0 +1,388 @@
+"""Private visit counter (analytics.py, stats_web.py): no cookies on the
+site, no IP stored anywhere, bots and previews left out, raw rows deleted
+after 90 days, and the stats page closed without a session.
+
+Runs on SQLite; set PG_TEST_URL=postgresql://... to run the same tests on
+Postgres too (what Railway uses)."""
+from __future__ import annotations
+
+import asyncio
+import io
+import json
+import logging
+import os
+import time
+from datetime import date, datetime, timedelta
+
+import pytest
+
+httpx = pytest.importorskip("httpx")
+
+import analytics
+import main
+import stats_web
+
+CHROME = "Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+IP = "41.33.187.204"
+SITE = "https://pdfmasry.com"
+NOON = datetime(2026, 12, 20, 12, 0, tzinfo=analytics.TZ).timestamp()  # a Cairo noon
+
+
+class FakeGeo:
+    def country(self, ip):
+        return "EG" if ip.startswith("41.33.") else "SA" if ip.startswith("2.88.") else ""
+
+
+BACKENDS = ["sqlite"] + (["postgres"] if os.environ.get("PG_TEST_URL") else [])
+
+
+@pytest.fixture(params=BACKENDS)
+def a(request, tmp_path):
+    if request.param == "postgres":
+        store = analytics.Store(url=os.environ["PG_TEST_URL"])
+        for t in ("events", "salts", "daily"):
+            store.execute(f"DELETE FROM {t}")
+    else:
+        store = analytics.Store(sqlite_path=str(tmp_path / "a.sqlite3"))
+    inst = analytics.Analytics(store, geo=FakeGeo())
+    analytics.set_instance(inst)
+    stats_web.throttle.reset()
+    main.limiter.reset()
+    yield inst
+    analytics.set_instance(None)
+    store.close()
+
+
+def hit(a, t="pageview", now=NOON, ip=IP, ua=CHROME, **fields):
+    body = {"t": t, "p": fields.pop("p", "/" if t == "pageview" else ""), **fields}
+    return a.record(json.dumps(body).encode(), ip, ua, now=now)
+
+
+def all_values(a):
+    out = []
+    for t in ("events", "salts", "daily"):
+        for row in a.store.execute(f"SELECT * FROM {t}"):
+            out.extend(str(v) for v in row)
+    return out
+
+
+def _http(fn):
+    async def go():
+        transport = httpx.ASGITransport(app=main.app)
+        async with httpx.AsyncClient(transport=transport, base_url="https://api.test") as client:
+            return await fn(client)
+
+    return asyncio.run(go())
+
+
+def post_hit(body: dict, origin=SITE, ua=CHROME, ip=IP):
+    headers = {"user-agent": ua, "x-real-ip": ip, "content-type": "text/plain;charset=UTF-8"}
+    if origin is not None:
+        headers["origin"] = origin
+    return _http(lambda c: c.post("/api/hit", content=json.dumps(body), headers=headers))
+
+
+# ── the visitor hash ──────────────────────────────────────────────────
+
+def test_hash_is_the_same_all_day_and_changes_the_next_day(a):
+    hit(a, now=NOON)
+    hit(a, now=NOON + 3 * 3600)
+    hit(a, now=NOON + 24 * 3600)
+    hashes = [h for (h,) in a.store.execute("SELECT vhash FROM events ORDER BY ts")]
+    assert hashes[0] == hashes[1]
+    assert hashes[2] != hashes[0]
+    assert all(len(h) == 64 for h in hashes)
+
+
+def test_yesterdays_salt_is_deleted(a):
+    hit(a, now=NOON)
+    hit(a, now=NOON + 24 * 3600)
+    days = [d for (d,) in a.store.execute("SELECT day FROM salts")]
+    assert days == ["2026-12-21"]
+    a.maintain(now=NOON + 48 * 3600)
+    assert [d for (d,) in a.store.execute("SELECT day FROM salts")] == []
+    assert list(a.salts._cache) == []
+
+
+def test_ip_is_not_in_any_table(a):
+    for i in range(5):
+        hit(a, now=NOON + i, p=f"/tools/merge/", r="facebook.com", us="facebook", uc="idcard_eg")
+        hit(a, "tool_success", now=NOON + 10 + i, tool="merge")
+    a.maintain(now=NOON + 48 * 3600)
+    values = " ".join(all_values(a))
+    assert IP not in values
+    assert "41.33" not in values
+    assert CHROME not in values  # the User-Agent isn't kept either, only mobile/desktop/tablet
+
+
+def test_ip_is_not_in_any_log_line(a):
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    root = logging.getLogger()
+    old_level = root.level
+    root.setLevel(logging.DEBUG)
+    root.addHandler(handler)
+    main.log.addHandler(handler)
+    try:
+        post_hit({"t": "pageview", "p": "/"})
+        post_hit({"t": "nonsense", "p": "/"})
+        post_hit({"t": "pageview", "p": "/"}, ua="Googlebot/2.1")
+        # storage failing mid-request: the warning names the error type only
+        analytics.set_instance(None)
+        post_hit({"t": "pageview", "p": "/"})
+    finally:
+        root.removeHandler(handler)
+        root.setLevel(old_level)
+        main.log.removeHandler(handler)
+    assert IP not in stream.getvalue()
+
+
+def test_access_log_line_for_the_beacon_is_dropped():
+    access = logging.getLogger("uvicorn.access")
+    rec = logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1,
+                            '%s - "%s %s HTTP/%s" %d', (IP + ":5555", "POST", "/api/hit", "1.1", 204), None)
+    assert not all(f.filter(rec) for f in access.filters)
+    other = logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1,
+                              '%s - "%s %s HTTP/%s" %d', ("10.0.0.1:5555", "GET", "/health", "1.1", 200), None)
+    assert all(f.filter(other) for f in access.filters)
+
+
+# ── what gets counted ─────────────────────────────────────────────────
+
+def test_beacon_from_the_site_is_counted(a):
+    r = post_hit({"t": "pageview", "p": "/tools/id-card-a4/?utm_source=facebook", "r": "l.facebook.com",
+                  "us": "facebook", "um": "paid", "uc": "idcard_eg"})
+    assert r.status_code == 204
+    rows = a.store.execute("SELECT type, path, ref, utm_source, utm_medium, utm_campaign, country, device FROM events")
+    assert rows == [("pageview", "/tools/id-card-a4/", "l.facebook.com", "facebook", "paid", "idcard_eg", "EG", "mobile")]
+
+
+@pytest.mark.parametrize("ua", [
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0 Safari/537.36",
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "Mediapartners-Google",
+    "WhatsApp/2.23.20.0 A",
+    "python-requests/2.32",
+    "curl/8.5.0",
+    "",
+])
+def test_bots_are_left_out(a, ua):
+    assert post_hit({"t": "pageview", "p": "/"}, ua=ua).status_code == 204
+    assert a.store.execute("SELECT COUNT(*) FROM events")[0][0] == 0
+
+
+@pytest.mark.parametrize("origin", [
+    "https://deploy-preview-37--pdfmasry-staging.netlify.app",
+    "https://pdfmasry-staging.netlify.app",
+    "http://localhost:4321",
+    "http://pdfmasry.com",
+    "https://pdfmasry.com.evil.example",
+    None,
+])
+def test_previews_localhost_and_other_origins_are_left_out(a, origin):
+    assert post_hit({"t": "pageview", "p": "/"}, origin=origin).status_code == 204
+    assert a.store.execute("SELECT COUNT(*) FROM events")[0][0] == 0
+
+
+def test_www_is_the_same_site(a):
+    post_hit({"t": "pageview", "p": "/"}, origin="https://www.pdfmasry.com")
+    assert a.store.execute("SELECT COUNT(*) FROM events")[0][0] == 1
+
+
+@pytest.mark.parametrize("body", [
+    {"t": "page_view", "p": "/"},                 # not one of the 5 event names
+    {"t": "pageview"},                            # no path
+    {"t": "tool_success"},                        # no tool
+    {"t": "tool_success", "tool": "Merge PDF"},   # not a tool id
+    {"t": "pageview", "p": "https://evil.example/"},
+    {"t": "pageview", "p": "/" + "a" * 300},
+    ["pageview"],
+])
+def test_malformed_hits_are_ignored(a, body):
+    assert post_hit(body).status_code == 204
+    assert a.store.execute("SELECT COUNT(*) FROM events")[0][0] == 0
+
+
+def test_only_known_fields_are_kept_and_cleaned(a):
+    post_hit({"t": "tool_error", "tool": "unlock", "et": "wrong_password", "file_name": "عقد سري.pdf",
+              "p": "/tools/unlock/", "us": "Face Book!", "r": "javascript:alert(1)"})
+    rows = a.store.execute("SELECT type, tool, error_type, utm_source, ref FROM events")
+    assert rows == [("tool_error", "unlock", "wrong_password", "", "")]
+    assert "عقد" not in " ".join(all_values(a))
+
+
+def test_one_visitor_cannot_flood_the_table(a):
+    stored = sum(hit(a, now=NOON + i * 0.1) for i in range(analytics.RATE_MAX_EVENTS + 30))
+    assert stored == analytics.RATE_MAX_EVENTS
+    assert hit(a, ip="2.88.14.9")  # someone else still gets in
+    assert hit(a, now=NOON + analytics.RATE_WINDOW_SECONDS + 60)  # and so does the same visitor later
+
+
+def test_beacon_answers_204_even_when_storage_is_down():
+    analytics.set_instance(None)
+    assert post_hit({"t": "pageview", "p": "/"}).status_code == 204
+
+
+def test_device_and_source():
+    assert analytics.device_of(CHROME) == "mobile"
+    assert analytics.device_of(DESKTOP) == "desktop"
+    assert analytics.device_of("Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)") == "tablet"
+    assert analytics.device_of("Mozilla/5.0 (Linux; Android 13; SM-X200) Chrome/120 Safari/537.36") == "tablet"
+    assert analytics.device_of("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605", touch_mac=True) == "tablet"
+    assert analytics.source_of("", "") == "direct"
+    assert analytics.source_of("", "pdfmasry.com") == "direct"
+    assert analytics.source_of("", "lm.facebook.com") == "facebook"
+    assert analytics.source_of("", "google.com.eg") == "google"
+    assert analytics.source_of("", "chatgpt.com") == "ai"
+    assert analytics.source_of("facebook", "") == "facebook"
+    assert analytics.source_of("newsletter", "") == "utm:newsletter"
+    assert analytics.source_of("", "example.org") == "example.org"
+
+
+# ── retention ─────────────────────────────────────────────────────────
+
+def test_raw_events_go_after_90_days_but_their_daily_counts_stay(a):
+    now = NOON
+    old = now - 91 * 86400
+    kept = now - 89 * 86400
+    for i in range(3):
+        hit(a, now=old + i, ip=f"41.33.0.{i + 1}")
+    hit(a, "tool_success", now=old + 5, ip="41.33.0.1", tool="merge")
+    hit(a, now=kept)
+    result = a.maintain(now=now)
+    assert result["deleted_raw_events"] == 4
+    days = {d for (d,) in a.store.execute("SELECT DISTINCT day FROM events")}
+    assert days == {analytics.day_of(kept)}
+    old_day = date.fromisoformat(analytics.day_of(old))
+    s = a.summary(old_day, old_day, now=now)
+    assert s["totals"]["visitors"] == 3
+    assert s["totals"]["pageviews"] == 3
+    assert s["tools"][0]["tool"] == "merge" and s["tools"][0]["success"] == 1
+
+
+def test_finished_days_are_rolled_up_once_and_recent_ones_redone(a):
+    hit(a, now=NOON)
+    a.maintain(now=NOON + 86400)
+    assert a.store.execute("SELECT value FROM daily WHERE kind='total' AND key='pageviews'")[0][0] == 1
+    hit(a, now=NOON + 600)  # a late beacon for that day
+    a.maintain(now=NOON + 86400 + 3600)
+    assert a.store.execute("SELECT value FROM daily WHERE kind='total' AND key='pageviews'")[0][0] == 2
+
+
+# ── the numbers ───────────────────────────────────────────────────────
+
+def test_summary_sources_campaigns_tools_and_comparison(a):
+    day = date(2026, 12, 20)
+    t = NOON
+    # 2 visitors from a Facebook campaign, one converts twice
+    hit(a, now=t, ip="41.33.1.1", p="/tools/id-card-a4/", r="l.facebook.com", us="facebook", uc="idcard_eg")
+    hit(a, "tool_upload", now=t + 5, ip="41.33.1.1", tool="id-card-a4")
+    hit(a, "tool_success", now=t + 9, ip="41.33.1.1", tool="id-card-a4")
+    hit(a, "tool_success", now=t + 20, ip="41.33.1.1", tool="id-card-a4")
+    hit(a, "tool_download", now=t + 25, ip="41.33.1.1", tool="id-card-a4")
+    hit(a, now=t + 30, ip="41.33.1.2", p="/tools/id-card-a4/", r="m.facebook.com", us="facebook", uc="idcard_eg")
+    hit(a, "tool_error", now=t + 35, ip="41.33.1.2", tool="id-card-a4", et="invalid_input")
+    # 1 from Google search, 1 direct on desktop from Saudi Arabia
+    hit(a, now=t + 40, ip="41.33.1.3", p="/tools/hijri-converter/", r="google.com")
+    hit(a, now=t + 50, ip="2.88.14.9", ua=DESKTOP, p="/")
+    hit(a, now=t + 55, ip="2.88.14.9", ua=DESKTOP, p="/tools/")
+    # the day before: 1 visitor
+    hit(a, now=t - 86400, ip="41.33.1.9", p="/")
+    s = a.summary(day, day, now=t + 120)
+    assert s["totals"] == {"visitors": 4, "pageviews": 5, "tool_upload": 1, "tool_success": 2, "tool_error": 1}
+    assert {x["source"]: (x["visitors"], x["tool_success"]) for x in s["sources"]} == {
+        "facebook": (2, 2), "google": (1, 0), "direct": (1, 0)}
+    assert s["campaigns"] == [{"campaign": "idcard_eg", "visitors": 2, "tool_success": 2}]
+    tool = s["tools"][0]
+    assert (tool["tool"], tool["upload"], tool["success"], tool["download"], tool["error"]) == ("id-card-a4", 1, 2, 1, 1)
+    assert tool["success_rate"] == pytest.approx(66.7)
+    assert {x["key"]: x["value"] for x in s["countries"]} == {"EG": 3, "SA": 1}
+    assert {x["key"]: x["value"] for x in s["devices"]} == {"mobile": 3, "desktop": 1}
+    assert s["pages"][0] == {"key": "/tools/id-card-a4/", "value": 2}
+    assert s["by_hour"][12]["pageviews"] == 5
+    assert s["current"] == {"visitors": 4, "pageviews": 5}
+    assert s["previous"]["totals"]["visitors"] == 1
+    assert s["errors"] == [{"key": "id-card-a4|invalid_input", "value": 1}]
+
+
+def test_ranges():
+    now = NOON
+    assert analytics.parse_range("today", None, None, now) == (date(2026, 12, 20), date(2026, 12, 20))
+    assert analytics.parse_range("yesterday", None, None, now) == (date(2026, 12, 19), date(2026, 12, 19))
+    assert analytics.parse_range("7d", None, None, now) == (date(2026, 12, 14), date(2026, 12, 20))
+    assert analytics.parse_range("30d", None, None, now) == (date(2026, 11, 21), date(2026, 12, 20))
+    assert analytics.parse_range(None, "2026-12-01", "2026-12-05", now) == (date(2026, 12, 1), date(2026, 12, 5))
+    assert analytics.parse_range(None, "2026-12-05", "2027-01-30", now) == (date(2026, 12, 5), date(2026, 12, 20))
+
+
+# ── the stats page ────────────────────────────────────────────────────
+
+@pytest.fixture
+def password(monkeypatch):
+    monkeypatch.setenv("STATS_PASSWORD", "test-only-password-x9")
+    return "test-only-password-x9"
+
+
+def test_stats_without_a_session_shows_only_the_sign_in_form(a, password):
+    hit(a)
+    r = _http(lambda c: c.get("/stats"))
+    assert r.status_code == 200
+    assert 'name="password"' in r.text and "k-visitors" not in r.text
+    assert r.headers["x-robots-tag"] == "noindex, nofollow"
+    assert "default-src 'none'" in r.headers["content-security-policy"]
+    api = _http(lambda c: c.get("/stats/api/summary?range=today"))
+    assert api.status_code == 401
+    assert "visitors" not in api.text
+
+
+def test_wrong_password_is_refused_and_throttled(a, password):
+    for _ in range(stats_web.LOGIN_MAX_FAILURES):
+        r = _http(lambda c: c.post("/stats/login", data={"password": "guess"}, headers={"x-real-ip": IP}))
+        assert r.status_code == 401
+        assert "set-cookie" not in r.headers
+    r = _http(lambda c: c.post("/stats/login", data={"password": password}, headers={"x-real-ip": IP}))
+    assert r.status_code == 429  # even the right password waits out the window
+    r = _http(lambda c: c.post("/stats/login", data={"password": password}, headers={"x-real-ip": "2.88.14.9"}))
+    assert r.status_code == 303
+
+
+def test_right_password_gives_a_strict_30_day_session(a, password):
+    hit(a)
+
+    async def flow(c):
+        r = await c.post("/stats/login", data={"password": password}, headers={"x-real-ip": IP})
+        cookie = r.headers["set-cookie"]
+        page = await c.get("/stats")
+        api = await c.get("/stats/api/summary?from=2026-12-01&to=2026-12-31")
+        return r, cookie, page, api
+
+    r, cookie, page, api = _http(flow)
+    assert r.status_code == 303 and r.headers["location"] == "/stats"
+    low = cookie.lower()
+    for part in ("httponly", "secure", "samesite=strict", "max-age=2592000", "path=/stats"):
+        assert part in low
+    assert "k-visitors" in page.text
+    assert api.status_code == 200
+    assert api.json()["from"] == "2026-12-01"
+
+
+def test_forged_expired_or_old_password_sessions_are_refused(password, monkeypatch):
+    good = stats_web.make_session()
+    assert stats_web.session_ok(good)
+    exp, sig = good.split(".")
+    assert not stats_web.session_ok(f"{int(exp) + 999}.{sig}")
+    assert not stats_web.session_ok(stats_web.make_session(now=time.time() - stats_web.SESSION_SECONDS - 5))
+    assert not stats_web.session_ok("garbage")
+    monkeypatch.setenv("STATS_PASSWORD", "a-new-password")
+    assert not stats_web.session_ok(good)  # changing the password signs everyone out
+
+
+def test_no_password_set_means_no_way_in(monkeypatch):
+    monkeypatch.delenv("STATS_PASSWORD", raising=False)
+    stats_web.throttle.reset()
+    r = _http(lambda c: c.post("/stats/login", data={"password": ""}))
+    assert r.status_code == 503
+    assert not stats_web.session_ok(stats_web.make_session())

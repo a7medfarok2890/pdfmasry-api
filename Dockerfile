@@ -28,6 +28,11 @@ RUN fc-cache -f
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Country lookups for the private visit counter (analytics.py) use DB-IP's
+# free country database inside the image: no address leaves the server.
+COPY scripts/fetch_geoip.py /tmp/fetch_geoip.py
+RUN python /tmp/fetch_geoip.py /app/geo && rm /tmp/fetch_geoip.py
+
 # نسخ باقي ملفات المشروع إلى السيرفر
 COPY . .
 

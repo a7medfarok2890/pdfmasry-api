@@ -72,3 +72,7 @@ typing-inspection==0.4.5
 urllib3==2.8.0
 uvicorn==0.54.0
 wrapt==2.5.2
+# private visit counter (analytics.py): Railway Postgres, local GeoIP, Cairo days
+psycopg[binary]==3.3.10
+maxminddb==3.3.0
+tzdata==2026.6

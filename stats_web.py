@@ -1,0 +1,329 @@
+"""HTTP side of the private counter (analytics.py):
+
+POST /api/hit             the site's beacon (no cookies, always 204)
+GET  /stats               sign-in page, or the dashboard once signed in
+POST /stats/login         password from STATS_PASSWORD (set in Railway)
+POST /stats/logout
+GET  /stats/api/summary   the dashboard's numbers as JSON (same session)
+
+The session is a signed expiry time in an httpOnly, Secure, SameSite=Strict
+cookie limited to /stats, valid 30 days. Its key comes from STATS_PASSWORD,
+so changing the password signs everyone out.
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import html
+import os
+import secrets
+import threading
+import time
+from collections import deque
+from typing import Callable
+
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from starlette.concurrency import run_in_threadpool
+
+import analytics
+
+COOKIE = "pm_stats"
+SESSION_SECONDS = 30 * 24 * 3600
+LOGIN_MAX_FAILURES = 5          # per address, per window
+LOGIN_MAX_FAILURES_ALL = 50     # all addresses together, per window
+LOGIN_WINDOW_SECONDS = 15 * 60
+
+
+def _password() -> str:
+    return os.environ.get("STATS_PASSWORD", "")
+
+
+def _session_key(password: str) -> bytes:
+    return hashlib.sha256(f"pdfmasry-stats-session|{password}".encode()).digest()
+
+
+def make_session(now: float | None = None) -> str:
+    exp = int((time.time() if now is None else now) + SESSION_SECONDS)
+    sig = hmac.new(_session_key(_password()), f"stats|{exp}".encode(), hashlib.sha256).hexdigest()
+    return f"{exp}.{sig}"
+
+
+def session_ok(value: str | None, now: float | None = None) -> bool:
+    password = _password()
+    if not password or not value or "." not in value:
+        return False
+    exp, sig = value.split(".", 1)
+    if not exp.isdigit() or int(exp) < (time.time() if now is None else now):
+        return False
+    want = hmac.new(_session_key(password), f"stats|{exp}".encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, want)
+
+
+class LoginThrottle:
+    """Failed sign-ins, counted in memory by a hash of the address (the
+    address itself isn't kept even here)."""
+
+    def __init__(self):
+        self._by_key: dict[str, deque] = {}
+        self._all: deque = deque()
+        self._lock = threading.Lock()
+
+    def _trim(self, q: deque, now: float):
+        while q and q[0] <= now - LOGIN_WINDOW_SECONDS:
+            q.popleft()
+
+    def blocked(self, ip: str, now: float | None = None) -> bool:
+        now = time.time() if now is None else now
+        key = hashlib.sha256(ip.encode()).hexdigest()
+        with self._lock:
+            q = self._by_key.get(key, deque())
+            self._trim(q, now)
+            self._trim(self._all, now)
+            return len(q) >= LOGIN_MAX_FAILURES or len(self._all) >= LOGIN_MAX_FAILURES_ALL
+
+    def failed(self, ip: str, now: float | None = None):
+        now = time.time() if now is None else now
+        key = hashlib.sha256(ip.encode()).hexdigest()
+        with self._lock:
+            self._by_key.setdefault(key, deque()).append(now)
+            self._all.append(now)
+            if len(self._by_key) > 10_000:
+                self._by_key = {k: q for k, q in self._by_key.items() if q and q[-1] > now - LOGIN_WINDOW_SECONDS}
+
+    def reset(self):
+        with self._lock:
+            self._by_key.clear()
+            self._all.clear()
+
+
+throttle = LoginThrottle()
+
+
+def _secure_headers(resp: Response, nonce: str | None = None) -> Response:
+    script = f"'nonce-{nonce}'" if nonce else "'none'"
+    style = f"'nonce-{nonce}'" if nonce else "'none'"
+    resp.headers["Content-Security-Policy"] = (
+        f"default-src 'none'; script-src {script}; style-src {style}; connect-src 'self'; img-src 'self' data:; "
+        "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+    )
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    return resp
+
+
+def register(app: FastAPI, client_ip: Callable[[Request], str]) -> None:
+    @app.post("/api/hit", include_in_schema=False)
+    async def hit(request: Request):
+        a = analytics.get()
+        origin = request.headers.get("origin", "")
+        ua = request.headers.get("user-agent", "")
+        if a is not None and a.accept(origin, ua):
+            body = await request.body()
+            ip = client_ip(request)
+            try:
+                await run_in_threadpool(a.record, body, ip, ua)
+            except Exception as exc:  # the counter never breaks anything
+                analytics.log.warning("analytics: hit not stored (%s)", type(exc).__name__)
+        return Response(status_code=204)
+
+    @app.get("/stats", include_in_schema=False)
+    async def stats_page(request: Request):
+        nonce = secrets.token_urlsafe(16)
+        if session_ok(request.cookies.get(COOKIE)):
+            return _secure_headers(HTMLResponse(dashboard_html(nonce)), nonce)
+        return _secure_headers(HTMLResponse(login_html(nonce)), nonce)
+
+    @app.post("/stats/login", include_in_schema=False)
+    async def stats_login(request: Request):
+        nonce = secrets.token_urlsafe(16)
+        if not _password():
+            return _secure_headers(HTMLResponse(login_html(nonce, "الدخول مقفول: STATS_PASSWORD مش متحط في Railway."), 503), nonce)
+        ip = client_ip(request)
+        if throttle.blocked(ip):
+            return _secure_headers(HTMLResponse(login_html(nonce, "محاولات كتير. استنى ربع ساعة وجرّب تاني."), 429), nonce)
+        form = await request.form()
+        given = str(form.get("password", ""))
+        if not hmac.compare_digest(given.encode(), _password().encode()):
+            throttle.failed(ip)
+            return _secure_headers(HTMLResponse(login_html(nonce, "كلمة السر غلط."), 401), nonce)
+        resp = RedirectResponse("/stats", status_code=303)
+        resp.set_cookie(COOKIE, make_session(), max_age=SESSION_SECONDS, path="/stats",
+                        httponly=True, secure=True, samesite="strict")
+        return _secure_headers(resp)
+
+    @app.post("/stats/logout", include_in_schema=False)
+    async def stats_logout():
+        resp = RedirectResponse("/stats", status_code=303)
+        resp.delete_cookie(COOKIE, path="/stats", httponly=True, secure=True, samesite="strict")
+        return _secure_headers(resp)
+
+    @app.get("/stats/api/summary", include_in_schema=False)
+    async def stats_summary(request: Request, range: str | None = None, start: str | None = None,
+                            end: str | None = None):
+        if not session_ok(request.cookies.get(COOKIE)):
+            return _secure_headers(JSONResponse({"detail": "sign in at /stats"}, status_code=401))
+        a = analytics.get()
+        if a is None:
+            return _secure_headers(JSONResponse({"detail": "analytics storage unavailable"}, status_code=503))
+        # ?from=&to= as asked for; start/end work too ("from" is a Python keyword).
+        start = start or request.query_params.get("from")
+        end = end or request.query_params.get("to")
+        s, e = analytics.parse_range(range, start, end)
+        data = await run_in_threadpool(a.summary, s, e)
+        return _secure_headers(JSONResponse(data))
+
+
+# ───────────────────────────────────────────────────────────────────────
+# Pages (Arabic, no external files, works on a phone)
+# ───────────────────────────────────────────────────────────────────────
+
+_BASE_CSS = """
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--accent:#0f4c81;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:0}h2{font-size:1rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+button,input{font:inherit}button{cursor:pointer}
+"""
+
+
+def login_html(nonce: str, error: str = "") -> str:
+    err = f'<p class="err" role="alert">{html.escape(error)}</p>' if error else ""
+    return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>إحصائيات PDF مصري</title><style nonce="{nonce}">{_BASE_CSS}
+.login{{max-width:360px;margin:12vh auto 0}}label{{display:block;margin:12px 0 6px;color:var(--muted)}}
+input{{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}}
+button{{margin-top:14px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#fff}}
+.err{{color:var(--bad);margin:10px 0 0}}</style></head><body><div class="wrap">
+<form class="card login" method="post" action="/stats/login"><h1>إحصائيات PDF مصري</h1>
+<label for="pw">كلمة السر</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+<button type="submit">دخول</button>{err}</form></div></body></html>"""
+
+
+def dashboard_html(nonce: str) -> str:
+    return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>إحصائيات PDF مصري</title><style nonce="{nonce}">{_BASE_CSS}
+header{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}}
+.filters{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
+.filters button{{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}}
+.filters button.on{{background:var(--accent);color:#fff;border-color:var(--accent)}}
+.filters input{{padding:5px 8px;border:1px solid var(--line);border-radius:8px}}
+#custom{{display:none;gap:6px;align-items:center}}#custom.show{{display:flex}}
+.logout{{background:none;border:0;color:var(--muted);text-decoration:underline}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}}
+.kpi .v{{font-size:1.6rem;font-weight:700}}.kpi .l{{color:var(--muted);font-size:.85rem}}
+.d{{font-size:.8rem}}.up{{color:var(--good)}}.down{{color:var(--bad)}}.live .v{{color:var(--good)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px}}
+.bars{{display:flex;align-items:flex-end;gap:2px;height:150px;direction:ltr;padding-top:6px}}
+.bars div{{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:1px;opacity:.85}}
+.axis{{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:.72rem;margin-top:4px}}
+table{{width:100%;border-collapse:collapse;font-size:.9rem}}th,td{{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}}
+th{{color:var(--muted);font-weight:600}}td.n,th.n{{text-align:left;direction:ltr;white-space:nowrap}}
+.scroll{{overflow-x:auto}}.note{{color:var(--muted);font-size:.8rem}}
+.banner{{background:#fff4e5;border:1px solid #f5c26b;border-radius:10px;padding:10px;margin-bottom:10px;display:none}}
+.banner.show{{display:block}}.path{{direction:ltr;text-align:right;word-break:break-all}}
+footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}.gap{{margin-bottom:10px}}
+</style></head><body><div class="wrap">
+<header><h1>إحصائيات PDF مصري</h1>
+<div class="filters" id="filters">
+<button data-r="today">النهارده</button><button data-r="yesterday">امبارح</button><button data-r="7d">7 أيام</button>
+<button data-r="30d">30 يوم</button><button data-r="custom">مخصص</button>
+<span id="custom"><input type="date" id="from" aria-label="من"><input type="date" id="to" aria-label="إلى"><button id="apply">عرض</button></span>
+</div><form method="post" action="/stats/logout"><button class="logout" type="submit">خروج</button></form></header>
+<div class="banner" id="banner">التخزين دلوقتي مؤقت (DATABASE_URL مش متحط)، والأرقام هتتمسح مع أي deploy.</div>
+<div class="kpis">
+<div class="card kpi"><div class="l">زوار</div><div class="v" id="k-visitors">–</div><div class="d" id="d-visitors"></div></div>
+<div class="card kpi"><div class="l">زيارات صفحات</div><div class="v" id="k-pageviews">–</div><div class="d" id="d-pageviews"></div></div>
+<div class="card kpi"><div class="l">عمليات ناجحة</div><div class="v" id="k-success">–</div><div class="d" id="d-success"></div></div>
+<div class="card kpi live"><div class="l">موجودين دلوقتي (آخر 30 دقيقة)</div><div class="v" id="k-live">–</div><div class="d" id="d-live"></div></div>
+</div>
+<div class="grid">
+<div class="card"><h2 id="t-days">الزوار باليوم</h2><div class="bars" id="c-days"></div><div class="axis" id="a-days"></div></div>
+<div class="card"><h2>زيارات الصفحات بالساعة</h2><div class="bars" id="c-hours"></div><div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div>
+</div>
+<div class="grid">
+<div class="card scroll"><h2>المصادر</h2><table id="t-sources"></table></div>
+<div class="card scroll"><h2>الحملات (utm_campaign)</h2><table id="t-campaigns"></table></div>
+</div>
+<div class="card scroll gap" id="tools-card"><h2>الأدوات</h2><table id="t-tools"></table></div>
+<div class="grid">
+<div class="card scroll"><h2>أكتر الصفحات</h2><table id="t-pages"></table></div>
+<div class="card scroll"><h2>أكتر الأخطاء</h2><table id="t-errors"></table></div>
+</div>
+<div class="grid">
+<div class="card scroll"><h2>الدول</h2><table id="t-countries"></table></div>
+<div class="card scroll"><h2>الأجهزة</h2><table id="t-devices"></table></div>
+</div>
+<footer><p id="period"></p>
+<p>الزائر بيتعدّ مرة واحدة في اليوم: اللي بيرجع 3 أيام بيتعدّ 3 مرات في مدة الـ 7 أيام. مفيش كوكيز ولا IP متخزن. المصدر والحملة من أول صفحة دخلها الزائر في اليوم. الأوقات بتوقيت القاهرة.</p>
+<p><a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a></p></footer>
+</div>
+<script nonce="{nonce}">
+(function(){{
+var SRC={{facebook:'فيسبوك',instagram:'انستجرام',google:'جوجل',bing:'Bing',direct:'مباشر',whatsapp:'واتساب',x:'X (تويتر)',youtube:'يوتيوب',tiktok:'تيك توك',telegram:'تليجرام',ai:'ذكاء اصطناعي (ChatGPT وغيره)',other_search:'محركات بحث تانية'}};
+var DEV={{mobile:'موبايل',desktop:'كمبيوتر',tablet:'تابلت'}};
+var EV={{upload:'رفع',success:'نجاح',download:'تحميل',error:'أخطاء'}};
+var region; try{{region=new Intl.DisplayNames(['ar'],{{type:'region'}});}}catch(e){{}}
+function $(id){{return document.getElementById(id);}}
+function fmt(n){{return (n||0).toLocaleString('en-US');}}
+function pct(a,b){{return b?(100*a/b).toFixed(1)+'%':'–';}}
+function esc(s){{return String(s).replace(/[&<>"']/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];}});}}
+function srcName(k){{if(SRC[k])return SRC[k];if(k.indexOf('utm:')===0)return 'utm: '+k.slice(4);return k;}}
+function country(c){{if(c==='??')return 'غير معروفة';try{{return (region&&region.of(c))+' ('+c+')';}}catch(e){{return c;}}}}
+function delta(el,cur,prev){{
+  if(!prev&&!cur){{el.textContent='';return;}}
+  if(!prev){{el.textContent='جديد مقارنة بالفترة اللي قبلها';el.className='d up';return;}}
+  var p=Math.round(100*(cur-prev)/prev);el.textContent=(p>=0?'▲ ':'▼ ')+Math.abs(p)+'% عن الفترة اللي قبلها ('+fmt(prev)+')';
+  el.className='d '+(p>=0?'up':'down');}}
+function bars(el,vals,labels){{
+  el.innerHTML='';var max=Math.max.apply(null,vals.concat([1]));
+  vals.forEach(function(v,i){{var b=document.createElement('div');b.style.height=(100*v/max)+'%';b.title=labels[i]+': '+fmt(v);el.appendChild(b);}});}}
+function table(el,head,rows){{
+  var h='<thead><tr>'+head.map(function(c){{return '<th'+(c[1]?' class="n"':'')+'>'+c[0]+'</th>';}}).join('')+'</tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="'+head.length+'" class="note">مفيش بيانات في المدة دي</td></tr>';
+  rows.forEach(function(r){{h+='<tr>'+r.map(function(c,i){{return '<td'+(head[i][1]?' class="n"':'')+'>'+c+'</td>';}}).join('')+'</tr>';}});
+  el.innerHTML=h+'</tbody>';}}
+function render(d){{
+  $('banner').className='banner'+(d.persistent_storage?'':' show');
+  var t=d.totals,p=d.previous.totals;
+  $('k-visitors').textContent=fmt(t.visitors);delta($('d-visitors'),t.visitors,p.visitors);
+  $('k-pageviews').textContent=fmt(t.pageviews);delta($('d-pageviews'),t.pageviews,p.pageviews);
+  $('k-success').textContent=fmt(t.tool_success);delta($('d-success'),t.tool_success,p.tool_success);
+  $('k-live').textContent=fmt(d.current.visitors);$('d-live').textContent=fmt(d.current.pageviews)+' زيارة صفحة';
+  var single=d.by_day.length===1;
+  $('t-days').textContent=single?'الزوار بالساعة':'الزوار باليوم';
+  if(single){{bars($('c-days'),d.by_hour.map(function(h){{return h.visitors;}}),d.by_hour.map(function(h){{return h.hour+':00';}}));
+    $('a-days').innerHTML='<span>00</span><span>06</span><span>12</span><span>18</span><span>23</span>';}}
+  else{{bars($('c-days'),d.by_day.map(function(x){{return x.visitors;}}),d.by_day.map(function(x){{return x.day;}}));
+    $('a-days').innerHTML='<span>'+d.by_day[0].day.slice(5)+'</span><span>'+d.by_day[d.by_day.length-1].day.slice(5)+'</span>';}}
+  bars($('c-hours'),d.by_hour.map(function(h){{return h.pageviews;}}),d.by_hour.map(function(h){{return h.hour+':00';}}));
+  var tv=t.visitors||0;
+  table($('t-sources'),[['المصدر'],['زوار',1],['%',1],['نجاح',1]],d.sources.map(function(s){{return [esc(srcName(s.source)),fmt(s.visitors),pct(s.visitors,tv),fmt(s.tool_success)];}}));
+  table($('t-campaigns'),[['الحملة'],['زوار',1],['نجاح',1],['نجاح لكل زائر',1]],d.campaigns.map(function(c){{return [esc(c.campaign),fmt(c.visitors),fmt(c.tool_success),pct(c.tool_success,c.visitors)];}}));
+  table($('t-tools'),[['الأداة'],['رفع',1],['نجاح',1],['تحميل',1],['أخطاء',1],['نسبة النجاح',1]],d.tools.map(function(r){{return [esc(r.tool),fmt(r.upload),fmt(r.success),fmt(r.download),fmt(r.error),r.success_rate==null?'–':r.success_rate+'%'];}}));
+  table($('t-pages'),[['الصفحة'],['زيارات',1]],d.pages.map(function(r){{return ['<span class="path">'+esc(r.key)+'</span>',fmt(r.value)];}}));
+  table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+esc(k[1]),fmt(r.value)];}}));
+  var cs=d.countries.slice(0,15),rest=d.countries.slice(15).reduce(function(n,r){{return n+r.value;}},0);
+  var crow=cs.map(function(r){{return [esc(country(r.key)),fmt(r.value),pct(r.value,tv)];}});if(rest)crow.push(['دول تانية ('+(d.countries.length-15)+')',fmt(rest),pct(rest,tv)]);
+  table($('t-countries'),[['الدولة'],['زوار',1],['%',1]],crow);
+  table($('t-devices'),[['الجهاز'],['زوار',1],['%',1]],d.devices.map(function(r){{return [esc(DEV[r.key]||r.key),fmt(r.value),pct(r.value,tv)];}}));
+  $('period').textContent='المدة: '+d.from+' إلى '+d.to+' · مقارنة بـ '+d.previous.from+' إلى '+d.previous.to;}}
+function load(q){{
+  fetch('/stats/api/summary?'+q,{{credentials:'same-origin',cache:'no-store'}}).then(function(r){{
+    if(r.status===401){{location.reload();return null;}}return r.json();}}).then(function(d){{if(d)render(d);}})
+  .catch(function(){{$('period').textContent='الأرقام ما وصلتش. حدّث الصفحة.';}});}}
+function pick(r){{
+  Array.prototype.forEach.call(document.querySelectorAll('#filters [data-r]'),function(b){{b.className=b.getAttribute('data-r')===r?'on':'';}});
+  $('custom').className=r==='custom'?'show':'';
+  if(r!=='custom')load('range='+r);}}
+document.getElementById('filters').addEventListener('click',function(e){{var r=e.target.getAttribute&&e.target.getAttribute('data-r');if(r)pick(r);}});
+$('apply').addEventListener('click',function(){{if($('from').value&&$('to').value)load('from='+$('from').value+'&to='+$('to').value);}});
+pick('today');setInterval(function(){{var on=document.querySelector('#filters .on');if(on&&on.getAttribute('data-r')==='today')load('range=today');}},60000);
+}})();
+</script></body></html>"""
