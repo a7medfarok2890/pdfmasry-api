@@ -386,3 +386,10 @@ def test_no_password_set_means_no_way_in(monkeypatch):
     r = _http(lambda c: c.post("/stats/login", data={"password": ""}))
     assert r.status_code == 503
     assert not stats_web.session_ok(stats_web.make_session())
+
+
+def test_health_says_where_the_counter_keeps_its_data(a):
+    r = _http(lambda c: c.get("/health"))
+    assert r.json() == {"status": "ok", "analytics": "temporary"}  # SQLite here; "postgres" on Railway
+    analytics.set_instance(None)
+    assert _http(lambda c: c.get("/health")).json() == {"status": "ok", "analytics": "off"}

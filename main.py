@@ -754,7 +754,12 @@ def health_check():
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    # "analytics" says only where the private counter keeps its data
+    # (postgres / temporary / off), so a deploy can be checked without the
+    # Railway logs. No counts, nothing about visitors.
+    a = analytics.get()
+    storage = "off" if a is None else ("postgres" if a.store.persistent else "temporary")
+    return {"status": "ok", "analytics": storage}
 
 
 # ───────────────────────────────────────────────────────────────────────
