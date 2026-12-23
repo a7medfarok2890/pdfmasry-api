@@ -1,0 +1,369 @@
+[
+ {
+  "id": "phone-200k",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "png-to-jpg",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "heic",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "batch20",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة 1 من 20…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "small-200k",
+  "seconds": 0.048,
+  "summary": "الصورة: 30 KB ← 30 KB وفّرنا 0% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة. صورة واحدة اتسابت زي ما هي.",
+  "items": [
+   "قبل بعد small30k.jpg 30 KB ← 30 KB 480×480 الصورة أصلاً 30 KB، أصغر من 200 KB، فسبناها زي ما هي. تحميل"
+  ],
+  "saved": [
+   "out/small-200k-0-small30k.jpg"
+  ],
+  "events": [
+   {
+    "name": "tool_upload",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_type": "image",
+     "file_count_bucket": "1"
+    }
+   },
+   {
+    "name": "tool_success",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "file_count_bucket": "1",
+     "target_bucket": "200k"
+    }
+   },
+   {
+    "name": "tool_download",
+    "params": {
+     "tool_name": "compress-image-to-kb",
+     "processing_side": "client",
+     "method": "file"
+    }
+   }
+  ],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "huge-10k",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "rotated",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-phone-light",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-phone-rec",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-phone-strong",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-phone-1920",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-phone-webp",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-portrait-200",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-portrait-100",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-portrait-50",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-shot-same",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-shot-jpg",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ },
+ {
+  "id": "a-shot-webp",
+  "failed": "Error: page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net\".",
+  "state": {
+   "progress": "جاري ضغط الصورة…",
+   "list": 0,
+   "status": "تعالج محلياً في متصفحك — ملفك لا يغادر جهازك"
+  },
+  "seconds": 0,
+  "summary": "",
+  "items": [],
+  "saved": [],
+  "events": [],
+  "errors": [
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Failed to load resource: net::ERR_FAILED",
+   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+  ]
+ }
+]

@@ -1,0 +1,215 @@
+[
+ {
+  "file": "phone.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-N950F (Note 8).jpg",
+  "bytes": 7380416,
+  "make": "samsung",
+  "model": "SM-N950F",
+  "orientation": 1
+ },
+ {
+  "file": "portrait-rotated.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-G950F (Galaxy S8).jpg",
+  "bytes": 22965268,
+  "make": "samsung",
+  "model": "SM-G950F",
+  "orientation": 6
+ },
+ {
+  "file": "iphone.heic",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/heic/IMG_2928.HEIC",
+  "bytes": 6177768
+ },
+ {
+  "file": "huge.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Nikon D750.jpg",
+  "bytes": 12061456,
+  "make": "NIKON CORPORATION",
+  "model": "NIKON D750",
+  "orientation": 1
+ },
+ {
+  "file": "cutout-src.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Google Pixel 2.jpg",
+  "bytes": 4360452,
+  "make": "Google",
+  "model": "Pixel 2",
+  "orientation": 1
+ },
+ {
+  "file": "batch00.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Apple iPhone 6 plus.jpg",
+  "bytes": 3676072,
+  "make": "Apple",
+  "model": "iPhone 6 Plus",
+  "orientation": 1
+ },
+ {
+  "file": "batch01.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Apple iPhone 6.jpg",
+  "bytes": 2590700,
+  "make": "Apple",
+  "model": "iPhone 6",
+  "orientation": 1
+ },
+ {
+  "file": "batch02.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Apple iPhone 5.jpg",
+  "bytes": 2366947,
+  "make": "Apple",
+  "model": "iPhone 5",
+  "orientation": 3
+ },
+ {
+  "file": "batch03.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Apple iPhone 4S.jpg",
+  "bytes": 4030142,
+  "make": "Apple",
+  "model": "iPhone 4S",
+  "orientation": 6
+ },
+ {
+  "file": "batch04.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/LG G3.jpg",
+  "bytes": 5618721,
+  "make": "LG Electronics",
+  "model": "LG-D855",
+  "orientation": 1
+ },
+ {
+  "file": "batch05.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/OnePlus8.jpg",
+  "bytes": 5528597,
+  "make": "OnePlus",
+  "model": "IN2023",
+  "orientation": 1
+ },
+ {
+  "file": "batch06.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Motorola XT1068 (Moto G).jpg",
+  "bytes": 1914675,
+  "make": "Motorola",
+  "model": "XT1068",
+  "orientation": null
+ },
+ {
+  "file": "batch07.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-G935L (Galaxy S7 Edge).jpg",
+  "bytes": 4167727,
+  "make": "samsung",
+  "model": "SM-G935L",
+  "orientation": 1
+ },
+ {
+  "file": "batch08.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-N910F (Galaxy Note 4).jpg",
+  "bytes": 6478926,
+  "make": "SAMSUNG",
+  "model": "SM-N910F",
+  "orientation": 1
+ },
+ {
+  "file": "batch09.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-N900A (Galaxy Note 3).jpg",
+  "bytes": 3973471,
+  "make": "SAMSUNG",
+  "model": "SAMSUNG-SM-N900A",
+  "orientation": 1
+ },
+ {
+  "file": "batch10.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-G900F (Galaxy S5).jpg",
+  "bytes": 5013199,
+  "make": "SAMSUNG",
+  "model": "SM-G900F",
+  "orientation": 1
+ },
+ {
+  "file": "batch11.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-G850F (Galaxy S5 Alpha).jpg",
+  "bytes": 4360630,
+  "make": "SAMSUNG",
+  "model": "SM-G850F",
+  "orientation": 1
+ },
+ {
+  "file": "batch12.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung GT-I9505 (Galaxy S4).jpg",
+  "bytes": 1936020,
+  "make": "SAMSUNG",
+  "model": "GT-I9505",
+  "orientation": 1
+ },
+ {
+  "file": "batch13.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung GT-I9300 (Galaxy SIII).jpg",
+  "bytes": 5211201,
+  "make": "SAMSUNG",
+  "model": "GT-I9300",
+  "orientation": 1
+ },
+ {
+  "file": "batch14.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-C115 (Galaxy K Zoom).jpg",
+  "bytes": 7917008,
+  "make": "SAMSUNG",
+  "model": "SM-C115",
+  "orientation": 1
+ },
+ {
+  "file": "batch15.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Samsung SM-C101 (Galaxy S4 Zoom).jpg",
+  "bytes": 5307261,
+  "make": "SAMSUNG",
+  "model": "SM-C101",
+  "orientation": 1
+ },
+ {
+  "file": "batch16.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Sony ILCE-7M3 (A7M3).jpg",
+  "bytes": 6225920,
+  "make": "SONY",
+  "model": "ILCE-7M3",
+  "orientation": 8
+ },
+ {
+  "file": "batch17.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Sony ILCE-5000 (A5000).jpg",
+  "bytes": 5570560,
+  "make": "SONY",
+  "model": "ILCE-5000",
+  "orientation": 8
+ },
+ {
+  "file": "batch18.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Nikon D810.jpg",
+  "bytes": 18575098,
+  "make": "NIKON CORPORATION",
+  "model": "NIKON D810",
+  "orientation": 1
+ },
+ {
+  "file": "batch19.jpg",
+  "source": "https://github.com/drewnoakes/metadata-extractor-images/blob/main/jpg/Canon EOS 5D Mark III.jpg",
+  "bytes": 5683320,
+  "make": "Canon",
+  "model": "Canon EOS 5D Mark III",
+  "orientation": 6
+ },
+ {
+  "file": "transparent.png",
+  "note": "Google Pixel 2.jpg resized to 1600px, oval cut-out with a transparent background"
+ },
+ {
+  "file": "portrait.jpg",
+  "title": "File:Nosy Be mouse lemur (Microcebus mamiratra) head.jpg",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Nosy_Be_mouse_lemur_(Microcebus_mamiratra)_head.jpg",
+  "author": "Charles J. Sharp",
+  "bytes": 4194182
+ },
+ {
+  "file": "small30k.jpg",
+  "note": "portrait.jpg reduced to 480px, about 30 KB"
+ }
+]
