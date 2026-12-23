@@ -1,0 +1,12 @@
+== step preview36 (2026-12-23T06:31:01Z)
+health: {"status":"ok"}
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock page has the new help text (1)
+PASS | unlock page sends the wrong-password message to the browser (1)
+FAIL | wrong password shows: «خدمة التحويل غير متاحة مؤقتاً. نعمل على إصلاحها — حاول مرة أخرى بعد بضع دقائق.»
+FAIL | edit-limits-only file, empty password: خدمة التحويل غير متاحة مؤقتاً. نعمل على إصلاحها — حاول مرة أخرى بعد بضع دقائق.
+FAIL | right password: خدمة التحويل غير متاحة مؤقتاً. نعمل على إصلاحها — حاول مرة أخرى بعد بضع دقائق.
+FAIL | locked file, empty password shows: «خدمة التحويل غير متاحة مؤقتاً. نعمل على إصلاحها — حاول مرة أخرى بعد بضع دقائق.»
+FAIL | file that is not protected shows: «خدمة التحويل غير متاحة مؤقتاً. نعمل على إصلاحها — حاول مرة أخرى بعد بضع دقائق.»
+PASS | protect still needs a password: «يرجى إدخال كلمة المرور!»
