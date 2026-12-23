@@ -95,6 +95,16 @@ preview36|site36)
   n=$(curl -s "$SITE/tools/unlock/" | grep -c 'err_wrong_password'); check '[ "$n" -gt 0 ]' "unlock page sends the wrong-password message to the browser ($n)"
   if [ "$STEP" = preview36 ]; then PROXY_API=1 BASE="$SITE" node site.mjs unlock | grep -E '^(PASS|FAIL)'; else BASE="$SITE" node site.mjs unlock | grep -E '^(PASS|FAIL)'; fi
   ;;
+dcbefore)
+  mkdir -p out/dc
+  for f in files/dc/*.pdf; do
+    n=$(basename "$f" .pdf)
+    c=$(post pdf-to-excel "$f"); [ "$c" = 200 ] && download "out/dc/$n.xlsx"
+    echo "INFO | $n -> $c | $(python3 -c 'import json;d=json.load(open("out/resp.json"));print("engine", d.get("engine"), d.get("fallback_reason"))')"
+    check '[ "$c" = 200 ]' "pdf-to-excel $n answered 200"
+    sleep 3
+  done
+  ;;
 revert32)
   mkpdfs
   n=$(curl -s "$SITE/tools/unlock/" | grep -c 'سيب الخانة فاضية'); check '[ "$n" = 0 ]' "unlock page is back to the old version ($n)"
