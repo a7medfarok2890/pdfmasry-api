@@ -1,11 +1,28 @@
-== step api27 (2026-12-23T11:31:40Z)
+== step site39 (2026-12-23T11:33:26Z)
+INFO | new site live after ~15s
 health: {"status":"ok","analytics":"postgres"}
-INFO | /health: {"status":"ok","analytics":"postgres"}
-PASS | /health says analytics: postgres (start-up and the nf column migration worked)
-PASS | a 404-flagged test pageview (/ci-check-404/) answered 204
-PASS | /stats/api/summary still refuses without signing in (401)
-PASS | /stats shows only the sign-in form
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | unlock still works (200)
-PASS | PDF to Excel still works (200)
+PASS | the live 404 page sets the 404 flag (1)
+INFO | fresh: pageviews per page {"/":1,"/tools/":1,"/blog/pdf-to-excel-tables/":1,"/tools/merge/":1}
+PASS | fresh: one pageview beacon on every page
+INFO | fresh: tool beacons [{"t":"tool_upload","p":"/tools/merge/","tool":"merge"},{"t":"tool_success","p":"/tools/merge/","tool":"merge"},{"t":"tool_download","p":"/tools/merge/","tool":"merge"}]
+PASS | fresh: tool_upload, tool_success, tool_download sent for merge
+PASS | fresh: no file name in any beacon
+PASS | fresh: beacons carry no cookie
+INFO | fresh: cookies now (none)
+PASS | fresh: no new cookies compared with before the change 
+PASS | fresh: no page errors 
+INFO | fresh: 404 page beacon {"t":"pageview","p":"/e9a298cf-d785-4180-a9c5-84037f180da6","nf":true}
+PASS | fresh: the 404 page's pageview carries nf: true
+FAIL | fresh: no other beacon carries nf
+INFO | declined: pageviews per page {"/":1,"/tools/":1,"/blog/pdf-to-excel-tables/":1,"/tools/merge/":1}
+PASS | declined: one pageview beacon on every page
+INFO | declined: tool beacons [{"t":"tool_upload","p":"/tools/merge/","tool":"merge"},{"t":"tool_success","p":"/tools/merge/","tool":"merge"},{"t":"tool_download","p":"/tools/merge/","tool":"merge"}]
+PASS | declined: tool_upload, tool_success, tool_download sent for merge
+PASS | declined: no file name in any beacon
+PASS | declined: beacons carry no cookie
+INFO | declined: cookies now (none)
+PASS | declined: no new cookies compared with before the change 
+PASS | declined: no page errors 
+INFO | declined: 404 page beacon {"t":"pageview","p":"/e9a298cf-d785-4180-a9c5-84037f180da6","nf":true}
+PASS | declined: the 404 page's pageview carries nf: true
+FAIL | declined: no other beacon carries nf
