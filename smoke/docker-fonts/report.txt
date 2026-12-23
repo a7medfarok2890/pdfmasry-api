@@ -1,0 +1,14 @@
+== image from fix/arabic-fonts
+health: {"status":"ok"}
+base: Debian GNU/Linux 13 (trixie)
+LibreOffice 26.8.3.1 680(Build:1)
+fc-match: Simplified Arabic -> NotoNaskhArabic-Regular.ttf: "Noto Naskh Arabic" "Regular" | Traditional Arabic -> Amiri-Regular.ttf: "Amiri" "Regular" | Arial -> LiberationSans-Regular.ttf: "Liberation Sans" "Regular" | Cairo -> Cairo-Regular.ttf: "Cairo" "Regular" | 
+report-arial: Pages: 1 | LiberationSans(TrueType) LiberationSans-Bold(TrueType) NotoSansArabic-Bold(TrueType) NotoSansArabic-Regular(TrueType) OpenSymbol(TrueType) 
+report-simplified: Pages: 1 | NotoNaskhArabic-Bold(TrueType) NotoNaskhArabic-Regular(TrueType) OpenSymbol(TrueType) 
+report-traditional: Pages: 1 | Amiri-Bold(TrueType) Amiri-Regular(TrueType) OpenSymbol(TrueType) 
+report-cairo: Pages: 1 | Cairo-Bold(TrueType) Cairo-Regular(TrueType) 
+INFO:     172.17.0.1:39696 - "GET /api/download/9515ee3fd9ac4c28b934e7940f162bb4/1798007787.1ab31439ff5648648d20b99cb590f7cb9f1237ad08a0b7e592f3a00ed7427d4d HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39700 - "POST /api/word-to-pdf HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39704 - "GET /api/download/8834a33de3a7491994af13f2f4779126/1798007788.8a938a8b60818d38227627aadd07dc9cf71569c0a858303a2e6d7d0b530b3ddd HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39720 - "POST /api/word-to-pdf HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39728 - "GET /api/download/67b4fbde833147899ba528586724239d/1798007789.e9282143c424aaaa367c9b600ebc5fe1eacddb8845231c20e0db27140f8a8415 HTTP/1.1" 200 OK
