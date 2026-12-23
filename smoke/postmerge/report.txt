@@ -1,11 +1,11 @@
-== step api21 (2026-12-23T05:59:35Z)
+== step site32 (2026-12-23T06:11:26Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/unlock/
 health: {"status":"ok"}
 /home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
   warnings.warn(
-PASS | right password -> 200 and the file is decrypted (200)
-PASS | wrong password -> 403 wrong_password (403: {"detail":"كلمة المرور غير صحيحة. اتأكد من الحروف الكبيرة والصغيرة ولغة الكيبورد. (wrong_password)"})
-PASS | no password for a locked file -> 403 password_required (403)
-PASS | edit limits only, empty password -> 200 decrypted (200)
-PASS | edit limits only, a typed password -> 200 decrypted (200)
-PASS | not protected -> 400 not_encrypted (400)
-PASS | protect still works (200)
+PASS | live unlock page has the new help text (1)
+FAIL | wrong password shows: «»
+PASS | edit-limits-only file, empty password: unlocked
+PASS | right password: unlocked
+FAIL | locked file, empty password shows: «»
+PASS | protect still needs a password: «يرجى إدخال كلمة المرور!»
