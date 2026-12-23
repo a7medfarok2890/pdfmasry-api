@@ -227,8 +227,10 @@ table{{width:100%;border-collapse:collapse;font-size:.9rem}}th,td{{padding:6px 4
 th{{color:var(--muted);font-weight:600}}td.n,th.n{{text-align:left;direction:ltr;white-space:nowrap}}
 .scroll{{overflow-x:auto}}.note{{color:var(--muted);font-size:.8rem}}
 .banner{{background:#fff4e5;border:1px solid #f5c26b;border-radius:10px;padding:10px;margin-bottom:10px;display:none}}
-.banner.show{{display:block}}.path{{direction:ltr;text-align:right;word-break:break-all}}
-footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}.gap{{margin-bottom:10px}}
+.banner.show{{display:block}}.path{{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left;word-break:break-all}}
+footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
+.more{{display:none;margin-top:8px;background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--accent)}}.more.show{{display:inline-block}}
+.live .note{{margin-top:4px}}.gap{{margin-bottom:10px}}
 </style></head><body><div class="wrap">
 <header><h1>إحصائيات PDF مصري</h1>
 <div class="filters" id="filters">
@@ -241,7 +243,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}.gap{{margin-bottom:10
 <div class="card kpi"><div class="l">زوار</div><div class="v" id="k-visitors">–</div><div class="d" id="d-visitors"></div></div>
 <div class="card kpi"><div class="l">زيارات صفحات</div><div class="v" id="k-pageviews">–</div><div class="d" id="d-pageviews"></div></div>
 <div class="card kpi"><div class="l">عمليات ناجحة</div><div class="v" id="k-success">–</div><div class="d" id="d-success"></div></div>
-<div class="card kpi live"><div class="l">موجودين دلوقتي (آخر 30 دقيقة)</div><div class="v" id="k-live">–</div><div class="d" id="d-live"></div></div>
+<div class="card kpi live"><div class="l">موجودين دلوقتي (آخر 30 دقيقة)</div><div class="v" id="k-live">–</div><div class="d" id="d-live"></div><div class="note" id="n-live"></div></div>
 </div>
 <div class="grid">
 <div class="card"><h2 id="t-days">الزوار باليوم</h2><div class="bars" id="c-days"></div><div class="axis" id="a-days"></div></div>
@@ -253,7 +255,10 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}.gap{{margin-bottom:10
 </div>
 <div class="card scroll gap" id="tools-card"><h2>الأدوات</h2><table id="t-tools"></table></div>
 <div class="grid">
-<div class="card scroll"><h2>أكتر الصفحات</h2><table id="t-pages"></table></div>
+<div class="card scroll"><h2>أكتر الصفحات</h2><table id="t-pages"></table><button class="more" id="more-pages" type="button"></button></div>
+<div class="card scroll"><h2>صفحات مش موجودة (404)</h2><p class="note" id="nf-note"></p><table id="t-404"></table></div>
+</div>
+<div class="grid">
 <div class="card scroll"><h2>أكتر الأخطاء</h2><table id="t-errors"></table></div>
 </div>
 <div class="grid">
@@ -295,7 +300,9 @@ function render(d){{
   $('k-visitors').textContent=fmt(t.visitors);delta($('d-visitors'),t.visitors,p.visitors);
   $('k-pageviews').textContent=fmt(t.pageviews);delta($('d-pageviews'),t.pageviews,p.pageviews);
   $('k-success').textContent=fmt(t.tool_success);delta($('d-success'),t.tool_success,p.tool_success);
-  $('k-live').textContent=fmt(d.current.visitors);$('d-live').textContent=fmt(d.current.pageviews)+' زيارة صفحة';
+  $('k-live').textContent=fmt(d.current.visitors);
+  $('d-live').textContent=fmt(d.current.pageviews)+' زيارة صفحة · من '+d.current.since+' لـ '+d.current.until;
+  $('n-live').textContent=(d.first_event_today&&d.first_event_today>=d.current.since)?('العدّ النهارده بدأ '+d.first_event_today+'، فكل زيارات النهارده لسه جوه آخر 30 دقيقة.'):'';
   var single=d.by_day.length===1;
   $('t-days').textContent=single?'الزوار بالساعة':'الزوار باليوم';
   if(single){{bars($('c-days'),d.by_hour.map(function(h){{return h.visitors;}}),d.by_hour.map(function(h){{return h.hour+':00';}}));
@@ -307,13 +314,19 @@ function render(d){{
   table($('t-sources'),[['المصدر'],['زوار',1],['%',1],['نجاح',1]],d.sources.map(function(s){{return [esc(srcName(s.source)),fmt(s.visitors),pct(s.visitors,tv),fmt(s.tool_success)];}}));
   table($('t-campaigns'),[['الحملة'],['زوار',1],['نجاح',1],['نجاح لكل زائر',1]],d.campaigns.map(function(c){{return [esc(c.campaign),fmt(c.visitors),fmt(c.tool_success),pct(c.tool_success,c.visitors)];}}));
   table($('t-tools'),[['الأداة'],['رفع',1],['نجاح',1],['تحميل',1],['أخطاء',1],['نسبة النجاح',1]],d.tools.map(function(r){{return [esc(r.tool),fmt(r.upload),fmt(r.success),fmt(r.download),fmt(r.error),r.success_rate==null?'–':r.success_rate+'%'];}}));
-  table($('t-pages'),[['الصفحة'],['زيارات',1]],d.pages.map(function(r){{return ['<span class="path">'+esc(r.key)+'</span>',fmt(r.value)];}}));
+  var pageRows=d.pages.map(function(r){{return ['<span class="path">'+esc(r.key)+'</span>',fmt(r.value)];}});
+  function showPages(all){{table($('t-pages'),[['الصفحة'],['زيارات',1]],all?pageRows:pageRows.slice(0,20));
+    var m=$('more-pages');m.className='more'+(pageRows.length>20?' show':'');m.textContent=all?'أكتر 20 بس':'عرض كل الصفحات ('+fmt(d.pages_count)+')';m.onclick=function(){{showPages(!all);}};}}
+  showPages(false);
+  var nf=d.not_found;
+  $('nf-note').textContent=fmt(nf.pageviews)+' زيارة لصفحات مش موجودة. '+fmt(nf.visitors_only_404)+' منهم ما شافوش غير صفحة 404 (غالباً بوتات أو روابط غلط) ومش محسوبين في الزوار.';
+  table($('t-404'),[['المسار'],['زيارات',1]],nf.paths.slice(0,10).map(function(r){{return ['<span class="path">'+esc(r.key)+'</span>',fmt(r.value)];}}));
   table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+esc(k[1]),fmt(r.value)];}}));
   var cs=d.countries.slice(0,15),rest=d.countries.slice(15).reduce(function(n,r){{return n+r.value;}},0);
   var crow=cs.map(function(r){{return [esc(country(r.key)),fmt(r.value),pct(r.value,tv)];}});if(rest)crow.push(['دول تانية ('+(d.countries.length-15)+')',fmt(rest),pct(rest,tv)]);
   table($('t-countries'),[['الدولة'],['زوار',1],['%',1]],crow);
   table($('t-devices'),[['الجهاز'],['زوار',1],['%',1]],d.devices.map(function(r){{return [esc(DEV[r.key]||r.key),fmt(r.value),pct(r.value,tv)];}}));
-  $('period').textContent='المدة: '+d.from+' إلى '+d.to+' · مقارنة بـ '+d.previous.from+' إلى '+d.previous.to;}}
+  $('period').textContent='المدة: '+d.from+' إلى '+d.to+' · مقارنة بـ '+d.previous.from+' إلى '+d.previous.to+(d.first_event_today?' · أول حدث النهارده '+d.first_event_today:'');}}
 function load(q){{
   fetch('/stats/api/summary?'+q,{{credentials:'same-origin',cache:'no-store'}}).then(function(r){{
     if(r.status===401){{location.reload();return null;}}return r.json();}}).then(function(d){{if(d)render(d);}})
