@@ -1,0 +1,9 @@
+== step revert32 (2026-12-23T06:15:41Z)
+INFO | old unlock page live after ~15s
+health: {"status":"ok"}
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock page is back to the old version (0)
+PASS | right password: unlocked
+INFO | wrong password now shows: «الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.»
+PASS | protect works: ok

@@ -1,11 +1,9 @@
-== step site32 (2026-12-23T06:11:26Z)
-INFO | live after ~15s: https://pdfmasry.com/tools/unlock/
+== step revert32 (2026-12-23T06:15:41Z)
+INFO | old unlock page live after ~15s
 health: {"status":"ok"}
 /home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
   warnings.warn(
-PASS | live unlock page has the new help text (1)
-FAIL | wrong password shows: «»
-PASS | edit-limits-only file, empty password: unlocked
+PASS | unlock page is back to the old version (0)
 PASS | right password: unlocked
-FAIL | locked file, empty password shows: «»
-PASS | protect still needs a password: «يرجى إدخال كلمة المرور!»
+INFO | wrong password now shows: «الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.»
+PASS | protect works: ok
