@@ -27,6 +27,7 @@ waitfor() { # url text: wait up to 15 minutes for the new build to be live
 echo "== step $STEP ($(date -u +%FT%TZ))"
 case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
+site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
 site33) waitfor "$SITE/tools/pdf-info/" 'Producer' ;;
 site34) waitfor "$SITE/tools/pdf-to-excel/" 'طلعت ٥ صح' ;;
 preview36) SITE=https://deploy-preview-36--pdfmasry-staging.netlify.app ;;
