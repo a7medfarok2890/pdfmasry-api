@@ -1,0 +1,39 @@
+name: Real-world files check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/realworld/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site repo (fixtures + harness)
+        run: |
+          REF=$(awk '{print $2}' smoke/realworld/ref.txt | head -1)
+          git clone -q --depth 1 --branch "$REF" https://github.com/a7medfarok2890/pdfmasry.git site
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        working-directory: site
+        run: |
+          pip install pymupdf pillow >/dev/null
+          npm init -y >/dev/null 2>&1; npm install --no-save playwright@1.49.1 pdf-lib@1.17.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          (cd tests/fixtures/real-world && python3 make_fixtures.py big 80)
+      - name: Run
+        working-directory: site
+        run: |
+          for BASE in $(awk '{for(i=3;i<=NF;i++) print $i}' ../smoke/realworld/ref.txt); do
+            name=$(echo "$BASE" | sed -E 's#https://##; s#[^a-z0-9]+#-#g')
+            LANG=C.UTF-8 LC_ALL=C.UTF-8 SHOTS=../smoke/realworld/shots-$name REPORT=../smoke/realworld/report-$name.md node scripts/e2e/real-world.mjs "$BASE" > ../smoke/realworld/log-$name.txt 2>&1 || true
+            tail -3 ../smoke/realworld/log-$name.txt
+          done
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f smoke/realworld/report-*.md smoke/realworld/log-*.txt smoke/realworld/shots-* 2>/dev/null; git commit -q -m "Real-world check output [skip ci]" && git pull -q --rebase && git push -q || true
