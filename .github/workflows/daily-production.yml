@@ -87,6 +87,7 @@ jobs:
             if [ "$fail" -gt 0 ]; then echo '### اللي فشل'; echo '```'; grep '^FAIL' all.txt | cut -c1-300; echo '```'; fi
           } > summary.md
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          cat summary.md
       - name: Open or update an issue when something failed
         if: steps.sum.outputs.fail != '0'
         env:
