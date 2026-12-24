@@ -7,7 +7,7 @@
 | rotate | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | delete-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | extract-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
-| reorder-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ❌ crash | ✅ رسالة | ✅ رسالة |
+| reorder-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | watermark | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | page-numbers | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | pdf-info | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
@@ -24,7 +24,7 @@
 | id-card-a4 | ✅ اشتغلت | ✅ اشتغلت | ✅ اشتغلت | ✅ رسالة |  | ✅ رسالة |  |
 | fill-pdf | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ اشتغلت |
 
-**113/114**
+**114/114**
 
 ### الرسائل
 - **merge × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
@@ -62,7 +62,7 @@
 - **extract-pages × big-80mb.pdf** (clear message): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
 - **extract-pages × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 - **extract-pages × iphone.heic** (clear message): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
-- **reorder-pages × protected.pdf** (crash): TimeoutError: locator.click: Timeout 15000ms exceeded.
+- **reorder-pages × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
 - **reorder-pages × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **reorder-pages × big-80mb.pdf** (clear message): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
 - **reorder-pages × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
