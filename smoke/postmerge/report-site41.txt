@@ -1,0 +1,27 @@
+== step site41 (2026-12-24T04:36:21Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/compress-image/
+health: {"status":"ok","analytics":"postgres"}
+PASS | /tools/compress-image/ answers 200 (200)
+PASS | /tools/compress-image/ self canonical
+PASS | /tools/compress-image/ in sitemap
+PASS | /tools/compress-image-to-kb/ answers 200 (200)
+PASS | /tools/compress-image-to-kb/ self canonical
+PASS | /tools/compress-image-to-kb/ in sitemap
+PASS | /blog/compress-image-without-losing-quality/ answers 200 (200)
+PASS | /blog/compress-image-without-losing-quality/ self canonical
+PASS | /blog/compress-image-without-losing-quality/ in sitemap
+PASS | compress-image title
+PASS | compress-image-to-kb title
+PASS | compress-image has FAQPage (1)
+PASS | compress-image-to-kb has FAQPage (1)
+PASS | the two pages link to each other
+PASS | article carries the measured numbers
+PASS | /tools/id-card-a4/ links to the image tool
+PASS | /tools/image-to-pdf/ links to the image tool
+PASS | /tools/compress/ links to the image tool
+PASS | /tools/compress-pdf-to-size/ links to the image tool
+PASS | /tools/ lists the image tool
+PASS | /tools/merge/ still 200 (200)
+PASS | /tools/id-card-a4/ still 200 (200)
+PASS | /tools/unlock/ still 200 (200)
+PASS | missing pages still 404 (404)
