@@ -1,31 +1,63 @@
-page.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator('#ic-apply')
-    - locator resolved to <button type="button" id="ic-apply" data-astro-cid-7ysipwxg="" class="col-span-2 h-12 rounded-xl bg-amber-400 text-slate-900 font-extrabold">تم</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b2ca5b86b1e6ccce540590a&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b2ca5b86b1e6ccce540590a" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b2ca5b86b1e6ccce540590a&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b2ca5b86b1e6ccce540590a" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
-    - retrying click action
-      - waiting 100ms
-    58 × waiting for element to be visible, enabled and stable
-       - element is visible, enabled and stable
-       - scrolling into view if needed
-       - done scrolling
-       - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b2ca5b86b1e6ccce540590a&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b2ca5b86b1e6ccce540590a" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
-     - retrying click action
-       - waiting 500ms
-
-    at idCard (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:63:13)
-    at async run (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:79:5) {
-  name: 'TimeoutError'
-}
+PASS | Facebook Android: banner shown on the ID card page
+PASS | Facebook Android: banner says open in Chrome: "افتح الصفحة في Chrome عشان التحميل يشتغل"
+PASS | Facebook Android: steps use the right menu
+PASS | Facebook Android: «نسخ اللينك» copies the page link (https://deploy-preview-42--pdfmasry-staging.netlify.app/tools/id-card-a4/)
+PASS | Facebook Android: open-in-browser link intent://deploy-preview-42--pdfmasry-sta…
+PASS | Facebook Android: ID card PDF did not try a download that would fail
+PASS | Facebook Android: ID card shown as one A4 picture (2480×3508)
+PASS | Facebook Android: long-press hint shown
+PASS | Facebook Android: one in_app_browser event for 2 tries {"name":"tool_error","tool_name":"id-card-a4","processing_side":"client","error_type":"in_app_browser","in_app":"facebook","in_app_os":"android"}
+PASS | Facebook Android: no tool_download counted for a download that did not happen
+PASS | Facebook Android: ID card JPG also goes to the picture sheet
+PASS | Facebook Android: banner on compress-image
+PASS | Facebook Android: one compressed image shown in the sheet (1)
+PASS | Facebook Android: ZIP becomes the 2 images (2)
+PASS | Facebook Android: banner on merge
+PASS | Facebook Android: merged PDF shown as its 3 pages (1240×1755,1240×1755,1240×1755)
+PASS | Facebook Android: in_app_browser event for merge
+PASS | Facebook Android: filled PDF shown as 2 pages (2)
+PASS | Facebook Android: voucher shown as a picture (1240×1754)
+FAIL | Facebook Android: no page errors TypeError: Cannot read properties of null (reading 'appendChild'),TypeError: Cannot read properties of null (reading 'appendChild')
+PASS | Facebook iPhone: banner shown on the ID card page
+PASS | Facebook iPhone: banner says open in Safari: "افتح الصفحة في Safari عشان التحميل يشتغل"
+PASS | Facebook iPhone: steps use the right menu
+PASS | Facebook iPhone: «نسخ اللينك» copies the page link (https://deploy-preview-42--pdfmasry-staging.netlify.app/tools/id-card-a4/)
+PASS | Facebook iPhone: open-in-browser link x-safari-https://deploy-preview-42--pdfm…
+PASS | Facebook iPhone: ID card PDF did not try a download that would fail
+PASS | Facebook iPhone: ID card shown as one A4 picture (2480×3508)
+PASS | Facebook iPhone: long-press hint shown
+PASS | Facebook iPhone: one in_app_browser event for 2 tries {"name":"tool_error","tool_name":"id-card-a4","processing_side":"client","error_type":"in_app_browser","in_app":"facebook","in_app_os":"ios"}
+PASS | Facebook iPhone: no tool_download counted for a download that did not happen
+PASS | Facebook iPhone: ID card JPG also goes to the picture sheet
+PASS | Facebook iPhone: banner on compress-image
+PASS | Facebook iPhone: one compressed image shown in the sheet (1)
+PASS | Facebook iPhone: ZIP becomes the 2 images (2)
+PASS | Facebook iPhone: banner on merge
+PASS | Facebook iPhone: merged PDF shown as its 3 pages (1240×1755,1240×1755,1240×1755)
+PASS | Facebook iPhone: in_app_browser event for merge
+PASS | Facebook iPhone: filled PDF shown as 2 pages (2)
+PASS | Facebook iPhone: voucher shown as a picture (1240×1754)
+FAIL | Facebook iPhone: no page errors TypeError: Cannot read properties of null (reading 'appendChild'),TypeError: Cannot read properties of null (reading 'appendChild')
+PASS | Facebook Android: unlock (server) result fetched from the API and shown as 2 pages (https://pdfmasry-api-production.up.railway.app/api…)
+PASS | Facebook Android: in_app_browser event for unlock (server)
+PASS | Instagram Android: banner names Instagram
+PASS | Chrome Android: no banner
+PASS | Chrome Android: ID card PDF downloads as before (بطاقة-وش-وضهر.pdf)
+PASS | Chrome Android without share support: no share button
+PASS | Chrome Android: merge downloads as before
+PASS | Chrome Android: tool_download counted, no in-app event
+PASS | Phone browser with share: «مشاركة» button shown on the ID card
+PASS | Phone browser with share: shared the ID card PDF [{"name":"بطاقة-وش-وضهر.pdf","type":"application/pdf","size":579224}]
+PASS | Phone browser with share: «مشاركة» under the merge download button
+PASS | Phone browser with share: merge share sends the PDF [{"name":"merge_result.pdf","type":"application/pdf","size":1426}]
+PASS | Phone browser with share: tool_download method share counted
+PASS | Phone browser with share: compressed images shared together ["card-مضغوط.jpg","card2-مضغوط.jpg"]
+PASS | Facebook iPhone with share: «مشاركة» button shown on the ID card
+PASS | Facebook iPhone with share: shared the ID card PDF [{"name":"بطاقة-وش-وضهر.pdf","type":"application/pdf","size":579224}]
+PASS | Facebook iPhone with share: the sheet offers «مشاركة» too
+PASS | Facebook iPhone with share: sheet share sends the PDF
+PASS | Facebook iPhone with share: «مشاركة» under the merge download button
+PASS | Facebook iPhone with share: merge share sends the PDF [{"name":"merge_result.pdf","type":"application/pdf","size":1427}]
+PASS | Facebook iPhone with share: tool_download method share counted
+PASS | Facebook iPhone with share: compressed images shared together ["card-مضغوط.jpg","card2-مضغوط.jpg"]
+== 60/62 passed
