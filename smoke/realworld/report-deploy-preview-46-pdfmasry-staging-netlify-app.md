@@ -7,15 +7,15 @@
 | rotate | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | delete-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | extract-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
-| reorder-pages | ✅ رسالة | ✅ رسالة |  | ✅ رسالة | ✅ رسالة | ✅ رسالة | ✅ رسالة |
+| reorder-pages | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ❌ crash | ✅ رسالة | ✅ رسالة |
 | watermark | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | page-numbers | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | pdf-info | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
-| protect | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ❌ unclear message |  |
+| protect | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
 | unlock | ✅ رسالة |  |  | ✅ رسالة | ✅ اشتغلت | ✅ رسالة |  |
-| pdf-to-image | ✅ رسالة |  |  | ✅ اشتغلت | ❌ unclear message | ❌ unclear message |  |
+| pdf-to-image | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
 | pdf-to-word | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
-| pdf-to-excel | ✅ رسالة |  |  | ✅ اشتغلت | ❌ unclear message | ❌ unclear message |  |
+| pdf-to-excel | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
 | word-to-pdf | ✅ رسالة |  |  | ✅ رسالة |  |  |  |
 | excel-to-pdf | ✅ رسالة |  |  | ✅ رسالة |  |  |  |
 | image-to-pdf | ✅ اشتغلت | ✅ اشتغلت | ✅ اشتغلت | ✅ رسالة |  |  |  |
@@ -24,7 +24,7 @@
 | id-card-a4 | ✅ اشتغلت | ✅ اشتغلت | ✅ اشتغلت | ✅ رسالة |  | ✅ رسالة |  |
 | fill-pdf | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ اشتغلت |
 
-**109/114**
+**113/114**
 
 ### الرسائل
 - **merge × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
@@ -62,8 +62,7 @@
 - **extract-pages × big-80mb.pdf** (clear message): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
 - **extract-pages × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 - **extract-pages × iphone.heic** (clear message): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
-- **reorder-pages × arabic-scanned.pdf** (clear message): أرقام الصفحات غير صالحة. راجع التنسيق (مثال: 1, 3-5, 8).
-- **reorder-pages × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+- **reorder-pages × protected.pdf** (crash): TimeoutError: locator.click: Timeout 15000ms exceeded.
 - **reorder-pages × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **reorder-pages × big-80mb.pdf** (clear message): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
 - **reorder-pages × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
@@ -84,19 +83,19 @@
 - **pdf-info × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 - **pdf-info × iphone.heic** (clear message): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 - **protect × protected.pdf** (clear message): الملف ده محمي بكلمة سر أصلاً. لو عايز تغيّر كلمة السر، فك حمايته الأول وبعدين احميه تاني. فك حماية الملف
-- **protect × corrupt.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **protect × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **protect × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 - **unlock × arabic-scanned.pdf** (clear message): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
 - **unlock × corrupt.pdf** (clear message): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
 - **unlock × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
-- **pdf-to-image × protected.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-- **pdf-to-image × corrupt.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **pdf-to-image × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً. فك حماية الملف
+- **pdf-to-image × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **pdf-to-image × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
-- **pdf-to-word × protected.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+- **pdf-to-word × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً. فك حماية الملف
 - **pdf-to-word × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **pdf-to-word × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
-- **pdf-to-excel × protected.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-- **pdf-to-excel × corrupt.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **pdf-to-excel × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً. فك حماية الملف
+- **pdf-to-excel × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **pdf-to-excel × phone-large.jpg** (clear message): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 - **word-to-pdf × arabic-scanned.pdf** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
 - **word-to-pdf × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
