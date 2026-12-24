@@ -25,7 +25,7 @@ Call log:
      - retrying click action
        - waiting 500ms
 
-    at idCard (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:57:13)
-    at async run (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:73:5) {
+    at idCard (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:63:13)
+    at async run (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:79:5) {
   name: 'TimeoutError'
 }
