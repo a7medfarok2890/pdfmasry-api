@@ -1,13 +1,20 @@
-== step api28 (2026-12-24T12:04:41Z)
+== step site44 (2026-12-24T12:23:04Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/ocr/
 health: {"status":"ok","analytics":"postgres"}
-INFO | /health: {"status":"ok","analytics":"postgres"}
-PASS | /health says analytics: postgres (start-up and the os column migration worked)
-PASS | a test pageview from an Android phone (/ci-check/) answered 204 (written with the new os column)
-PASS | /stats/api/summary still refuses without signing in (401)
-PASS | /stats shows only the sign-in form (no counters, no Chrome section)
-PASS | wrong password refused (401)
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | unlock still works (200)
-PASS | PDF to Excel still works (200)
-PASS | protect still works (200)
+PASS | OCR file /ocr/5.1.1/worker.min.js served from the site (200, 123724 bytes)
+PASS | /ocr/5.1.1/worker.min.js cached for a year (immutable)
+PASS | OCR file /ocr/5.1.1/tesseract-core-lstm.wasm.js served from the site (200, 3938277 bytes)
+PASS | /ocr/5.1.1/tesseract-core-lstm.wasm.js cached for a year (immutable)
+PASS | OCR file /ocr/5.1.1/lang/ara.traineddata.gz served from the site (200, 1673749 bytes)
+PASS | /ocr/5.1.1/lang/ara.traineddata.gz cached for a year (immutable)
+PASS | OCR page takes HEIC/WebP/any image
+PASS | home 200 (200)
+PASS | missing pages still 404 (404)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/compress/ answers 200 (200)
+PASS | /tools/split/ answers 200 (200)
+PASS | /tools/unlock/ answers 200 (200)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/id-card-a4/ answers 200 (200)
+PASS | /tools/compress-image/ answers 200 (200)
+PASS | /tools/fill-pdf/ answers 200 (200)
