@@ -11,10 +11,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Site repo (fixtures + harness)
-        run: |
-          REF=$(awk '{print $2}' smoke/realworld/ref.txt | head -1)
-          git clone -q --depth 1 --branch "$REF" https://github.com/a7medfarok2890/pdfmasry.git site
+      - name: Fixtures + harness (copied from the site repo's PR, which is private)
+        run: cp -r smoke/realworld/site site
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Install
