@@ -4,8 +4,8 @@
   "id": "photo-rotated.jpg",
   "expect": "text",
   "outcome": "text",
-  "seconds": 4,
-  "recall": 91,
+  "seconds": 3.5,
+  "recall": 100,
   "err": "",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
@@ -21,7 +21,7 @@
   "id": "photo.heic",
   "expect": "text",
   "outcome": "text",
-  "seconds": 9.5,
+  "seconds": 6,
   "recall": 100,
   "err": "",
   "hosts": [
@@ -38,7 +38,7 @@
   "id": "small.png",
   "expect": "text",
   "outcome": "text",
-  "seconds": 2.9,
+  "seconds": 3,
   "recall": 100,
   "err": "",
   "hosts": [
@@ -55,7 +55,7 @@
   "id": "form.pdf",
   "expect": "error",
   "outcome": "error",
-  "seconds": 0.5,
+  "seconds": 0.4,
   "recall": null,
   "err": "الأداة دي بتقرا الصور بس (JPG أو PNG أو HEIC). لو معاك PDF، حوّله لصور الأول. حوّل الـ PDF لصور",
   "hosts": [
@@ -89,8 +89,8 @@
   "id": "slow network (1.5 Mbps, first visit)",
   "expect": "text",
   "outcome": "text",
-  "seconds": 19.5,
-  "recall": 91,
+  "seconds": 19,
+  "recall": 100,
   "err": "",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
