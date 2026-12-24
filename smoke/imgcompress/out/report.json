@@ -1,7 +1,7 @@
 [
  {
   "id": "phone-200k",
-  "seconds": 0.692,
+  "seconds": 1.024,
   "summary": "الصورة: 7.38 MB ← 198 KB وفّرنا 97% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
   "items": [
    "قبل بعد phone-مضغوط.jpg 7.38 MB ← 198 KB (وفّرنا 97%) 4032×3024 ← 1956×1467 تحميل"
@@ -9,43 +9,15 @@
   "saved": [
    "out/phone-200k-0-phone-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "1",
-     "target_bucket": "200k"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "png-to-jpg",
-  "seconds": 0.185,
+  "seconds": 0.197,
   "summary": "الصورة: 3.25 MB ← 236 KB وفّرنا 93% من الحجم.",
   "items": [
    "قبل بعد transparent-مضغوط.jpg 3.25 MB ← 236 KB (وفّرنا 93%) 1200×1600 الصورة كان فيها خلفية شفافة، وبقت بيضا في JPG. تحميل"
@@ -53,42 +25,15 @@
   "saved": [
    "out/png-to-jpg-0-transparent-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "heic",
-  "seconds": 3.217,
+  "seconds": 5.009,
   "summary": "الصورة: 6.18 MB ← 3.47 MB وفّرنا 44% من الحجم.",
   "items": [
    "قبل بعد iphone-مضغوط.jpg 6.18 MB ← 3.47 MB (وفّرنا 44%) 3024×4032 صور HEIC بتتحفظ JPG. تحميل"
@@ -96,42 +41,15 @@
   "saved": [
    "out/heic-0-iphone-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "batch20",
-  "seconds": 15.098,
+  "seconds": 27.192,
   "summary": "20 صور: 106.1 MB ← 3.94 MB وفّرنا 96% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
   "items": [
    "قبل بعد batch00-مضغوط.jpg 3.68 MB ← 194 KB (وفّرنا 95%) 2448×3264 ← 921×1228 تحميل",
@@ -158,43 +76,15 @@
   "saved": [
    "out/batch20.zip"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "6+"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "6+",
-     "target_bucket": "200k"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "zip"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "small-200k",
-  "seconds": 0.038,
+  "seconds": 0.036,
   "summary": "الصورة: 23 KB ← 23 KB وفّرنا 0% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة. صورة واحدة اتسابت زي ما هي.",
   "items": [
    "قبل بعد small30k.jpg 23 KB ← 23 KB 319×480 الصورة أصلاً 23 KB، أصغر من 200 KB، فسبناها زي ما هي. تحميل"
@@ -202,43 +92,15 @@
   "saved": [
    "out/small-200k-0-small30k.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "1",
-     "target_bucket": "200k"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "huge-10k",
-  "seconds": 0.954,
+  "seconds": 1.114,
   "summary": "الصورة: 12.1 MB ← 22 KB وفّرنا 99% من الحجم. الحجم المطلوب: أقل من 10 KB للصورة. صورة واحدة ماوصلتش للحجم المطلوب (التفاصيل تحت).",
   "items": [
    "قبل بعد huge-مضغوط.jpg 12.1 MB ← 22 KB (وفّرنا 99%) 6016×4016 ← 640×427 مقدرناش نوصل لـ 10 KB: أقل حجم وصلناله 22 KB، ولو صغّرناها أكتر من 640 بكسل هتبقى صغيرة أوي. اختار حجم أكبر، أو اكتب عرض أصغر في «تصغير الأبعاد» لو الموقع بيقبل كده. تحميل"
@@ -246,52 +108,15 @@
   "saved": [
    "out/huge-10k-0-huge-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "1",
-     "target_bucket": "other"
-    }
-   },
-   {
-    "name": "tool_error",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "error_type": "target_unreachable",
-     "target_bucket": "other"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "rotated",
-  "seconds": 0.38,
+  "seconds": 0.557,
   "summary": "الصورة: 23 MB ← 1.53 MB وفّرنا 93% من الحجم.",
   "items": [
    "قبل بعد portrait-rotated-مضغوط.jpg 23 MB ← 1.53 MB (وفّرنا 93%) 3024×4032 تحميل"
@@ -299,42 +124,15 @@
   "saved": [
    "out/rotated-0-portrait-rotated-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-phone-light",
-  "seconds": 0.34,
+  "seconds": 0.343,
   "summary": "الصورة: 7.38 MB ← 1.35 MB وفّرنا 82% من الحجم.",
   "items": [
    "قبل بعد phone-مضغوط.jpg 7.38 MB ← 1.35 MB (وفّرنا 82%) 4032×3024 تحميل"
@@ -342,42 +140,15 @@
   "saved": [
    "out/a-phone-light-0-phone-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-phone-rec",
-  "seconds": 0.194,
+  "seconds": 0.34,
   "summary": "الصورة: 7.38 MB ← 853 KB وفّرنا 88% من الحجم.",
   "items": [
    "قبل بعد phone-مضغوط.jpg 7.38 MB ← 853 KB (وفّرنا 88%) 4032×3024 تحميل"
@@ -385,42 +156,15 @@
   "saved": [
    "out/a-phone-rec-0-phone-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-phone-strong",
-  "seconds": 0.183,
+  "seconds": 0.349,
   "summary": "الصورة: 7.38 MB ← 172 KB وفّرنا 98% من الحجم.",
   "items": [
    "قبل بعد phone-مضغوط.jpg 7.38 MB ← 172 KB (وفّرنا 98%) 4032×3024 ← 1920×1440 تحميل"
@@ -428,42 +172,15 @@
   "saved": [
    "out/a-phone-strong-0-phone-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-phone-1920",
-  "seconds": 0.179,
+  "seconds": 0.346,
   "summary": "الصورة: 7.38 MB ← 241 KB وفّرنا 97% من الحجم.",
   "items": [
    "قبل بعد phone-مضغوط.jpg 7.38 MB ← 241 KB (وفّرنا 97%) 4032×3024 ← 1920×1440 تحميل"
@@ -471,42 +188,15 @@
   "saved": [
    "out/a-phone-1920-0-phone-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-phone-webp",
-  "seconds": 0.342,
+  "seconds": 0.512,
   "summary": "الصورة: 7.38 MB ← 143 KB وفّرنا 98% من الحجم.",
   "items": [
    "قبل بعد phone-مضغوط.webp 7.38 MB ← 143 KB (وفّرنا 98%) 4032×3024 ← 1920×1440 تحميل"
@@ -514,42 +204,15 @@
   "saved": [
    "out/a-phone-webp-0-phone-مضغوط.webp"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-portrait-200",
-  "seconds": 0.654,
+  "seconds": 0.895,
   "summary": "الصورة: 593 KB ← 199 KB وفّرنا 66% من الحجم. الحجم المطلوب: أقل من 200 KB للصورة.",
   "items": [
    "قبل بعد portrait-مضغوط.jpg 593 KB ← 199 KB (وفّرنا 66%) 1920×2885 ← 1830×2750 تحميل"
@@ -557,43 +220,15 @@
   "saved": [
    "out/a-portrait-200-0-portrait-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "1",
-     "target_bucket": "200k"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-portrait-100",
-  "seconds": 0.518,
+  "seconds": 0.892,
   "summary": "الصورة: 593 KB ← 97 KB وفّرنا 84% من الحجم. الحجم المطلوب: أقل من 100 KB للصورة.",
   "items": [
    "قبل بعد portrait-مضغوط.jpg 593 KB ← 97 KB (وفّرنا 84%) 1920×2885 ← 1267×1904 تحميل"
@@ -601,43 +236,15 @@
   "saved": [
    "out/a-portrait-100-0-portrait-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "1",
-     "target_bucket": "100k"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-portrait-50",
-  "seconds": 0.344,
+  "seconds": 0.685,
   "summary": "الصورة: 593 KB ← 50 KB وفّرنا 92% من الحجم. الحجم المطلوب: أقل من 50 KB للصورة.",
   "items": [
    "قبل بعد portrait-مضغوط.jpg 593 KB ← 50 KB (وفّرنا 92%) 1920×2885 ← 893×1342 تحميل"
@@ -645,43 +252,15 @@
   "saved": [
    "out/a-portrait-50-0-portrait-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "file_count_bucket": "1",
-     "target_bucket": "50k"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image-to-kb",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-shot-same",
-  "seconds": 0.192,
+  "seconds": 0.184,
   "summary": "الصورة: 137 KB ← 137 KB وفّرنا 0% من الحجم. صورة واحدة اتسابت زي ما هي.",
   "items": [
    "قبل بعد screenshot.png 137 KB ← 137 KB 1170×1992 الضغط كان هيكبّر حجم الصورة، فسبناها زي ما هي. صور PNG بتصغر أكتر لو اخترت صيغة WebP أو JPG. تحميل"
@@ -689,42 +268,15 @@
   "saved": [
    "out/a-shot-same-0-screenshot.png"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-shot-jpg",
-  "seconds": 0.186,
+  "seconds": 0.181,
   "summary": "الصورة: 137 KB ← 123 KB وفّرنا 10% من الحجم.",
   "items": [
    "قبل بعد screenshot-مضغوط.jpg 137 KB ← 123 KB (وفّرنا 10%) 1170×1992 تحميل"
@@ -732,42 +284,15 @@
   "saved": [
    "out/a-shot-jpg-0-screenshot-مضغوط.jpg"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  },
  {
   "id": "a-shot-webp",
-  "seconds": 0.188,
+  "seconds": 0.333,
   "summary": "الصورة: 137 KB ← 56 KB وفّرنا 59% من الحجم.",
   "items": [
    "قبل بعد screenshot-مضغوط.webp 137 KB ← 56 KB (وفّرنا 59%) 1170×1992 تحميل"
@@ -775,37 +300,10 @@
   "saved": [
    "out/a-shot-webp-0-screenshot-مضغوط.webp"
   ],
-  "events": [
-   {
-    "name": "tool_upload",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_type": "image",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_success",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "file_count_bucket": "1"
-    }
-   },
-   {
-    "name": "tool_download",
-    "params": {
-     "tool_name": "compress-image",
-     "processing_side": "client",
-     "method": "file"
-    }
-   }
-  ],
+  "events": [],
   "errors": [
    "console: Failed to load resource: net::ERR_FAILED",
-   "console: Failed to load resource: net::ERR_FAILED",
-   "console: Refused to frame 'https://app.netlify.com/' because it violates the following Content Security Policy directive: \"frame-src blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com\".\n"
+   "console: Failed to load resource: net::ERR_FAILED"
   ]
  }
 ]
