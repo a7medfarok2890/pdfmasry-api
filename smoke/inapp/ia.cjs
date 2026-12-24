@@ -24,25 +24,18 @@ async function ctxFor(b, kind, { share = false } = {}) {
   const ctx = await b.newContext({ ...dev, ...(UA[kind] ? { userAgent: UA[kind] } : {}), locale: 'ar', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
   if (share) await ctx.addInitScript(shareStub);
-  // Netlify's preview drawer (previews only) sits over the bottom of a phone screen and takes the taps.
-  await ctx.addInitScript(() => {
-    const st = document.createElement('style');
-    st.textContent = '[data-netlify-deploy-id],iframe[title="Netlify Drawer"]{display:none!important}';
-    const root = document.head || document.documentElement;
-    if (root) root.appendChild(st);
-  });
-  await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit|app\.netlify\.com|netlify-cdp/, (r) => r.abort());
+  await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit|netlify-cdp-never/, (r) => r.abort());
   return ctx;
 }
-// Removes Netlify's preview drawer (injected on previews; CSS from an init script did not stick there).
+// The site's own CSS must hide Netlify's preview drawer (previews only): record what it looks like.
+const drawer = [];
 async function go(p, url) {
   await p.goto(url, { waitUntil: 'load' });
-  await p.evaluate(() => {
-    const kill = () => document.querySelectorAll('[data-netlify-deploy-id], iframe[title="Netlify Drawer"]').forEach((e) => e.remove());
-    kill();
-    setInterval(kill, 250);
-  });
-  await p.waitForTimeout(300);
+  await p.waitForTimeout(1200);
+  drawer.push(await p.evaluate(() => {
+    const el = document.querySelector('[data-netlify-deploy-id]');
+    return el ? getComputedStyle(el).display : 'absent';
+  }));
 }
 const events = (p) => p.evaluate(() => (window.__toolEvents ?? []).map((e) => ({ name: e.name, ...e.params })));
 async function noDownload(p, fn, ms = 2500) {
@@ -89,6 +82,30 @@ async function run() {
     // Banner + ID card
     await idCard(p);
     const banner = p.locator('#inapp-banner');
+    {
+      // Crop screen: «تم» and «إلغاء» keep a gap above the bottom edge.
+      await p.setInputFiles('#ic-file-front', path.join(IN, 'card.jpg'));
+      await p.waitForSelector('#ic-apply', { state: 'visible', timeout: 15000 });
+      const gap = await p.evaluate(() => Math.min(...['ic-apply', 'ic-cancel'].map((id) => window.innerHeight - document.getElementById(id).getBoundingClientRect().bottom)));
+      ok(gap >= 20, `${label}: crop buttons sit ${Math.round(gap)}px above the bottom of the screen (≥ 20)`);
+      await p.screenshot({ path: `${SHOTS}/${kind}-crop.png` });
+      await p.click('#ic-apply');
+      await p.waitForTimeout(300);
+    }
+    {
+      // A JS error and an unhandled rejection: reported without the message.
+      await p.evaluate(() => {
+        const boom = () => { throw new TypeError('secret أحمد 0100'); };
+        setTimeout(boom, 0);
+        setTimeout(boom, 0); // the same error again: counted once
+        Promise.reject(new RangeError('secret 2'));
+      });
+      await p.waitForTimeout(500);
+      const je = (await events(p)).filter((e) => e.name === 'tool_error' && e.error_type === 'in_app_js_error');
+      ok(je.length === 2 && je.some((e) => e.js_error_kind === 'error' && e.js_error_name === 'TypeError') && je.some((e) => e.js_error_kind === 'rejection' && e.js_error_name === 'RangeError'), `${label}: JS error + rejection reported once each ${JSON.stringify(je.map(({ js_error_kind, js_error_name, js_error_where, js_error_line, tool_name, in_app }) => ({ js_error_kind, js_error_name, js_error_where, js_error_line, tool_name, in_app })))}`);
+      ok(!JSON.stringify(je).includes('secret'), `${label}: no error message sent`);
+      errors.length = 0; // the errors above were thrown on purpose
+    }
     ok(await banner.isVisible(), `${label}: banner shown on the ID card page`);
     const btxt = await banner.innerText();
     ok(/افتح الصفحة في (Chrome|Safari) عشان التحميل يشتغل/.test(btxt), `${label}: banner says open in ${kind === 'fbIphone' ? 'Safari' : 'Chrome'}: "${btxt.split('\n')[0]}"`);
@@ -208,6 +225,9 @@ async function run() {
     const p = await ctx.newPage();
     await idCard(p);
     ok(!(await p.locator('#inapp-banner').isVisible()), 'Chrome Android: no banner');
+    await p.evaluate(() => { setTimeout(() => { throw new TypeError('x'); }, 0); });
+    await p.waitForTimeout(300);
+    ok(!(await events(p)).some((e) => e.error_type === 'in_app_js_error'), 'Chrome Android: JS errors not reported outside in-app browsers');
     const dl = p.waitForEvent('download', { timeout: 15000 });
     await p.click('#ic-pdf');
     const d = await dl;
@@ -274,6 +294,8 @@ async function run() {
     await ctx.close();
   }
   await b.close();
+  const shown = drawer.filter((d) => d !== 'absent' && d !== 'none');
+  ok(shown.length === 0, `Netlify drawer hidden by the site's CSS on every page (${[...new Set(drawer)].join(', ')})`);
   console.log(`== ${pass}/${pass + fail} passed`);
 }
 run().catch((e) => { console.error(e); process.exit(1); });
