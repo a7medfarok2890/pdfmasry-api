@@ -4,8 +4,8 @@ PASS | Facebook Android: no error message sent
 PASS | Facebook Android: banner shown on the ID card page
 PASS | Facebook Android: banner says open in Chrome: "افتح الصفحة في Chrome عشان التحميل يشتغل"
 PASS | Facebook Android: steps use the right menu
-PASS | Facebook Android: «نسخ اللينك» copies the page link + from_inapp=1 (https://deploy-preview-43--pdfmasry-staging.netlify.app/tools/id-card-a4/?from_inapp=1)
-PASS | Facebook Android: open-in-browser link intent://deploy-preview-43--pdfmasry-sta…
+PASS | Facebook Android: «نسخ اللينك» copies the page link + from_inapp=1 (https://pdfmasry.com/tools/id-card-a4/?from_inapp=1)
+PASS | Facebook Android: open-in-browser link intent://pdfmasry.com/tools/id-card-a4/?…
 PASS | Facebook Android: ID card PDF did not try a download that would fail
 PASS | Facebook Android: ID card shown as one A4 picture (2480×3508)
 PASS | Facebook Android: long-press hint shown
@@ -27,8 +27,8 @@ PASS | Facebook iPhone: no error message sent
 PASS | Facebook iPhone: banner shown on the ID card page
 PASS | Facebook iPhone: banner says open in Safari: "افتح الصفحة في Safari عشان التحميل يشتغل"
 PASS | Facebook iPhone: steps use the right menu
-PASS | Facebook iPhone: «نسخ اللينك» copies the page link + from_inapp=1 (https://deploy-preview-43--pdfmasry-staging.netlify.app/tools/id-card-a4/?from_inapp=1)
-PASS | Facebook iPhone: open-in-browser link x-safari-https://deploy-preview-43--pdfm…
+PASS | Facebook iPhone: «نسخ اللينك» copies the page link + from_inapp=1 (https://pdfmasry.com/tools/id-card-a4/?from_inapp=1)
+PASS | Facebook iPhone: open-in-browser link x-safari-https://pdfmasry.com/tools/id-c…
 PASS | Facebook iPhone: ID card PDF did not try a download that would fail
 PASS | Facebook iPhone: ID card shown as one A4 picture (2480×3508)
 PASS | Facebook iPhone: long-press hint shown
@@ -48,21 +48,21 @@ PASS | Facebook Android: unlock (server) result fetched from the API and shown a
 PASS | Facebook Android: in_app_browser event for unlock (server)
 PASS | Messenger/Facebook Android: full-screen message on arrival, before any photo
 PASS | Facebook Android: message text "عشان الأداة تشتغل والتحميل يتم، هنفتح الصفحة في Chrome"
-PASS | Facebook Android: «افتح في Chrome» = Chrome intent with the utm + from_inapp=1 + fallback (intent://deploy-preview-43--pdfmasry-staging.netlify.app/tools/id-card-a4/?utm_source=fb_test&utm_campaign=gat…)
+PASS | Facebook Android: «افتح في Chrome» = Chrome intent with the utm + from_inapp=1 + fallback (intent://pdfmasry.com/tools/id-card-a4/?utm_source=fb_test&utm_campaign=gate&from_inapp=1#Intent;scheme=https;…)
 PASS | Facebook Android: visible countdown before opening by itself
-PASS | Facebook Android: tried to open Chrome by itself after 2 s (intent://deploy-preview-43--pd)
+PASS | Facebook Android: tried to open Chrome by itself after 2 s (intent://pdfmasry.com/tools/id)
 PASS | Facebook Android: «كمّل هنا على أي حال» closes it, the banner stays above the tool
 PASS | Facebook Android: shown + stay counted, no auto-open after «كمّل هنا» (in_app_gate_shown,in_app_stay)
 PASS | Facebook Android: staying cancels the automatic opening
 PASS | Facebook Android: after «كمّل هنا» the next tool does not ask again (this visit)
 PASS | Facebook iPhone: message says Safari
-PASS | Facebook iPhone: «افتح في Safari» = x-safari-https://deploy-preview-43--pdfmasry-staging.netlify.app/tools/compress-image/?utm_source=ig&from_inapp=1
+PASS | Facebook iPhone: «افتح في Safari» = x-safari-https://pdfmasry.com/tools/compress-image/?utm_source=ig&from_inapp=1
 PASS | Facebook iPhone: no automatic opening
 PASS | Facebook iPhone: Safari did not open → steps «··· ← فتح في Safari» + copy link shown
-PASS | Facebook iPhone: «نسخ اللينك» copies https://deploy-preview-43--pdfmasry-staging.netlify.app/tools/compress-image/?utm_source=ig&from_inapp=1
+PASS | Facebook iPhone: «نسخ اللينك» copies https://pdfmasry.com/tools/compress-image/?utm_source=ig&from_inapp=1
 PASS | Facebook iPhone: button tap counted
 PASS | Chrome: visit with from_inapp=1 counted as an arrival
-PASS | Chrome: from_inapp removed from the address, utm kept (https://deploy-preview-43--pdfmasry-staging.netlify.app/tools/id-card-a4/?utm_source=fb_test)
+PASS | Chrome: from_inapp removed from the address, utm kept (https://pdfmasry.com/tools/id-card-a4/?utm_source=fb_test)
 PASS | Chrome: no message
 PASS | ID card: tapping the box opens the camera input {"id":"ic-camera-front","accept":"image/*","capture":"environment"}
 PASS | ID card: a photo from the box goes to the crop screen
@@ -76,16 +76,16 @@ PASS | Chrome Android: tool_download counted, no in-app event
 PASS | Phone browser with share: «مشاركة» button shown on the ID card
 PASS | Phone browser with share: shared the ID card PDF [{"name":"بطاقة-وش-وضهر.pdf","type":"application/pdf","size":579224}]
 PASS | Phone browser with share: «مشاركة» under the merge download button
-PASS | Phone browser with share: merge share sends the PDF [{"name":"merge_result.pdf","type":"application/pdf","size":1427}]
+PASS | Phone browser with share: merge share sends the PDF [{"name":"merge_result.pdf","type":"application/pdf","size":1426}]
 PASS | Phone browser with share: tool_download method share counted
 PASS | Phone browser with share: compressed images shared together ["card-مضغوط.jpg","card2-مضغوط.jpg"]
 PASS | Facebook iPhone with share: «مشاركة» button shown on the ID card
-PASS | Facebook iPhone with share: shared the ID card PDF [{"name":"بطاقة-وش-وضهر.pdf","type":"application/pdf","size":579224}]
+PASS | Facebook iPhone with share: shared the ID card PDF [{"name":"بطاقة-وش-وضهر.pdf","type":"application/pdf","size":579223}]
 PASS | Facebook iPhone with share: the sheet offers «مشاركة» too
 PASS | Facebook iPhone with share: sheet share sends the PDF
 PASS | Facebook iPhone with share: «مشاركة» under the merge download button
 PASS | Facebook iPhone with share: merge share sends the PDF [{"name":"merge_result.pdf","type":"application/pdf","size":1426}]
 PASS | Facebook iPhone with share: tool_download method share counted
 PASS | Facebook iPhone with share: compressed images shared together ["card-مضغوط.jpg","card2-مضغوط.jpg"]
-PASS | Netlify drawer hidden by the site's CSS on every page (none)
+PASS | Netlify drawer hidden by the site's CSS on every page (absent)
 == 90/90 passed
