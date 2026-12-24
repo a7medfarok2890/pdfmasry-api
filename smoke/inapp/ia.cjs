@@ -83,7 +83,7 @@ async function run() {
     const ctx = await ctxFor(b, kind);
     const p = await ctx.newPage();
     const errors = [];
-    p.on('pageerror', (e) => errors.push(String(e)));
+    p.on('pageerror', (e) => errors.push(p.url().replace(BASE, '') + ' ' + String(e.stack || e).replace(/\s+/g, ' ').slice(0, 400)));
 
     // Banner + ID card
     await idCard(p);
