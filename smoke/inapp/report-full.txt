@@ -1,0 +1,8 @@
+page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+  - navigating to "pending/tools/id-card-a4/", waiting until "load"
+
+    at idCard (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:53:11)
+    at run (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:73:11) {
+  name: 'Error'
+}
