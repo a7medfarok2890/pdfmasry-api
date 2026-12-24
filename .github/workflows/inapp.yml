@@ -1,0 +1,32 @@
+name: In-app browser check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/inapp/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        working-directory: smoke/inapp
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Run
+        working-directory: smoke/inapp
+        run: |
+          BASE=$(head -1 ref.txt | awk '{print $1}')
+          LANG=C.UTF-8 LC_ALL=C.UTF-8 node ia.cjs "$BASE" shots 2>&1 | tee report-full.txt
+          grep -E '^(PASS|FAIL|==)' report-full.txt > report.txt || true
+      - name: Save
+        if: always()
+        working-directory: smoke/inapp
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in report.txt report-full.txt shots/*.png; do [ -f "$f" ] && git add -f "$f"; done; git commit -q -m "In-app check output [skip ci]" && git pull -q --rebase && git push -q || true
