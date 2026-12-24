@@ -1,115 +1,115 @@
-PASS | merge × arabic-scanned.pdf → done (1.4 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | merge × protected.pdf → clear message (1.2 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | merge × corrupt.pdf → clear message (1.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | merge × big-80mb.pdf → clear message (1.1 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | merge × phone-large.jpg → clear message (1.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | merge × iphone.heic → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | split × arabic-scanned.pdf → done (3.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | split × protected.pdf → clear message (3.1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | split × corrupt.pdf → clear message (3.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | split × big-80mb.pdf → clear message (1.8 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | split × phone-large.jpg → clear message (3.5 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | split × iphone.heic → clear message (3.8 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | compress × arabic-scanned.pdf → done (2.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً مقارنة الحجم قبل 0.39 MB بعد 0.09 MB توفير 76% معالجة ملف آخر؟
-PASS | compress × protected.pdf → clear message (1.6 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | compress × corrupt.pdf → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | compress × big-80mb.pdf → clear message (1.1 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | compress × phone-large.jpg → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | compress × iphone.heic → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | compress-pdf-to-size × arabic-scanned.pdf → done (2.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً تم الضغط للحجم المطلوب الحجم الأصلي 411 KB المطلوب ≤ 200 KB الناتج 156 KB ✓ أقل من 200 KB الإعدادات المستخدمة: 175 DPI ·
-PASS | compress-pdf-to-size × protected.pdf → clear message (1.6 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | merge × arabic-scanned.pdf → done (1.5 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | merge × protected.pdf → clear message (1.1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | merge × corrupt.pdf → clear message (1.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | merge × big-80mb.pdf → clear message (1 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | merge × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | merge × iphone.heic → clear message (1 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | split × arabic-scanned.pdf → done (3.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | split × protected.pdf → clear message (3 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | split × corrupt.pdf → clear message (3 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | split × big-80mb.pdf → done (3.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | split × phone-large.jpg → clear message (1.5 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | split × iphone.heic → clear message (1.5 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | compress × arabic-scanned.pdf → done (2.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً مقارنة الحجم قبل 0.39 MB بعد 0.09 MB توفير 76% معالجة ملف آخر؟
+PASS | compress × protected.pdf → clear message (1.5 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | compress × corrupt.pdf → clear message (1.5 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | compress × big-80mb.pdf → done (4.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً مقارنة الحجم قبل 83.72 MB بعد 8.87 MB توفير 89% معالجة ملف آخر؟
+PASS | compress × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | compress × iphone.heic → clear message (1 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | compress-pdf-to-size × arabic-scanned.pdf → done (2.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً تم الضغط للحجم المطلوب الحجم الأصلي 411 KB المطلوب ≤ 200 KB الناتج 156 KB ✓ أقل من 200 KB الإعدادات المستخدمة: 175 DPI ·
+PASS | compress-pdf-to-size × protected.pdf → clear message (1.5 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
 PASS | compress-pdf-to-size × corrupt.pdf → clear message (1.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | compress-pdf-to-size × big-80mb.pdf → clear message (1.1 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | compress-pdf-to-size × phone-large.jpg → clear message (1.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | compress-pdf-to-size × iphone.heic → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | rotate × arabic-scanned.pdf → done (1.3 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | rotate × protected.pdf → clear message (1.2 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | rotate × corrupt.pdf → clear message (1.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | rotate × big-80mb.pdf → clear message (1.1 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | rotate × phone-large.jpg → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | rotate × iphone.heic → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | delete-pages × arabic-scanned.pdf → done (3.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | delete-pages × protected.pdf → clear message (3.1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | delete-pages × corrupt.pdf → clear message (3.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | delete-pages × big-80mb.pdf → clear message (1.6 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | delete-pages × phone-large.jpg → clear message (3.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | delete-pages × iphone.heic → clear message (3.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | extract-pages × arabic-scanned.pdf → done (3.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | extract-pages × protected.pdf → clear message (3.1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | extract-pages × corrupt.pdf → clear message (3.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | extract-pages × big-80mb.pdf → clear message (1.6 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | extract-pages × phone-large.jpg → clear message (3.4 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | extract-pages × iphone.heic → clear message (3.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | compress-pdf-to-size × big-80mb.pdf → done (6.5 s): دي أصغر نسخة قدرنا نوصلها تحميل الملف جاهزاً ماقدرناش نوصل للحجم المطلوب الحجم الأصلي 87.8 MB المطلوب ≤ 200 KB الناتج 264 KB أقل حجم ممكن 264 KB — جرّب تحذف صف
+PASS | compress-pdf-to-size × phone-large.jpg → clear message (1.1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | compress-pdf-to-size × iphone.heic → clear message (1.1 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | rotate × arabic-scanned.pdf → done (1.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | rotate × protected.pdf → clear message (1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | rotate × corrupt.pdf → clear message (1.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | rotate × big-80mb.pdf → clear message (1.1 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | rotate × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | rotate × iphone.heic → clear message (1 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | delete-pages × arabic-scanned.pdf → done (3 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | delete-pages × protected.pdf → clear message (3 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | delete-pages × corrupt.pdf → clear message (3 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | delete-pages × big-80mb.pdf → clear message (1.5 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | delete-pages × phone-large.jpg → clear message (1.5 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | delete-pages × iphone.heic → clear message (1.5 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | extract-pages × arabic-scanned.pdf → done (3 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | extract-pages × protected.pdf → clear message (3 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | extract-pages × corrupt.pdf → clear message (2.9 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | extract-pages × big-80mb.pdf → clear message (1.5 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | extract-pages × phone-large.jpg → clear message (1.5 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | extract-pages × iphone.heic → clear message (1.5 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 PASS | reorder-pages × arabic-scanned.pdf → done (1.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | reorder-pages × protected.pdf → clear message (1.2 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | reorder-pages × corrupt.pdf → clear message (1.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | reorder-pages × big-80mb.pdf → clear message (1.1 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | reorder-pages × phone-large.jpg → clear message (1.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | reorder-pages × iphone.heic → clear message (1.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | watermark × arabic-scanned.pdf → done (3.6 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | watermark × protected.pdf → clear message (3 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | watermark × corrupt.pdf → clear message (3.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | watermark × big-80mb.pdf → clear message (1.6 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | watermark × phone-large.jpg → clear message (3.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | watermark × iphone.heic → clear message (3.5 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | page-numbers × arabic-scanned.pdf → done (1.3 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | page-numbers × protected.pdf → clear message (1.1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | page-numbers × corrupt.pdf → clear message (1.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | page-numbers × big-80mb.pdf → clear message (1.1 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | page-numbers × phone-large.jpg → clear message (1.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | page-numbers × iphone.heic → clear message (1.6 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | pdf-info × arabic-scanned.pdf → done (1.2 s): بيانات الملف اسم الملف: arabic-scanned.pdf حجم الملف: 411 KB عدد الصفحات: 2 مقاس الصفحة الأولى: A4 بالطول (210 × 297 مم) عنوان المستند: arabic-scanned المؤلف: غ
-PASS | pdf-info × protected.pdf → clear message (1.1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
-PASS | pdf-info × corrupt.pdf → clear message (1.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | pdf-info × big-80mb.pdf → clear message (1.2 s): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
-PASS | pdf-info × phone-large.jpg → clear message (1.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | pdf-info × iphone.heic → clear message (1.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | protect × arabic-scanned.pdf → done (3.7 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-FAIL | protect × protected.pdf → unclear message (3.6 s): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-FAIL | protect × corrupt.pdf → unclear message (3.5 s): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-PASS | protect × phone-large.jpg → clear message (4 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | unlock × arabic-scanned.pdf → clear message (3.7 s): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
-PASS | unlock × protected.pdf → done (3.6 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | unlock × corrupt.pdf → clear message (3.6 s): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
-PASS | unlock × phone-large.jpg → clear message (4.1 s): صيغة الملف غير مدعومة لهذه الأداة.
+PASS | reorder-pages × protected.pdf → clear message (1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | reorder-pages × corrupt.pdf → clear message (1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | reorder-pages × big-80mb.pdf → clear message (1 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | reorder-pages × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | reorder-pages × iphone.heic → clear message (0.9 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | watermark × arabic-scanned.pdf → done (3.5 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | watermark × protected.pdf → clear message (2.9 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | watermark × corrupt.pdf → clear message (2.9 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | watermark × big-80mb.pdf → clear message (1.5 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | watermark × phone-large.jpg → clear message (1.5 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | watermark × iphone.heic → clear message (1.5 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | page-numbers × arabic-scanned.pdf → done (1.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | page-numbers × protected.pdf → clear message (1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | page-numbers × corrupt.pdf → clear message (1.1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | page-numbers × big-80mb.pdf → clear message (1 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | page-numbers × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | page-numbers × iphone.heic → clear message (1 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | pdf-info × arabic-scanned.pdf → done (1.1 s): بيانات الملف اسم الملف: arabic-scanned.pdf حجم الملف: 411 KB عدد الصفحات: 2 مقاس الصفحة الأولى: A4 بالطول (210 × 297 مم) عنوان المستند: arabic-scanned المؤلف: غ
+PASS | pdf-info × protected.pdf → clear message (1 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
+PASS | pdf-info × corrupt.pdf → clear message (1 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | pdf-info × big-80mb.pdf → clear message (1 s): الملف ده حجمه 84 MB، والحد هنا 50 MB. قسّم الملف لأجزاء أصغر من 50 MB، واشتغل على كل جزء لوحده. قسّم الملف
+PASS | pdf-info × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | pdf-info × iphone.heic → clear message (1 s): «iphone.heic» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | protect × arabic-scanned.pdf → done (3.5 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | protect × protected.pdf → clear message (2.9 s): الملف ده محمي بكلمة سر أصلاً. لو عايز تغيّر كلمة السر، فك حمايته الأول وبعدين احميه تاني. فك حماية الملف
+PASS | protect × corrupt.pdf → clear message (3.4 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | protect × phone-large.jpg → clear message (1.4 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | unlock × arabic-scanned.pdf → clear message (3.6 s): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
+PASS | unlock × protected.pdf → done (3.4 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | unlock × corrupt.pdf → clear message (3.4 s): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
+PASS | unlock × phone-large.jpg → clear message (1.5 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
 PASS | pdf-to-image × arabic-scanned.pdf → done (1.6 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-FAIL | pdf-to-image × protected.pdf → unclear message (1.7 s): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-FAIL | pdf-to-image × corrupt.pdf → unclear message (1.6 s): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-PASS | pdf-to-image × phone-large.jpg → clear message (2.1 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | pdf-to-word × arabic-scanned.pdf → done (7.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-PASS | pdf-to-word × protected.pdf → clear message (2.2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | pdf-to-word × corrupt.pdf → clear message (2.7 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-PASS | pdf-to-word × phone-large.jpg → clear message (2.1 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | pdf-to-excel × arabic-scanned.pdf → done (4.8 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-FAIL | pdf-to-excel × protected.pdf → unclear message (2.2 s): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-FAIL | pdf-to-excel × corrupt.pdf → unclear message (1.7 s): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-PASS | pdf-to-excel × phone-large.jpg → clear message (2.1 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | word-to-pdf × arabic-scanned.pdf → clear message (1.8 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | word-to-pdf × phone-large.jpg → clear message (2.2 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | excel-to-pdf × arabic-scanned.pdf → clear message (1.7 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | excel-to-pdf × phone-large.jpg → clear message (1.6 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | image-to-pdf × phone-large.jpg → done (1.2 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
-FAIL | image-to-pdf × iphone.heic → unclear message (1.1 s): خطأ محلي: The input is not a PNG file!
-FAIL | image-to-pdf × portrait-rotated.jpg → wrong result (2 s): PDF page 5760×3840: sideways
-FAIL | image-to-pdf × arabic-scanned.pdf → unclear message (1.1 s): خطأ محلي: The input is not a PNG file!
-PASS | ocr × phone-large.jpg → done (7.3 s): النص المستخرج الثقة: 44% نسخ النص تحميل كملف نصي معالجة ملف آخر؟
-PASS | ocr × iphone.heic → clear message (1.7 s): تعذّر استخراج النص. تعذّر قراءة الصورة
-PASS | ocr × portrait-rotated.jpg → done (3.6 s): النص المستخرج الثقة: 33% نسخ النص تحميل كملف نصي معالجة ملف آخر؟
-PASS | ocr × arabic-scanned.pdf → clear message (1.1 s): صيغة الملف غير مدعومة لهذه الأداة.
-PASS | compress-image × phone-large.jpg → done (1.6 s): قبل بعد phone-large-مضغوط.jpg 7.38 MB ← 853 KB (وفّرنا 88%) 4032×3024 تحميل
-PASS | compress-image × iphone.heic → done (5 s): قبل بعد iphone-مضغوط.jpg 6.18 MB ← 3.47 MB (وفّرنا 44%) 3024×4032 صور HEIC بتتحفظ JPG. تحميل
-PASS | compress-image × portrait-rotated.jpg → done (1.4 s): قبل بعد portrait-rotated-مضغوط.jpg 5.68 MB ← 497 KB (وفّرنا 91%) 3840×5760 ← 3265×4898 تحميل
-PASS | compress-image × arabic-scanned.pdf → clear message (0.9 s): ملف مش صورة JPG أو PNG أو WebP أو HEIC، فاتشال.
-PASS | compress-image × corrupt.pdf → clear message (0.9 s): ملف مش صورة JPG أو PNG أو WebP أو HEIC، فاتشال.
-PASS | id-card-a4 × phone-large.jpg → done (0.9 s): شاشة القص اتفتحت
-PASS | id-card-a4 × iphone.heic → done (4 s): شاشة القص اتفتحت
-PASS | id-card-a4 × portrait-rotated.jpg → done (1 s): شاشة القص اتفتحت
-PASS | id-card-a4 × arabic-scanned.pdf → clear message (0.9 s): ماقدرناش نفتح الصورة دي. جرّب صورة JPG أو PNG.
-PASS | id-card-a4 × corrupt.pdf → clear message (1 s): ماقدرناش نفتح الصورة دي. جرّب صورة JPG أو PNG.
-PASS | fill-pdf × arabic-scanned.pdf → done (1 s): المحرر اتفتح
-PASS | fill-pdf × protected.pdf → clear message (0.9 s): هذا الملف محمي بكلمة مرور. فكّ حمايته أولاً ثم ارفعه هنا. افتح أداة فك الحماية
-PASS | fill-pdf × corrupt.pdf → clear message (0.9 s): تعذّر فتح الملف — تأكد أنه ملف PDF صالح.
-PASS | fill-pdf × big-80mb.pdf → done (1.4 s): المحرر اتفتح
-PASS | fill-pdf × phone-large.jpg → clear message (0.9 s): تعذّر فتح الملف — تأكد أنه ملف PDF صالح.
-PASS | fill-pdf × iphone.heic → clear message (0.9 s): تعذّر فتح الملف — تأكد أنه ملف PDF صالح.
-== 105/114 passed
+PASS | pdf-to-image × protected.pdf → clear message (1.5 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً. فك حماية الملف
+PASS | pdf-to-image × corrupt.pdf → clear message (1.5 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | pdf-to-image × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | pdf-to-word × arabic-scanned.pdf → done (7.6 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | pdf-to-word × protected.pdf → clear message (2 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً. فك حماية الملف
+PASS | pdf-to-word × corrupt.pdf → clear message (2 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | pdf-to-word × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | pdf-to-excel × arabic-scanned.pdf → done (5.1 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | pdf-to-excel × protected.pdf → clear message (1.5 s): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً. فك حماية الملف
+PASS | pdf-to-excel × corrupt.pdf → clear message (1.5 s): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
+PASS | pdf-to-excel × phone-large.jpg → clear message (1 s): «phone-large.jpg» صورة، مش ملف PDF. الأداة دي محتاجة PDF: حوّل الصورة لـ PDF الأول، وبعدين ارجع هنا. حوّل الصورة لـ PDF
+PASS | word-to-pdf × arabic-scanned.pdf → clear message (1.6 s): صيغة الملف غير مدعومة لهذه الأداة.
+PASS | word-to-pdf × phone-large.jpg → clear message (2 s): صيغة الملف غير مدعومة لهذه الأداة.
+PASS | excel-to-pdf × arabic-scanned.pdf → clear message (1.6 s): صيغة الملف غير مدعومة لهذه الأداة.
+PASS | excel-to-pdf × phone-large.jpg → clear message (2 s): صيغة الملف غير مدعومة لهذه الأداة.
+PASS | image-to-pdf × phone-large.jpg → done (1.6 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | image-to-pdf × iphone.heic → done (5 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟
+PASS | image-to-pdf × portrait-rotated.jpg → done (1.7 s): تمت العملية بنجاح! تحميل الملف جاهزاً معالجة ملف آخر؟ (portrait page 3840×5760)
+PASS | image-to-pdf × arabic-scanned.pdf → clear message (1.5 s): «arabic-scanned.pdf» مش صورة. الأداة دي بتحوّل الصور (JPG أو PNG أو HEIC أو WebP) لـ PDF.
+PASS | ocr × phone-large.jpg → done (9.6 s): النص المستخرج الثقة: 47% نسخ النص تحميل كملف نصي معالجة ملف آخر؟
+PASS | ocr × iphone.heic → done (92.3 s): النص المستخرج الثقة: 31% نسخ النص تحميل كملف نصي معالجة ملف آخر؟
+PASS | ocr × portrait-rotated.jpg → done (4 s): النص المستخرج الثقة: 34% نسخ النص تحميل كملف نصي معالجة ملف آخر؟
+PASS | ocr × arabic-scanned.pdf → clear message (1 s): الأداة دي بتقرا الصور بس (JPG أو PNG أو HEIC). لو معاك PDF، حوّله لصور الأول. حوّل الـ PDF لصور
+PASS | compress-image × phone-large.jpg → done (1.4 s): قبل بعد phone-large-مضغوط.jpg 7.38 MB ← 853 KB (وفّرنا 88%) 4032×3024 تحميل
+PASS | compress-image × iphone.heic → done (4.3 s): قبل بعد iphone-مضغوط.jpg 6.18 MB ← 3.47 MB (وفّرنا 44%) 3024×4032 صور HEIC بتتحفظ JPG. تحميل
+PASS | compress-image × portrait-rotated.jpg → done (1.3 s): قبل بعد portrait-rotated-مضغوط.jpg 5.68 MB ← 497 KB (وفّرنا 91%) 3840×5760 ← 3265×4898 تحميل
+PASS | compress-image × arabic-scanned.pdf → clear message (0.7 s): ملف مش صورة JPG أو PNG أو WebP أو HEIC، فاتشال.
+PASS | compress-image × corrupt.pdf → clear message (0.8 s): ملف مش صورة JPG أو PNG أو WebP أو HEIC، فاتشال.
+PASS | id-card-a4 × phone-large.jpg → done (0.8 s): شاشة القص اتفتحت
+PASS | id-card-a4 × iphone.heic → done (3.8 s): شاشة القص اتفتحت
+PASS | id-card-a4 × portrait-rotated.jpg → done (0.8 s): شاشة القص اتفتحت
+PASS | id-card-a4 × arabic-scanned.pdf → clear message (0.8 s): ماقدرناش نفتح الصورة دي. جرّب صورة JPG أو PNG.
+PASS | id-card-a4 × corrupt.pdf → clear message (0.8 s): ماقدرناش نفتح الصورة دي. جرّب صورة JPG أو PNG.
+PASS | fill-pdf × arabic-scanned.pdf → done (1.5 s): المحرر اتفتح
+PASS | fill-pdf × protected.pdf → clear message (0.8 s): هذا الملف محمي بكلمة مرور. فكّ حمايته أولاً ثم ارفعه هنا. افتح أداة فك الحماية
+PASS | fill-pdf × corrupt.pdf → clear message (0.7 s): تعذّر فتح الملف — تأكد أنه ملف PDF صالح.
+PASS | fill-pdf × big-80mb.pdf → done (0.7 s): المحرر اتفتح
+PASS | fill-pdf × phone-large.jpg → clear message (0.8 s): تعذّر فتح الملف — تأكد أنه ملف PDF صالح.
+PASS | fill-pdf × iphone.heic → clear message (0.8 s): تعذّر فتح الملف — تأكد أنه ملف PDF صالح.
+== 114/114 passed
