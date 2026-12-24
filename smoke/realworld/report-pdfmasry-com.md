@@ -11,11 +11,11 @@
 | watermark | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | page-numbers | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
 | pdf-info | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ رسالة |
-| protect | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
+| protect | ✅ رسالة |  |  | ✅ اشتغلت | ❌ unclear message | ❌ unclear message |  |
 | unlock | ✅ رسالة |  |  | ✅ رسالة | ✅ اشتغلت | ✅ رسالة |  |
-| pdf-to-image | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
+| pdf-to-image | ✅ رسالة |  |  | ✅ اشتغلت | ❌ unclear message | ❌ unclear message |  |
 | pdf-to-word | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
-| pdf-to-excel | ✅ رسالة |  |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة |  |
+| pdf-to-excel | ✅ رسالة |  |  | ✅ اشتغلت | ❌ unclear message | ❌ unclear message |  |
 | word-to-pdf | ✅ رسالة |  |  | ✅ رسالة |  |  |  |
 | excel-to-pdf | ✅ رسالة |  |  | ✅ رسالة |  |  |  |
 | image-to-pdf | ✅ اشتغلت | ❌ unclear message | ❌ wrong result | ❌ unclear message |  |  |  |
@@ -24,7 +24,7 @@
 | id-card-a4 | ✅ اشتغلت | ✅ اشتغلت | ✅ اشتغلت | ✅ رسالة |  | ✅ رسالة |  |
 | fill-pdf | ✅ رسالة | ✅ رسالة |  | ✅ اشتغلت | ✅ رسالة | ✅ رسالة | ✅ اشتغلت |
 
-**111/114**
+**105/114**
 
 ### الرسائل
 - **merge × protected.pdf** (clear message): الملف محمي بكلمة مرور. استخدم أداة "فك حماية PDF" أولاً.
@@ -82,20 +82,20 @@
 - **pdf-info × big-80mb.pdf** (clear message): حجم الملف يتجاوز الحد المسموح (50 ميجابايت).
 - **pdf-info × phone-large.jpg** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **pdf-info × iphone.heic** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
-- **protect × protected.pdf** (clear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-- **protect × corrupt.pdf** (clear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **protect × protected.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **protect × corrupt.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
 - **protect × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
 - **unlock × arabic-scanned.pdf** (clear message): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
 - **unlock × corrupt.pdf** (clear message): الملف ده مش محمي أصلاً، وتقدر تستخدمه زي ما هو.
 - **unlock × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
-- **pdf-to-image × protected.pdf** (clear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-- **pdf-to-image × corrupt.pdf** (clear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **pdf-to-image × protected.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **pdf-to-image × corrupt.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
 - **pdf-to-image × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
 - **pdf-to-word × protected.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **pdf-to-word × corrupt.pdf** (clear message): الملف يبدو تالفاً أو ليس بصيغة PDF. جرّب فتحه في قارئ PDF أولاً.
 - **pdf-to-word × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
-- **pdf-to-excel × protected.pdf** (clear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
-- **pdf-to-excel × corrupt.pdf** (clear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **pdf-to-excel × protected.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
+- **pdf-to-excel × corrupt.pdf** (unclear message): حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.
 - **pdf-to-excel × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
 - **word-to-pdf × arabic-scanned.pdf** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
 - **word-to-pdf × phone-large.jpg** (clear message): صيغة الملف غير مدعومة لهذه الأداة.
