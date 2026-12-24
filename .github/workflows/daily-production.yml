@@ -1,0 +1,116 @@
+name: Daily production check
+
+# Every morning at 07:00 Cairo time, the production suite runs against https://pdfmasry.com.
+# GitHub's cron is UTC and Egypt has summer time (UTC+3 in summer, UTC+2 in winter), so the
+# schedule fires at 04:00 and 05:00 UTC and the job runs only on the one that is 07:00 in Cairo.
+# If any check fails, an issue is opened (or updated) and assigned to the repository owner:
+# GitHub emails the assignee. The test scripts live on the ops/prod-smoke-test branch.
+on:
+  schedule:
+    - cron: '0 4 * * *'
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: daily-production
+  cancel-in-progress: false
+
+jobs:
+  when:
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.cairo.outputs.run }}
+    steps:
+      - id: cairo
+        run: |
+          h=$(TZ=Africa/Cairo date +%H)
+          echo "Cairo time: $(TZ=Africa/Cairo date '+%F %H:%M')"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "07" ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; else echo "run=no" >> "$GITHUB_OUTPUT"; fi
+
+  suite:
+    needs: when
+    if: needs.when.outputs.run == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ops/prod-smoke-test
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        run: |
+          sudo apt-get install -y qpdf poppler-utils >/dev/null
+          pip install fonttools brotli pymupdf >/dev/null
+          (cd smoke/fill && npm init -y >/dev/null && npm install playwright@1.49.1 pdf-lib@1.17.1 pdfjs-dist@4.10.38 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          (cd smoke/fill/pw && npm init -y >/dev/null && npm install playwright@1.63.0 pdf-lib@1.17.1 >/dev/null && npx playwright install chromium >/dev/null)
+          (cd smoke/inapp && npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null)
+      - name: Tools suite (pdfmasry.com)
+        working-directory: smoke/fill
+        env:
+          PW_CHANNEL: chromium
+        run: |
+          echo "https://pdfmasry.com" > target.txt
+          bash run.sh || true
+          cp report.txt "$RUNNER_TEMP/tools.txt"
+      - name: Facebook / Instagram browser checks (pdfmasry.com)
+        working-directory: smoke/inapp
+        run: |
+          mkdir -p shots
+          LANG=C.UTF-8 LC_ALL=C.UTF-8 node ia.cjs https://pdfmasry.com shots > "$RUNNER_TEMP/inapp-full.txt" 2>&1 || true
+          grep -E '^(PASS|FAIL|==)' "$RUNNER_TEMP/inapp-full.txt" > "$RUNNER_TEMP/inapp.txt" || true
+      - name: API health
+        run: |
+          {
+            h=$(curl -s -m 30 https://pdfmasry-api-production.up.railway.app/health)
+            echo "$h" | grep -q '"status":"ok"' && echo "PASS | API /health: $h" || echo "FAIL | API /health: ${h:-no answer}"
+            for p in / /tools/ /tools/merge/ /tools/id-card-a4/ /tools/compress-image/ /tools/ocr/; do
+              c=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "https://pdfmasry.com$p")
+              [ "$c" = 200 ] && echo "PASS | $p answers 200" || echo "FAIL | $p answers $c"
+            done
+          } > "$RUNNER_TEMP/site.txt"
+      - name: Summary
+        id: sum
+        run: |
+          cd "$RUNNER_TEMP"
+          cat tools.txt inapp.txt site.txt > all.txt
+          pass=$(grep -c '^PASS' all.txt || true); fail=$(grep -c '^FAIL' all.txt || true)
+          [ "$(grep -c '' inapp.txt)" -gt 0 ] || { echo "FAIL | in-app checks produced no report" >> all.txt; fail=$((fail+1)); }
+          echo "pass=$pass" >> "$GITHUB_OUTPUT"; echo "fail=$fail" >> "$GITHUB_OUTPUT"
+          {
+            echo "## فحص production اليومي — $(TZ=Africa/Cairo date '+%F %H:%M') بتوقيت القاهرة"
+            echo; echo "**$pass نجح، $fail فشل**"; echo
+            if [ "$fail" -gt 0 ]; then echo '### اللي فشل'; echo '```'; grep '^FAIL' all.txt | cut -c1-300; echo '```'; fi
+          } > summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update an issue when something failed
+        if: steps.sum.outputs.fail != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          cd "$RUNNER_TEMP"
+          { cat summary.md; echo; echo "التفاصيل والسجل الكامل: $RUN_URL"; echo; echo '---'; echo '_اتفتح تلقائياً من Daily production check._'; } > body.md
+          title="فحص production اليومي فشل ($(TZ=Africa/Cairo date +%F))"
+          gh label create daily-check --color B60205 --description "Daily production check" -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --label daily-check --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$open" ]; then
+            gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body-file body.md
+            gh issue edit "$open" -R "$GITHUB_REPOSITORY" --title "$title" --add-assignee "${{ github.repository_owner }}"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file body.md --label daily-check --assignee "${{ github.repository_owner }}"
+          fi
+      - name: Close the issue once everything passes again
+        if: steps.sum.outputs.fail == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --label daily-check --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          [ -z "$open" ] || gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "كل الفحوصات نجحت النهارده ($(TZ=Africa/Cairo date +%F)). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - name: Fail the run (GitHub also emails failed scheduled runs)
+        if: steps.sum.outputs.fail != '0'
+        run: exit 1
