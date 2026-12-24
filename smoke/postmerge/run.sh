@@ -195,6 +195,19 @@ api27)
   mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
   c=$(post pdf-to-excel files/dc/statement.pdf); check '[ "$c" = 200 ]' "PDF to Excel still works ($c)"
   ;;
+api28)
+  h=$(curl -s $API/health); echo "INFO | /health: $h"
+  check 'echo "$h" | grep -q "\"analytics\":\"postgres\""' "/health says analytics: postgres (start-up and the os column migration worked)"
+  UA='Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/api/hit -H 'origin: https://pdfmasry.com' -H "user-agent: $UA" -H 'content-type: text/plain' --data '{"t":"pageview","p":"/ci-check/"}')
+  check '[ "$c" = 204 ]' "a test pageview from an Android phone (/ci-check/) answered 204 (written with the new os column)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q k-visitors && ! echo "$pg" | grep -q inapp-card' "/stats shows only the sign-in form (no counters, no Chrome section)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/stats/login -d password=not-the-password); check '[ "$c" = 401 ]' "wrong password refused ($c)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  c=$(post pdf-to-excel files/dc/statement.pdf); check '[ "$c" = 200 ]' "PDF to Excel still works ($c)"
+  c=$(post protect out/plain.pdf Masry-2026); check '[ "$c" = 200 ]' "protect still works ($c)"
+  ;;
 site39)
   n=$(curl -s "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6" | grep -c '__pdfmasryNotFound'); check '[ "$n" -gt 0 ]' "the live 404 page sets the 404 flag ($n)"
   CHECK_404=1 node beacons.mjs
