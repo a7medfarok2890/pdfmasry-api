@@ -1,119 +1,11 @@
 [
  {
-  "base": "https://pdfmasry.com",
-  "id": "photo-rotated.jpg",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 3.5,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com",
-   "cdn.jsdelivr.net",
-   "tessdata.projectnaptha.com"
-  ],
-  "events": [],
-  "ok": true
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "photo.heic",
-  "expect": "text",
-  "outcome": "error",
-  "seconds": 0.9,
-  "recall": null,
-  "err": "تعذّر استخراج النص. تعذّر قراءة الصورة",
-  "hosts": [
-   "pdfmasry.com"
-  ],
-  "events": [],
-  "ok": false
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "small.png",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 2.5,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com",
-   "cdn.jsdelivr.net",
-   "tessdata.projectnaptha.com"
-  ],
-  "events": [],
-  "ok": true
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "form.pdf",
-  "expect": "error",
-  "outcome": "error",
-  "seconds": 0.4,
-  "recall": null,
-  "err": "صيغة الملف غير مدعومة لهذه الأداة.",
-  "hosts": [
-   "pdfmasry.com"
-  ],
-  "events": [],
-  "ok": true
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "huge.png (30 MB)",
-  "expect": "error",
-  "outcome": "text",
-  "seconds": 132.9,
-  "recall": 7,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com",
-   "cdn.jsdelivr.net",
-   "tessdata.projectnaptha.com"
-  ],
-  "events": [],
-  "ok": false
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "slow network (1.5 Mbps, first visit)",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 18,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com",
-   "cdn.jsdelivr.net",
-   "tessdata.projectnaptha.com"
-  ],
-  "events": [],
-  "ok": true
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "connection drops while loading",
-  "expect": "error",
-  "outcome": "timeout",
-  "seconds": 240.8,
-  "recall": null,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com",
-   "cdn.jsdelivr.net",
-   "tessdata.projectnaptha.com"
-  ],
-  "events": [],
-  "ok": false
- },
- {
   "base": "https://deploy-preview-44--pdfmasry-staging.netlify.app",
   "id": "photo-rotated.jpg",
   "expect": "text",
   "outcome": "text",
-  "seconds": 3.9,
-  "recall": 93,
+  "seconds": 4,
+  "recall": 91,
   "err": "",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
@@ -129,8 +21,8 @@
   "id": "photo.heic",
   "expect": "text",
   "outcome": "text",
-  "seconds": 6.5,
-  "recall": 98,
+  "seconds": 9.5,
+  "recall": 100,
   "err": "",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
@@ -146,8 +38,8 @@
   "id": "small.png",
   "expect": "text",
   "outcome": "text",
-  "seconds": 3,
-  "recall": 98,
+  "seconds": 2.9,
+  "recall": 100,
   "err": "",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
@@ -163,7 +55,7 @@
   "id": "form.pdf",
   "expect": "error",
   "outcome": "error",
-  "seconds": 0.4,
+  "seconds": 0.5,
   "recall": null,
   "err": "الأداة دي بتقرا الصور بس (JPG أو PNG أو HEIC). لو معاك PDF، حوّله لصور الأول. حوّل الـ PDF لصور",
   "hosts": [
@@ -182,7 +74,7 @@
   "outcome": "error",
   "seconds": 0.4,
   "recall": null,
-  "err": "الصورة كبيرة (30.7 MB). الحد 26.2 MB. صوّرها بدقة أقل، أو صغّرها الأول. صغّر الصورة بأداة ضغط الصور",
+  "err": "الصورة كبيرة (30.7 MB). الحد 25 MB. صوّرها بدقة أقل، أو صغّرها الأول. صغّر الصورة بأداة ضغط الصور",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
   ],
@@ -197,8 +89,8 @@
   "id": "slow network (1.5 Mbps, first visit)",
   "expect": "text",
   "outcome": "text",
-  "seconds": 19,
-  "recall": 93,
+  "seconds": 19.5,
+  "recall": 91,
   "err": "",
   "hosts": [
    "deploy-preview-44--pdfmasry-staging.netlify.app"
