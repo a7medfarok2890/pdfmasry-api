@@ -28,7 +28,8 @@ async function ctxFor(b, kind, { share = false } = {}) {
   await ctx.addInitScript(() => {
     const st = document.createElement('style');
     st.textContent = '[data-netlify-deploy-id],iframe[title="Netlify Drawer"]{display:none!important}';
-    (document.head || document.documentElement).appendChild(st);
+    const root = document.head || document.documentElement;
+    if (root) root.appendChild(st);
   });
   await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit|app\.netlify\.com|netlify-cdp/, (r) => r.abort());
   return ctx;
