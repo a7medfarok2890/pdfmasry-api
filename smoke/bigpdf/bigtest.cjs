@@ -47,7 +47,12 @@ const CASES = [
         }
         if (e) { outcome = 'error'; detail = e.slice(0, 220); link = await p.locator('#tool-error-message a').getAttribute('href').catch(() => null); }
         heap = await p.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null).catch(() => null);
-        const ev = await p.evaluate(() => (window.__toolEvents ?? []).filter((x) => x.name === 'tool_error').map((x) => x.params.file_size_bucket)).catch(() => []);
+        const ev = await p.evaluate(() => {
+          // Preview/dev: window.__toolEvents. Production: the gtag call in dataLayer (['event', 'tool_error', {...}]).
+          const dev = (window.__toolEvents ?? []).filter((x) => x.name === 'tool_error').map((x) => x.params.file_size_bucket);
+          const live = (window.dataLayer ?? []).filter((x) => x && x[0] === 'event' && x[1] === 'tool_error').map((x) => x[2] && x[2].file_size_bucket);
+          return [...dev, ...live].filter(Boolean);
+        }).catch(() => []);
         bucket = ev[0] ?? null;
       } catch (err) { outcome = 'crash'; detail = String(err).split('\n')[0]; }
       const ok = c.expect === 'ok' ? outcome === 'ok' : outcome === 'error' && link === '/tools/split/';
