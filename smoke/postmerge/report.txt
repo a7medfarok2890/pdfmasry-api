@@ -1,13 +1,11 @@
-== step site44 (2026-12-24T12:23:04Z)
-INFO | live after ~15s: https://pdfmasry.com/tools/ocr/
+== step site45 (2026-12-24T12:27:09Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/compress/
 health: {"status":"ok","analytics":"postgres"}
-PASS | OCR file /ocr/5.1.1/worker.min.js served from the site (200, 123724 bytes)
-PASS | /ocr/5.1.1/worker.min.js cached for a year (immutable)
-PASS | OCR file /ocr/5.1.1/tesseract-core-lstm.wasm.js served from the site (200, 3938277 bytes)
-PASS | /ocr/5.1.1/tesseract-core-lstm.wasm.js cached for a year (immutable)
-PASS | OCR file /ocr/5.1.1/lang/ara.traineddata.gz served from the site (200, 1673749 bytes)
-PASS | /ocr/5.1.1/lang/ara.traineddata.gz cached for a year (immutable)
-PASS | OCR page takes HEIC/WebP/any image
+PASS | /tools/compress/ takes files up to 100 MB
+PASS | /tools/compress-pdf-to-size/ takes files up to 100 MB
+PASS | /tools/split/ takes files up to 150 MB
+PASS | /tools/merge/ keeps 50 MB
+PASS | compress too-large message says 100 MB
 PASS | home 200 (200)
 PASS | missing pages still 404 (404)
 PASS | /tools/merge/ answers 200 (200)

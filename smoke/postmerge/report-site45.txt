@@ -1,0 +1,18 @@
+== step site45 (2026-12-24T12:27:09Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/compress/
+health: {"status":"ok","analytics":"postgres"}
+PASS | /tools/compress/ takes files up to 100 MB
+PASS | /tools/compress-pdf-to-size/ takes files up to 100 MB
+PASS | /tools/split/ takes files up to 150 MB
+PASS | /tools/merge/ keeps 50 MB
+PASS | compress too-large message says 100 MB
+PASS | home 200 (200)
+PASS | missing pages still 404 (404)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/compress/ answers 200 (200)
+PASS | /tools/split/ answers 200 (200)
+PASS | /tools/unlock/ answers 200 (200)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/id-card-a4/ answers 200 (200)
+PASS | /tools/compress-image/ answers 200 (200)
+PASS | /tools/fill-pdf/ answers 200 (200)
