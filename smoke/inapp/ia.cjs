@@ -24,7 +24,13 @@ async function ctxFor(b, kind, { share = false } = {}) {
   const ctx = await b.newContext({ ...dev, ...(UA[kind] ? { userAgent: UA[kind] } : {}), locale: 'ar', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
   if (share) await ctx.addInitScript(shareStub);
-  await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit/, (r) => r.abort());
+  // Netlify's preview drawer (previews only) sits over the bottom of a phone screen and takes the taps.
+  await ctx.addInitScript(() => {
+    const st = document.createElement('style');
+    st.textContent = '[data-netlify-deploy-id],iframe[title="Netlify Drawer"]{display:none!important}';
+    (document.head || document.documentElement).appendChild(st);
+  });
+  await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit|app\.netlify\.com|netlify-cdp/, (r) => r.abort());
   return ctx;
 }
 const events = (p) => p.evaluate(() => (window.__toolEvents ?? []).map((e) => ({ name: e.name, ...e.params })));
