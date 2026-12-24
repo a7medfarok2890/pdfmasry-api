@@ -19,11 +19,13 @@ const shareStub = () => {
   navigator.share = async (d) => { window.__shared.push(d.files.map((f) => ({ name: f.name, type: f.type, size: f.size }))); };
 };
 
-async function ctxFor(b, kind, { share = false } = {}) {
+async function ctxFor(b, kind, { share = false, gate = false } = {}) {
   const dev = kind === 'fbIphone' ? devices['iPhone 13'] : devices['Pixel 7'];
   const ctx = await b.newContext({ ...dev, ...(UA[kind] ? { userAgent: UA[kind] } : {}), locale: 'ar', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
   if (share) await ctx.addInitScript(shareStub);
+  // The older flows start as if the visitor tapped «كمّل هنا على أي حال»; the gate has its own checks.
+  if (!gate) await ctx.addInitScript(() => { try { sessionStorage.setItem('pdfmasry_inapp_stay', '1'); } catch {} });
   await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit|netlify-cdp-never/, (r) => r.abort());
   return ctx;
 }
@@ -123,7 +125,7 @@ async function run() {
     await banner.locator('[data-fd-copy]').click();
     await p.waitForTimeout(300);
     const copied = await p.evaluate(() => navigator.clipboard.readText().catch(() => ''));
-    ok(copied === `${BASE}/tools/id-card-a4/`, `${label}: «نسخ اللينك» copies the page link (${copied})`);
+    ok(copied === `${BASE}/tools/id-card-a4/?from_inapp=1`, `${label}: «نسخ اللينك» copies the page link + from_inapp=1 (${copied})`);
     const openHref = await banner.locator('[data-fd-open]').getAttribute('href');
     ok(kind === 'fbIphone' ? openHref.startsWith('x-safari-http') : openHref.startsWith('intent://'), `${label}: open-in-browser link ${openHref.slice(0, 40)}…`);
 
@@ -216,6 +218,87 @@ async function run() {
     const ev = await events(p);
     ok(ev.some((e) => e.name === 'tool_error' && e.error_type === 'in_app_browser' && e.tool_name === 'unlock' && e.processing_side === 'server'), 'Facebook Android: in_app_browser event for unlock (server)');
     await p.screenshot({ path: `${SHOTS}/fbAndroid-unlock-sheet.png` });
+    await ctx.close();
+  }
+
+
+  // ── Full-screen "open in Chrome / Safari" message ──
+  {
+    const ctx = await ctxFor(b, 'fbAndroid', { gate: true });
+    const p = await ctx.newPage();
+    const navs = [];
+    p.on('request', (r) => { if (r.isNavigationRequest()) navs.push(r.url()); });
+    await p.goto(`${BASE}/tools/id-card-a4/?utm_source=fb_test&utm_campaign=gate`, { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    const g = p.locator('#inapp-gate');
+    ok(await g.isVisible(), 'Messenger/Facebook Android: full-screen message on arrival, before any photo');
+    const gt = await g.innerText();
+    ok(/عشان الأداة تشتغل والتحميل يتم، هنفتح الصفحة في Chrome/.test(gt), `Facebook Android: message text "${gt.split('\n').find((l) => /عشان/.test(l))}"`);
+    const href = await g.locator('[data-g-open]').getAttribute('href');
+    ok(href.startsWith('intent://') && href.includes('package=com.android.chrome') && href.includes('utm_source=fb_test') && href.includes('utm_campaign=gate') && href.includes('from_inapp=1') && href.includes('S.browser_fallback_url='), `Facebook Android: «افتح في Chrome» = Chrome intent with the utm + from_inapp=1 + fallback (${href.slice(0, 110)}…)`);
+    ok(/خلال 2/.test(await g.locator('[data-g-countdown]').innerText()), 'Facebook Android: visible countdown before opening by itself');
+    await p.screenshot({ path: `${SHOTS}/gate-android.png` });
+    await p.waitForTimeout(2600);
+    const ev = await events(p).catch(() => []);
+    ok(navs.some((u) => u.startsWith('intent://')) || ev.some((e) => e.error_type === 'in_app_open_auto'), `Facebook Android: tried to open Chrome by itself after 2 s (${navs.filter((u) => !u.startsWith('http')).map((u) => u.slice(0, 30))})`);
+    await ctx.close();
+  }
+  {
+    const ctx = await ctxFor(b, 'fbAndroid', { gate: true });
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/tools/id-card-a4/`, { waitUntil: 'load' });
+    await p.click('#inapp-gate [data-g-stay]');
+    await p.waitForTimeout(300);
+    ok(!(await p.locator('#inapp-gate').isVisible()) && (await p.locator('#inapp-banner').isVisible()), 'Facebook Android: «كمّل هنا على أي حال» closes it, the banner stays above the tool');
+    let ev = await events(p);
+    ok(['in_app_gate_shown', 'in_app_stay'].every((t) => ev.some((e) => e.name === 'tool_error' && e.error_type === t && e.tool_name === 'id-card-a4')) && !ev.some((e) => e.error_type === 'in_app_open_auto'), `Facebook Android: shown + stay counted, no auto-open after «كمّل هنا» (${ev.filter((e) => /in_app_/.test(e.error_type || '')).map((e) => e.error_type)})`);
+    await p.waitForTimeout(2500);
+    ok(p.url().startsWith(BASE), 'Facebook Android: staying cancels the automatic opening');
+    await go(p, `${BASE}/tools/merge/`);
+    ok(!(await p.locator('#inapp-gate').isVisible()), 'Facebook Android: after «كمّل هنا» the next tool does not ask again (this visit)');
+    await ctx.close();
+  }
+  {
+    const ctx = await ctxFor(b, 'fbIphone', { gate: true });
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/tools/compress-image/?utm_source=ig`, { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    const g = p.locator('#inapp-gate');
+    ok(await g.isVisible() && /هنفتح الصفحة في Safari/.test(await g.innerText()), 'Facebook iPhone: message says Safari');
+    const href = await g.locator('[data-g-open]').getAttribute('href');
+    ok(href.startsWith(`x-safari-${BASE}/tools/compress-image/`) && href.includes('utm_source=ig') && href.includes('from_inapp=1'), `Facebook iPhone: «افتح في Safari» = ${href}`);
+    ok((await g.locator('[data-g-countdown]').innerText()) === '', 'Facebook iPhone: no automatic opening');
+    await g.locator('[data-g-open]').click({ noWaitAfter: true }).catch(() => {});
+    await p.waitForTimeout(2300);
+    const help = g.locator('[data-g-help]');
+    ok(await help.isVisible() && /···/.test(await help.innerText()) && /Safari/.test(await help.innerText()), 'Facebook iPhone: Safari did not open → steps «··· ← فتح في Safari» + copy link shown');
+    await help.locator('[data-fd-copy]').click();
+    await p.waitForTimeout(300);
+    const copied = await p.evaluate(() => navigator.clipboard.readText().catch(() => ''));
+    ok(copied === `${BASE}/tools/compress-image/?utm_source=ig&from_inapp=1`, `Facebook iPhone: «نسخ اللينك» copies ${copied}`);
+    await p.screenshot({ path: `${SHOTS}/gate-iphone-help.png` });
+    const ev = await events(p);
+    ok(ev.some((e) => e.error_type === 'in_app_open_click' && e.in_app_os === 'ios'), 'Facebook iPhone: button tap counted');
+    await ctx.close();
+  }
+  {
+    // Arrival in the real browser
+    const ctx = await ctxFor(b, 'normal');
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/tools/id-card-a4/?utm_source=fb_test&from_inapp=1`, { waitUntil: 'load' });
+    await p.waitForTimeout(500);
+    const ev = await events(p);
+    ok(ev.filter((e) => e.error_type === 'in_app_arrived' && e.tool_name === 'id-card-a4').length === 1, 'Chrome: visit with from_inapp=1 counted as an arrival');
+    ok(p.url() === `${BASE}/tools/id-card-a4/?utm_source=fb_test`, `Chrome: from_inapp removed from the address, utm kept (${p.url()})`);
+    ok(!(await p.locator('#inapp-gate').isVisible()), 'Chrome: no message');
+    // The card boxes open the rear camera
+    const fc = p.waitForEvent('filechooser', { timeout: 5000 });
+    await p.click('.ic-slot[data-side="front"] .ic-thumb');
+    const chooser = await fc.catch(() => null);
+    const attrs = chooser ? await chooser.element().evaluate((el) => ({ id: el.id, accept: el.accept, capture: el.getAttribute('capture') })) : null;
+    ok(attrs && attrs.id === 'ic-camera-front' && attrs.accept === 'image/*' && attrs.capture === 'environment', `ID card: tapping the box opens the camera input ${JSON.stringify(attrs)}`);
+    await chooser?.setFiles(path.join(IN, 'card.jpg'));
+    ok(!!(await p.waitForSelector('#ic-apply', { state: 'visible', timeout: 10000 }).catch(() => null)), 'ID card: a photo from the box goes to the crop screen');
     await ctx.close();
   }
 
