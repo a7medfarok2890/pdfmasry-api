@@ -1,0 +1,32 @@
+name: Big PDF check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/bigpdf/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        working-directory: smoke/bigpdf
+        run: |
+          true
+          pip install pillow pymupdf >/dev/null
+          npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          mkdir -p in
+      - name: Run
+        working-directory: smoke/bigpdf
+        run: bash run.sh
+      - name: Save
+        if: always()
+        working-directory: smoke/bigpdf
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in report.md report.json out-log.txt; do [ -f "$f" ] && git add -f "$f"; done; git commit -q -m "Big PDF check output [skip ci]" && git pull -q --rebase && git push -q || true
