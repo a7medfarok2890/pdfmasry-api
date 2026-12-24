@@ -132,7 +132,8 @@ async function tryOne(b, t, key) {
       if (!early) {
         for (const [sel, v] of Object.entries(t.fill ?? {})) await p.fill(sel, v, { timeout: 3000 }).catch(() => {});
         const start = p.locator('#start-process-btn');
-        if (await start.isVisible().catch(() => false)) await start.click({ timeout: 15000 });
+        // The message can replace the button mid-click (the PDF is read first): let the outcome decide.
+        if (await start.isVisible().catch(() => false)) await start.click({ timeout: 15000 }).catch(() => {});
       }
     } else if (t.kind === 'images') {
       await p.setInputFiles('#ci-file', file);
