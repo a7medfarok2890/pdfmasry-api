@@ -1,8 +1,31 @@
-page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+page.click: Timeout 30000ms exceeded.
 Call log:
-  - navigating to "pending/tools/id-card-a4/", waiting until "load"
+  - waiting for locator('#ic-apply')
+    - locator resolved to <button type="button" id="ic-apply" data-astro-cid-7ysipwxg="" class="col-span-2 h-12 rounded-xl bg-amber-400 text-slate-900 font-extrabold">تم</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b2ca5b86b1e6ccce540590a&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b2ca5b86b1e6ccce540590a" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b2ca5b86b1e6ccce540590a&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b2ca5b86b1e6ccce540590a" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <iframe title="Netlify Drawer" allow="microphone; camera; clipboard-write; display-capture" src="https://app.netlify.com/cdp/?deployID=6b2ca5b86b1e6ccce540590a&siteID=d04ed8b5-d18f-4c60-902f-026ab054c72a&vcs=github"></iframe> from <div data-vcs="github" data-netlify-deploy-id="6b2ca5b86b1e6ccce540590a" data-netlify-site-id="d04ed8b5-d18f-4c60-902f-026ab054c72a">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
 
-    at idCard (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:53:11)
-    at run (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:73:11) {
-  name: 'Error'
+    at idCard (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:57:13)
+    at async run (/home/runner/work/pdfmasry-api/pdfmasry-api/smoke/inapp/ia.cjs:73:5) {
+  name: 'TimeoutError'
 }
