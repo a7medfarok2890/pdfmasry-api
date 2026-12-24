@@ -1,26 +1,13 @@
-== step site43 (2026-12-24T07:24:10Z)
-INFO | live after ~15s: https://pdfmasry.com/tools/id-card-a4/
+== step api28 (2026-12-24T12:04:41Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | /tools/id-card-a4/ answers 200 (200)
-PASS | /tools/id-card-a4/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/merge/ answers 200 (200)
-PASS | /tools/merge/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/compress-image/ answers 200 (200)
-PASS | /tools/compress-image/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/compress-image-to-kb/ answers 200 (200)
-PASS | /tools/compress-image-to-kb/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/receipt-voucher/ answers 200 (200)
-PASS | /tools/receipt-voucher/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/fill-pdf/ answers 200 (200)
-PASS | /tools/fill-pdf/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/unlock/ answers 200 (200)
-PASS | /tools/unlock/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/pdf-to-word/ answers 200 (200)
-PASS | /tools/pdf-to-word/ carries the open-in-Chrome message (hidden by default)
-PASS | /tools/hijri-date-converter/ (no files) has no message
-PASS | /tools/tafqeet/ (no files) has no message
-PASS | ID card boxes open the camera
-PASS | camera input keeps capture=environment
-PASS | page with from_inapp=1 answers 200 (200)
-PASS | home 200 (200)
-PASS | missing pages still 404 (404)
+INFO | /health: {"status":"ok","analytics":"postgres"}
+PASS | /health says analytics: postgres (start-up and the os column migration worked)
+PASS | a test pageview from an Android phone (/ci-check/) answered 204 (written with the new os column)
+PASS | /stats/api/summary still refuses without signing in (401)
+PASS | /stats shows only the sign-in form (no counters, no Chrome section)
+PASS | wrong password refused (401)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock still works (200)
+PASS | PDF to Excel still works (200)
+PASS | protect still works (200)
