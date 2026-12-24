@@ -64,7 +64,9 @@ export function clearMessage(text) {
   const t = (text ?? '').replace(/\s+/g, ' ').trim();
   const arabic = (t.match(/[\u0600-\u06FF]/g) ?? []).length;
   const technical = /\b(Error|TypeError|undefined|null|NaN|stack|exception|Uncaught|at [\w.]+ \()|\{|\}|https?:\/\//i.test(t);
-  return { ok: arabic >= 15 && t.length >= 20 && !technical, text: t, technical };
+  // "Server error, try later" for a file we know is wrong tells the visitor nothing useful.
+  const generic = /حدث خطأ في الخادم|حدث خطأ غير متوقع|حاول مرة أخرى بعد قليل/.test(t);
+  return { ok: arabic >= 15 && t.length >= 20 && !technical && !generic, text: t, technical, generic };
 }
 
 async function outcome(p, t) {
@@ -122,12 +124,13 @@ async function tryOne(b, t, key) {
     await p.goto(`${BASE}/tools/${t.id}/`, { waitUntil: 'load', timeout: 60000 });
     await p.evaluate(() => document.querySelectorAll('[data-netlify-deploy-id]').forEach((e) => e.remove()));
     if (t.kind === 'engine') {
-      for (const [sel, v] of Object.entries(t.fill ?? {})) await p.fill(sel, v).catch(() => {});
+      // Some fields (the password) only show once a file is chosen: try briefly now, again after the file.
+      for (const [sel, v] of Object.entries(t.fill ?? {})) await p.fill(sel, v, { timeout: 500 }).catch(() => {});
       await p.setInputFiles('#file-input', t.twice ? [file, file] : [file]);
       await p.waitForTimeout(700);
       const early = await p.locator('#tool-error').isVisible().catch(() => false);
       if (!early) {
-        for (const [sel, v] of Object.entries(t.fill ?? {})) await p.fill(sel, v).catch(() => {});
+        for (const [sel, v] of Object.entries(t.fill ?? {})) await p.fill(sel, v, { timeout: 3000 }).catch(() => {});
         const start = p.locator('#start-process-btn');
         if (await start.isVisible().catch(() => false)) await start.click({ timeout: 15000 });
       }
