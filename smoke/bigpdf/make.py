@@ -12,9 +12,8 @@ def page_jpeg(i):
     d.text((200, 150), f'page {i + 1}', fill=(0, 0, 0))
     b = io.BytesIO(); im.save(b, 'JPEG', quality=90); return b.getvalue()
 doc = fitz.open(); size = 0; i = 0
-jpgs = [page_jpeg(k) for k in range(6)]
 while size < target:
-    data = jpgs[i % 6] + b''  # distinct objects: fitz stores each insert separately
+    data = page_jpeg(i)  # a new image per page: PyMuPDF stores identical images only once
     p = doc.new_page(width=595, height=842)
     p.insert_image(p.rect, stream=data)
     size += len(data); i += 1
