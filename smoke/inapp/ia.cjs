@@ -33,6 +33,16 @@ async function ctxFor(b, kind, { share = false } = {}) {
   await ctx.route(/googletagmanager|google-analytics|googlesyndication|clarity|facebook\.net|saashub|turbo0|railway\.app\/api\/hit|app\.netlify\.com|netlify-cdp/, (r) => r.abort());
   return ctx;
 }
+// Removes Netlify's preview drawer (injected on previews; CSS from an init script did not stick there).
+async function go(p, url) {
+  await p.goto(url, { waitUntil: 'load' });
+  await p.evaluate(() => {
+    const kill = () => document.querySelectorAll('[data-netlify-deploy-id], iframe[title="Netlify Drawer"]').forEach((e) => e.remove());
+    kill();
+    setInterval(kill, 250);
+  });
+  await p.waitForTimeout(300);
+}
 const events = (p) => p.evaluate(() => (window.__toolEvents ?? []).map((e) => ({ name: e.name, ...e.params })));
 async function noDownload(p, fn, ms = 2500) {
   let got = false;
@@ -56,7 +66,7 @@ async function sheetImages(p) {
 const closeSheet = (p) => p.click('#fd-sheet [data-fd-close]');
 
 async function idCard(p) {
-  await p.goto(`${BASE}/tools/id-card-a4/`, { waitUntil: 'load' });
+  await go(p, `${BASE}/tools/id-card-a4/`);
   for (const [side, f] of [['front', 'card.jpg'], ['back', 'card2.jpg']]) {
     await p.setInputFiles(`#ic-file-${side}`, path.join(IN, f));
     await p.waitForSelector('#ic-apply', { state: 'visible', timeout: 15000 });
@@ -113,7 +123,7 @@ async function run() {
     await closeSheet(p);
 
     // Image compression
-    await p.goto(`${BASE}/tools/compress-image/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/compress-image/`);
     ok(await p.locator('#inapp-banner').isVisible(), `${label}: banner on compress-image`);
     await p.setInputFiles('#ci-file', [path.join(IN, 'card.jpg'), path.join(IN, 'card2.jpg')]);
     await p.click('#ci-go');
@@ -128,7 +138,7 @@ async function run() {
     await closeSheet(p);
 
     // A PDF tool on the shared engine (merge)
-    await p.goto(`${BASE}/tools/merge/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/merge/`);
     ok(await p.locator('#inapp-banner').isVisible(), `${label}: banner on merge`);
     await p.setInputFiles('#file-input', [path.join(IN, 'a.pdf'), path.join(IN, 'b.pdf')]);
     await p.click('#start-process-btn');
@@ -142,7 +152,7 @@ async function run() {
     ok(ev.some((e) => e.name === 'tool_error' && e.error_type === 'in_app_browser' && e.tool_name === 'merge'), `${label}: in_app_browser event for merge`);
 
     // Fill PDF
-    await p.goto(`${BASE}/tools/fill-pdf/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/fill-pdf/`);
     await p.setInputFiles('#pf-file-input', path.join(IN, 'a.pdf'));
     await p.waitForSelector('#pf-download-btn', { state: 'visible', timeout: 30000 });
     none = await noDownload(p, () => p.click('#pf-download-btn'), 4000);
@@ -151,7 +161,7 @@ async function run() {
     await closeSheet(p);
 
     // Vouchers
-    await p.goto(`${BASE}/tools/receipt-voucher/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/receipt-voucher/`);
     await p.fill('#vc-party', 'مؤسسة الأفق');
     await p.fill('#vc-amount', '1250');
     await p.waitForTimeout(1500);
@@ -167,7 +177,7 @@ async function run() {
   if (!/localhost/.test(BASE)) {
     const ctx = await ctxFor(b, 'fbAndroid');
     const p = await ctx.newPage();
-    await p.goto(`${BASE}/tools/unlock/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/unlock/`);
     await p.setInputFiles('#file-input', path.join(IN, 'locked.pdf'));
     await p.fill('#pdf-password', 'Masry-2026');
     await p.click('#start-process-btn');
@@ -186,7 +196,7 @@ async function run() {
   {
     const ctx = await ctxFor(b, 'igAndroid');
     const p = await ctx.newPage();
-    await p.goto(`${BASE}/tools/merge/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/merge/`);
     ok(/من جوه إنستجرام/.test(await p.locator('#inapp-banner').innerText()), 'Instagram Android: banner names Instagram');
     await ctx.close();
   }
@@ -202,7 +212,7 @@ async function run() {
     const d = await dl;
     ok(/\.pdf$/.test(d.suggestedFilename()) && !(await p.locator('#fd-sheet').count()), `Chrome Android: ID card PDF downloads as before (${d.suggestedFilename()})`);
     ok(!(await p.locator('#ic-share .fd-share').isVisible()), 'Chrome Android without share support: no share button');
-    await p.goto(`${BASE}/tools/merge/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/merge/`);
     await p.setInputFiles('#file-input', [path.join(IN, 'a.pdf'), path.join(IN, 'b.pdf')]);
     await p.click('#start-process-btn');
     await p.waitForSelector('#download-btn', { state: 'visible', timeout: 30000 });
@@ -238,7 +248,7 @@ async function run() {
       ok(shared.length === 2 && shared[1][0].type === 'application/pdf', `${label}: sheet share sends the PDF`);
       await closeSheet(p);
     }
-    await p.goto(`${BASE}/tools/merge/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/merge/`);
     await p.setInputFiles('#file-input', [path.join(IN, 'a.pdf'), path.join(IN, 'b.pdf')]);
     await p.click('#start-process-btn');
     await p.waitForSelector('#download-btn', { state: 'visible', timeout: 30000 });
@@ -251,7 +261,7 @@ async function run() {
     ok(last.length === 1 && last[0].type === 'application/pdf' && last[0].size > 500, `${label}: merge share sends the PDF ${JSON.stringify(last)}`);
     const ev = await events(p);
     ok(ev.some((e) => e.name === 'tool_download' && e.method === 'share'), `${label}: tool_download method share counted`);
-    await p.goto(`${BASE}/tools/compress-image/`, { waitUntil: 'load' });
+    await go(p, `${BASE}/tools/compress-image/`);
     await p.setInputFiles('#ci-file', [path.join(IN, 'card.jpg'), path.join(IN, 'card2.jpg')]);
     await p.click('#ci-go');
     for (let i = 0; i < 200; i++) { if (await p.evaluate(() => document.getElementById('ci-progress')?.classList.contains('hidden') && document.querySelectorAll('#ci-list li').length > 0)) break; await p.waitForTimeout(150); }
