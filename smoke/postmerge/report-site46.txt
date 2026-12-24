@@ -1,0 +1,14 @@
+== step site46 (2026-12-24T12:34:14Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/image-to-pdf/
+health: {"status":"ok","analytics":"postgres"}
+PASS | image to PDF takes HEIC/WebP
+PASS | home 200 (200)
+PASS | missing pages still 404 (404)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/compress/ answers 200 (200)
+PASS | /tools/split/ answers 200 (200)
+PASS | /tools/unlock/ answers 200 (200)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/id-card-a4/ answers 200 (200)
+PASS | /tools/compress-image/ answers 200 (200)
+PASS | /tools/fill-pdf/ answers 200 (200)
