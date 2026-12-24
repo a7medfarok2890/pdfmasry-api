@@ -19,6 +19,10 @@ const CASES = [
   { id: 'huge.png (30 MB)', file: 'huge.png', expect: 'error' },
   { id: 'slow network (1.5 Mbps, first visit)', file: 'photo-rotated.jpg', expect: 'text', net: { offline: false, latency: 150, downloadThroughput: (1.5 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 } },
   { id: 'connection drops while loading', file: 'small.png', expect: 'error', dropAfterStart: true },
+  { id: 'dense page (357 words)', file: 'dense.png', expect: 'text' },
+  { id: 'no text: tiled floor (HEIC)', file: 'iphone.heic', expect: 'notext' },
+  { id: 'no text: food on a table', file: 'phone-large.jpg', expect: 'notext' },
+  { id: 'no text: sky', file: 'portrait-rotated.jpg', expect: 'notext' },
 ];
 (async () => {
   const b = await chromium.launch();
@@ -59,7 +63,9 @@ const CASES = [
         events = await p.evaluate(() => (window.__toolEvents ?? []).map((e) => `${e.name}${e.params.error_type ? ':' + e.params.error_type : ''}`));
       } catch (e) { outcome = 'crash'; err = String(e).split('\n')[0]; }
       const r = { base, id: c.id, expect: c.expect, outcome, seconds: Math.round((Date.now() - t0) / 100) / 10, recall: text ? recall(text) : null, err: err.replace(/\s+/g, ' ').slice(0, 220), hosts: [...hosts], events };
-      r.ok = c.expect === 'text' ? outcome === 'text' && r.recall >= 60 : outcome === 'error' && err.length > 20;
+      r.ok = c.expect === 'text' ? outcome === 'text' && r.recall >= 60
+        : c.expect === 'notext' ? outcome === 'error' && err.includes('ما لقيناش نص واضح') && r.seconds < 30
+        : outcome === 'error' && err.length > 20;
       console.log(JSON.stringify(r));
       out.push(r);
       await ctx.close();
