@@ -1,0 +1,22 @@
+== step site42 (2026-12-24T06:15:31Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/id-card-a4/
+health: {"status":"ok","analytics":"postgres"}
+PASS | /tools/id-card-a4/ answers 200 (200)
+PASS | /tools/id-card-a4/ carries the in-app banner (hidden by default)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/merge/ carries the in-app banner (hidden by default)
+PASS | /tools/compress-image/ answers 200 (200)
+PASS | /tools/compress-image/ carries the in-app banner (hidden by default)
+PASS | /tools/receipt-voucher/ answers 200 (200)
+PASS | /tools/receipt-voucher/ carries the in-app banner (hidden by default)
+PASS | /tools/fill-pdf/ answers 200 (200)
+PASS | /tools/fill-pdf/ carries the in-app banner (hidden by default)
+PASS | /tools/unlock/ answers 200 (200)
+PASS | /tools/unlock/ carries the in-app banner (hidden by default)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/pdf-to-word/ carries the in-app banner (hidden by default)
+PASS | viewport-fit=cover in the viewport meta
+PASS | /tools/hijri-date-converter/ (no downloads) has no banner
+PASS | /tools/tafqeet/ (no downloads) has no banner
+PASS | home 200 (200)
+PASS | missing pages still 404 (404)
