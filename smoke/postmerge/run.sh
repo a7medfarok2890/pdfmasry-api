@@ -31,6 +31,9 @@ site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
 site41) waitfor "$SITE/tools/compress-image/" 'ci-file' ;;
 site42) waitfor "$SITE/tools/id-card-a4/" 'inapp-banner' ;;
 site43) waitfor "$SITE/tools/id-card-a4/" 'inapp-gate' ;;
+site44) waitfor "$SITE/tools/ocr/" '.heif' ;;
+site45) waitfor "$SITE/tools/compress/" '"maxFileMB":100' ;;
+site46) waitfor "$SITE/tools/image-to-pdf/" '.heif' ;;
 site37) for i in $(seq 1 60); do
     js=$(curl -s "$SITE/tools/pdf-to-excel/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u)
     deps=$(for j in $js; do curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*tool-analytics[A-Za-z0-9_.-]*\.js'; done | sort -u)
@@ -262,6 +265,32 @@ site43)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/id-card-a4/?utm_source=fb&from_inapp=1"); check '[ "$c" = 200 ]' "page with from_inapp=1 answers 200 ($c)"
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  ;;
+site44)
+  for f in worker.min.js tesseract-core-lstm.wasm.js lang/ara.traineddata.gz; do
+    hdr=$(curl -s -D - -o out/ocr-file "$SITE/ocr/5.1.1/$f" | tr -d '\r'); c=$(echo "$hdr" | head -1 | awk '{print $2}'); n=$(stat -c %s out/ocr-file)
+    check '[ "$c" = 200 ] && [ "$n" -gt 10000 ]' "OCR file /ocr/5.1.1/$f served from the site ($c, $n bytes)"
+    check 'echo "$hdr" | grep -qi "^cache-control:.*immutable"' "/ocr/5.1.1/$f cached for a year (immutable)"
+  done
+  check 'curl -s "$SITE/tools/ocr/" | grep -q "image/\*"' "OCR page takes HEIC/WebP/any image"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
+  ;;
+site45)
+  for t in compress compress-pdf-to-size; do check 'curl -s "$SITE/tools/$t/" | grep -q "\"maxFileMB\":100"' "/tools/$t/ takes files up to 100 MB"; done
+  check 'curl -s "$SITE/tools/split/" | grep -q "\"maxFileMB\":150"' "/tools/split/ takes files up to 150 MB"
+  check 'curl -s "$SITE/tools/merge/" | grep -q "\"maxFileMB\":50"' "/tools/merge/ keeps 50 MB"
+  check 'curl -s "$SITE/tools/compress/" | grep -q "100 ميجابايت"' "compress too-large message says 100 MB"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
+  ;;
+site46)
+  check 'curl -s "$SITE/tools/image-to-pdf/" | grep -q ".heic"' "image to PDF takes HEIC/WebP"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
 revert32)
   mkpdfs
