@@ -88,7 +88,8 @@ SCHEMA = [
         vhash TEXT NOT NULL,
         error_type TEXT NOT NULL DEFAULT '',
         engine TEXT NOT NULL DEFAULT '',
-        nf SMALLINT NOT NULL DEFAULT 0
+        nf SMALLINT NOT NULL DEFAULT 0,
+        os TEXT NOT NULL DEFAULT ''
     )""",
     "CREATE INDEX IF NOT EXISTS events_day ON events (day)",
     "CREATE INDEX IF NOT EXISTS events_ts ON events (ts)",
@@ -103,7 +104,7 @@ SCHEMA = [
 ]
 
 EVENT_COLUMNS = ("ts", "day", "hour", "type", "path", "tool", "ref", "utm_source", "utm_medium",
-                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf")
+                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf", "os")
 
 
 class Store:
@@ -126,11 +127,12 @@ class Store:
 
     def _migrate(self):
         """Columns added after the first release (nf: the page was the
-        site's 404 page)."""
-        if self.postgres:
-            self._run("ALTER TABLE events ADD COLUMN IF NOT EXISTS nf SMALLINT NOT NULL DEFAULT 0", ())
-        elif "nf" not in {row[1] for row in self._run("PRAGMA table_info(events)", ())}:
-            self._run("ALTER TABLE events ADD COLUMN nf SMALLINT NOT NULL DEFAULT 0", ())
+        site's 404 page; os: android / ios / other, from the user agent)."""
+        for col, ddl in (("nf", "SMALLINT NOT NULL DEFAULT 0"), ("os", "TEXT NOT NULL DEFAULT ''")):
+            if self.postgres:
+                self._run(f"ALTER TABLE events ADD COLUMN IF NOT EXISTS {col} {ddl}", ())
+            elif col not in {row[1] for row in self._run("PRAGMA table_info(events)", ())}:
+                self._run(f"ALTER TABLE events ADD COLUMN {col} {ddl}", ())
 
     def _connect(self):
         if self.postgres:
@@ -285,6 +287,17 @@ def device_of(user_agent: str, touch_mac: bool = False) -> str:
     return "desktop"
 
 
+def os_of(user_agent: str, touch_mac: bool = False) -> str:
+    """android, ios or other: only the phone's system family, for the
+    "open in Chrome" numbers (Android opens Chrome by itself, iPhone can't)."""
+    ua = user_agent.lower()
+    if "android" in ua:
+        return "android"
+    if "iphone" in ua or "ipad" in ua or "ipod" in ua or ("macintosh" in ua and touch_mac):
+        return "ios"
+    return "other"
+
+
 def is_bot(user_agent: str) -> bool:
     return not user_agent or bool(_BOT_RE.search(user_agent))
 
@@ -335,6 +348,31 @@ class RateLimiter:
             return True
 
 
+# The site's "open in Chrome / Safari" message inside Facebook / Messenger / Instagram
+# (tool_error types sent by the site): shown, button tapped, opened by itself (Android),
+# "continue here", and visits that then arrived in a real browser (from_inapp=1).
+# in_app_browser: a download tried inside the app's browser (the older fallback).
+IN_APP_STEPS = ("in_app_gate_shown", "in_app_open_click", "in_app_open_auto", "in_app_stay",
+                "in_app_arrived", "in_app_browser")
+IN_APP_SYSTEMS = ("android", "ios", "other", "unknown")
+
+
+def in_app_conversion(counts: Counter) -> dict:
+    """{"steps": {step: {android, ios, other, unknown, total}}, "success_rate": {system: %}}.
+    Success = arrivals in a real browser ÷ times the message was shown."""
+    steps = {st: {sy: 0 for sy in IN_APP_SYSTEMS} for st in IN_APP_STEPS}
+    for key, v in counts.items():
+        st, _, sy = key.partition("|")
+        if st in steps:
+            steps[st][sy if sy in steps[st] else "unknown"] += v
+    for st in steps:
+        steps[st]["total"] = sum(steps[st][sy] for sy in IN_APP_SYSTEMS)
+    shown, arrived = steps["in_app_gate_shown"], steps["in_app_arrived"]
+    rate = {sy: (round(min(100.0, 100 * arrived[sy] / shown[sy]), 1) if shown[sy] else None)
+            for sy in ("android", "ios", "total")}
+    return {"steps": steps, "success_rate": rate}
+
+
 class Analytics:
     def __init__(self, store: Store, geo: Optional[Geo] = None):
         self.store = store
@@ -380,6 +418,7 @@ class Analytics:
             _clean_token(data.get("et")) if etype == "tool_error" else "",
             _clean_token(data.get("en")) if etype == "tool_success" else "",
             1 if etype == "pageview" and data.get("nf") is True else 0,
+            os_of(user_agent, data.get("tm") is True),
         )
         self.store.execute(
             f"INSERT INTO events ({', '.join(EVENT_COLUMNS)}) VALUES ({', '.join('?' * len(EVENT_COLUMNS))})", row
@@ -396,7 +435,7 @@ class Analytics:
         that day (a scanner, or someone with a broken link) is not counted
         as a visitor: they show up only in the 404 numbers."""
         rows = self.store.execute(
-            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf "
+            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf, os "
             "FROM events WHERE day = ? ORDER BY ts",
             (day,),
         )
@@ -408,8 +447,8 @@ class Analytics:
         pages, pages404, hour_pv = Counter(), Counter(), Counter()
         hour_v: dict[int, set] = defaultdict(set)
         first: dict[str, tuple] = {}
-        success, tools, errors = Counter(), Counter(), Counter()
-        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf in rows:
+        success, tools, errors, inapp = Counter(), Counter(), Counter(), Counter()
+        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_ in rows:
             if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
                 first[vh] = (ts, etype, ref, us, uc, country, device)
             if etype == "pageview":
@@ -419,6 +458,10 @@ class Analytics:
                 pages[path] += 1
                 hour_pv[int(hour)] += 1
                 hour_v[int(hour)].add(vh)
+                continue
+            if etype == "tool_error" and err in IN_APP_STEPS:
+                # The "open in Chrome" message, not a tool failure: counted apart, by phone system.
+                inapp[f"{err}|{os_ or 'unknown'}"] += 1
                 continue
             tools[f"{tool}|{etype}"] += 1
             if etype == "tool_success":
@@ -444,7 +487,7 @@ class Analytics:
             dev[device or "desktop"] += 1
         for kind, counter in (("source_v", src_v), ("source_s", src_s), ("campaign_v", camp_v),
                               ("campaign_s", camp_s), ("country", ctry), ("device", dev),
-                              ("tool", tools), ("error", errors)):
+                              ("tool", tools), ("error", errors), ("inapp", inapp)):
             out += [(kind, k, n) for k, n in counter.items() if n]
         return out
 
@@ -525,6 +568,7 @@ class Analytics:
         hours = [{"hour": f"{h:02d}", "pageviews": kinds["hour_pv"].get(f"{h:02d}", 0),
                   "visitors": kinds["hour_v"].get(f"{h:02d}", 0)} for h in range(24)]
         return {
+            "inapp": in_app_conversion(kinds["inapp"]),
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},
