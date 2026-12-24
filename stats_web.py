@@ -254,6 +254,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 <div class="card scroll"><h2>الحملات (utm_campaign)</h2><table id="t-campaigns"></table></div>
 </div>
 <div class="card scroll gap" id="tools-card"><h2>الأدوات</h2><table id="t-tools"></table></div>
+<div class="card scroll gap" id="inapp-card"><h2>التحويل لـ Chrome (من جوه فيسبوك وإنستجرام وماسنجر)</h2><p class="note">الرسالة اللي بتطلب من الزائر يفتح الصفحة في Chrome (أو Safari على آيفون) قبل ما يبدأ. «وصلوا Chrome فعلاً» = زيارات وصلت المتصفح الحقيقي من اللينك ده. نسبة النجاح = اللي وصلوا ÷ مرات ظهور الرسالة. الخطوات دي مش محسوبة في أخطاء الأدوات.</p><table id="t-inapp"></table></div>
 <div class="grid">
 <div class="card scroll"><h2>أكتر الصفحات</h2><table id="t-pages"></table><button class="more" id="more-pages" type="button"></button></div>
 <div class="card scroll"><h2>صفحات مش موجودة (404)</h2><p class="note" id="nf-note"></p><table id="t-404"></table></div>
@@ -321,6 +322,12 @@ function render(d){{
   var nf=d.not_found;
   $('nf-note').textContent=fmt(nf.pageviews)+' زيارة لصفحات مش موجودة. '+fmt(nf.visitors_only_404)+' منهم ما شافوش غير صفحة 404 (غالباً بوتات أو روابط غلط) ومش محسوبين في الزوار.';
   table($('t-404'),[['المسار'],['زيارات',1]],nf.paths.slice(0,10).map(function(r){{return ['<span class="path">'+esc(r.key)+'</span>',fmt(r.value)];}}));
+  var ia=d.inapp||{{steps:{{}},success_rate:{{}}}},IA=[['ظهور الرسالة','in_app_gate_shown'],['ضغط «افتح في Chrome»','in_app_open_click'],['فتح تلقائي (أندرويد بس)','in_app_open_auto'],['«كمّل هنا على أي حال»','in_app_stay'],['وصلوا Chrome فعلاً','in_app_arrived'],['تحميل اتجرّب جوه التطبيق','in_app_browser']];
+  function iaCell(st,sy){{var r=ia.steps[st]||{{}};return fmt(r[sy]||0);}}
+  function rate(sy){{var v=ia.success_rate[sy];return v==null?'–':v+'%';}}
+  var iaRows=IA.map(function(x){{return [x[0],iaCell(x[1],'android'),iaCell(x[1],'ios'),iaCell(x[1],'total')];}});
+  iaRows.push(['<strong>نسبة النجاح</strong>','<strong>'+rate('android')+'</strong>','<strong>'+rate('ios')+'</strong>','<strong>'+rate('total')+'</strong>']);
+  table($('t-inapp'),[['الخطوة'],['أندرويد',1],['آيفون',1],['الكل',1]],(ia.steps.in_app_gate_shown||{{}}).total||(ia.steps.in_app_arrived||{{}}).total?iaRows:[]);
   table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+esc(k[1]),fmt(r.value)];}}));
   var cs=d.countries.slice(0,15),rest=d.countries.slice(15).reduce(function(n,r){{return n+r.value;}},0);
   var crow=cs.map(function(r){{return [esc(country(r.key)),fmt(r.value),pct(r.value,tv)];}});if(rest)crow.push(['دول تانية ('+(d.countries.length-15)+')',fmt(rest),pct(rest,tv)]);

@@ -465,3 +465,90 @@ def test_old_table_without_nf_gets_the_column(tmp_path):
     store = analytics.Store(sqlite_path=path)
     assert store.execute("SELECT nf FROM events") == [(0,)]
     store.close()
+
+
+# ── "Open in Chrome" conversion (site: in_app_* tool_error types) ──────────
+FB_ANDROID = "Mozilla/5.0 (Linux; Android 13; SM-A515F Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.230 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/447.0.0.40.110;]"
+FB_IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBDV/iPhone14,5;FBSV/17.2]"
+SAFARI_IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1"
+
+
+def test_os_of():
+    assert analytics.os_of(FB_ANDROID) == "android"
+    assert analytics.os_of(CHROME) == "android"
+    assert analytics.os_of(FB_IPHONE) == "ios"
+    assert analytics.os_of(SAFARI_IPHONE) == "ios"
+    assert analytics.os_of("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605", touch_mac=True) == "ios"
+    assert analytics.os_of(DESKTOP) == "other"
+
+
+def test_in_app_conversion_by_system_and_kept_out_of_tool_errors(a):
+    t = "id-card-a4"
+    for i in range(10):  # 10 Android visitors see the message, 6 tap, 3 stay, 7 arrive in Chrome
+        ip = f"41.33.1.{i}"
+        hit(a, "tool_error", ua=FB_ANDROID, ip=ip, tool=t, et="in_app_gate_shown")
+        if i < 6:
+            hit(a, "tool_error", ua=FB_ANDROID, ip=ip, tool=t, et="in_app_open_click")
+        if i < 8:
+            hit(a, "tool_error", ua=FB_ANDROID, ip=ip, tool=t, et="in_app_open_auto")
+        if i >= 7:
+            hit(a, "tool_error", ua=FB_ANDROID, ip=ip, tool=t, et="in_app_stay")
+        if i < 7:
+            hit(a, "tool_error", ua=CHROME, ip=ip, tool=t, et="in_app_arrived")
+    for i in range(4):  # 4 iPhone visitors, 1 arrives in Safari
+        ip = f"41.33.2.{i}"
+        hit(a, "tool_error", ua=FB_IPHONE, ip=ip, tool=t, et="in_app_gate_shown")
+        hit(a, "tool_error", ua=FB_IPHONE, ip=ip, tool=t, et="in_app_open_click")
+    hit(a, "tool_error", ua=SAFARI_IPHONE, ip="41.33.2.0", tool=t, et="in_app_arrived")
+    hit(a, "tool_error", ua=CHROME, tool=t, et="corrupted_pdf")  # a real tool error
+    hit(a, "tool_success", ua=CHROME, tool=t)
+
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 60)
+    st = s["inapp"]["steps"]
+    assert st["in_app_gate_shown"] == {"android": 10, "ios": 4, "other": 0, "unknown": 0, "total": 14}
+    assert st["in_app_open_click"]["android"] == 6 and st["in_app_open_click"]["ios"] == 4
+    assert st["in_app_open_auto"]["android"] == 8 and st["in_app_open_auto"]["ios"] == 0
+    assert st["in_app_stay"]["total"] == 3
+    assert st["in_app_arrived"] == {"android": 7, "ios": 1, "other": 0, "unknown": 0, "total": 8}
+    assert s["inapp"]["success_rate"] == {"android": 70.0, "ios": 25.0, "total": round(100 * 8 / 14, 1)}
+    # The tool table and the error list only see the real error.
+    row = next(r for r in s["tools"] if r["tool"] == t)
+    assert row["error"] == 1 and row["success"] == 1 and row["success_rate"] == 50.0
+    assert s["errors"] == [{"key": f"{t}|corrupted_pdf", "value": 1}]
+    assert s["totals"]["tool_error"] == 1
+
+
+def test_in_app_conversion_survives_the_daily_rollup(a):
+    hit(a, "tool_error", ua=FB_ANDROID, tool="merge", et="in_app_gate_shown")
+    hit(a, "tool_error", ua=CHROME, tool="merge", et="in_app_arrived")
+    a.maintain(now=NOON + 2 * 86400)  # the day is rolled into `daily`
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 2 * 86400)
+    assert s["inapp"]["steps"]["in_app_gate_shown"]["android"] == 1
+    assert s["inapp"]["success_rate"]["android"] == 100.0
+
+
+def test_events_from_before_the_os_column_count_as_unknown(a):
+    hit(a, "tool_error", ua=FB_ANDROID, tool="merge", et="in_app_gate_shown")
+    a.store.execute("UPDATE events SET os = ''")
+    day = date(2026, 12, 20)
+    st = a.summary(day, day, now=NOON + 60)["inapp"]["steps"]["in_app_gate_shown"]
+    assert st["unknown"] == 1 and st["total"] == 1 and st["android"] == 0
+
+
+def test_old_table_without_os_gets_the_column(tmp_path):
+    import sqlite3
+    path = str(tmp_path / "old.sqlite3")
+    con = sqlite3.connect(path)
+    con.execute(analytics.SCHEMA[0].replace(",\n        os TEXT NOT NULL DEFAULT ''", ""))
+    con.execute("INSERT INTO events (ts, day, hour, type, path, vhash) VALUES (1, '2026-12-20', 12, 'pageview', '/', 'h')")
+    con.commit(); con.close()
+    store = analytics.Store(sqlite_path=path)
+    assert store.execute("SELECT os FROM events") == [("",)]
+    store.close()
+
+
+def test_stats_page_has_the_conversion_section(a):
+    src = open(stats_web.__file__, encoding="utf-8").read()
+    assert "التحويل لـ Chrome" in src and "t-inapp" in src and "نسبة النجاح" in src
