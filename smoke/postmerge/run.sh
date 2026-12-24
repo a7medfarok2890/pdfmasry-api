@@ -28,6 +28,7 @@ echo "== step $STEP ($(date -u +%FT%TZ))"
 case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
 site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
+site41) waitfor "$SITE/tools/compress-image/" 'ci-file' ;;
 site37) for i in $(seq 1 60); do
     js=$(curl -s "$SITE/tools/pdf-to-excel/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u)
     deps=$(for j in $js; do curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*tool-analytics[A-Za-z0-9_.-]*\.js'; done | sort -u)
@@ -207,6 +208,22 @@ preview40|site40)
   check 'curl -s "$SITE/" | grep -q "href=\"/tools/\"[^>]*>الأدوات المجانية"' "header 'الأدوات المجانية' points to /tools/"
   check 'curl -s "$SITE/tools/merge/" | grep -q "href=\"/tools/\""' "tool page breadcrumb points to /tools/"
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/merge/"); check '[ "$c" = 200 ]' "/tools/merge/ still 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  ;;
+site41)
+  for u in tools/compress-image tools/compress-image-to-kb blog/compress-image-without-losing-quality; do
+    c=$(curl -s -o "out/$(basename $u).html" -w '%{http_code}' "$SITE/$u/"); check '[ "$c" = 200 ]' "/$u/ answers 200 ($c)"
+    check 'grep -q "rel=\"canonical\" href=\"https://pdfmasry.com/$u/\"" "out/$(basename $u).html"' "/$u/ self canonical"
+    check 'curl -s "$SITE/sitemap-0.xml" | grep -q "https://pdfmasry.com/$u/</loc>"' "/$u/ in sitemap"
+  done
+  check 'grep -q "<title>ضغط الصور أونلاين مجاناً — تصغير حجم الصورة JPG وPNG" out/compress-image.html' "compress-image title"
+  check 'grep -q "<title>ضغط صورة لحجم محدد — تصغير الصورة إلى 100 أو 200 كيلو" out/compress-image-to-kb.html' "compress-image-to-kb title"
+  for f in compress-image compress-image-to-kb; do n=$(grep -c '"@type":"FAQPage"' out/$f.html); check '[ "$n" -ge 1 ]' "$f has FAQPage ($n)"; done
+  check 'grep -q "href=\"/tools/compress-image-to-kb/\"" out/compress-image.html && grep -q "href=\"/tools/compress-image/\"" out/compress-image-to-kb.html' "the two pages link to each other"
+  check 'grep -q "7.38 MB" out/compress-image-without-losing-quality.html' "article carries the measured numbers"
+  for t in id-card-a4 image-to-pdf compress compress-pdf-to-size; do check 'curl -s "$SITE/tools/$t/" | grep -q "/tools/compress-image"' "/tools/$t/ links to the image tool"; done
+  check 'curl -s "$SITE/tools/" | grep -q "href=\"/tools/compress-image/\""' "/tools/ lists the image tool"
+  for t in merge id-card-a4 unlock; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ still 200 ($c)"; done
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   ;;
 revert32)
