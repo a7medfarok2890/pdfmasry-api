@@ -29,6 +29,7 @@ case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
 site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
 site41) waitfor "$SITE/tools/compress-image/" 'ci-file' ;;
+site42) waitfor "$SITE/tools/id-card-a4/" 'inapp-banner' ;;
 site37) for i in $(seq 1 60); do
     js=$(curl -s "$SITE/tools/pdf-to-excel/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u)
     deps=$(for j in $js; do curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*tool-analytics[A-Za-z0-9_.-]*\.js'; done | sort -u)
@@ -224,6 +225,16 @@ site41)
   for t in id-card-a4 image-to-pdf compress compress-pdf-to-size; do check 'curl -s "$SITE/tools/$t/" | grep -q "/tools/compress-image"' "/tools/$t/ links to the image tool"; done
   check 'curl -s "$SITE/tools/" | grep -q "href=\"/tools/compress-image/\""' "/tools/ lists the image tool"
   for t in merge id-card-a4 unlock; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ still 200 ($c)"; done
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  ;;
+site42)
+  for t in id-card-a4 merge compress-image receipt-voucher fill-pdf unlock pdf-to-word; do
+    c=$(curl -s -o "out/$t.html" -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"
+    check 'grep -q "id=\"inapp-banner\"" "out/$t.html"' "/tools/$t/ carries the in-app banner (hidden by default)"
+  done
+  check 'grep -q "viewport-fit=cover" out/merge.html' "viewport-fit=cover in the viewport meta"
+  for t in hijri-date-converter tafqeet; do check '! curl -s "$SITE/tools/$t/" | grep -q "id=\"inapp-banner\""' "/tools/$t/ (no downloads) has no banner"; done
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   ;;
 revert32)

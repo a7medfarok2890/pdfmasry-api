@@ -37,7 +37,16 @@ async function go(p, url) {
     return el ? getComputedStyle(el).display : 'absent';
   }));
 }
-const events = (p) => p.evaluate(() => (window.__toolEvents ?? []).map((e) => ({ name: e.name, ...e.params })));
+// Previews keep tool events in window.__toolEvents; on pdfmasry.com they go to gtag → dataLayer
+// (Google's script itself is blocked above, so nothing reaches GA4 from this test).
+const events = (p) => p.evaluate(() => {
+  const own = (window.__toolEvents ?? []).map((e) => ({ name: e.name, ...e.params }));
+  if (own.length) return own;
+  return (window.dataLayer ?? [])
+    .map((a) => Array.from(a))
+    .filter((a) => a[0] === 'event' && /^tool_/.test(a[1]))
+    .map((a) => ({ name: a[1], ...a[2] }));
+});
 async function noDownload(p, fn, ms = 2500) {
   let got = false;
   const h = () => { got = true; };
