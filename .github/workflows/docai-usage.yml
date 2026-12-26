@@ -1,0 +1,28 @@
+name: Document AI usage report
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/docai-usage/ref.txt]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q google-auth requests
+      - name: Read Cloud Monitoring (totals only)
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
+          GOOGLE_CLOUD_PROJECT_ID: ${{ secrets.GOOGLE_CLOUD_PROJECT_ID }}
+          GOOGLE_CLOUD_LOCATION: ${{ secrets.GOOGLE_CLOUD_LOCATION }}
+          GOOGLE_DOCAI_FORM_PROCESSOR_ID: ${{ secrets.GOOGLE_DOCAI_FORM_PROCESSOR_ID }}
+        run: python smoke/docai-usage/usage.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f smoke/docai-usage/usage.json && git commit -q -m "Document AI usage output [skip ci]" && git pull -q --rebase && git push -q || true
