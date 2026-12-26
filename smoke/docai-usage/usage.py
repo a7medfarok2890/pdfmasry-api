@@ -7,6 +7,9 @@ import datetime as dt, hashlib, json, os, sys
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
+missing = [n for n in ("GOOGLE_APPLICATION_CREDENTIALS_JSON", "GOOGLE_CLOUD_PROJECT_ID", "GOOGLE_CLOUD_LOCATION", "GOOGLE_DOCAI_FORM_PROCESSOR_ID") if not os.environ.get(n)]
+if missing:
+    print("missing secrets (names only):", missing); sys.exit(1)
 info = json.loads(os.environ["GOOGLE_APPLICATION_CREDENTIALS_JSON"])
 creds = service_account.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/cloud-platform"])
 s = AuthorizedSession(creds)
