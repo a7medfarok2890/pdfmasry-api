@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q requests python-docx openpyxl
-      - run: python smoke/docai-compare/compare.py
+      - run: python smoke/docai-compare/$(awk '{print $2}' smoke/docai-compare/ref.txt)
       - name: Save
         if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f smoke/docai-compare/report.* smoke/docai-compare/out && git commit -q -m "Document AI comparison output [skip ci]" && git pull -q --rebase && git push -q || true
+          git add -f smoke/docai-compare/report.* smoke/docai-compare/after-on.md smoke/docai-compare/out && git commit -q -m "Document AI comparison output [skip ci]" && git pull -q --rebase && git push -q || true
