@@ -1,0 +1,41 @@
+name: App (PWA) check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/pwa/ref.txt]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        working-directory: smoke/pwa/site
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Headers on the deployed site
+        run: |
+          B=$(awk '{print $2}' smoke/pwa/ref.txt)
+          {
+            h=$(curl -sI "$B/sw.js" | tr -d '\r'); echo "$h" | grep -qi '^cache-control: no-cache' && echo "PASS | /sw.js Cache-Control: no-cache (a new version is found on the next visit)" || echo "FAIL | /sw.js headers: $(echo "$h" | grep -i cache-control)"
+            h=$(curl -sI "$B/manifest.webmanifest" | tr -d '\r'); echo "$h" | grep -qi '^content-type: application/manifest+json' && echo "PASS | manifest served as application/manifest+json" || echo "FAIL | manifest content-type: $(echo "$h" | grep -i content-type)"
+            c=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$B/site.webmanifest"); case "$c" in 301*manifest.webmanifest) echo "PASS | /site.webmanifest → /manifest.webmanifest ($c)";; *) echo "FAIL | /site.webmanifest: $c";; esac
+            for p in /app/ /offline/ /icons/maskable-512.png /apple-touch-icon.png; do c=$(curl -s -o /dev/null -w '%{http_code}' "$B$p"); [ "$c" = 200 ] && echo "PASS | $p answers 200" || echo "FAIL | $p answers $c"; done
+            n=$(curl -s "$B/offline/" | grep -c 'noindex'); [ "$n" -gt 0 ] && echo "PASS | /offline/ is noindex" || echo "FAIL | /offline/ not noindex"
+          } | tee smoke/pwa/headers.txt
+      - name: App checks (Chromium, Pixel 7 / iPhone 13)
+        working-directory: smoke/pwa/site
+        run: |
+          mkdir -p ../shots
+          LANG=C.UTF-8 node scripts/e2e/pwa.mjs "$(awk '{print $2}' ../ref.txt)" ../shots > ../report.txt 2>&1 || true
+          cat ../report.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f smoke/pwa/report.txt smoke/pwa/headers.txt smoke/pwa/shots && git commit -q -m "App check output [skip ci]" && git pull -q --rebase && git push -q || true
