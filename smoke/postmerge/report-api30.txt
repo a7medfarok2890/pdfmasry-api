@@ -1,0 +1,8 @@
+== step api30 (2026-12-26T06:51:54Z)
+health: {"status":"ok","analytics":"postgres"}
+PASS | visitor request (no mark) to pdf-to-excel still uses Document AI (200, docai None)
+PASS | visitor request (no mark) to pdf-to-word still uses Document AI (200, docai None)
+PASS | X-Pdfmasry-Test: 1 gets the free engine (200, fallback test)
+PASS | ?test=1 gets the free engine (200, fallback test)
+PASS | any other value (X-Pdfmasry-Test: 0) is ignored: Document AI (200, docai None)
+PASS | /health ok ({"status":"ok","analytics":"postgres"})
