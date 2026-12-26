@@ -34,6 +34,13 @@ site43) waitfor "$SITE/tools/id-card-a4/" 'inapp-gate' ;;
 site44) waitfor "$SITE/tools/ocr/" '.heif' ;;
 site45) waitfor "$SITE/tools/compress/" '"maxFileMB":100' ;;
 site46) waitfor "$SITE/tools/image-to-pdf/" '.heif' ;;
+site47) for i in $(seq 1 60); do hit=0
+    for j in $(curl -s "$SITE/tools/ocr/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u); do
+      body=$(curl -s "$SITE$j"); echo "$body" | grep -q 'ما لقيناش نص واضح' && hit=1
+      for d in $(echo "$body" | grep -o '[A-Za-z0-9_.-]*\.js' | sort -u); do curl -s "$SITE/_astro/$d" | grep -q 'ما لقيناش نص واضح' && hit=1; done
+    done
+    [ $hit = 1 ] && { echo "INFO | new OCR code live after ~$((i*15))s"; break; }; sleep 15
+  done; [ $hit = 1 ] || echo "FAIL | build not live after 15 min" ;;
 site37) for i in $(seq 1 60); do
     js=$(curl -s "$SITE/tools/pdf-to-excel/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u)
     deps=$(for j in $js; do curl -s "$SITE$j" | grep -o '[A-Za-z0-9_.-]*tool-analytics[A-Za-z0-9_.-]*\.js'; done | sort -u)
@@ -291,6 +298,13 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
+  ;;
+site47)
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/ocr/"); check '[ "$c" = 200 ]' "/tools/ocr/ answers 200 ($c)"
+  for f in worker.min.js tesseract-core-lstm.wasm.js lang/ara.traineddata.gz; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/ocr/5.1.1/$f"); check '[ "$c" = 200 ]' "OCR file /ocr/5.1.1/$f still served ($c)"; done
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
+  for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf image-to-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
 revert32)
   mkpdfs
