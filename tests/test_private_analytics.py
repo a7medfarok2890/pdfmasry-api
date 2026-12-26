@@ -591,3 +591,24 @@ def test_app_counts_survive_the_daily_rollup(a):
     day = date(2026, 12, 20)
     s = a.summary(day, day, now=NOON + 2 * 86400)
     assert s["app"]["steps"]["app_installed"]["android"] == 1 and s["app"]["visitors"] == 1
+
+
+def test_home_icon_clicks_per_tool_kept_out_of_tool_errors(a):
+    for i in range(3):
+        hit(a, "tool_error", ip=f"41.40.5.{i}", tool="id-card-a4", et="home_quick_tool_click")
+    hit(a, "tool_error", ip="41.40.5.9", tool="compress", et="home_quick_tool_click")
+    hit(a, "tool_error", tool="merge", et="corrupted_pdf")  # a real tool error
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 60)
+    assert s["home_quick"] == [{"key": "id-card-a4", "value": 3}, {"key": "compress", "value": 1}]
+    assert s["errors"] == [{"key": "merge|corrupted_pdf", "value": 1}]
+    assert all(r["tool"] not in ("id-card-a4", "compress") for r in s["tools"])
+    assert s["totals"]["tool_error"] == 1
+
+
+def test_home_icon_clicks_survive_the_daily_rollup(a):
+    hit(a, "tool_error", tool="pdf-to-word", et="home_quick_tool_click")
+    a.maintain(now=NOON + 2 * 86400)
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 2 * 86400)
+    assert s["home_quick"] == [{"key": "pdf-to-word", "value": 1}]
