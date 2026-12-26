@@ -256,7 +256,7 @@ PASS [desktop] footer: «هاتف: 0555 123 456», «البريد: info@alnukhba
 PASS [desktop] template «modern» draws the company name
 PASS [desktop] template «simple» draws the company name
 PASS [desktop] template «formal» draws the company name
-PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 55ca7d077ce2…), file «receipt-voucher-RV-0001.pdf»
+PASS [desktop] template: the downloaded PDF is the previewed PDF (sha256 49eb4bb2d303…), file «receipt-voucher-RV-0001.pdf»
 PASS [desktop] file name: receipt-voucher-RV-0001.pdf
 PASS [desktop] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [desktop] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -309,7 +309,7 @@ PASS [phone 390px] footer: «هاتف: 0555 123 456», «البريد: info@alnu
 PASS [phone 390px] template «modern» draws the company name
 PASS [phone 390px] template «simple» draws the company name
 PASS [phone 390px] template «formal» draws the company name
-PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 28659d9ee849…), file «receipt-voucher-RV-0001.pdf»
+PASS [phone 390px] template: the downloaded PDF is the previewed PDF (sha256 f2298025782d…), file «receipt-voucher-RV-0001.pdf»
 PASS [phone 390px] file name: receipt-voucher-RV-0001.pdf
 PASS [phone 390px] the PDF's Arabic is connected (288 joined letter forms, 0 loose letters) and contains the amount in words
 PASS [phone 390px] after downloading: "تم تحميل RV-0001. الرقم التالي لهذا النوع: RV-0002 — اضغط «سند جديد» ل…"
@@ -347,7 +347,7 @@ PASS [phone 390px] importing a wrong file: "الملف ليس ملف إعداد�
 == id card on the home page
 PASS | home page links to /tools/id-card-a4/ (2 link(s))
 == id card (scripts/e2e/id-card-a4.mjs)
-PASS [phone 390px] privacy promise shown at the top of the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح…»
+PASS [phone 390px] privacy promise shown above the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح»
 PASS [phone 390px] no horizontal scrolling
 PASS [phone 390px] «صوّر» opens the back camera (capture=environment)
 PASS [phone 390px] the corner editor opens after taking the photo
@@ -365,13 +365,13 @@ PASS [phone 390px] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 3
 PASS [phone 390px] print: one A4 page (210 × 297 mm)
 PASS [phone 390px] black and white: grey pixels (r 220, g 220, b 220)
 PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (8.0 px)
-PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.7 s, kept at 3000×2250
+PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 1.8 s, kept at 3000×2250
 PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
 PASS [phone 390px] «مسح الصور» removes both photos from the page
-PASS [phone 390px] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
+PASS [phone 390px] no request sent the photos: 2 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
 PASS [phone 390px] nothing stored in the browser (localStorage 1 key(s) as before, IndexedDB 0 database(s))
 PASS [phone 390px] no errors in the console
-PASS [desktop] privacy promise shown at the top of the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح…»
+PASS [desktop] privacy promise shown above the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر. كل حاجة بتحصل جوه متصفح»
 PASS [desktop] no horizontal scrolling
 PASS [desktop] «صوّر» opens the back camera (capture=environment)
 PASS [desktop] the corner editor opens after taking the photo
@@ -503,10 +503,10 @@ PASS phone: 496 KB ≤ 500 KB in 4 attempts
 PASS phone: no console errors 
 | الحالة | الأصلي | المطلوب | الناتج | النتيجة | المحاولات | الوقت | الإعدادات |
 |---|---|---|---|---|---|---|---|
-| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 8.3 ث | 72 DPI، جودة 30% |
-| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.4 ث | — |
-| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 10.3 ث | 96 DPI، جودة 40% |
-| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 15.7 ث | 72 DPI، جودة 30%، أبيض وأسود |
+| scan 15MB → 200KB (5 ص) | 14.82 MB | 200 KB | 181 KB | ok | 2 | 8.5 ث | 72 DPI، جودة 30% |
+| small text → 200KB (1 ص) | 2 KB | 200 KB | 2 KB | already-small | 0 | 0.1 ث | — |
+| 40 pages → 1MB (40 ص) | 8.89 MB | 1.00 MB | 865 KB | ok | 2 | 10.4 ث | 96 DPI، جودة 40% |
+| 60 photo pages → 100KB (60 ص) | 13.31 MB | 100 KB | 625 KB | unreachable | 2 | 16.1 ث | 72 DPI، جودة 30%، أبيض وأسود |
 | scan → 350 KB custom, B&W (5 ص) | 14.82 MB | 350 KB | 325 KB | ok | 2 | 8.8 ث | 100 DPI، جودة 45%، أبيض وأسود |
 == file previews (scripts/e2e/pdf-preview.mjs)
 PASS CSP frame-src allows blob: (blob: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com)
@@ -547,12 +547,12 @@ PASS image-to-pdf: no CSP errors
 PASS ocr: image preview shows (300px wide)
 PASS ocr: no CSP errors 
 == sitemap
-PASS | live sitemap: 82 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
+PASS | live sitemap: 83 URLs, date converter 1, tafqeet 1, voucher pages 3, id card 1
 == icons as served
 PASS | pages reference no un-hashed /fonts/fa/ font []
 PASS | served fonts: Brands 400 -> inline, Free 400 -> inline, Free 900 -> /_astro/fa-solid-900.pW121O8H.woff2
 PASS | icons used on the pages without a CSS rule: []
-PASS | icons whose glyph is missing from the served fonts: [] (checked 83 icons)
+PASS | icons whose glyph is missing from the served fonts: [] (checked 84 icons)
 PASS | fa-signature: glyph in the served solid font
 PASS | fa-eraser: glyph in the served solid font
 PASS | fa-calendar-days: glyph in the served solid font
