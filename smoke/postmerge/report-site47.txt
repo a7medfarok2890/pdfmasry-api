@@ -1,0 +1,18 @@
+== step site47 (2026-12-26T05:37:31Z)
+INFO | new OCR code live after ~15s
+health: {"status":"ok","analytics":"postgres"}
+PASS | /tools/ocr/ answers 200 (200)
+PASS | OCR file /ocr/5.1.1/worker.min.js still served (200)
+PASS | OCR file /ocr/5.1.1/tesseract-core-lstm.wasm.js still served (200)
+PASS | OCR file /ocr/5.1.1/lang/ara.traineddata.gz still served (200)
+PASS | home 200 (200)
+PASS | missing pages still 404 (404)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/compress/ answers 200 (200)
+PASS | /tools/split/ answers 200 (200)
+PASS | /tools/unlock/ answers 200 (200)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/id-card-a4/ answers 200 (200)
+PASS | /tools/compress-image/ answers 200 (200)
+PASS | /tools/fill-pdf/ answers 200 (200)
+PASS | /tools/image-to-pdf/ answers 200 (200)
