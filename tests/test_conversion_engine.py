@@ -235,3 +235,86 @@ def test_unmarked_request_still_uses_document_ai(tool, monkeypatch):
         r = asyncio.run(go(headers, url))
         assert r.status_code == 200 and r.json()["engine"] == "docai"
     assert len(calls) == 2
+
+
+# ── A scanned PDF to Excel without Document AI: a clear message, not a server error ──
+def _scanned_pdf_bytes(pages=1):
+    import fitz
+    doc = fitz.open()
+    img = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 60, 40), False)
+    img.clear_with(200)
+    for _ in range(pages):
+        page = doc.new_page()
+        page.insert_image(fitz.Rect(50, 50, 550, 400), pixmap=img)
+    return doc.tobytes()
+
+
+def _post_bytes(tool, data):
+    async def go():
+        transport = httpx.ASGITransport(app=main.app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.post(f"/api/{tool}", files={"file": ("scan.pdf", data, "application/pdf")})
+
+    return asyncio.run(go())
+
+
+@pytest.mark.parametrize("reason", ["timeout", "quota", "error", "daily_cap"])
+def test_scanned_pdf_to_excel_without_docai_says_busy(reason, monkeypatch):
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason=reason))
+    called = []
+    monkeypatch.setattr(main, "process_pdf_to_xlsx", lambda i, o: called.append(i))
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes())
+    assert r.status_code == 503
+    assert r.json()["detail"].endswith("(scanned_busy)") and "حوّل الملف لـ Word" in r.json()["detail"]
+    assert called == []  # the engine that can't read scans is not even tried
+
+
+def test_long_scanned_pdf_to_excel_says_split(monkeypatch):
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason="pages_over_15"))
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes())
+    assert r.status_code == 422 and r.json()["detail"].endswith("(scanned_too_long)")
+
+
+@pytest.mark.parametrize("configured, reason", [(False, None), (True, "test")])
+def test_scan_over_15_pages_says_split_whatever_the_reason(monkeypatch, configured, reason):
+    # Not configured, or our test mark: the page count alone says waiting won't help.
+    if configured:
+        _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason=reason))
+    else:
+        _docai(monkeypatch, configured=False)
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes(pages=16))
+    assert r.status_code == 422 and r.json()["detail"].endswith("(scanned_too_long)")
+
+
+def test_scan_of_15_pages_is_still_busy_not_too_long(monkeypatch):
+    _docai(monkeypatch, configured=False)
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes(pages=15))
+    assert r.status_code == 503 and r.json()["detail"].endswith("(scanned_busy)")
+
+
+def test_scanned_pdf_to_excel_not_configured_says_busy(monkeypatch):
+    _docai(monkeypatch, configured=False)
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes())
+    assert r.status_code == 503 and "(scanned_busy)" in r.json()["detail"]
+
+
+def test_scanned_pdf_with_docai_is_unchanged(monkeypatch):
+    _docai(monkeypatch)
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes())
+    assert r.status_code == 200 and r.json()["engine"] == "docai"
+
+
+def test_text_pdf_to_excel_fallback_is_unchanged(monkeypatch):
+    import fitz
+    doc = fitz.open()
+    doc.new_page().insert_text((72, 72), "Item 12 45.50", fontsize=12)
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason="timeout"))
+    r = _post_bytes("pdf-to-excel", doc.tobytes())
+    assert r.status_code == 200 and r.json()["engine"] == "fallback"
+
+
+def test_scanned_pdf_to_word_fallback_is_unchanged(monkeypatch):
+    """Word's own engine keeps the page pictures: it is not refused."""
+    _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason="timeout"))
+    r = _post_bytes("pdf-to-word", _scanned_pdf_bytes())
+    assert r.status_code == 200 and r.json()["engine"] == "fallback"

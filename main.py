@@ -310,6 +310,9 @@ def _public_detail(detail) -> str:
     # Visitors get the Arabic part only; the full text goes to the logs.
     if not isinstance(detail, str) or not detail.strip():
         return GENERIC_ERROR_DETAIL
+    # Our own message whose (token) the site reads (a fixed text, no library error in it).
+    if detail in PUBLIC_5XX_DETAILS:
+        return detail
     public = detail.split("(", 1)[0].strip()
     return public or GENERIC_ERROR_DETAIL
 
@@ -974,6 +977,43 @@ def _provider_info(name: str, target_ext: str) -> tuple[str, str]:
     return f"selfhosted-{target_ext}", SELF_HOSTED_PROVIDER_VERSIONS[target_ext]
 
 
+# A scanned PDF (pages that are pictures, no text) can only be read into Excel
+# by Document AI: the self-hosted engine finds nothing in it and used to fail
+# with a generic server error. The site turns the (token) at the end of these
+# messages into its own clear message and a tool_error of the same name.
+SCANNED_BUSY_DETAIL = (
+    "الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)"
+)
+SCANNED_TOO_LONG_DETAIL = (
+    "الملف ده صور ممسوحة ضوئياً وأطول من 15 صفحة، فمش هينفع يتحوّل لـ Excel مرة واحدة. "
+    "قسّمه لملفات أقل من 15 صفحة وحوّل كل جزء. (scanned_too_long)"
+)
+
+
+PUBLIC_5XX_DETAILS = {SCANNED_BUSY_DETAIL}
+
+
+def _scanned_page_count(path: str) -> int:
+    """Number of pages if the PDF is a scan (pages with pictures and almost
+    no text), else 0. Anything we can't tell (unreadable, no pages) counts
+    as not scanned, as before."""
+    try:
+        import fitz
+
+        with fitz.open(path) as doc:
+            if doc.page_count == 0:
+                return 0
+            pages = [doc[i] for i in range(min(doc.page_count, 15))]
+            text = sum(len(p.get_text().strip()) for p in pages)
+            return doc.page_count if text < 20 and any(p.get_images() for p in pages) else 0
+    except Exception:
+        return 0
+
+
+def _is_scanned_pdf(path: str) -> bool:
+    return _scanned_page_count(path) > 0
+
+
 def _is_test_request(request: Request) -> bool:
     """Our own automated checks mark their requests (header
     ``X-Pdfmasry-Test: 1`` or ``?test=1``) so they never spend Document AI
@@ -1105,6 +1145,12 @@ def _convert_pdf_to_office(
                 info["detail"] = str(exc)[:160]
 
     if used_name != "docai":
+        scanned_pages = _scanned_page_count(input_path) if used_name == "selfhosted" and target_ext == "xlsx" else 0
+        if scanned_pages:
+            # Over the limit, waiting won't help whatever the reason: say to split it.
+            if scanned_pages > docai.MAX_SYNC_PAGES or info.get("fallback_reason") == f"pages_over_{docai.MAX_SYNC_PAGES}":
+                raise HTTPException(status_code=422, detail=SCANNED_TOO_LONG_DETAIL)
+            raise HTTPException(status_code=503, detail=SCANNED_BUSY_DETAIL)
         if used_name == "adobe":
             process_pdf_adobe_v4(input_path, output_path, adobe_format)
             cache_stats.record_adobe_transaction(endpoint)
