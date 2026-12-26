@@ -1,0 +1,44 @@
+[
+ {
+  "page": "home",
+  "runs": 3,
+  "perf": 98,
+  "a11y": 97,
+  "seo": 69,
+  "bp": 93,
+  "lcp_s": 0.94,
+  "cls": 0.02,
+  "tbt_ms": 47,
+  "img_kb": 107,
+  "hero": "desktop-plain.webp:71KB",
+  "lcp_el": "<img src=\"https://deploy-preview-51--pdfmasry-staging.netlify.app/images/hero/deskto…\" wid",
+  "shifts": [
+   [
+    "0.018 <section id=\"tools\" class=\"container mx-auto px-4 md:px-6 pt-8 md:pt-10 pb-12 relative z-10 scroll-mt…\" data-a | body > main#main-content > section#tools",
+    "0.002 <h2 class=\"section-title\" data-astro-cid-j7pv25f6=\"\"> | main#main-content > section#tools > div.text-center > h2.section-title"
+   ],
+   [
+    "0.018 <section id=\"tools\" class=\"container mx-auto px-4 md:px-6 pt-8 md:pt-10 pb-12 relative z-10 scroll-mt…\" data-a | body > main#main-content > section#tools",
+    "0.002 <h2 class=\"section-title\" data-astro-cid-j7pv25f6=\"\"> | main#main-content > section#tools > div.text-center > h2.section-title"
+   ],
+   [
+    "0.018 <section id=\"tools\" class=\"container mx-auto px-4 md:px-6 pt-8 md:pt-10 pb-12 relative z-10 scroll-mt…\" data-a | body > main#main-content > section#tools",
+    "0.002 <h2 class=\"section-title\" data-astro-cid-j7pv25f6=\"\"> | main#main-content > section#tools > div.text-center > h2.section-title"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=1829517704851142' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\"]"
+   ],
+   [
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=7934483418677149' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\"]"
+   ],
+   [
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=342335567478040' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: http",
+    "inspector-issues: [\"\"]"
+   ]
+  ]
+ }
+]
