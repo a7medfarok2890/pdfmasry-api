@@ -1,0 +1,12 @@
+== step site49 (2026-12-26T09:28:18Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | live after ~15s: https://pdfmasry.com/tools/pdf-to-excel/
+PASS | production UI scan: error | الملف ده صور ممسوحة ضوئياً، والخدمة اللي بتقراه مشغولة دلوقتي. جرّب كم | link /tools/pdf-to-word/ | event true
+PASS | production UI scan16: error | الملف ده صور ممسوحة ضوئياً وأطول من 15 صفحة، فمش هينفع يتحوّل لـ Excel | link /tools/split/ | event true
+PASS | production UI text: success |  | link null | event -
+PASS | home 200 (200)
+PASS | /tools/pdf-to-excel/ answers 200 (200)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/split/ answers 200 (200)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/compress/ answers 200 (200)

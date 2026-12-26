@@ -1,8 +1,12 @@
-== step api34 (2026-12-26T09:26:13Z)
+== step site49 (2026-12-26T09:28:18Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | scan → Excel, reader unavailable: 503 + clear message (503, الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy))
-PASS | 16-page scan → Excel: 422 split message (422, الملف ده صور ممسوحة ضوئياً وأطول من 15 صفحة، فمش هينفع يتحوّل لـ Excel مرة واحدة. قسّمه لملفات أقل من 15 صفحة وحوّل كل جزء. (scanned_too_long))
-PASS | text table → Excel unchanged (200, fallback test)
-PASS | scan → Word unchanged (200, fallback test)
-PASS | visitor scan → Excel still uses Document AI (200, docai None)
-FAIL | /health ok ({"status":"ok","analytics":"postgres"})
+INFO | live after ~15s: https://pdfmasry.com/tools/pdf-to-excel/
+PASS | production UI scan: error | الملف ده صور ممسوحة ضوئياً، والخدمة اللي بتقراه مشغولة دلوقتي. جرّب كم | link /tools/pdf-to-word/ | event true
+PASS | production UI scan16: error | الملف ده صور ممسوحة ضوئياً وأطول من 15 صفحة، فمش هينفع يتحوّل لـ Excel | link /tools/split/ | event true
+PASS | production UI text: success |  | link null | event -
+PASS | home 200 (200)
+PASS | /tools/pdf-to-excel/ answers 200 (200)
+PASS | /tools/pdf-to-word/ answers 200 (200)
+PASS | /tools/split/ answers 200 (200)
+PASS | /tools/merge/ answers 200 (200)
+PASS | /tools/compress/ answers 200 (200)
