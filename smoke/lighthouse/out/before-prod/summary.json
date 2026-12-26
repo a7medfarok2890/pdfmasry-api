@@ -1,0 +1,57 @@
+[
+ {
+  "page": "id-card-a4",
+  "runs": 3,
+  "perf": 72,
+  "a11y": 100,
+  "seo": 100,
+  "bp": 75,
+  "lcp_s": 2.95,
+  "cls": 0.142,
+  "tbt_ms": 332
+ },
+ {
+  "page": "compress-image",
+  "runs": 3,
+  "perf": 75,
+  "a11y": 100,
+  "seo": 100,
+  "bp": 75,
+  "lcp_s": 4.1,
+  "cls": 0.021,
+  "tbt_ms": 302
+ },
+ {
+  "page": "compress",
+  "runs": 3,
+  "perf": 61,
+  "a11y": 100,
+  "seo": 100,
+  "bp": 75,
+  "lcp_s": 4.37,
+  "cls": 0.185,
+  "tbt_ms": 278
+ },
+ {
+  "page": "pdf-to-word",
+  "runs": 3,
+  "perf": 62,
+  "a11y": 100,
+  "seo": 100,
+  "bp": 75,
+  "lcp_s": 4.38,
+  "cls": 0.189,
+  "tbt_ms": 312
+ },
+ {
+  "page": "hijri-date-converter",
+  "runs": 3,
+  "perf": 74,
+  "a11y": 100,
+  "seo": 100,
+  "bp": 75,
+  "lcp_s": 2.87,
+  "cls": 0.184,
+  "tbt_ms": 348
+ }
+]
