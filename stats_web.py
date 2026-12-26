@@ -257,6 +257,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 </div>
 <div class="card scroll gap" id="tools-card"><h2>الأدوات</h2><table id="t-tools"></table></div>
 <div class="card scroll gap" id="inapp-card"><h2>التحويل لـ Chrome (من جوه فيسبوك وإنستجرام وماسنجر)</h2><p class="note">الرسالة اللي بتطلب من الزائر يفتح الصفحة في Chrome (أو Safari على آيفون) قبل ما يبدأ. «وصلوا Chrome فعلاً» = زيارات وصلت المتصفح الحقيقي من اللينك ده. نسبة النجاح = اللي وصلوا ÷ مرات ظهور الرسالة. الخطوات دي مش محسوبة في أخطاء الأدوات.</p><table id="t-inapp"></table></div>
+<div class="card scroll gap" id="app-card"><h2>التطبيق (الموقع متثبّت على الموبايل)</h2><p class="note">«عرض التثبيت» = الكارت أو زرار «ثبّت التطبيق» ظهر للزائر. «ضغط ثبّت» = داس عليه (على أندرويد بتفتح نافذة التثبيت، وعلى الآيفون بتظهر الخطوات). «اتثبّت» = Chrome أكّد إن التطبيق اتثبّت (الآيفون ما بيبلّغش بده). «زيارات من التطبيق» = زوار فتحوا الموقع من أيقونة التطبيق أو اختصاراتها.</p><table id="t-app"></table></div>
 <div class="card scroll gap" id="docai-card"><h2>Google Document AI (Word و Excel)</h2><p class="note">صفحات اتبعتت لـ Google كل يوم. Form Parser بـ 30 دولار لكل 1000 صفحة، و OCR بـ 1.5 دولار. «من الكاش» = نفس الملف اترفع تاني خلال ساعة فما اتدفعش تاني. «الحد اتعدى» (docai_limit_hit) = ملف اتحوّل بالمحرك المحلي بسبب حد: أكتر من 15 صفحة، أو حصة Google، أو الحد اليومي لو متفعّل.</p><table id="t-docai"></table></div>
 <div class="grid">
 <div class="card scroll"><h2>أكتر الصفحات</h2><table id="t-pages"></table><button class="more" id="more-pages" type="button"></button></div>
@@ -275,7 +276,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 </div>
 <script nonce="{nonce}">
 (function(){{
-var SRC={{facebook:'فيسبوك',instagram:'انستجرام',google:'جوجل',bing:'Bing',direct:'مباشر',whatsapp:'واتساب',x:'X (تويتر)',youtube:'يوتيوب',tiktok:'تيك توك',telegram:'تليجرام',ai:'ذكاء اصطناعي (ChatGPT وغيره)',other_search:'محركات بحث تانية'}};
+var SRC={{app:'التطبيق (من الأيقونة)',facebook:'فيسبوك',instagram:'انستجرام',google:'جوجل',bing:'Bing',direct:'مباشر',whatsapp:'واتساب',x:'X (تويتر)',youtube:'يوتيوب',tiktok:'تيك توك',telegram:'تليجرام',ai:'ذكاء اصطناعي (ChatGPT وغيره)',other_search:'محركات بحث تانية'}};
 var DEV={{mobile:'موبايل',desktop:'كمبيوتر',tablet:'تابلت'}};
 var EV={{upload:'رفع',success:'نجاح',download:'تحميل',error:'أخطاء'}};
 var region; try{{region=new Intl.DisplayNames(['ar'],{{type:'region'}});}}catch(e){{}}
@@ -335,6 +336,11 @@ function render(d){{
     var why=Object.keys(x.limit_hit_reasons||{{}}).map(function(k){{return k+': '+x.limit_hit_reasons[k];}}).join('، ');
     return [x.day,x.form_pages,x.ocr_pages,x.cache_hits,x.limit_hits+(why?' ('+why+')':''),'$'+cost];}});
   table($('t-docai'),[['اليوم'],['Form Parser',1],['OCR',1],['من الكاش',1],['الحد اتعدى',1],['التكلفة التقريبية',1]],dr);
+  var ap=d.app||{{steps:{{}},visitors:0,successes:0}},AP=[['عرض التثبيت','app_install_prompt_shown'],['ضغط «ثبّت»','app_install_click'],['اتثبّت','app_installed']];
+  var apCell=function(st,sy){{return fmt(((ap.steps[st]||{{}})[sy])||0);}};
+  var apRows=AP.map(function(x){{return [x[0],apCell(x[1],'android'),apCell(x[1],'ios'),apCell(x[1],'total')];}});
+  apRows.push(['<strong>زيارات من التطبيق</strong>','','','<strong>'+fmt(ap.visitors||0)+'</strong> (عمليات ناجحة: '+fmt(ap.successes||0)+')']);
+  table($('t-app'),[['الخطوة'],['أندرويد',1],['آيفون',1],['الكل',1]],apRows);
   table($('t-inapp'),[['الخطوة'],['أندرويد',1],['آيفون',1],['الكل',1]],(ia.steps.in_app_gate_shown||{{}}).total||(ia.steps.in_app_arrived||{{}}).total?iaRows:[]);
   table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+esc(k[1]),fmt(r.value)];}}));
   var cs=d.countries.slice(0,15),rest=d.countries.slice(15).reduce(function(n,r){{return n+r.value;}},0);

@@ -552,3 +552,42 @@ def test_old_table_without_os_gets_the_column(tmp_path):
 def test_stats_page_has_the_conversion_section(a):
     src = open(stats_web.__file__, encoding="utf-8").read()
     assert "التحويل لـ Chrome" in src and "t-inapp" in src and "نسبة النجاح" in src
+
+
+# ── The installed app (site: pwa.ts) ───────────────────────────────────
+def test_app_installs_and_visits_from_the_app(a):
+    for i in range(5):  # 5 Android visitors see the card, 3 tap, 2 install
+        ip = f"41.40.1.{i}"
+        hit(a, "tool_error", ua=CHROME, ip=ip, tool="app", et="app_install_prompt_shown")
+        if i < 3:
+            hit(a, "tool_error", ua=CHROME, ip=ip, tool="app", et="app_install_click")
+        if i < 2:
+            hit(a, "tool_error", ua=CHROME, ip=ip, tool="app", et="app_installed")
+    hit(a, "tool_error", ua=SAFARI_IPHONE, ip="41.40.2.1", tool="app", et="app_install_prompt_shown")
+    hit(a, "tool_error", ua=SAFARI_IPHONE, ip="41.40.2.1", tool="app", et="app_install_click")
+    # Two visits opened from the app's icon / a shortcut, one of them converts a file.
+    hit(a, "pageview", ip="41.40.3.1", us="pwa")
+    hit(a, "tool_success", ip="41.40.3.1", tool="merge")
+    hit(a, "pageview", ip="41.40.3.2", us="pwa-shortcut", p="/tools/id-card-a4/")
+    hit(a, "tool_error", ua=CHROME, tool="merge", et="corrupted_pdf")  # a real tool error
+
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 60)
+    st = s["app"]["steps"]
+    assert st["app_install_prompt_shown"] == {"android": 5, "ios": 1, "other": 0, "unknown": 0, "total": 6}
+    assert st["app_install_click"]["android"] == 3 and st["app_install_click"]["ios"] == 1
+    assert st["app_installed"]["total"] == 2
+    assert s["app"]["visitors"] == 2 and s["app"]["successes"] == 1
+    assert {"source": "app", "visitors": 2, "tool_success": 1} in s["sources"]
+    # Never a tool, never a tool error.
+    assert all(r["tool"] != "app" for r in s["tools"])
+    assert s["errors"] == [{"key": "merge|corrupted_pdf", "value": 1}]
+
+
+def test_app_counts_survive_the_daily_rollup(a):
+    hit(a, "tool_error", ua=CHROME, tool="app", et="app_installed")
+    hit(a, "pageview", ip="41.40.3.9", us="pwa")
+    a.maintain(now=NOON + 2 * 86400)
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 2 * 86400)
+    assert s["app"]["steps"]["app_installed"]["android"] == 1 and s["app"]["visitors"] == 1
