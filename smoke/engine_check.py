@@ -3,11 +3,11 @@ must report engine (docai|fallback) and a valid fallback_reason."""
 import datetime, os, sys, requests
 API = "https://pdfmasry-api-production.up.railway.app"
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
-REASONS = {None, "pages_over_15", "timeout", "quota", "error", "not_configured"}
+REASONS = {None, "pages_over_15", "timeout", "quota", "error", "not_configured", "test"}
 results, failures = [], 0
 for tool, name in (("pdf-to-word", "arabic_report.pdf"), ("pdf-to-excel", "english_table.pdf")):
     at = datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S UTC")
-    r = requests.post(f"{API}/api/{tool}", files={"file": (name, open(os.path.join(FIX, name), "rb").read(), "application/pdf")}, timeout=120)
+    r = requests.post(f"{API}/api/{tool}", headers={"X-Pdfmasry-Test": "1"}, files={"file": (name, open(os.path.join(FIX, name), "rb").read(), "application/pdf")}, timeout=120)
     body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
     engine, reason = body.get("engine"), body.get("fallback_reason", "MISSING")
     ok = r.status_code == 200 and engine in ("docai", "fallback") and reason in REASONS and (engine == "fallback") == (reason is not None)

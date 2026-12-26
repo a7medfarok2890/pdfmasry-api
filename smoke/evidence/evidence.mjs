@@ -7,6 +7,7 @@ const base = process.argv[2] ?? 'https://pdfmasry.com';
 mkdirSync('out', { recursive: true });
 const b = await chromium.launch();
 const ctx = await b.newContext({ locale: 'ar', viewport: { width: 1280, height: 900 } });
+await ctx.route(/pdfmasry-api-production\.up\.railway\.app\/api\/pdf-to-(word|excel)/, (r) => { const u = new URL(r.request().url()); u.searchParams.set('test', '1'); r.continue({ url: u.toString() }); }); // a test: no Document AI page spent
 await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
 await ctx.route('**/*', (r) => (/googletagmanager|google-analytics|doubleclick|googlesyndication|googleadservices|google\.com\/(pagead|ccm)|facebook|clarity/.test(r.request().url()) ? r.abort() : r.continue()));
 const marks = (s) => [...s].filter((c) => /\p{Mn}/u.test(c)).length;

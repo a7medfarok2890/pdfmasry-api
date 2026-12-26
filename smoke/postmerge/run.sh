@@ -9,7 +9,8 @@ pass() { echo "PASS | $*"; }
 fail() { echo "FAIL | $*"; }
 check() { if eval "$1"; then pass "$2"; else fail "$2"; fi; }
 post() { # tool file [password]
-  local args=(-s -o out/resp.json -w '%{http_code}' -F "file=@$2")
+  # Marked as a test: the API answers with its free engine and spends no Document AI page.
+  local args=(-s -o out/resp.json -w '%{http_code}' -H 'X-Pdfmasry-Test: 1' -F "file=@$2")
   [ $# -ge 3 ] && args+=(-F "password=$3")
   curl "${args[@]}" "$API/api/$1"
 }

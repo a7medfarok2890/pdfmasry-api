@@ -9,7 +9,7 @@ lines = []
 for name in sorted(os.listdir(os.path.join(here, "in"))):
     data = open(os.path.join(here, "in", name), "rb").read()
     t = time.perf_counter()
-    r = requests.post(f"{API}/api/pdf-to-excel", files={"file": (name, data, "application/pdf")}, timeout=120)
+    r = requests.post(f"{API}/api/pdf-to-excel", headers={"X-Pdfmasry-Test": "1"}, files={"file": (name, data, "application/pdf")}, timeout=120)
     took = time.perf_counter() - t
     if r.status_code == 200:
         d = requests.get(API + r.json()["download_url"], timeout=60)

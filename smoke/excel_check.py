@@ -25,7 +25,7 @@ def report(ok, line):
 
 for name, want in CASES.items():
     data = open(os.path.join(IN, name + ".pdf"), "rb").read()
-    r = requests.post(f"{API}/api/pdf-to-excel", files={"file": (name + ".pdf", data, "application/pdf")}, timeout=120)
+    r = requests.post(f"{API}/api/pdf-to-excel", headers={"X-Pdfmasry-Test": "1"}, files={"file": (name + ".pdf", data, "application/pdf")}, timeout=120)
     if r.status_code != 200:
         report(False, f"{name}: HTTP {r.status_code} {r.text[:120]}")
         continue

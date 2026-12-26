@@ -33,7 +33,7 @@ def is_ltr(p):
 
 def convert(name):
     with open(os.path.join(HERE, "fixtures", f"word_{name}.pdf"), "rb") as fh:
-        r = requests.post(f"{API}/api/pdf-to-word", files={"file": (f"{name}.pdf", fh.read(), "application/pdf")}, timeout=120)
+        r = requests.post(f"{API}/api/pdf-to-word", headers={"X-Pdfmasry-Test": "1"}, files={"file": (f"{name}.pdf", fh.read(), "application/pdf")}, timeout=120)
     data = requests.get(f"{API}{r.json()['download_url']}", timeout=60).content
     open(os.path.join(OUT, f"{name}.docx"), "wb").write(data)
     return r.status_code, zipfile.ZipFile(io.BytesIO(data)), zipfile.ZipFile(os.path.join(HERE, "baseline-prod", f"{name}.docx"))

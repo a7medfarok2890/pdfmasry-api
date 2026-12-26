@@ -44,7 +44,7 @@ def heavy_pdf(pages: int) -> bytes:
 
 def convert(endpoint: str, filename: str, data: bytes, extra: dict | None = None, timeout: int = 90):
     started = time.perf_counter()
-    r = requests.post(f"{API}/api/{endpoint}", files={"file": (filename, data, "application/pdf")},
+    r = requests.post(f"{API}/api/{endpoint}", headers={"X-Pdfmasry-Test": "1"}, files={"file": (filename, data, "application/pdf")},
                       data=extra or {}, timeout=timeout)
     took = time.perf_counter() - started
     body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
