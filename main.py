@@ -963,6 +963,15 @@ def _provider_info(name: str, target_ext: str) -> tuple[str, str]:
     return f"selfhosted-{target_ext}", SELF_HOSTED_PROVIDER_VERSIONS[target_ext]
 
 
+def _is_test_request(request: Request) -> bool:
+    """Our own automated checks mark their requests (header
+    ``X-Pdfmasry-Test: 1`` or ``?test=1``) so they never spend Document AI
+    pages: they get the self-hosted engine. The site never sends either, so
+    a visitor's request is never affected; anyone else who sends it only
+    gets the free engine."""
+    return request.headers.get("x-pdfmasry-test") == "1" or request.query_params.get("test") == "1"
+
+
 def _convert_pdf_to_office(
     endpoint: str,
     input_path: str,
@@ -970,6 +979,7 @@ def _convert_pdf_to_office(
     target_ext: str,
     adobe_format,
     info: dict | None = None,
+    skip_docai: bool = False,
 ) -> bool:
     """Run PDF→Office conversion with cache in front, provider auto-selected.
 
@@ -978,7 +988,8 @@ def _convert_pdf_to_office(
     "textlayer" (a statement table rebuilt from the PDF's text, see
     text_table.py) or "fallback" (the self-hosted or Adobe engine), and
     ``fallback_reason`` is why Document AI wasn't used ("pages_over_15",
-    "timeout", "quota", "error", or "not_configured"), else None.
+    "timeout", "quota", "error", "not_configured", or "test" for our own
+    automated checks, see _is_test_request), else None.
 
     Args:
         endpoint: tool name for stats attribution ("pdf-to-word" / "pdf-to-excel")
@@ -1014,11 +1025,11 @@ def _convert_pdf_to_office(
         info["fallback_reason"] = None
         return False
 
-    docai_available = docai.is_configured()
+    docai_available = docai.is_configured() and not skip_docai
     primary_name = "docai" if docai_available else ("adobe" if USE_ADOBE else "selfhosted")
     provider_name, provider_version = _provider_info(primary_name, target_ext)
     info["engine"] = "docai" if docai_available else "fallback"
-    info["fallback_reason"] = None if docai_available else "not_configured"
+    info["fallback_reason"] = None if docai_available else ("test" if skip_docai else "not_configured")
 
     key = None
     if CACHE_ENABLED:
@@ -1116,7 +1127,8 @@ async def convert_pdf_to_word(request: Request, background_tasks: BackgroundTask
     outcome = "failed"
     try:
         await _run_blocking(
-            _convert_pdf_to_office, "pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX, info
+            _convert_pdf_to_office, "pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX, info,
+            _is_test_request(request),
         )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(
@@ -1153,7 +1165,8 @@ async def convert_pdf_to_excel(request: Request, background_tasks: BackgroundTas
     outcome = "failed"
     try:
         await _run_blocking(
-            _convert_pdf_to_office, "pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX, info
+            _convert_pdf_to_office, "pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX, info,
+            _is_test_request(request),
         )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(

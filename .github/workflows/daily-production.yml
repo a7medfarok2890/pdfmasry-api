@@ -73,11 +73,33 @@ jobs:
               [ "$c" = 200 ] && echo "PASS | $p answers 200" || echo "FAIL | $p answers $c"
             done
           } > "$RUNNER_TEMP/site.txt"
+      - name: Document AI works (one page a day, the only check that spends a page)
+        run: |
+          # Every other check here either converts nothing with Document AI or marks its
+          # requests as tests (X-Pdfmasry-Test: 1), which use the free engine. This one is
+          # unmarked on purpose: one 1-page PDF to Excel (Form Parser, about $0.03).
+          python3 - <<'PY'
+          import fitz
+          d = fitz.open(); p = d.new_page(width=595, height=842)
+          rows = [("Item", "Qty", "Price"), ("Paper", "12", "45.50"), ("Ink", "3", "120.00"), ("Total", "15", "165.50")]
+          for r, row in enumerate(rows):
+              for c, cell in enumerate(row):
+                  x, y = 72 + c * 150, 100 + r * 28
+                  p.draw_rect(fitz.Rect(x - 6, y - 18, x + 144, y + 10), color=(0, 0, 0), width=0.6)
+                  p.insert_text((x, y), cell, fontsize=12)
+          d.save("one-page.pdf")
+          PY
+          {
+            r=$(curl -s -m 120 -F "file=@one-page.pdf;type=application/pdf" https://pdfmasry-api-production.up.railway.app/api/pdf-to-excel)
+            eng=$(echo "$r" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("engine"), d.get("fallback_reason"))' 2>/dev/null)
+            [ "$eng" = "docai None" ] && echo "PASS | Document AI answers (1 page, PDF to Excel): engine=docai" \
+              || echo "FAIL | Document AI not used for a 1-page PDF to Excel (visitors get the backup engine): ${eng:-no answer}"
+          } > "$RUNNER_TEMP/docai.txt"
       - name: Summary
         id: sum
         run: |
           cd "$RUNNER_TEMP"
-          cat tools.txt inapp.txt site.txt > all.txt
+          cat tools.txt inapp.txt site.txt docai.txt > all.txt
           pass=$(grep -c '^PASS' all.txt || true); fail=$(grep -c '^FAIL' all.txt || true)
           [ "$(grep -c '' inapp.txt)" -gt 0 ] || { echo "FAIL | in-app checks produced no report" >> all.txt; fail=$((fail+1)); }
           echo "pass=$pass" >> "$GITHUB_OUTPUT"; echo "fail=$fail" >> "$GITHUB_OUTPUT"
