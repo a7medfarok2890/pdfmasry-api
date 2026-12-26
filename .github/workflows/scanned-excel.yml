@@ -1,0 +1,50 @@
+name: Scanned PDF to Excel message check
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/scanned-excel/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read ref
+        id: ref
+        run: |
+          read -r _ api site < smoke/scanned-excel/ref.txt
+          echo "api=$api" >> "$GITHUB_OUTPUT"; echo "site=$site" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: a7medfarok2890/pdfmasry-api
+          ref: ${{ steps.ref.outputs.api }}
+          path: api
+      - name: Build image (no Google credentials → Document AI unavailable)
+        run: docker build -t api:test api 2>&1 | tail -5
+      - name: Start API
+        run: |
+          docker run -d --name api -p 8000:8000 -e PORT=8000 api:test >/dev/null
+          for i in $(seq 1 60); do curl -sf localhost:8000/health >/dev/null && break; sleep 2; done
+          curl -s localhost:8000/health
+      - name: API checks
+        working-directory: smoke/scanned-excel
+        run: bash api.sh
+      - uses: actions/setup-node@v4
+        if: success() || failure()
+        with: { node-version: 22 }
+      - name: Preview UI checks (requests to /api/* go to the local image)
+        if: success() || failure()
+        working-directory: smoke/scanned-excel
+        run: |
+          npm i --no-save --silent playwright@1.63.0
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          node ui.cjs "${{ steps.ref.outputs.site }}"
+      - name: Save
+        if: always()
+        working-directory: smoke/scanned-excel
+        run: |
+          docker logs api 2>&1 | grep -iE "scanned|fallback|engine" | tail -20 > out/api-log.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f out && git commit -q -m "scanned-excel output [skip ci]" && git pull -q --rebase && git push -q || true
