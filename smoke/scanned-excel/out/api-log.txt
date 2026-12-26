@@ -1,13 +1,16 @@
-2026-12-26 09:08:53,804 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
-2026-12-26 09:08:53,804 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
-2026-12-26 09:08:53,878 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
-2026-12-26 09:08:53,879 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
-2026-12-26 09:08:53,906 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=test outcome=failed seconds=0.0
-2026-12-26 09:08:53,906 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
-2026-12-26 09:08:53,932 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
-2026-12-26 09:08:53,932 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
-2026-12-26 09:08:54,064 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=ok seconds=0.1
-2026-12-26 09:08:54,126 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=ok seconds=0.0
+2026-12-26 09:14:40,733 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
+2026-12-26 09:14:40,733 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+2026-12-26 09:14:40,810 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
+2026-12-26 09:14:40,810 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+2026-12-26 09:14:40,839 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=test outcome=failed seconds=0.0
+2026-12-26 09:14:40,839 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+2026-12-26 09:14:40,867 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
+2026-12-26 09:14:40,994 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=ok seconds=0.1
+2026-12-26 09:14:41,089 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=ok seconds=0.1
 [WARNING] Words count: 0. It might be a scanned pdf, which is not supported yet.
-2026-12-26 09:08:55,307 INFO [pdfmasry] conversion tool=pdf-to-word engine=fallback fallback_reason=not_configured outcome=ok seconds=1.2
-2026-12-26 09:08:55,594 INFO [pdfmasry] conversion tool=pdf-to-word engine=fallback fallback_reason=not_configured outcome=ok seconds=0.3
+2026-12-26 09:14:42,132 INFO [pdfmasry] conversion tool=pdf-to-word engine=fallback fallback_reason=not_configured outcome=ok seconds=1.0
+2026-12-26 09:14:42,372 INFO [pdfmasry] conversion tool=pdf-to-word engine=fallback fallback_reason=not_configured outcome=ok seconds=0.2
+2026-12-26 09:15:03,184 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
+2026-12-26 09:15:03,184 ERROR [pdfmasry] POST /api/pdf-to-excel -> 503: الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+2026-12-26 09:15:05,809 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=failed seconds=0.0
+2026-12-26 09:15:07,495 INFO [pdfmasry] conversion tool=pdf-to-excel engine=fallback fallback_reason=not_configured outcome=ok seconds=0.1

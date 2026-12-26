@@ -1,32 +1,30 @@
 [
  {
-  "ok": "FAIL",
+  "ok": "PASS",
   "name": "scan-busy",
   "got": "error",
-  "msg": "الملف فارغ. اختر ملف PDF صالح غير فارغ.",
-  "link": null,
+  "msg": "الملف ده صور ممسوحة ضوئياً، والخدمة اللي بتقراه مشغولة دلوقتي. جرّب كمان شوية، أو حوّله لـ Word.\nحوّل لـ Word",
+  "link": "/tools/pdf-to-word/",
   "events": [
-   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"empty_file\"}}"
+   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"scanned_busy\"}}"
   ]
  },
  {
-  "ok": "FAIL",
+  "ok": "PASS",
   "name": "scan-too-long",
   "got": "error",
-  "msg": "الملف فارغ. اختر ملف PDF صالح غير فارغ.",
-  "link": null,
+  "msg": "الملف ده صور ممسوحة ضوئياً وأطول من 15 صفحة، فمش هينفع يتحوّل لـ Excel مرة واحدة. قسّمه لملفات أقل من 15 صفحة وحوّل كل جزء.\nقسّم الملف",
+  "link": "/tools/split/",
   "events": [
-   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"empty_file\"}}"
+   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"scanned_too_long\"}}"
   ]
  },
  {
-  "ok": "FAIL",
+  "ok": "PASS",
   "name": "text-table",
-  "got": "error",
-  "msg": "الملف فارغ. اختر ملف PDF صالح غير فارغ.",
+  "got": "success",
+  "msg": "",
   "link": null,
-  "events": [
-   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"empty_file\"}}"
-  ]
+  "events": []
  }
 ]
