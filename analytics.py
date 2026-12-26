@@ -101,6 +101,13 @@ SCHEMA = [
         value BIGINT NOT NULL,
         PRIMARY KEY (day, kind, key)
     )""",
+    # Document AI pages, cache hits and limit hits per day (docai_usage.py): counts only.
+    """CREATE TABLE IF NOT EXISTS docai_usage (
+        day TEXT NOT NULL,
+        key TEXT NOT NULL,
+        value BIGINT NOT NULL,
+        PRIMARY KEY (day, key)
+    )""",
 ]
 
 EVENT_COLUMNS = ("ts", "day", "hour", "type", "path", "tool", "ref", "utm_source", "utm_medium",

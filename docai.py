@@ -39,6 +39,8 @@ import re
 import threading
 from typing import Optional
 
+import docai_usage
+
 # Bump this whenever the DOCX/XLSX-building logic below changes format —
 # main.py's cache keys on (provider_name, provider_version), so an
 # unbumped version means a cached result from before the change gets
@@ -53,6 +55,16 @@ DOCAI_TIMEOUT_SECONDS = int(os.environ.get("GOOGLE_DOCAI_TIMEOUT_SECONDS", "60")
 # input/output buckets), which isn't provisioned here — so we bail out to
 # the fallback engine instead of trying and failing mid-request.
 MAX_SYNC_PAGES = 15
+
+# Form Parser only for the pages that may hold a table (table_pages.py); the
+# rest of a Word file is Document OCR alone, the rest of an Excel file is read
+# by Document OCR. Off unless DOCAI_SELECTIVE_FORM=on, or a request asks for
+# it (main.py, X-Pdfmasry-Variant: selective) to compare before switching on.
+SELECTIVE_FORM = os.environ.get("DOCAI_SELECTIVE_FORM", "off").lower() in ("1", "on", "true", "yes")
+
+# Optional safety cap on Form Parser pages per Cairo day (0 = no cap). Over
+# it, files go to the self-hosted engine (counted as limit_hit:daily_cap).
+DAILY_FORM_PAGE_CAP = int(os.environ.get("DOCAI_DAILY_FORM_PAGE_CAP", "0"))
 
 
 class DocAIUnavailable(Exception):
@@ -165,6 +177,8 @@ def _process_document(pdf_path: str, processor_id: str):
         raw_document=documentai.RawDocument(content=content, mime_type="application/pdf"),
     )
 
+    kind = "ocr" if processor_id == _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID") else (
+        "form" if processor_id == _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID") else "other")
     try:
         result = client.process_document(request=request, timeout=DOCAI_TIMEOUT_SECONDS)
     except google_exceptions.ResourceExhausted as exc:
@@ -177,6 +191,9 @@ def _process_document(pdf_path: str, processor_id: str):
         timed_out = isinstance(exc, TimeoutError) or "deadline" in str(exc).lower() or "timed out" in str(exc).lower()
         raise DocAIUnavailable(f"فشل استدعاء Document AI: {exc}", reason="timeout" if timed_out else "error")
 
+    # Billed pages (a failed call is not billed): the daily counter.
+    docai_usage.add(f"{kind}_pages", len(result.document.pages))
+    docai_usage.add(f"{kind}_calls")
     return result.document
 
 
@@ -804,6 +821,12 @@ def _split_trailing_paragraphs(rows: list[list[str]]) -> tuple[list[list[str]], 
 
 
 def _build_xlsx_from_form(document, output_path: str) -> None:
+    """The whole file from Form Parser (see _build_xlsx_from_pages)."""
+    text = document.text or ""
+    _build_xlsx_from_pages([(page, text) for page in document.pages], output_path)
+
+
+def _build_xlsx_from_pages(pages_with_text, output_path: str) -> None:
     """Routes Document AI's Form Parser output through the same
     xlsx_builder used by the self-hosted pdfplumber provider, so both
     paths produce the same quality: real numbers, styled headers, one
@@ -822,7 +845,6 @@ def _build_xlsx_from_form(document, output_path: str) -> None:
     """
     from xlsx_builder import DocumentContent, TableBlock, build_workbook, looks_like_header
 
-    full_text = document.text or ""
     tables: list[TableBlock] = []
     text_blocks: list[str] = []
     pending_rows: list[list[str]] | None = None
@@ -839,21 +861,21 @@ def _build_xlsx_from_form(document, output_path: str) -> None:
             return False
         if looks_like_header(rows[0], pending_rows[0]):
             return False  # a different header: a new table
-        prev_page, prev_table = pending_src
-        between = _text_outside_table(prev_page, full_text, prev_table, "below") | _text_outside_table(
+        prev_page, prev_table, prev_text = pending_src
+        between = _text_outside_table(prev_page, prev_text, prev_table, "below") | _text_outside_table(
             page, full_text, table, "above"
         )
         # Running headers/footers repeat on every page; they don't separate
         # two tables. Anything else (a heading, a "Total:" line) does.
-        repeated = _text_outside_table(prev_page, full_text, prev_table, "above") & _text_outside_table(
+        repeated = _text_outside_table(prev_page, prev_text, prev_table, "above") & _text_outside_table(
             page, full_text, table, "above"
         )
-        repeated |= _text_outside_table(prev_page, full_text, prev_table, "below") & _text_outside_table(
+        repeated |= _text_outside_table(prev_page, prev_text, prev_table, "below") & _text_outside_table(
             page, full_text, table, "below"
         )
         return not (between - repeated)
 
-    for page in document.pages:
+    for page, full_text in pages_with_text:
         page_tables = list(page.tables or [])
         if page_tables:
             for i, table in enumerate(page_tables):
@@ -879,7 +901,7 @@ def _build_xlsx_from_form(document, output_path: str) -> None:
                         tables.append(TableBlock(rows=pending_rows, physical_order=pending_physical))
                     pending_rows = rows
                     pending_physical = physical
-                pending_src = (page, table)
+                pending_src = (page, table, full_text)
                 pending_was_last = i == len(page_tables) - 1
         else:
             if pending_rows is not None:
@@ -898,7 +920,59 @@ def _build_xlsx_from_form(document, output_path: str) -> None:
     wb.save(output_path)
 
 
-def process_pdf_to_docx(input_path: str, output_path: str) -> None:
+class _FormPagesAt:
+    """Form Parser's answer for some pages, set at their places in the whole
+    file (None for the pages it was not asked about)."""
+
+    def __init__(self, document, page_numbers: list[int], total: int):
+        self.text = document.text or ""
+        self.pages = [None] * total
+        for j, i in enumerate(page_numbers):
+            if j < len(document.pages) and i < total:
+                self.pages[i] = document.pages[j]
+
+
+def _subset_pdf(input_path: str, page_numbers: list[int], tag: str) -> str:
+    """A copy of the file with only these pages, next to it (deleted by the caller)."""
+    import fitz
+
+    out = f"{input_path}.{tag}.pdf"
+    with fitz.open(input_path) as src, fitz.open() as dst:
+        for i in page_numbers:
+            dst.insert_pdf(src, from_page=i, to_page=i)
+        dst.save(out)
+    return out
+
+
+def _page_count(path: str) -> int:
+    import fitz
+
+    with fitz.open(path) as doc:
+        return doc.page_count
+
+
+def _check_daily_cap(pages: int) -> None:
+    if DAILY_FORM_PAGE_CAP and docai_usage.get(docai_usage.today(), "form_pages") + pages > DAILY_FORM_PAGE_CAP:
+        raise DocAIUnavailable("الحد اليومي لصفحات Form Parser", reason="daily_cap")
+
+
+def _form_for_pages(input_path: str, page_numbers: list[int], total: int):
+    """Form Parser on these pages only; the whole file when that is all of them."""
+    if len(page_numbers) == total:
+        return _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
+    part = _subset_pdf(input_path, page_numbers, "form")
+    try:
+        return _FormPagesAt(
+            _clean_response(_process_document(part, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), part), page_numbers, total
+        )
+    finally:
+        try:
+            os.remove(part)
+        except OSError:
+            pass
+
+
+def process_pdf_to_docx(input_path: str, output_path: str, selective: Optional[bool] = None) -> None:
     """PDF → DOCX via Document AI.
 
     Calls the Document OCR processor for text (the source of the confirmed
@@ -910,16 +984,33 @@ def process_pdf_to_docx(input_path: str, output_path: str) -> None:
     still proceeds as text-only rather than losing an otherwise-good
     result over a table-detection hiccup.
 
+    ``selective`` (default: SELECTIVE_FORM): Form Parser only for the pages
+    table_pages.py says may hold a table; none at all for plain text.
+
     Raises DocAIUnavailable on a Document OCR failure — the caller must
     catch this and fall back to the self-hosted/Adobe pipeline rather than
     propagate it.
     """
+    selective = SELECTIVE_FORM if selective is None else selective
     try:
         _guard_page_count(input_path)
+        total = _page_count(input_path)
+        if not selective:
+            _check_daily_cap(total)
         ocr_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID")), input_path)
         try:
-            form_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
-        except DocAIUnavailable:
+            if selective:
+                import table_pages
+
+                pages = table_pages.table_pages(input_path, ocr_document)
+                if pages:
+                    _check_daily_cap(len(pages))
+                form_document = _form_for_pages(input_path, pages, total) if pages else None
+            else:
+                form_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
+        except DocAIUnavailable as exc:
+            if exc.reason == "daily_cap":
+                raise
             form_document = None
         _build_docx_from_ocr(ocr_document, form_document, output_path)
     except DocAIUnavailable:
@@ -931,16 +1022,49 @@ def process_pdf_to_docx(input_path: str, output_path: str) -> None:
         raise DocAIUnavailable("لم يُنشئ Document AI ملف Word صالح")
 
 
-def process_pdf_to_xlsx(input_path: str, output_path: str) -> None:
+def process_pdf_to_xlsx(input_path: str, output_path: str, selective: Optional[bool] = None) -> None:
     """PDF → XLSX via Document AI's Form Parser processor.
+
+    ``selective`` (default: SELECTIVE_FORM): Form Parser only for the pages
+    that may hold a table; the text of the other pages from Document OCR.
+    A scanned page with no lines to go by counts as a table page.
 
     Raises DocAIUnavailable on any failure — the caller must catch this and
     fall back to the self-hosted/Adobe pipeline rather than propagate it.
     """
+    selective = SELECTIVE_FORM if selective is None else selective
     try:
         _guard_page_count(input_path)
-        document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
-        _build_xlsx_from_form(document, output_path)
+        total = _page_count(input_path)
+        pages = list(range(total))
+        if selective:
+            import table_pages
+
+            pages = table_pages.table_pages(input_path)
+        _check_daily_cap(len(pages))
+        if len(pages) == total:
+            document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
+            _build_xlsx_from_form(document, output_path)
+        else:
+            form = _form_for_pages(input_path, pages, total) if pages else None
+            rest = [i for i in range(total) if i not in pages]
+            part = _subset_pdf(input_path, rest, "ocr")
+            try:
+                ocr = _clean_response(_process_document(part, _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID")), part)
+            finally:
+                try:
+                    os.remove(part)
+                except OSError:
+                    pass
+            ocr_pages = dict(zip(rest, ocr.pages))
+            ocr_text = ocr.text or ""
+            ordered = []
+            for i in range(total):
+                if form is not None and form.pages[i] is not None:
+                    ordered.append((form.pages[i], form.text))
+                elif i in ocr_pages:
+                    ordered.append((ocr_pages[i], ocr_text))
+            _build_xlsx_from_pages(ordered, output_path)
     except DocAIUnavailable:
         raise
     except Exception as exc:

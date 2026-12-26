@@ -93,6 +93,8 @@ import cache as pdf_cache
 import cache_stats
 import analytics
 import docai
+import docai_cache
+import docai_usage
 import stats_web
 import text_table
 import loop_watchdog
@@ -769,6 +771,15 @@ def health():
 # counters. Fail closed: if ADMIN_STATS_TOKEN is unset, endpoint 401s
 # for everyone.
 
+@app.get("/api/docai-usage")
+def docai_usage_days():
+    """Document AI pages per Cairo day, newest first: counts only (no file,
+    no visitor). The daily production check reads yesterday's Form Parser
+    pages from here and raises an issue above 100."""
+    return {"days": docai_usage.last_days(8), "selective_form": docai.SELECTIVE_FORM,
+            "daily_form_page_cap": docai.DAILY_FORM_PAGE_CAP or None}
+
+
 @app.get("/api/admin/cache-stats")
 def admin_cache_stats(request: Request):
     """Returns cache hit rates + Adobe monthly usage. Requires admin token
@@ -972,6 +983,21 @@ def _is_test_request(request: Request) -> bool:
     return request.headers.get("x-pdfmasry-test") == "1" or request.query_params.get("test") == "1"
 
 
+def _docai_variant(request: Request) -> str:
+    """How Document AI reads the file: "selective" (Form Parser only for
+    pages with a table) or "full" (Form Parser for every page). The default
+    is docai.SELECTIVE_FORM; X-Pdfmasry-Variant lets a check ask for either,
+    to compare the two on the live service before switching."""
+    asked = (request.headers.get("x-pdfmasry-variant") or "").lower()
+    if asked in ("selective", "full"):
+        return asked
+    return "selective" if docai.SELECTIVE_FORM else "full"
+
+
+# Why Document AI was skipped because of a limit (the docai_limit_hit counter).
+LIMIT_REASONS = {f"pages_over_{docai.MAX_SYNC_PAGES}", "quota", "daily_cap"}
+
+
 def _convert_pdf_to_office(
     endpoint: str,
     input_path: str,
@@ -980,6 +1006,7 @@ def _convert_pdf_to_office(
     adobe_format,
     info: dict | None = None,
     skip_docai: bool = False,
+    variant: str = "full",
 ) -> bool:
     """Run PDF→Office conversion with cache in front, provider auto-selected.
 
@@ -1054,16 +1081,25 @@ def _convert_pdf_to_office(
     # Provider dispatch, with automatic fallback out of Document AI.
     used_name = primary_name
     if docai_available:
+        # The same file again within the hour: the result already paid for.
+        recent = docai_cache.key_for(input_path, target_ext, variant, docai.DOCAI_PROVIDER_VERSION)
+        if docai_cache.get(recent, output_path):
+            docai_usage.add("cache_hits")
+            return True
         try:
+            selective = variant == "selective"
             if target_ext == "docx":
-                docai.process_pdf_to_docx(input_path, output_path)
+                docai.process_pdf_to_docx(input_path, output_path, selective=selective)
             else:
-                docai.process_pdf_to_xlsx(input_path, output_path)
+                docai.process_pdf_to_xlsx(input_path, output_path, selective=selective)
             cache_stats.record_docai_transaction(endpoint)
+            docai_cache.put(recent, output_path)
         except docai.DocAIUnavailable as exc:
             used_name = "adobe" if USE_ADOBE else "selfhosted"
             info["engine"] = "fallback"
             info["fallback_reason"] = getattr(exc, "reason", "error")
+            if info["fallback_reason"] in LIMIT_REASONS:
+                docai_usage.limit_hit(info["fallback_reason"])
             if info["fallback_reason"] == "error":
                 # Google's/our own message only; never the file name.
                 info["detail"] = str(exc)[:160]
@@ -1128,7 +1164,7 @@ async def convert_pdf_to_word(request: Request, background_tasks: BackgroundTask
     try:
         await _run_blocking(
             _convert_pdf_to_office, "pdf-to-word", input_path, output_path, "docx", ExportPDFTargetFormat.DOCX, info,
-            _is_test_request(request),
+            _is_test_request(request), _docai_variant(request),
         )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(
@@ -1166,7 +1202,7 @@ async def convert_pdf_to_excel(request: Request, background_tasks: BackgroundTas
     try:
         await _run_blocking(
             _convert_pdf_to_office, "pdf-to-excel", input_path, output_path, "xlsx", ExportPDFTargetFormat.XLSX, info,
-            _is_test_request(request),
+            _is_test_request(request), _docai_variant(request),
         )
         base = os.path.splitext(orig)[0] or "document"
         response_data = _make_response(

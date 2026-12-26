@@ -94,6 +94,18 @@ jobs:
             eng=$(echo "$r" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("engine"), d.get("fallback_reason"))' 2>/dev/null)
             [ "$eng" = "docai None" ] && echo "PASS | Document AI answers (1 page, PDF to Excel): engine=docai" \
               || echo "FAIL | Document AI not used for a 1-page PDF to Excel (visitors get the backup engine): ${eng:-no answer}"
+            # Yesterday's Form Parser pages (Cairo day) from the API's own counter: over 100 (about $3) is a FAIL,
+            # which opens the daily issue and e-mails the owner.
+            curl -s -m 30 https://pdfmasry-api-production.up.railway.app/api/docai-usage | python3 -c '
+          import json, sys
+          try:
+              y = json.load(sys.stdin)["days"][1]
+          except Exception:
+              print("FAIL | Document AI usage: no answer from /api/docai-usage"); sys.exit()
+          cost = y["form_pages"] * 0.03 + y["ocr_pages"] * 0.0015
+          line = "{} pages of Form Parser and {} of OCR on {} (about ${:.2f}), {} from the one-hour cache, limit hit {} times".format(
+              y["form_pages"], y["ocr_pages"], y["day"], cost, y["cache_hits"], y["limit_hits"])
+          print(("PASS | Document AI yesterday: " if y["form_pages"] <= 100 else "FAIL | Document AI yesterday over 100 Form Parser pages: ") + line)'
           } > "$RUNNER_TEMP/docai.txt"
       - name: Summary
         id: sum

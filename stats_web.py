@@ -27,6 +27,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from starlette.concurrency import run_in_threadpool
 
 import analytics
+import docai_usage
 
 COOKIE = "pm_stats"
 SESSION_SECONDS = 30 * 24 * 3600
@@ -174,6 +175,7 @@ def register(app: FastAPI, client_ip: Callable[[Request], str]) -> None:
         end = end or request.query_params.get("to")
         s, e = analytics.parse_range(range, start, end)
         data = await run_in_threadpool(a.summary, s, e)
+        data["docai"] = await run_in_threadpool(docai_usage.between, s, e)
         return _secure_headers(JSONResponse(data))
 
 
@@ -255,6 +257,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 </div>
 <div class="card scroll gap" id="tools-card"><h2>الأدوات</h2><table id="t-tools"></table></div>
 <div class="card scroll gap" id="inapp-card"><h2>التحويل لـ Chrome (من جوه فيسبوك وإنستجرام وماسنجر)</h2><p class="note">الرسالة اللي بتطلب من الزائر يفتح الصفحة في Chrome (أو Safari على آيفون) قبل ما يبدأ. «وصلوا Chrome فعلاً» = زيارات وصلت المتصفح الحقيقي من اللينك ده. نسبة النجاح = اللي وصلوا ÷ مرات ظهور الرسالة. الخطوات دي مش محسوبة في أخطاء الأدوات.</p><table id="t-inapp"></table></div>
+<div class="card scroll gap" id="docai-card"><h2>Google Document AI (Word و Excel)</h2><p class="note">صفحات اتبعتت لـ Google كل يوم. Form Parser بـ 30 دولار لكل 1000 صفحة، و OCR بـ 1.5 دولار. «من الكاش» = نفس الملف اترفع تاني خلال ساعة فما اتدفعش تاني. «الحد اتعدى» (docai_limit_hit) = ملف اتحوّل بالمحرك المحلي بسبب حد: أكتر من 15 صفحة، أو حصة Google، أو الحد اليومي لو متفعّل.</p><table id="t-docai"></table></div>
 <div class="grid">
 <div class="card scroll"><h2>أكتر الصفحات</h2><table id="t-pages"></table><button class="more" id="more-pages" type="button"></button></div>
 <div class="card scroll"><h2>صفحات مش موجودة (404)</h2><p class="note" id="nf-note"></p><table id="t-404"></table></div>
@@ -327,6 +330,11 @@ function render(d){{
   function rate(sy){{var v=ia.success_rate[sy];return v==null?'–':v+'%';}}
   var iaRows=IA.map(function(x){{return [x[0],iaCell(x[1],'android'),iaCell(x[1],'ios'),iaCell(x[1],'total')];}});
   iaRows.push(['<strong>نسبة النجاح</strong>','<strong>'+rate('android')+'</strong>','<strong>'+rate('ios')+'</strong>','<strong>'+rate('total')+'</strong>']);
+  var dr=(d.docai||[]).filter(function(x){{return x.form_pages||x.ocr_pages||x.cache_hits||x.limit_hits;}}).map(function(x){{
+    var cost=(x.form_pages*0.03+x.ocr_pages*0.0015).toFixed(2);
+    var why=Object.keys(x.limit_hit_reasons||{{}}).map(function(k){{return k+': '+x.limit_hit_reasons[k];}}).join('، ');
+    return [x.day,x.form_pages,x.ocr_pages,x.cache_hits,x.limit_hits+(why?' ('+why+')':''),'$'+cost];}});
+  table($('t-docai'),[['اليوم'],['Form Parser',1],['OCR',1],['من الكاش',1],['الحد اتعدى',1],['التكلفة التقريبية',1]],dr);
   table($('t-inapp'),[['الخطوة'],['أندرويد',1],['آيفون',1],['الكل',1]],(ia.steps.in_app_gate_shown||{{}}).total||(ia.steps.in_app_arrived||{{}}).total?iaRows:[]);
   table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+esc(k[1]),fmt(r.value)];}}));
   var cs=d.countries.slice(0,15),rest=d.countries.slice(15).reduce(function(n,r){{return n+r.value;}},0);
