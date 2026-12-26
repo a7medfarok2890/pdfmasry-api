@@ -58,9 +58,10 @@ MAX_SYNC_PAGES = 15
 
 # Form Parser only for the pages that may hold a table (table_pages.py); the
 # rest of a Word file is Document OCR alone, the rest of an Excel file is read
-# by Document OCR. Off unless DOCAI_SELECTIVE_FORM=on, or a request asks for
-# it (main.py, X-Pdfmasry-Variant: selective) to compare before switching on.
-SELECTIVE_FORM = os.environ.get("DOCAI_SELECTIVE_FORM", "off").lower() in ("1", "on", "true", "yes")
+# by Document OCR. On since the live comparison (10 files, same result, 40% less);
+# DOCAI_SELECTIVE_FORM=off turns it off without a deploy of new code, and a
+# request can still ask for either way (main.py, X-Pdfmasry-Variant).
+SELECTIVE_FORM = os.environ.get("DOCAI_SELECTIVE_FORM", "on").lower() in ("1", "on", "true", "yes")
 
 # Optional safety cap on Form Parser pages per Cairo day (0 = no cap). Over
 # it, files go to the self-hosted engine (counted as limit_hit:daily_cap).
