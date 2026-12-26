@@ -300,6 +300,18 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
+site50)
+  waitfor "$SITE/tools/compress/" 'data-privacy-badge' || true
+  ok=0; bad=""
+  for t in $(curl -s "$SITE/sitemap-0.xml" | grep -oE 'https://pdfmasry.com/tools/[a-z0-9-]+/' | sort -u); do
+    h=$(curl -s "$t")
+    if echo "$h" | grep -q 'data-privacy-badge' && echo "$h" | grep -q 'learn-more-title' && ! echo "$h" | grep -q 'العودة للأدوات' && echo "$h" | grep -q '"@type":"FAQPage"' && echo "$h" | grep -q "<link rel="canonical" href="$t""; then ok=$((ok+1)); else bad="$bad $t"; fi
+  done
+  check '[ -z "$bad" ] && [ "$ok" -ge 30 ]' "$ok tool pages: one privacy line, «اعرف أكتر», no «العودة للأدوات», FAQ schema, own canonical (bad:${bad:- none})"
+  node site50.cjs | grep -E '^(PASS|FAIL|INFO)'
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/"); check '[ "$c" = 200 ]' "/tools/ 200 ($c)"
+  ;;
 api34)
   # All marked as tests (free engine, no Document AI page) except the one visitor request below.
   et() { python3 -c 'import json;d=json.load(open("out/resp.json"));print(d.get("detail") or (str(d.get("engine"))+" "+str(d.get("fallback_reason"))))' 2>/dev/null; }
