@@ -300,6 +300,24 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
+api34)
+  # All marked as tests (free engine, no Document AI page) except the one visitor request below.
+  et() { python3 -c 'import json;d=json.load(open("out/resp.json"));print(d.get("detail") or (str(d.get("engine"))+" "+str(d.get("fallback_reason"))))' 2>/dev/null; }
+  c=$(post pdf-to-excel files/08-arabic-scanned-text.pdf); d=$(et); check '[ "$c" = 503 ] && [[ "$d" == *"(scanned_busy)"* ]]' "scan → Excel, reader unavailable: 503 + clear message ($c, $d)"
+  c=$(post pdf-to-excel files/16-page-scan.pdf); d=$(et); check '[ "$c" = 422 ] && [[ "$d" == *"(scanned_too_long)"* ]]' "16-page scan → Excel: 422 split message ($c, $d)"
+  c=$(post pdf-to-excel files/01-english-table.pdf); d=$(et); check '[ "$c" = 200 ] && [ "$d" = "fallback test" ]' "text table → Excel unchanged ($c, $d)"
+  c=$(post pdf-to-word files/08-arabic-scanned-text.pdf); d=$(et); check '[ "$c" = 200 ]' "scan → Word unchanged ($c, $d)"
+  # A visitor's scan (no mark) still goes to Document AI, never the busy message. 2 pages, about $0.06.
+  c=$(curl -s -o out/resp.json -w '%{http_code}' -F "file=@files/08-arabic-scanned-text.pdf" $API/api/pdf-to-excel); d=$(et)
+  check '[ "$c" = 200 ] && [ "$d" = "docai None" ]' "visitor scan → Excel still uses Document AI ($c, $d)"
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q ""status":"ok""' "/health ok ($h)"
+  ;;
+site49)
+  waitfor "$SITE/tools/pdf-to-excel/" 'err_scanned_busy' || true
+  node site49.cjs | grep -E '^(PASS|FAIL|INFO)'
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/"); check '[ "$c" = 200 ]' "home 200 ($c)"
+  for t in pdf-to-excel pdf-to-word split merge compress; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
+  ;;
 api32)
   h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"analytics\":\"postgres\""' "/health ok, analytics postgres ($h)"
   c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
