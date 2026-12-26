@@ -1,0 +1,16 @@
+[
+ {
+  "page": "home",
+  "runs": 3,
+  "perf": 59,
+  "a11y": 97,
+  "seo": 69,
+  "bp": 93,
+  "lcp_s": 4.23,
+  "cls": 0.003,
+  "tbt_ms": 990,
+  "img_kb": 36,
+  "hero": "",
+  "lcp_el": "<div class=\"flex-grow text-sm leading-relaxed\">"
+ }
+]
