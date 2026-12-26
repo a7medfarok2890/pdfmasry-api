@@ -1,10 +1,13 @@
 name: Production smoke test
 
 # Runs only when this throwaway branch is pushed; never on main or deploys.
+# It sends PDF→Word/Excel conversions to the live API, which spend Google
+# Document AI pages: run it only on purpose (edit smoke/prod-smoke/ref.txt),
+# never on every push to this branch as before.
 on:
   push:
     branches: [ops/prod-smoke-test]
-    paths-ignore: [smoke/ga4/**, smoke/icons/**, smoke/form/**, smoke/fill/**, smoke/ummalqura/**, .github/workflows/ummalqura.yml, .github/workflows/fill-pdf.yml, smoke/prod-adsense/**, .github/workflows/prod-adsense.yml, .github/workflows/form-submit.yml, .github/workflows/icons-compare.yml, smoke/site-audit/**, .github/workflows/site-audit.yml, smoke/ga4engine/**, .github/workflows/prod-ga4-engine.yml, smoke/excel/**, .github/workflows/prod-excel.yml, smoke/py311/**, .github/workflows/py311-compare.yml, smoke/audit/**, .github/workflows/pip-audit.yml, smoke/hardening/**, .github/workflows/hardening-image.yml, .github/workflows/prod-ga4-events.yml, .github/workflows/prod-smoke-test.yml]
+    paths: [smoke/prod-smoke/ref.txt]
 
 jobs:
   smoke:
