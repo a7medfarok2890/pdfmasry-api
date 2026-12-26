@@ -181,3 +181,55 @@ def test_bank_statement_is_rebuilt_from_its_text_without_document_ai(monkeypatch
     assert r.json()["fallback_reason"] is None
     assert called == []
     assert "conversion tool=pdf-to-excel engine=textlayer fallback_reason=- outcome=ok" in server_log.getvalue()
+
+
+def _post_marked(tool, *, header=False, query=False):
+    async def go():
+        transport = httpx.ASGITransport(app=main.app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.post(
+                f"/api/{tool}" + ("?test=1" if query else ""),
+                files={"file": (SECRET_NAME, PDF_BYTES, "application/pdf")},
+                headers={"X-Pdfmasry-Test": "1"} if header else {},
+            )
+
+    return asyncio.run(go())
+
+
+@pytest.mark.parametrize("tool", ["pdf-to-word", "pdf-to-excel"])
+@pytest.mark.parametrize("how", ["header", "query"])
+def test_marked_test_request_never_calls_document_ai(tool, how, monkeypatch, server_log):
+    """Our automated checks mark their requests: they get the free engine and spend no Document AI page."""
+    _docai(monkeypatch)
+    calls = []
+    monkeypatch.setattr(docai, "process_pdf_to_docx", lambda i, o: calls.append(i))
+    monkeypatch.setattr(docai, "process_pdf_to_xlsx", lambda i, o: calls.append(i))
+    r = _post_marked(tool, header=how == "header", query=how == "query")
+    assert r.status_code == 200
+    assert calls == []
+    assert r.json()["engine"] == "fallback" and r.json()["fallback_reason"] == "test"
+    assert f"conversion tool={tool} engine=fallback fallback_reason=test outcome=ok" in server_log.getvalue()
+
+
+@pytest.mark.parametrize("tool", ["pdf-to-word", "pdf-to-excel"])
+def test_unmarked_request_still_uses_document_ai(tool, monkeypatch):
+    """A visitor's request (no mark, or any other value) is unchanged."""
+    _docai(monkeypatch)
+    calls = []
+
+    def run(i, o):
+        calls.append(i)
+        _write(o)
+
+    monkeypatch.setattr(docai, "process_pdf_to_docx", run)
+    monkeypatch.setattr(docai, "process_pdf_to_xlsx", run)
+
+    async def go(headers, url):
+        transport = httpx.ASGITransport(app=main.app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.post(url, files={"file": (SECRET_NAME, PDF_BYTES, "application/pdf")}, headers=headers)
+
+    for headers, url in (({}, f"/api/{tool}"), ({"X-Pdfmasry-Test": "0"}, f"/api/{tool}?test=0")):
+        r = asyncio.run(go(headers, url))
+        assert r.status_code == 200 and r.json()["engine"] == "docai"
+    assert len(calls) == 2
