@@ -13,6 +13,7 @@ import pytest
 httpx = pytest.importorskip("httpx")
 
 import docai
+import docai_cache
 import main
 
 PDF_BYTES = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
@@ -54,7 +55,7 @@ def _post(tool):
 def _docai(monkeypatch, *, configured=True, fails_with=None):
     monkeypatch.setattr(docai, "is_configured", lambda: configured)
 
-    def run(input_path, output_path):
+    def run(input_path, output_path, **kw):
         if fails_with:
             raise fails_with
         _write(output_path)
@@ -167,7 +168,7 @@ def test_bank_statement_is_rebuilt_from_its_text_without_document_ai(monkeypatch
 
     called = []
     _docai(monkeypatch)
-    monkeypatch.setattr(docai, "process_pdf_to_xlsx", lambda i, o: called.append("docai"))
+    monkeypatch.setattr(docai, "process_pdf_to_xlsx", lambda i, o, **kw: called.append("docai"))
     pdf = open(os.path.join(os.path.dirname(__file__), "fixtures", "text_tables", "statement.pdf"), "rb").read()
 
     async def go():
@@ -202,8 +203,8 @@ def test_marked_test_request_never_calls_document_ai(tool, how, monkeypatch, ser
     """Our automated checks mark their requests: they get the free engine and spend no Document AI page."""
     _docai(monkeypatch)
     calls = []
-    monkeypatch.setattr(docai, "process_pdf_to_docx", lambda i, o: calls.append(i))
-    monkeypatch.setattr(docai, "process_pdf_to_xlsx", lambda i, o: calls.append(i))
+    monkeypatch.setattr(docai, "process_pdf_to_docx", lambda i, o, **kw: calls.append(i))
+    monkeypatch.setattr(docai, "process_pdf_to_xlsx", lambda i, o, **kw: calls.append(i))
     r = _post_marked(tool, header=how == "header", query=how == "query")
     assert r.status_code == 200
     assert calls == []
@@ -217,7 +218,7 @@ def test_unmarked_request_still_uses_document_ai(tool, monkeypatch):
     _docai(monkeypatch)
     calls = []
 
-    def run(i, o):
+    def run(i, o, **kw):
         calls.append(i)
         _write(o)
 
@@ -230,6 +231,7 @@ def test_unmarked_request_still_uses_document_ai(tool, monkeypatch):
             return await client.post(url, files={"file": (SECRET_NAME, PDF_BYTES, "application/pdf")}, headers=headers)
 
     for headers, url in (({}, f"/api/{tool}"), ({"X-Pdfmasry-Test": "0"}, f"/api/{tool}?test=0")):
+        docai_cache._reset_for_testing()  # the same file twice: not from the one-hour cache here
         r = asyncio.run(go(headers, url))
         assert r.status_code == 200 and r.json()["engine"] == "docai"
     assert len(calls) == 2
