@@ -50,14 +50,15 @@ jobs:
         env:
           PW_CHANNEL: chromium
         run: |
-          echo "https://pdfmasry.com" > target.txt
+          T=$(awk '{print $2}' ../daily/ref.txt); echo "${T:-https://pdfmasry.com}" > target.txt
           bash run.sh || true
           cp report.txt "$RUNNER_TEMP/tools.txt"
       - name: Facebook / Instagram browser checks (pdfmasry.com)
         working-directory: smoke/inapp
         run: |
           mkdir -p shots
-          LANG=C.UTF-8 LC_ALL=C.UTF-8 node ia.cjs https://pdfmasry.com shots > "$RUNNER_TEMP/inapp-full.txt" 2>&1 || true
+          T=$(awk '{print $2}' ../daily/ref.txt)
+          LANG=C.UTF-8 LC_ALL=C.UTF-8 node ia.cjs "${T:-https://pdfmasry.com}" shots > "$RUNNER_TEMP/inapp-full.txt" 2>&1 || true
           grep -E '^(PASS|FAIL|==)' "$RUNNER_TEMP/inapp-full.txt" > "$RUNNER_TEMP/inapp.txt" || true
       - name: API health
         run: |
@@ -65,7 +66,7 @@ jobs:
             h=$(curl -s -m 30 https://pdfmasry-api-production.up.railway.app/health)
             echo "$h" | grep -q '"status":"ok"' && echo "PASS | API /health: $h" || echo "FAIL | API /health: ${h:-no answer}"
             for p in / /tools/ /tools/merge/ /tools/id-card-a4/ /tools/compress-image/ /tools/ocr/; do
-              c=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "https://pdfmasry.com$p")
+              T=$(awk '{print $2}' smoke/daily/ref.txt); c=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "${T:-https://pdfmasry.com}$p")
               [ "$c" = 200 ] && echo "PASS | $p answers 200" || echo "FAIL | $p answers $c"
             done
           } > "$RUNNER_TEMP/site.txt"
