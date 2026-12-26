@@ -1,0 +1,8 @@
+PASS	pdf-to-excel	08-arabic-scanned-text.pdf	503 (want 503)	الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+PASS	pdf-to-excel	10-scanned-english-table.pdf	503 (want 503)	الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+PASS	pdf-to-excel	08-arabic-scanned-text.pdf +test	503 (want 503)	الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+FAIL	pdf-to-excel	16-page-scan.pdf	503 (want 422)	الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy)
+PASS	pdf-to-excel	01-english-table.pdf	200 (want 200)	engine=fallback fallback=not_configured
+PASS	pdf-to-excel	02-arabic-table.pdf	200 (want 200)	engine=fallback fallback=not_configured
+PASS	pdf-to-word	08-arabic-scanned-text.pdf	200 (want 200)	engine=fallback fallback=not_configured
+PASS	pdf-to-word	02-arabic-table.pdf	200 (want 200)	engine=fallback fallback=not_configured

@@ -1,0 +1,32 @@
+[
+ {
+  "ok": "FAIL",
+  "name": "scan-busy",
+  "got": "error",
+  "msg": "الملف فارغ. اختر ملف PDF صالح غير فارغ.",
+  "link": null,
+  "events": [
+   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"empty_file\"}}"
+  ]
+ },
+ {
+  "ok": "FAIL",
+  "name": "scan-too-long",
+  "got": "error",
+  "msg": "الملف فارغ. اختر ملف PDF صالح غير فارغ.",
+  "link": null,
+  "events": [
+   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"empty_file\"}}"
+  ]
+ },
+ {
+  "ok": "FAIL",
+  "name": "text-table",
+  "got": "error",
+  "msg": "الملف فارغ. اختر ملف PDF صالح غير فارغ.",
+  "link": null,
+  "events": [
+   "{\"name\":\"tool_error\",\"params\":{\"tool_name\":\"pdf-to-excel\",\"processing_side\":\"server\",\"error_type\":\"empty_file\"}}"
+  ]
+ }
+]
