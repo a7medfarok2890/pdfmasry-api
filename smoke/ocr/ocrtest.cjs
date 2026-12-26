@@ -60,7 +60,11 @@ const CASES = [
           await p.waitForTimeout(500);
         }
         if (!outcome) outcome = 'timeout';
-        events = await p.evaluate(() => (window.__toolEvents ?? []).map((e) => `${e.name}${e.params.error_type ? ':' + e.params.error_type : ''}`));
+        events = await p.evaluate(() => [
+          // Preview/dev: window.__toolEvents. Production: the gtag calls in dataLayer (['event', name, params]).
+          ...(window.__toolEvents ?? []).map((e) => `${e.name}${e.params.error_type ? ':' + e.params.error_type : ''}`),
+          ...(window.dataLayer ?? []).filter((x) => x && x[0] === 'event' && /^tool_/.test(x[1])).map((x) => `${x[1]}${x[2] && x[2].error_type ? ':' + x[2].error_type : ''}`),
+        ]);
       } catch (e) { outcome = 'crash'; err = String(e).split('\n')[0]; }
       const r = { base, id: c.id, expect: c.expect, outcome, seconds: Math.round((Date.now() - t0) / 100) / 10, recall: text ? recall(text) : null, err: err.replace(/\s+/g, ' ').slice(0, 220), hosts: [...hosts], events };
       r.ok = c.expect === 'text' ? outcome === 'text' && r.recall >= 60
