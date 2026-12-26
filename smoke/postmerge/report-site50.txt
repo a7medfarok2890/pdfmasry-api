@@ -1,0 +1,29 @@
+== step site50 (2026-12-26T10:26:20Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | live after ~15s: https://pdfmasry.com/tools/compress/
+run.sh: line 308: echo: write error: Broken pipe
+run.sh: line 308: echo: write error: Broken pipe
+run.sh: line 308: echo: write error: Broken pipe
+FAIL | 0 tool pages: one privacy line, «اعرف أكتر», no «العودة للأدوات», FAQ schema, own canonical (bad: https://pdfmasry.com/tools/cash-receipt/ https://pdfmasry.com/tools/compress-image-to-kb/ https://pdfmasry.com/tools/compress-image/ https://pdfmasry.com/tools/compress-pdf-to-size/ https://pdfmasry.com/tools/compress/ https://pdfmasry.com/tools/delete-pages/ https://pdfmasry.com/tools/excel-to-pdf/ https://pdfmasry.com/tools/extract-pages/ https://pdfmasry.com/tools/fill-pdf/ https://pdfmasry.com/tools/hijri-date-converter/ https://pdfmasry.com/tools/id-card-a4/ https://pdfmasry.com/tools/image-to-pdf/ https://pdfmasry.com/tools/merge/ https://pdfmasry.com/tools/ocr/ https://pdfmasry.com/tools/page-numbers/ https://pdfmasry.com/tools/payment-voucher/ https://pdfmasry.com/tools/pdf-info/ https://pdfmasry.com/tools/pdf-to-excel/ https://pdfmasry.com/tools/pdf-to-image/ https://pdfmasry.com/tools/pdf-to-word/ https://pdfmasry.com/tools/protect/ https://pdfmasry.com/tools/receipt-voucher/ https://pdfmasry.com/tools/reorder-pages/ https://pdfmasry.com/tools/reverse-text/ https://pdfmasry.com/tools/rotate/ https://pdfmasry.com/tools/split/ https://pdfmasry.com/tools/tafqeet/ https://pdfmasry.com/tools/unlock/ https://pdfmasry.com/tools/watermark/ https://pdfmasry.com/tools/word-to-pdf/)
+PASS | id-card-a4: tool button top 576px, visible above the cookie banner (639px)
+PASS | id-card-a4: «اعرف أكتر» 6 folded parts, 1 open
+FAIL | id-card-a4: back-to-top hidden near the tool (hidden), at the end 0 button(s) px
+PASS | id-card-a4: no page errors (0)
+PASS | compress-image: tool button top 291px, visible above the cookie banner (639px)
+PASS | compress-image: «اعرف أكتر» 6 folded parts, 1 open
+FAIL | compress-image: back-to-top hidden near the tool (hidden), at the end 0 button(s) px
+PASS | compress-image: no page errors (0)
+PASS | compress: tool button top 267px, visible above the cookie banner (639px)
+PASS | compress: «اعرف أكتر» 6 folded parts, 1 open
+FAIL | compress: back-to-top hidden near the tool (hidden), at the end 0 button(s) px
+PASS | compress: no page errors (0)
+PASS | pdf-to-word: tool button top 267px, visible above the cookie banner (639px)
+PASS | pdf-to-word: «اعرف أكتر» 6 folded parts, 1 open
+FAIL | pdf-to-word: back-to-top hidden near the tool (hidden), at the end 0 button(s) px
+PASS | pdf-to-word: no page errors (0)
+PASS | hijri-date-converter: tool button top 550px, visible above the cookie banner (639px)
+PASS | hijri-date-converter: «اعرف أكتر» 6 folded parts, 1 open
+FAIL | hijri-date-converter: back-to-top hidden near the tool (hidden), at the end 0 button(s) px
+PASS | hijri-date-converter: no page errors (0)
+PASS | home 200 (200)
+PASS | /tools/ 200 (200)
