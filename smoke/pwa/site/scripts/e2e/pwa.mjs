@@ -186,11 +186,16 @@ const fakePrompt = () => {
   await shot(page, 'install-button-header.png');
   await page.click('[data-install-slot] [data-install-trigger]');
   await page.waitForTimeout(300);
-  const ev = await page.evaluate(() => ({ prompted: window.__prompted || 0, events: (window.__appEvents || []).map((e) => `${e.name}:${e.params.placement || ''}:${e.params.outcome || ''}`) }));
+  // Preview / local: window.__appEvents. pdfmasry.com: the gtag calls in dataLayer (['event', name, params]).
+  const appEvents = () => page.evaluate(() => [
+    ...(window.__appEvents || []).map((e) => [e.name, e.params]),
+    ...(window.dataLayer || []).filter((x) => x && x[0] === 'event' && /^app_/.test(x[1])).map((x) => [x[1], x[2] || {}]),
+  ].map(([n, p]) => `${n}:${p.placement || ''}:${p.outcome || ''}`));
+  const ev = { prompted: await page.evaluate(() => window.__prompted || 0), events: await appEvents() };
   report(ev.prompted === 1, `tap → the browser's install window opens (prompt() called ${ev.prompted}×)`);
   report(ev.events.includes('app_install_prompt_shown:home:') && ev.events.includes('app_install_click:home:accepted'), `events: ${ev.events.join(', ')}`);
   await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
-  const ev2 = await page.evaluate(() => (window.__appEvents || []).map((e) => e.name));
+  const ev2 = (await appEvents()).map((e) => e.split(':')[0]);
   report(ev2.includes('app_installed') && !(await page.locator('#pwa-install-btn').isVisible()), 'appinstalled → app_installed counted, button gone');
 
   // Close the card: not again for 30 days
