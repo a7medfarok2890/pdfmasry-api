@@ -27,7 +27,7 @@ const pages = [
     await page.waitForTimeout(300);
     const nearTool = await page.locator('#scroll-top-btn').isVisible();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
-    const atEnd = await page.evaluate(() => [...document.querySelectorAll('button')].filter((e) => getComputedStyle(e).position === 'fixed' && e.offsetParent !== null && /للأعلى/.test(e.getAttribute('aria-label') || '')).map((e) => Math.round(e.getBoundingClientRect().width)));
+    const atEnd = await page.evaluate(() => [...document.querySelectorAll('button')].filter((e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0 && /للأعلى/.test(e.getAttribute('aria-label') || '')).map((e) => Math.round(e.getBoundingClientRect().width)));
     console.log(`${!nearTool && atEnd.length === 1 && atEnd[0] === 40 ? 'PASS' : 'FAIL'} | ${id}: back-to-top hidden near the tool (${nearTool ? 'shown' : 'hidden'}), at the end ${atEnd.length} button(s) ${atEnd.join(',')}px`);
     console.log(`${errs.length === 0 ? 'PASS' : 'FAIL'} | ${id}: no page errors (${errs.length})`);
     await ctx.close();

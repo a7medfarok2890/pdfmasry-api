@@ -305,7 +305,7 @@ site50)
   ok=0; bad=""
   for t in $(curl -s "$SITE/sitemap-0.xml" | grep -oE 'https://pdfmasry.com/tools/[a-z0-9-]+/' | sort -u); do
     h=$(curl -s "$t")
-    if echo "$h" | grep -q 'data-privacy-badge' && echo "$h" | grep -q 'learn-more-title' && ! echo "$h" | grep -q 'العودة للأدوات' && echo "$h" | grep -q '"@type":"FAQPage"' && echo "$h" | grep -q "<link rel="canonical" href="$t""; then ok=$((ok+1)); else bad="$bad $t"; fi
+    if echo "$h" | grep -q 'data-privacy-badge' && echo "$h" | grep -q 'learn-more-title' && ! echo "$h" | grep -q 'العودة للأدوات' && echo "$h" | grep -q '"@type":"FAQPage"' && echo "$h" | grep -qF "<link rel=\"canonical\" href=\"$t\""; then ok=$((ok+1)); else bad="$bad $t"; fi
   done
   check '[ -z "$bad" ] && [ "$ok" -ge 30 ]' "$ok tool pages: one privacy line, «اعرف أكتر», no «العودة للأدوات», FAQ schema, own canonical (bad:${bad:- none})"
   node site50.cjs | grep -E '^(PASS|FAIL|INFO)'
