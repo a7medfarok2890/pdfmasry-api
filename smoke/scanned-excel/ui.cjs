@@ -13,9 +13,11 @@ const cases = [
   for (const [name, file, want, text, href, et] of cases) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
     const page = await ctx.newPage();
+    // Chromium doesn't hand the uploaded file's bytes to the interceptor, so send the same file from disk.
     await page.route(/\/api\/pdf-to-excel(\?|$)/, async (r) => {
-      const req = r.request();
-      const res = await fetch('http://127.0.0.1:8000/api/pdf-to-excel', { method: 'POST', headers: { 'content-type': req.headers()['content-type'] }, body: req.postDataBuffer() });
+      const fd = new FormData();
+      fd.append('file', new Blob([fs.readFileSync(`files/${file}`)], { type: 'application/pdf' }), file);
+      const res = await fetch('http://127.0.0.1:8000/api/pdf-to-excel', { method: 'POST', body: fd });
       await r.fulfill({ status: res.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: await res.text() });
     });
     await page.goto(`${site}/tools/pdf-to-excel/`);
