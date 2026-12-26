@@ -14,7 +14,7 @@ for p in "${LIST[@]}"; do
       --only-categories=performance,accessibility,seo,best-practices --output=json --output-path="out/$TAG/$slug-$n.json" >/dev/null 2>&1 || echo "run failed $p $n"
   done
 done
-node -e '
+KEEP_ONE=1 node -e '
 const fs=require("fs"),tag=process.argv[1],dir="out/"+tag;const rows=[];
 const files=fs.readdirSync(dir).filter(f=>/-\d\.json$/.test(f));
 const slugs=[...new Set(files.map(f=>f.replace(/-\d\.json$/,"")))];
@@ -28,5 +28,5 @@ for(const s of slugs){
     bp_fail:runs.map(r=>r.categories["best-practices"].auditRefs.filter(a=>a.weight>0&&r.audits[a.id].score!==null&&r.audits[a.id].score<1).map(a=>a.id+": "+JSON.stringify((r.audits[a.id].details?.items||[]).slice(0,2).map(i=>i.description||i.url||i.source||"")).slice(0,220)))});
 }
 fs.writeFileSync(dir+"/summary.json",JSON.stringify(rows,null,1));console.table(rows);
-for(const f of files) fs.unlinkSync(`${dir}/${f}`);
+for(const f of files){ if(process.env.KEEP_ONE && f.endsWith("-2.json")){ const r=JSON.parse(fs.readFileSync(`${dir}/${f}`)); fs.writeFileSync(`${dir}/${f.replace(".json",".shifts.json")}`, JSON.stringify({shifts:r.audits["layout-shifts"], cls:r.audits["cumulative-layout-shift"], filmstrip:(r.audits["screenshot-thumbnails"]?.details?.items||[]).map(i=>({t:i.timing,data:i.data}))})); } fs.unlinkSync(`${dir}/${f}`); }
 ' "$TAG"
