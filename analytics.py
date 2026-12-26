@@ -364,6 +364,25 @@ IN_APP_STEPS = ("in_app_gate_shown", "in_app_open_click", "in_app_open_auto", "i
 IN_APP_SYSTEMS = ("android", "ios", "other", "unknown")
 
 
+# The installed app (the site's pwa.ts), sent as tool_error of the "app" tool:
+# the install card shown, tapped, and the app installed. Counted apart, by
+# phone system, never among tool errors.
+APP_STEPS = ("app_install_prompt_shown", "app_install_click", "app_installed")
+
+
+def app_summary(counts: Counter, source_visitors: Counter, source_successes: Counter) -> dict:
+    """Install steps by phone system, and visits that came from the app's
+    icon or a shortcut (utm "pwa" / "pwa-shortcut", see _UTM_SOURCES)."""
+    steps = {st: {sy: 0 for sy in IN_APP_SYSTEMS} for st in APP_STEPS}
+    for key, n in counts.items():
+        step, _, system = key.partition("|")
+        if step in steps:
+            steps[step][system if system in IN_APP_SYSTEMS else "unknown"] += n
+    for st in steps.values():
+        st["total"] = sum(st[sy] for sy in IN_APP_SYSTEMS)
+    return {"steps": steps, "visitors": source_visitors.get("app", 0), "successes": source_successes.get("app", 0)}
+
+
 def in_app_conversion(counts: Counter) -> dict:
     """{"steps": {step: {android, ios, other, unknown, total}}, "success_rate": {system: %}}.
     Success = arrivals in a real browser ÷ times the message was shown."""
@@ -454,7 +473,7 @@ class Analytics:
         pages, pages404, hour_pv = Counter(), Counter(), Counter()
         hour_v: dict[int, set] = defaultdict(set)
         first: dict[str, tuple] = {}
-        success, tools, errors, inapp = Counter(), Counter(), Counter(), Counter()
+        success, tools, errors, inapp, app = Counter(), Counter(), Counter(), Counter(), Counter()
         for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_ in rows:
             if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
                 first[vh] = (ts, etype, ref, us, uc, country, device)
@@ -465,6 +484,9 @@ class Analytics:
                 pages[path] += 1
                 hour_pv[int(hour)] += 1
                 hour_v[int(hour)].add(vh)
+                continue
+            if etype == "tool_error" and err in APP_STEPS:
+                app[f"{err}|{os_ or 'unknown'}"] += 1
                 continue
             if etype == "tool_error" and err in IN_APP_STEPS:
                 # The "open in Chrome" message, not a tool failure: counted apart, by phone system.
@@ -494,7 +516,7 @@ class Analytics:
             dev[device or "desktop"] += 1
         for kind, counter in (("source_v", src_v), ("source_s", src_s), ("campaign_v", camp_v),
                               ("campaign_s", camp_s), ("country", ctry), ("device", dev),
-                              ("tool", tools), ("error", errors), ("inapp", inapp)):
+                              ("tool", tools), ("error", errors), ("inapp", inapp), ("app", app)):
             out += [(kind, k, n) for k, n in counter.items() if n]
         return out
 
@@ -576,6 +598,7 @@ class Analytics:
                   "visitors": kinds["hour_v"].get(f"{h:02d}", 0)} for h in range(24)]
         return {
             "inapp": in_app_conversion(kinds["inapp"]),
+            "app": app_summary(kinds["app"], kinds["source_v"], kinds["source_s"]),
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},
@@ -628,6 +651,8 @@ _UTM_SOURCES = {
     "google": "google", "googleads": "google", "adwords": "google", "google_ads": "google",
     "whatsapp": "whatsapp", "wa": "whatsapp", "tiktok": "tiktok", "youtube": "youtube",
     "twitter": "x", "x": "x", "telegram": "telegram", "bing": "bing",
+    # Opened from the installed app's icon (start_url /?source=pwa) or a long-press shortcut.
+    "pwa": "app", "pwa-shortcut": "app",
 }
 _REF_SOURCES = [
     (re.compile(r"(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$"), "facebook"),
