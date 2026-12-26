@@ -300,6 +300,15 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
+api32)
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"analytics\":\"postgres\""' "/health ok, analytics postgres ($h)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q "app-card"' "/stats shows only the sign-in form (the app card is behind it)"
+  UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/api/hit -H 'origin: https://pdfmasry.com' -H "user-agent: $UA" -H 'content-type: text/plain' --data '{"t":"pageview","p":"/ci-check/"}')
+  check '[ "$c" = 204 ]' "a test pageview (/ci-check/) still answered 204"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  ;;
 api30)
   python3 -c "
 import fitz
