@@ -10,7 +10,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_success"
+  ],
   "ok": true
  },
  {
@@ -24,7 +27,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_success"
+  ],
   "ok": true
  },
  {
@@ -32,13 +38,16 @@
   "id": "small.png",
   "expect": "text",
   "outcome": "text",
-  "seconds": 2.9,
+  "seconds": 3,
   "recall": 100,
   "err": "",
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_success"
+  ],
   "ok": true
  },
  {
@@ -46,13 +55,16 @@
   "id": "form.pdf",
   "expect": "error",
   "outcome": "error",
-  "seconds": 0.4,
+  "seconds": 0.5,
   "recall": null,
   "err": "الأداة دي بتقرا الصور بس (JPG أو PNG أو HEIC). لو معاك PDF، حوّله لصور الأول. حوّل الـ PDF لصور",
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_error:unsupported_file"
+  ],
   "ok": true
  },
  {
@@ -66,7 +78,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_error:file_too_large"
+  ],
   "ok": true
  },
  {
@@ -80,7 +95,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_success"
+  ],
   "ok": true
  },
  {
@@ -94,7 +112,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_error:network"
+  ],
   "ok": true
  },
  {
@@ -108,7 +129,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_success"
+  ],
   "ok": true
  },
  {
@@ -116,13 +140,16 @@
   "id": "no text: tiled floor (HEIC)",
   "expect": "notext",
   "outcome": "error",
-  "seconds": 10.5,
+  "seconds": 11,
   "recall": null,
   "err": "ما لقيناش نص واضح في الصورة. الأداة بتقرا الكلام العربي المطبوع: صوّر الورقة من قريب وفي نور كويس، أو قصّ الصورة على الجزء اللي فيه الكلام بس، وجرّب تاني.",
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_error:no_text"
+  ],
   "ok": true
  },
  {
@@ -130,13 +157,16 @@
   "id": "no text: food on a table",
   "expect": "notext",
   "outcome": "error",
-  "seconds": 9,
+  "seconds": 8.5,
   "recall": null,
   "err": "ما لقيناش نص واضح في الصورة. الأداة بتقرا الكلام العربي المطبوع: صوّر الورقة من قريب وفي نور كويس، أو قصّ الصورة على الجزء اللي فيه الكلام بس، وجرّب تاني.",
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_error:no_text"
+  ],
   "ok": true
  },
  {
@@ -150,7 +180,10 @@
   "hosts": [
    "pdfmasry.com"
   ],
-  "events": [],
+  "events": [
+   "tool_upload",
+   "tool_error:no_text"
+  ],
   "ok": true
  }
 ]
