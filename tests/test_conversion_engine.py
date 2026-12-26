@@ -275,6 +275,23 @@ def test_long_scanned_pdf_to_excel_says_split(monkeypatch):
     assert r.status_code == 422 and r.json()["detail"].endswith("(scanned_too_long)")
 
 
+@pytest.mark.parametrize("configured, reason", [(False, None), (True, "test")])
+def test_scan_over_15_pages_says_split_whatever_the_reason(monkeypatch, configured, reason):
+    # Not configured, or our test mark: the page count alone says waiting won't help.
+    if configured:
+        _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason=reason))
+    else:
+        _docai(monkeypatch, configured=False)
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes(pages=16))
+    assert r.status_code == 422 and r.json()["detail"].endswith("(scanned_too_long)")
+
+
+def test_scan_of_15_pages_is_still_busy_not_too_long(monkeypatch):
+    _docai(monkeypatch, configured=False)
+    r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes(pages=15))
+    assert r.status_code == 503 and r.json()["detail"].endswith("(scanned_busy)")
+
+
 def test_scanned_pdf_to_excel_not_configured_says_busy(monkeypatch):
     _docai(monkeypatch, configured=False)
     r = _post_bytes("pdf-to-excel", _scanned_pdf_bytes())

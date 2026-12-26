@@ -993,20 +993,25 @@ SCANNED_TOO_LONG_DETAIL = (
 PUBLIC_5XX_DETAILS = {SCANNED_BUSY_DETAIL}
 
 
-def _is_scanned_pdf(path: str) -> bool:
-    """Pages with pictures and (almost) no text anywhere. Anything we can't
-    tell (unreadable, no pages) counts as not scanned, as before."""
+def _scanned_page_count(path: str) -> int:
+    """Number of pages if the PDF is a scan (pages with pictures and almost
+    no text), else 0. Anything we can't tell (unreadable, no pages) counts
+    as not scanned, as before."""
     try:
         import fitz
 
         with fitz.open(path) as doc:
             if doc.page_count == 0:
-                return False
+                return 0
             pages = [doc[i] for i in range(min(doc.page_count, 15))]
             text = sum(len(p.get_text().strip()) for p in pages)
-            return text < 20 and any(p.get_images() for p in pages)
+            return doc.page_count if text < 20 and any(p.get_images() for p in pages) else 0
     except Exception:
-        return False
+        return 0
+
+
+def _is_scanned_pdf(path: str) -> bool:
+    return _scanned_page_count(path) > 0
 
 
 def _is_test_request(request: Request) -> bool:
@@ -1140,8 +1145,10 @@ def _convert_pdf_to_office(
                 info["detail"] = str(exc)[:160]
 
     if used_name != "docai":
-        if used_name == "selfhosted" and target_ext == "xlsx" and _is_scanned_pdf(input_path):
-            if info.get("fallback_reason") == f"pages_over_{docai.MAX_SYNC_PAGES}":
+        scanned_pages = _scanned_page_count(input_path) if used_name == "selfhosted" and target_ext == "xlsx" else 0
+        if scanned_pages:
+            # Over the limit, waiting won't help whatever the reason: say to split it.
+            if scanned_pages > docai.MAX_SYNC_PAGES or info.get("fallback_reason") == f"pages_over_{docai.MAX_SYNC_PAGES}":
                 raise HTTPException(status_code=422, detail=SCANNED_TOO_LONG_DETAIL)
             raise HTTPException(status_code=503, detail=SCANNED_BUSY_DETAIL)
         if used_name == "adobe":
