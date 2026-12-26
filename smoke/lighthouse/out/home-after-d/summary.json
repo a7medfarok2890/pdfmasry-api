@@ -1,0 +1,16 @@
+[
+ {
+  "page": "home",
+  "runs": 3,
+  "perf": 99,
+  "a11y": 97,
+  "seo": 69,
+  "bp": 93,
+  "lcp_s": 0.79,
+  "cls": 0.02,
+  "tbt_ms": 0,
+  "img_kb": 107,
+  "hero": "desktop-plain.webp:71KB",
+  "lcp_el": "<img src=\"https://deploy-preview-51--pdfmasry-staging.netlify.app/images/hero/deskto…\" wid"
+ }
+]
