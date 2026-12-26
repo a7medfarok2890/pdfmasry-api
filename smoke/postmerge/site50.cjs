@@ -28,7 +28,8 @@ const pages = [
     const nearTool = await page.locator('#scroll-top-btn').isVisible();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
     const atEnd = await page.evaluate(() => [...document.querySelectorAll('button')].filter((e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0 && /للأعلى/.test(e.getAttribute('aria-label') || '')).map((e) => Math.round(e.getBoundingClientRect().width)));
-    console.log(`${!nearTool && atEnd.length === 1 && atEnd[0] === 40 ? 'PASS' : 'FAIL'} | ${id}: back-to-top hidden near the tool (${nearTool ? 'shown' : 'hidden'}), at the end ${atEnd.length} button(s) ${atEnd.join(',')}px`);
+    const dbg = await page.evaluate(() => { const a = document.querySelector('[data-tool-area]').getBoundingClientRect(); const e = document.getElementById('scroll-top-btn'); const r = e.getBoundingClientRect(); const ad = document.querySelector('ins.adsbygoogle[data-anchor-status], ins.adsbygoogle[data-anchor-shown]'); return `scrollY ${Math.round(scrollY)}/${document.documentElement.scrollHeight}, area bottom ${Math.round(a.bottom)}, btn ${e.classList.contains('hidden') ? 'hidden' : 'shown'} top ${Math.round(r.top)} style "${e.getAttribute('style')}", anchor ad ${ad ? ad.getAttribute('data-anchor-status') + ' h' + Math.round(ad.getBoundingClientRect().height) : 'none'}`; });
+    console.log(`${!nearTool && atEnd.length === 1 && atEnd[0] === 40 ? 'PASS' : 'FAIL'} | ${id}: back-to-top hidden near the tool (${nearTool ? 'shown' : 'hidden'}), at the end ${atEnd.length} button(s) ${atEnd.join(',')}px | ${dbg}`);
     console.log(`${errs.length === 0 ? 'PASS' : 'FAIL'} | ${id}: no page errors (${errs.length})`);
     await ctx.close();
   }
