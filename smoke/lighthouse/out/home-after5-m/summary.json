@@ -1,0 +1,42 @@
+[
+ {
+  "page": "home",
+  "runs": 3,
+  "perf": 69,
+  "a11y": 97,
+  "seo": 69,
+  "bp": 93,
+  "lcp_s": 2.84,
+  "cls": 0.001,
+  "tbt_ms": 1037,
+  "img_kb": 100,
+  "hero": "mobile-plain.webp:62KB",
+  "lcp_el": "<img src=\"https://deploy-preview-51--pdfmasry-staging.netlify.app/images/hero/mobile…\" wid",
+  "shifts": [
+   [
+    "0.001 <span class=\"text-gold\"> | a.flex > div.flex > span.text-2xl > span.text-gold"
+   ],
+   [
+    "0.001 <span class=\"text-gold\"> | a.flex > div.flex > span.text-2xl > span.text-gold"
+   ],
+   [
+    "0.097 <div id=\"cookie-banner\" class=\"fixed bottom-0 inset-x-0 z-50 bg-navy text-white shadow-2xl border-t-4 bor…\" ro | body > div#cookie-banner",
+    "0.001 <span class=\"text-gold\"> | a.flex > div.flex > span.text-2xl > span.text-gold"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=319385353300007' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: http",
+    "inspector-issues: [\"\"]"
+   ],
+   [
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=1685962752669263' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\"]"
+   ],
+   [
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=2961070544707411' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\"]"
+   ]
+  ]
+ }
+]
