@@ -23,10 +23,10 @@ const pages = [
     console.log(`${okTop ? 'PASS' : 'FAIL'} | ${id}: tool button top ${m.top}px, visible above the cookie banner (${m.bannerTop}px)`);
     console.log(`${m.details >= 6 && m.open === 1 ? 'PASS' : 'FAIL'} | ${id}: «اعرف أكتر» ${m.details} folded parts, ${m.open} open`);
     // Back-to-top: hidden while the tool's end is on screen, one 40px button in the content.
-    await page.evaluate(() => { const a = document.querySelector('[data-tool-area]'); window.scrollTo(0, a.getBoundingClientRect().bottom + scrollY - innerHeight + 40); });
+    await page.evaluate(() => { const a = document.querySelector('[data-tool-area]'); window.scrollTo({ top: a.getBoundingClientRect().bottom + scrollY - innerHeight + 40, behavior: 'instant' }); });
     await page.waitForTimeout(300);
     const nearTool = await page.locator('#scroll-top-btn').isVisible();
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })); await page.waitForTimeout(400);
     const atEnd = await page.evaluate(() => [...document.querySelectorAll('button')].filter((e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0 && /للأعلى/.test(e.getAttribute('aria-label') || '')).map((e) => Math.round(e.getBoundingClientRect().width)));
     const dbg = await page.evaluate(() => { const a = document.querySelector('[data-tool-area]').getBoundingClientRect(); const e = document.getElementById('scroll-top-btn'); const r = e.getBoundingClientRect(); const ad = document.querySelector('ins.adsbygoogle[data-anchor-status], ins.adsbygoogle[data-anchor-shown]'); return `scrollY ${Math.round(scrollY)}/${document.documentElement.scrollHeight}, area bottom ${Math.round(a.bottom)}, btn ${e.classList.contains('hidden') ? 'hidden' : 'shown'} top ${Math.round(r.top)} style "${e.getAttribute('style')}", anchor ad ${ad ? ad.getAttribute('data-anchor-status') + ' h' + Math.round(ad.getBoundingClientRect().height) : 'none'}`; });
     console.log(`${!nearTool && atEnd.length === 1 && atEnd[0] === 40 ? 'PASS' : 'FAIL'} | ${id}: back-to-top hidden near the tool (${nearTool ? 'shown' : 'hidden'}), at the end ${atEnd.length} button(s) ${atEnd.join(',')}px | ${dbg}`);
