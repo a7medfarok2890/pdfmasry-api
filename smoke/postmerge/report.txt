@@ -1,4 +1,4 @@
-== step site50 (2026-12-26T10:30:42Z)
+== step site50 (2026-12-26T10:32:19Z)
 health: {"status":"ok","analytics":"postgres"}
 INFO | live after ~15s: https://pdfmasry.com/tools/compress/
 run.sh: line 308: echo: write error: Broken pipe
@@ -37,23 +37,23 @@ run.sh: line 308: echo: write error: Broken pipe
 PASS | 30 tool pages: one privacy line, «اعرف أكتر», no «العودة للأدوات», FAQ schema, own canonical (bad: none)
 PASS | id-card-a4: tool button top 576px, visible above the cookie banner (639px)
 PASS | id-card-a4: «اعرف أكتر» 6 folded parts, 1 open
-FAIL | id-card-a4: back-to-top hidden near the tool (hidden), at the end 0 button(s) px | scrollY 2006/5217, area bottom 258, btn hidden top 0 style "bottom: calc(1rem + env(safe-area-inset-bottom, 0px));", anchor ad none
+PASS | id-card-a4: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 4373/5217, area bottom -2109, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
 PASS | id-card-a4: no page errors (0)
 PASS | compress-image: tool button top 291px, visible above the cookie banner (639px)
 PASS | compress-image: «اعرف أكتر» 6 folded parts, 1 open
-PASS | compress-image: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 1651/4349, area bottom -273, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
+PASS | compress-image: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 3505/4349, area bottom -2127, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
 PASS | compress-image: no page errors (0)
 PASS | compress: tool button top 267px, visible above the cookie banner (639px)
 PASS | compress: «اعرف أكتر» 6 folded parts, 1 open
-PASS | compress: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 863/3124, area bottom -303, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
+PASS | compress: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 2280/3124, area bottom -1720, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
 PASS | compress: no page errors (0)
 PASS | pdf-to-word: tool button top 267px, visible above the cookie banner (639px)
 PASS | pdf-to-word: «اعرف أكتر» 6 folded parts, 1 open
-PASS | pdf-to-word: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 786/3158, area bottom -226, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
+PASS | pdf-to-word: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 2314/3158, area bottom -1754, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
 PASS | pdf-to-word: no page errors (0)
 PASS | hijri-date-converter: tool button top 550px, visible above the cookie banner (639px)
 PASS | hijri-date-converter: «اعرف أكتر» 6 folded parts, 1 open
-PASS | hijri-date-converter: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 1551/4080, area bottom -171, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
+PASS | hijri-date-converter: back-to-top hidden near the tool (hidden), at the end 1 button(s) 40px | scrollY 3236/4080, area bottom -1856, btn shown top 788 style "bottom: calc(16px + env(safe-area-inset-bottom, 0px));", anchor ad none
 PASS | hijri-date-converter: no page errors (0)
 PASS | home 200 (200)
 PASS | /tools/ 200 (200)
