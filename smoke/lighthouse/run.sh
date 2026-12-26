@@ -1,21 +1,30 @@
 #!/usr/bin/env bash
-# ref.txt: <tag> <base url>. Mobile Lighthouse, 3 runs per page, median per category.
+# ref.txt: <tag> <base url> [pages, comma separated] [mobile|desktop]. 3 runs per page, median per category.
 set -u
-read -r TAG BASE < ref.txt
+read -r TAG BASE PAGES PRESET < ref.txt
+PAGES=${PAGES:-tools/id-card-a4/,tools/compress-image/,tools/compress/,tools/pdf-to-word/,tools/hijri-date-converter/}
+PRESET=${PRESET:-mobile}
+FLAGS=""; [ "$PRESET" = desktop ] && FLAGS="--preset=desktop"
 mkdir -p out/$TAG
-for p in id-card-a4 compress-image compress pdf-to-word hijri-date-converter; do
+IFS=, read -ra LIST <<< "$PAGES"
+for p in "${LIST[@]}"; do
+  slug=$(echo "${p:-home}" | tr '/' '_' | sed 's/_$//'); [ -z "$slug" ] && slug=home
   for n in 1 2 3; do
-    npx lighthouse "$BASE/tools/$p/" --quiet --chrome-flags="--headless=new --no-sandbox" \
-      --only-categories=performance,accessibility,seo,best-practices --output=json --output-path="out/$TAG/$p-$n.json" >/dev/null 2>&1 || echo "run failed $p $n"
+    npx lighthouse "$BASE/$p" --quiet $FLAGS --chrome-flags="--headless=new --no-sandbox" \
+      --only-categories=performance,accessibility,seo,best-practices --output=json --output-path="out/$TAG/$slug-$n.json" >/dev/null 2>&1 || echo "run failed $p $n"
   done
 done
 node -e '
 const fs=require("fs"),tag=process.argv[1],dir="out/"+tag;const rows=[];
-for(const p of ["id-card-a4","compress-image","compress","pdf-to-word","hijri-date-converter"]){
-  const runs=[1,2,3].map(n=>{try{return JSON.parse(fs.readFileSync(`${dir}/${p}-${n}.json`))}catch{return null}}).filter(Boolean);
+const files=fs.readdirSync(dir).filter(f=>/-\d\.json$/.test(f));
+const slugs=[...new Set(files.map(f=>f.replace(/-\d\.json$/,"")))];
+for(const s of slugs){
+  const runs=[1,2,3].map(n=>{try{return JSON.parse(fs.readFileSync(`${dir}/${s}-${n}.json`))}catch{return null}}).filter(Boolean);
   const med=(f)=>{const v=runs.map(f).filter(x=>x!=null).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null};
-  rows.push({page:p,runs:runs.length,perf:med(r=>Math.round(r.categories.performance.score*100)),a11y:med(r=>Math.round(r.categories.accessibility.score*100)),seo:med(r=>Math.round(r.categories.seo.score*100)),bp:med(r=>Math.round(r.categories["best-practices"].score*100)),lcp_s:med(r=>+(r.audits["largest-contentful-paint"].numericValue/1000).toFixed(2)),cls:med(r=>+r.audits["cumulative-layout-shift"].numericValue.toFixed(3)),tbt_ms:med(r=>Math.round(r.audits["total-blocking-time"].numericValue))});
+  const imgs=(r)=>(r.audits["network-requests"]?.details?.items||[]).filter(i=>i.resourceType==="Image");
+  const hero=(r)=>imgs(r).filter(i=>/images\/hero\//.test(i.url)).map(i=>i.url.split("/").pop()+":"+Math.round((i.transferSize||0)/1024)+"KB").join(" ");
+  rows.push({page:s,runs:runs.length,perf:med(r=>Math.round(r.categories.performance.score*100)),a11y:med(r=>Math.round(r.categories.accessibility.score*100)),seo:med(r=>Math.round(r.categories.seo.score*100)),bp:med(r=>Math.round(r.categories["best-practices"].score*100)),lcp_s:med(r=>+(r.audits["largest-contentful-paint"].numericValue/1000).toFixed(2)),cls:med(r=>+r.audits["cumulative-layout-shift"].numericValue.toFixed(3)),tbt_ms:med(r=>Math.round(r.audits["total-blocking-time"].numericValue)),img_kb:med(r=>Math.round(imgs(r).reduce((a,i)=>a+(i.transferSize||0),0)/1024)),hero:runs[0]?hero(runs[0]):"",lcp_el:runs[0]?.audits["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.snippet?.slice(0,90)||""});
 }
 fs.writeFileSync(dir+"/summary.json",JSON.stringify(rows,null,1));console.table(rows);
-for(const p of ["id-card-a4","compress-image","compress","pdf-to-word","hijri-date-converter"]) for(const n of [1,2,3]) try{fs.unlinkSync(`${dir}/${p}-${n}.json`)}catch{}
+for(const f of files) fs.unlinkSync(`${dir}/${f}`);
 ' "$TAG"
