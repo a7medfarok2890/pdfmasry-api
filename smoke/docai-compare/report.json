@@ -1,0 +1,277 @@
+[
+ {
+  "file": "01-english-table.pdf",
+  "tool": "pdf-to-excel",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.547382593154907,
+   "form": 1,
+   "ocr": 0
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.0254077911376953,
+   "form": 1,
+   "ocr": 0
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "sheets 1/1, rows 5/5",
+  "cost_full": 0.03,
+  "cost_sel": 0.03
+ },
+ {
+  "file": "02-arabic-table.pdf",
+  "tool": "pdf-to-excel",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.1245949268341064,
+   "form": 1,
+   "ocr": 0
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.149265766143799,
+   "form": 1,
+   "ocr": 0
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "sheets 1/1, rows 7/7",
+  "cost_full": 0.03,
+  "cost_sel": 0.03
+ },
+ {
+  "file": "10-scanned-english-table.pdf",
+  "tool": "pdf-to-excel",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.4321329593658447,
+   "form": 1,
+   "ocr": 0
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.3217546939849854,
+   "form": 1,
+   "ocr": 0
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "sheets 1/1, rows 5/5",
+  "cost_full": 0.03,
+  "cost_sel": 0.03
+ },
+ {
+  "file": "09-arabic-report-4p.pdf",
+  "tool": "pdf-to-excel",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.276719331741333,
+   "form": 4,
+   "ocr": 0
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.646621465682983,
+   "form": 2,
+   "ocr": 2
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "sheets 3/3, rows 43/43",
+  "cost_full": 0.12,
+  "cost_sel": 0.063
+ },
+ {
+  "file": "03-arabic-report-tables.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 6.534280061721802,
+   "form": 2,
+   "ocr": 2
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 6.681744813919067,
+   "form": 2,
+   "ocr": 2
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 8/8, tables 3/3",
+  "cost_full": 0.063,
+  "cost_sel": 0.063
+ },
+ {
+  "file": "04-english-word.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.9626662731170654,
+   "form": 1,
+   "ocr": 1
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.115322113037109,
+   "form": 1,
+   "ocr": 1
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 2/2, tables 1/1",
+  "cost_full": 0.0315,
+  "cost_sel": 0.0315
+ },
+ {
+  "file": "05-mixed-word.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.133818864822388,
+   "form": 1,
+   "ocr": 1
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.271678447723389,
+   "form": 1,
+   "ocr": 1
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 4/4, tables 1/1",
+  "cost_full": 0.0315,
+  "cost_sel": 0.0315
+ },
+ {
+  "file": "06-numerals-text.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.577361583709717,
+   "form": 1,
+   "ocr": 1
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 1.3791120052337646,
+   "form": 0,
+   "ocr": 1
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 1/1, tables 0/0",
+  "cost_full": 0.0315,
+  "cost_sel": 0.0015
+ },
+ {
+  "file": "07-arabic-tashkeel-text.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 3.893744468688965,
+   "form": 1,
+   "ocr": 1
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 1.3994419574737549,
+   "form": 0,
+   "ocr": 1
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 2/2, tables 0/0",
+  "cost_full": 0.0315,
+  "cost_sel": 0.0015
+ },
+ {
+  "file": "08-arabic-scanned-text.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 5.91162633895874,
+   "form": 2,
+   "ocr": 2
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 2.2125747203826904,
+   "form": 0,
+   "ocr": 2
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 13/13, tables 0/0",
+  "cost_full": 0.063,
+  "cost_sel": 0.003
+ },
+ {
+  "file": "09-arabic-report-4p.pdf",
+  "tool": "pdf-to-word",
+  "full": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.549708366394043,
+   "form": 4,
+   "ocr": 4
+  },
+  "selective": {
+   "code": 200,
+   "engine": "docai",
+   "reason": null,
+   "sec": 4.576088905334473,
+   "form": 2,
+   "ocr": 4
+  },
+  "same": true,
+  "similarity": 1.0,
+  "detail": "paragraphs 25/25, tables 2/2",
+  "cost_full": 0.126,
+  "cost_sel": 0.066
+ }
+]
