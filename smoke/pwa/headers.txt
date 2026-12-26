@@ -1,0 +1,8 @@
+PASS | /sw.js Cache-Control: no-cache (a new version is found on the next visit)
+PASS | manifest served as application/manifest+json
+PASS | /site.webmanifest → /manifest.webmanifest (301 https://deploy-preview-48--pdfmasry-staging.netlify.app/manifest.webmanifest)
+PASS | /app/ answers 200
+PASS | /offline/ answers 200
+PASS | /icons/maskable-512.png answers 200
+PASS | /apple-touch-icon.png answers 200
+PASS | /offline/ is noindex
