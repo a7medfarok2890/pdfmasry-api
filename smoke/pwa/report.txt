@@ -18,7 +18,7 @@ PASS | screenshot /icons/screenshot-id-card.png: 1080x2340 (narrow)
 PASS | screenshot /icons/screenshot-compress-image.png: 1080x2340 (narrow)
 PASS | apple-touch-icon 180x180
 PASS | sw.js served (200), cache-control: no-cache
-PASS | online visit to /tools/id-card-a4/: saved for offline (6 files in the cache)
+PASS | online visit to /tools/id-card-a4/: saved for offline (5 files in the cache)
 PASS | online visit to /tools/compress-image/: saved for offline (19 files in the cache)
 PASS | online visit to /tools/pdf-to-word/: saved for offline (22 files in the cache)
 PASS | the caches hold site files only (39): no blob:, no API, no user file
