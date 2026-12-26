@@ -1,1 +1,1 @@
-home-after-m2 https://deploy-preview-51--pdfmasry-staging.netlify.app , mobile
+home-before-m2 https://deploy-preview-50--pdfmasry-staging.netlify.app , mobile
