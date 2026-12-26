@@ -83,8 +83,10 @@ for (const [vp, opts] of [
   page.on('request', (r) => requests.push({ method: r.method(), url: r.url(), body: r.postDataBuffer()?.length ?? 0 }));
   const storageBefore = await page.evaluate(async () => ({ ls: Object.keys(localStorage).sort(), dbs: (await indexedDB.databases?.())?.map((d) => d.name) ?? [] }));
 
-  const banner = await page.locator('#ic-root > p').first().innerText();
-  report(/ما بتترفعش على أي سيرفر/.test(banner) && (await page.locator('#ic-root > p').first().isVisible()), `[${vp}] privacy promise shown at the top of the tool: «${banner.slice(0, 60)}…»`);
+  // The one privacy line above the tool (older pages: a box at the top of the tool).
+  const promise = page.locator('[data-privacy-badge], #ic-root > p').first();
+  const banner = await promise.innerText();
+  report(/ما بتترفعش على أي سيرفر/.test(banner) && (await promise.isVisible()), `[${vp}] privacy promise shown above the tool: «${banner.slice(0, 60)}»`);
   report(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `[${vp}] no horizontal scrolling`);
   report((await page.getAttribute('.ic-camera[data-side="front"]', 'capture')) === 'environment', `[${vp}] «صوّر» opens the back camera (capture=environment)`);
   if (shots) await page.screenshot({ path: `${shots}/idcard-${slug}-top.png` });
