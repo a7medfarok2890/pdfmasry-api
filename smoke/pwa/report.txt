@@ -18,7 +18,7 @@ PASS | screenshot /icons/screenshot-id-card.png: 1080x2340 (narrow)
 PASS | screenshot /icons/screenshot-compress-image.png: 1080x2340 (narrow)
 PASS | apple-touch-icon 180x180
 PASS | sw.js served (200), cache-control: no-cache
-PASS | online visit to /tools/id-card-a4/: saved for offline (13 files in the cache)
+PASS | online visit to /tools/id-card-a4/: saved for offline (5 files in the cache)
 PASS | online visit to /tools/compress-image/: saved for offline (19 files in the cache)
 PASS | online visit to /tools/pdf-to-word/: saved for offline (22 files in the cache)
 PASS | the caches hold site files only (38): no blob:, no API, no user file
@@ -28,7 +28,7 @@ PASS | offline: image compression works (results shown)
 PASS | no install card offered in this run (no install event in this browser): 0
 PASS | offline: PDF to Word opens with «الأداة دي محتاجة إنترنت»
 PASS | offline: converting says so right away: «الأداة دي محتاجة إنترنت عشان الملف بيتحوّل على السيرفر. اتصل بالنت وجرّب تاني. ا»
-FAIL | offline: a page never visited shows the offline page («حماية PDF»)
+PASS | offline: a page never visited shows the offline page («مفيش اتصال بالإنترنت»)
 PASS | Android, before the browser offers it: no install button
 PASS | Android: «ثبّت التطبيق» in the header once the browser can install
 PASS | Android: install card on the home page
@@ -45,4 +45,4 @@ PASS | start_url ?source=pwa is recognised
 PASS | /app/: «ثبّت التطبيق دلوقتي» shown when the browser can install
 PASS | footer links to /app/
 
-1 FAILED
+all passed
