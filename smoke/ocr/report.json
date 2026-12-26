@@ -32,7 +32,7 @@
   "id": "small.png",
   "expect": "text",
   "outcome": "text",
-  "seconds": 3,
+  "seconds": 2.9,
   "recall": 100,
   "err": "",
   "hosts": [
@@ -102,212 +102,31 @@
   "id": "dense page (357 words)",
   "expect": "text",
   "outcome": "text",
+  "seconds": 10,
+  "recall": 98,
+  "err": "",
+  "hosts": [
+   "pdfmasry.com"
+  ],
+  "events": [],
+  "ok": true
+ },
+ {
+  "base": "https://pdfmasry.com",
+  "id": "no text: tiled floor (HEIC)",
+  "expect": "notext",
+  "outcome": "error",
   "seconds": 10.5,
-  "recall": 98,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com"
-  ],
-  "events": [],
-  "ok": true
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "no text: tiled floor (HEIC)",
-  "expect": "notext",
-  "outcome": "text",
-  "seconds": 93.3,
-  "recall": 6,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com"
-  ],
-  "events": [],
-  "ok": false
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "no text: food on a table",
-  "expect": "notext",
-  "outcome": "text",
-  "seconds": 9,
-  "recall": 0,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com"
-  ],
-  "events": [],
-  "ok": false
- },
- {
-  "base": "https://pdfmasry.com",
-  "id": "no text: sky",
-  "expect": "notext",
-  "outcome": "text",
-  "seconds": 3.5,
-  "recall": 0,
-  "err": "",
-  "hosts": [
-   "pdfmasry.com"
-  ],
-  "events": [],
-  "ok": false
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "photo-rotated.jpg",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 3.4,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_success"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "photo.heic",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 6,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_success"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "small.png",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 3,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_success"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "form.pdf",
-  "expect": "error",
-  "outcome": "error",
-  "seconds": 0.4,
-  "recall": null,
-  "err": "الأداة دي بتقرا الصور بس (JPG أو PNG أو HEIC). لو معاك PDF، حوّله لصور الأول. حوّل الـ PDF لصور",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_error:unsupported_file"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "huge.png (30 MB)",
-  "expect": "error",
-  "outcome": "error",
-  "seconds": 0.4,
-  "recall": null,
-  "err": "الصورة كبيرة (30.7 MB). الحد 25 MB. صوّرها بدقة أقل، أو صغّرها الأول. صغّر الصورة بأداة ضغط الصور",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_error:file_too_large"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "slow network (1.5 Mbps, first visit)",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 19,
-  "recall": 100,
-  "err": "",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_success"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "connection drops while loading",
-  "expect": "error",
-  "outcome": "error",
-  "seconds": 1.1,
-  "recall": null,
-  "err": "النت ضعيف أو اتقطع وإحنا بنحمّل محرك القراءة (حوالي 3 ميجا، بيتحمّل مرة واحدة بس وبعدها بيشتغل أسرع). جرّب تاني على واي فاي أو نت أقوى.",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_error:network"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "dense page (357 words)",
-  "expect": "text",
-  "outcome": "text",
-  "seconds": 11,
-  "recall": 98,
-  "err": "",
-  "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
-  ],
-  "events": [
-   "tool_upload",
-   "tool_success"
-  ],
-  "ok": true
- },
- {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
-  "id": "no text: tiled floor (HEIC)",
-  "expect": "notext",
-  "outcome": "error",
-  "seconds": 11,
   "recall": null,
   "err": "ما لقيناش نص واضح في الصورة. الأداة بتقرا الكلام العربي المطبوع: صوّر الورقة من قريب وفي نور كويس، أو قصّ الصورة على الجزء اللي فيه الكلام بس، وجرّب تاني.",
   "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
+   "pdfmasry.com"
   ],
-  "events": [
-   "tool_upload",
-   "tool_error:no_text"
-  ],
+  "events": [],
   "ok": true
  },
  {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
+  "base": "https://pdfmasry.com",
   "id": "no text: food on a table",
   "expect": "notext",
   "outcome": "error",
@@ -315,16 +134,13 @@
   "recall": null,
   "err": "ما لقيناش نص واضح في الصورة. الأداة بتقرا الكلام العربي المطبوع: صوّر الورقة من قريب وفي نور كويس، أو قصّ الصورة على الجزء اللي فيه الكلام بس، وجرّب تاني.",
   "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
+   "pdfmasry.com"
   ],
-  "events": [
-   "tool_upload",
-   "tool_error:no_text"
-  ],
+  "events": [],
   "ok": true
  },
  {
-  "base": "https://deploy-preview-47--pdfmasry-staging.netlify.app",
+  "base": "https://pdfmasry.com",
   "id": "no text: sky",
   "expect": "notext",
   "outcome": "error",
@@ -332,12 +148,9 @@
   "recall": null,
   "err": "ما لقيناش نص واضح في الصورة. الأداة بتقرا الكلام العربي المطبوع: صوّر الورقة من قريب وفي نور كويس، أو قصّ الصورة على الجزء اللي فيه الكلام بس، وجرّب تاني.",
   "hosts": [
-   "deploy-preview-47--pdfmasry-staging.netlify.app"
+   "pdfmasry.com"
   ],
-  "events": [
-   "tool_upload",
-   "tool_error:no_text"
-  ],
+  "events": [],
   "ok": true
  }
 ]
