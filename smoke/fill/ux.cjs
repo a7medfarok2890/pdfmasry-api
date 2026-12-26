@@ -7,7 +7,9 @@ const results = []; const ok = (c, m) => results.push(`${c ? 'PASS' : 'FAIL'} | 
 (async () => {
   const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   for (const vp of ['desktop', 'mobile']) {
-    const ctx = await b.newContext(vp === 'mobile' ? { ...devices['iPhone 13'], acceptDownloads: true } : { viewport: { width: 1280, height: 900 }, acceptDownloads: true }); await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
+    // serviceWorkers: 'block': the export error check makes a font fail with page.route, which the
+    // site's service worker would otherwise answer from its cache (routes don't see its requests).
+    const ctx = await b.newContext(vp === 'mobile' ? { ...devices['iPhone 13'], acceptDownloads: true, serviceWorkers: 'block' } : { viewport: { width: 1280, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' }); await ctx.addInitScript(() => { try { localStorage.setItem('pdfmasry_cookie_consent_v2', JSON.stringify({ analytics: false, ads: false, clarity: false, ts: Date.now() })); } catch {} });
     const p = await ctx.newPage();
     await p.route('**/*', (r) => (/google|facebook|clarity|doubleclick|saashub|turbo0/.test(r.request().url()) ? r.abort() : r.continue()));
     const tap = async (x, y) => (vp === 'mobile' ? p.touchscreen.tap(x, y) : p.mouse.click(x, y));
