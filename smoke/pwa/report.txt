@@ -18,10 +18,10 @@ PASS | screenshot /icons/screenshot-id-card.png: 1080x2340 (narrow)
 PASS | screenshot /icons/screenshot-compress-image.png: 1080x2340 (narrow)
 PASS | apple-touch-icon 180x180
 PASS | sw.js served (200), cache-control: no-cache
-PASS | online visit to /tools/id-card-a4/: saved for offline (10 files in the cache)
+PASS | online visit to /tools/id-card-a4/: saved for offline (8 files in the cache)
 PASS | online visit to /tools/compress-image/: saved for offline (19 files in the cache)
 PASS | online visit to /tools/pdf-to-word/: saved for offline (22 files in the cache)
-PASS | the caches hold site files only (38): no blob:, no API, no user file
+PASS | the caches hold site files only (39): no blob:, no API, no user file
 PASS | offline: the ID card tool opens
 PASS | offline: ID card front + back → A4 PDF downloaded (306 KB)
 PASS | offline: image compression works (results shown)
@@ -33,7 +33,7 @@ PASS | Android, before the browser offers it: no install button
 PASS | Android: «ثبّت التطبيق» in the header once the browser can install
 PASS | Android: install card on the home page
 PASS | tap → the browser's install window opens (prompt() called 1×)
-PASS | events: app_install_prompt_shown:home:, app_install_click:home:accepted
+PASS | events: app_install_prompt_shown:home:, app_install_click:home:accepted, app_install_prompt_shown:home:, app_install_click:home:accepted
 PASS | appinstalled → app_installed counted, button gone
 PASS | closed card stays away (30 days, localStorage)
 PASS | after the first image compressed: the install card is offered
