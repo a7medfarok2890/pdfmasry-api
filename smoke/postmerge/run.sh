@@ -300,6 +300,30 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
+api30)
+  python3 -c "
+import fitz
+d = fitz.open(); p = d.new_page(width=595, height=842)
+for r, row in enumerate([('Item','Qty','Price'),('Paper','12','45.50'),('Ink','3','120.00')]):
+    for c, cell in enumerate(row):
+        x, y = 72 + c * 150, 100 + r * 28
+        p.draw_rect(fitz.Rect(x - 6, y - 18, x + 144, y + 10), color=(0, 0, 0), width=0.6); p.insert_text((x, y), cell, fontsize=12)
+d.save('out/one.pdf')" 2>/dev/null
+  eng() { python3 -c 'import json;d=json.load(open("out/resp.json"));print(d.get("engine"), d.get("fallback_reason"))' 2>/dev/null; }
+  # A visitor's request (no mark): Document AI as before. One page each, about $0.06 in all.
+  for t in pdf-to-excel pdf-to-word; do
+    c=$(curl -s -o out/resp.json -w '%{http_code}' -F "file=@out/one.pdf" $API/api/$t); e=$(eng)
+    check '[ "$c" = 200 ] && [ "$e" = "docai None" ]' "visitor request (no mark) to $t still uses Document AI ($c, $e)"
+  done
+  # Marked as a test (header, then query): the free engine, no Document AI page.
+  c=$(curl -s -o out/resp.json -w '%{http_code}' -H 'X-Pdfmasry-Test: 1' -F "file=@out/one.pdf" $API/api/pdf-to-excel); e=$(eng)
+  check '[ "$c" = 200 ] && [ "$e" = "fallback test" ]' "X-Pdfmasry-Test: 1 gets the free engine ($c, $e)"
+  c=$(curl -s -o out/resp.json -w '%{http_code}' -F "file=@out/one.pdf" "$API/api/pdf-to-word?test=1"); e=$(eng)
+  check '[ "$c" = 200 ] && [ "$e" = "fallback test" ]' "?test=1 gets the free engine ($c, $e)"
+  c=$(curl -s -o out/resp.json -w '%{http_code}' -H 'X-Pdfmasry-Test: 0' -F "file=@out/one.pdf" $API/api/pdf-to-excel); e=$(eng)
+  check '[ "$c" = 200 ] && [ "$e" = "docai None" ]' "any other value (X-Pdfmasry-Test: 0) is ignored: Document AI ($c, $e)"
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
+  ;;
 site47)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/ocr/"); check '[ "$c" = 200 ]' "/tools/ocr/ answers 200 ($c)"
   for f in worker.min.js tesseract-core-lstm.wasm.js lang/ara.traineddata.gz; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/ocr/5.1.1/$f"); check '[ "$c" = 200 ]' "OCR file /ocr/5.1.1/$f still served ($c)"; done
