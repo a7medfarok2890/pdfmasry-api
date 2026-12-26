@@ -1,9 +1,8 @@
-== step api32 (2026-12-26T08:45:47Z)
+== step api34 (2026-12-26T09:26:13Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | /health ok, analytics postgres ({"status":"ok","analytics":"postgres"})
-PASS | /stats/api/summary still refuses without signing in (401)
-PASS | /stats shows only the sign-in form (the app card is behind it)
-PASS | a test pageview (/ci-check/) still answered 204
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | unlock still works (200)
+PASS | scan → Excel, reader unavailable: 503 + clear message (503, الخدمة اللي بتقرا الملفات الممسوحة ضوئياً مشغولة دلوقتي. جرّب كمان شوية، أو حوّل الملف لـ Word. (scanned_busy))
+PASS | 16-page scan → Excel: 422 split message (422, الملف ده صور ممسوحة ضوئياً وأطول من 15 صفحة، فمش هينفع يتحوّل لـ Excel مرة واحدة. قسّمه لملفات أقل من 15 صفحة وحوّل كل جزء. (scanned_too_long))
+PASS | text table → Excel unchanged (200, fallback test)
+PASS | scan → Word unchanged (200, fallback test)
+PASS | visitor scan → Excel still uses Document AI (200, docai None)
+FAIL | /health ok ({"status":"ok","analytics":"postgres"})
