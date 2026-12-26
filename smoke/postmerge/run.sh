@@ -310,7 +310,7 @@ api34)
   # A visitor's scan (no mark) still goes to Document AI, never the busy message. 2 pages, about $0.06.
   c=$(curl -s -o out/resp.json -w '%{http_code}' -F "file=@files/08-arabic-scanned-text.pdf" $API/api/pdf-to-excel); d=$(et)
   check '[ "$c" = 200 ] && [ "$d" = "docai None" ]' "visitor scan → Excel still uses Document AI ($c, $d)"
-  h=$(curl -s $API/health); check 'echo "$h" | grep -q ""status":"ok""' "/health ok ($h)"
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
   ;;
 site49)
   waitfor "$SITE/tools/pdf-to-excel/" 'err_scanned_busy' || true
