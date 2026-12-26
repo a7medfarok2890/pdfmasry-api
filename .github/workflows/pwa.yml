@@ -21,6 +21,8 @@ jobs:
       - name: Headers on the deployed site
         run: |
           B=$(awk '{print $2}' smoke/pwa/ref.txt)
+          # Right after a merge: wait (up to 15 min) for the build with the app to be live.
+          for i in $(seq 1 60); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$B/manifest.webmanifest?v=$i")" = 200 ] && break; sleep 15; done
           {
             h=$(curl -sI "$B/sw.js" | tr -d '\r'); echo "$h" | grep -qi '^cache-control: no-cache' && echo "PASS | /sw.js Cache-Control: no-cache (a new version is found on the next visit)" || echo "FAIL | /sw.js headers: $(echo "$h" | grep -i cache-control)"
             h=$(curl -sI "$B/manifest.webmanifest" | tr -d '\r'); echo "$h" | grep -qi '^content-type: application/manifest+json' && echo "PASS | manifest served as application/manifest+json" || echo "FAIL | manifest content-type: $(echo "$h" | grep -i content-type)"
