@@ -1,0 +1,40 @@
+[
+ {
+  "page": "home",
+  "runs": 3,
+  "perf": 70,
+  "a11y": 97,
+  "seo": 69,
+  "bp": 75,
+  "lcp_s": 4.15,
+  "cls": 0,
+  "tbt_ms": 522,
+  "img_kb": 36,
+  "hero": "",
+  "lcp_el": "<div class=\"flex-grow text-sm leading-relaxed\">",
+  "shifts": [
+   [],
+   [],
+   [
+    "0.088 <div id=\"cookie-banner\" class=\"fixed bottom-0 inset-x-0 z-50 bg-navy text-white shadow-2xl border-t-4 bor…\" ro | body > div#cookie-banner"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798288992&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=6298313107461420' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798289011&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=6606656255885910' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798289029&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=5268717547694798' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ]
+  ]
+ }
+]
