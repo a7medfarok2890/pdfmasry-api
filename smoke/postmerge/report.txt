@@ -1,8 +1,9 @@
-== step api30 (2026-12-26T06:51:54Z)
+== step api32 (2026-12-26T08:45:47Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | visitor request (no mark) to pdf-to-excel still uses Document AI (200, docai None)
-PASS | visitor request (no mark) to pdf-to-word still uses Document AI (200, docai None)
-PASS | X-Pdfmasry-Test: 1 gets the free engine (200, fallback test)
-PASS | ?test=1 gets the free engine (200, fallback test)
-PASS | any other value (X-Pdfmasry-Test: 0) is ignored: Document AI (200, docai None)
-PASS | /health ok ({"status":"ok","analytics":"postgres"})
+PASS | /health ok, analytics postgres ({"status":"ok","analytics":"postgres"})
+PASS | /stats/api/summary still refuses without signing in (401)
+PASS | /stats shows only the sign-in form (the app card is behind it)
+PASS | a test pageview (/ci-check/) still answered 204
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock still works (200)
