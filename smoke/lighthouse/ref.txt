@@ -1,1 +1,1 @@
-home-after6-m https://deploy-preview-51--pdfmasry-staging.netlify.app , mobile
+home-prod-m https://pdfmasry.com , mobile
