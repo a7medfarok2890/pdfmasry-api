@@ -1,15 +1,14 @@
-== step api37 (2026-12-27T11:08:41Z)
+== step site53 (2026-12-27T11:10:58Z)
 health: {"status":"ok","analytics":"postgres"}
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | PDF with 3 stray bytes before %PDF → Word: converts (200, fallback test)
-PASS | Word file → PDF to Word: 415 naming it (415, نوع الملف لا يتوافق مع هذه الأداة (word_file))
-PASS | Excel file → PDF to Word: 415 naming it (415, نوع الملف لا يتوافق مع هذه الأداة (excel_file))
-PASS | English table → Word unchanged (200, fallback test)
-PASS | 16-page scan → Word unchanged (200, fallback test)
-PASS | PDF to Excel unchanged (200, fallback test)
-PASS | visitor Arabic report 4 pages → Document AI (200 5.006011 s, docai None)
-PASS | visitor Arabic scan → Document AI (200 2.404905 s, docai None)
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | unlock still works (200)
+INFO | live after ~15s: https://pdfmasry.com/tools/id-card-a4/
+PASS | ID card page: «فوق بعض» and «جنب بعض» choices
+PASS | «فوق بعض» is the default
+PASS | the choice has its label
+PASS | the page script sends idcard_layout (1 file)
+PASS | still has "@type":"FAQPage"
+run.sh: line 10: echo: write error: Broken pipe
+PASS | still has <link rel="canonical" href="https://pdfmasry.com/tools/id-card-a4/"
+PASS | / 200 (200)
+PASS | /tools/ 200 (200)
+PASS | /tools/pdf-to-word/ 200 (200)
+PASS | /tools/compress/ 200 (200)

@@ -1,0 +1,14 @@
+== step site53 (2026-12-27T11:10:58Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | live after ~15s: https://pdfmasry.com/tools/id-card-a4/
+PASS | ID card page: «فوق بعض» and «جنب بعض» choices
+PASS | «فوق بعض» is the default
+PASS | the choice has its label
+PASS | the page script sends idcard_layout (1 file)
+PASS | still has "@type":"FAQPage"
+run.sh: line 10: echo: write error: Broken pipe
+PASS | still has <link rel="canonical" href="https://pdfmasry.com/tools/id-card-a4/"
+PASS | / 200 (200)
+PASS | /tools/ 200 (200)
+PASS | /tools/pdf-to-word/ 200 (200)
+PASS | /tools/compress/ 200 (200)
