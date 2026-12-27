@@ -183,6 +183,41 @@ for (const [vp, opts] of [
   await page.uncheck('#ic-enlarge');
   await page.check('input[name="ic-layout"][value="single"]', { force: true });
 
+  // ── Side by side: each copy a row, front on the right, back on the left, 85.60 × 54.00 mm in the PDF.
+  // (Skipped on a page without the option, so this script can run against the live site before it ships.)
+  const hasArrange = (await page.locator('input[name="ic-arrange"]').count()) > 0;
+  if (hasArrange) {
+  await page.check('input[name="ic-arrange"][value="side_by_side"]', { force: true });
+  await page.waitForTimeout(200);
+  report(!(await page.isEnabled('#ic-enlarge')), `[${vp}] side by side: ×1.5 is off (two enlarged cards don't fit across A4)`);
+  if (shots) await page.locator('#ic-sheet-card').screenshot({ path: `${shots}/idcard-${slug}-side-by-side.png` });
+  for (const [layout, n] of [['single', 2], ['double', 4], ['quad', 8]]) {
+    await page.check(`input[name="ic-layout"][value="${layout}"]`, { force: true });
+    await page.waitForTimeout(200);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#ic-pdf')]);
+    const bytes = readFileSync(await dl.path());
+    const { size, cards } = await placements(bytes);
+    const exact = cards.every((c) => mm(c.w).toFixed(2) === '85.60' && mm(c.h).toFixed(2) === '54.00');
+    const margin = Math.min(...cards.flatMap((c) => [mm(c.x), mm(size.width - c.x - c.w), mm(c.y), mm(size.height - c.y - c.h)]));
+    // Drawn per row as front then back; PDF x grows to the right, so the front sits right of the back.
+    let rowsOk = cards.length === n;
+    for (let i = 0; i + 1 < cards.length; i += 2) rowsOk &&= cards[i].y === cards[i + 1].y && cards[i].x > cards[i + 1].x + cards[i + 1].w && Math.abs(mm(cards[i].x - cards[i + 1].x - cards[i + 1].w) - 5) < 0.01;
+    report(exact && rowsOk && margin >= 10 && Math.abs(mm(size.width) - 210) < 0.01,
+      `[${vp}] side by side ${layout}: ${cards.length} cards in ${cards.length / 2} row(s), front right of back 5 mm apart, each ${mm(cards[0].w).toFixed(2)} × ${mm(cards[0].h).toFixed(2)} mm, ≥ ${margin.toFixed(1)} mm from the page edge`);
+    if (shots && vp === 'desktop') writeFileSync(`${shots}/idcard-side-by-side-${layout}.pdf`, bytes);
+  }
+  await page.check('input[name="ic-layout"][value="single"]', { force: true });
+  {
+    const [sj] = await Promise.all([page.waitForEvent('download'), page.click('#ic-jpg')]);
+    const sjs = jpegSize(readFileSync(await sj.path()));
+    report(sjs?.w === 2480 && sjs?.h === 3508, `[${vp}] side by side JPG: ${sjs?.w}×${sjs?.h} px = A4 at 300 dpi`);
+  }
+  const lay = await page.evaluate(() => (window.__idcardEvents || []).map((e) => e.params.layout));
+  report(lay.length === 2 && lay[0] === 'stacked' && lay[1] === 'side_by_side', `[${vp}] idcard_layout sent once per arrangement used (${lay.join(', ')})`);
+  await page.check('input[name="ic-arrange"][value="stacked"]', { force: true });
+  await page.waitForTimeout(200);
+  } else console.log(`INFO [${vp}] no «جنب بعض» option on this page yet: side-by-side checks skipped`);
+
   // ── JPG and print.
   const [jdl] = await Promise.all([page.waitForEvent('download'), page.click('#ic-jpg')]);
   const jpg = readFileSync(await jdl.path());
@@ -260,7 +295,19 @@ for (const [vp, opts] of [
   const sent = requests.filter((r) => r.method !== 'GET' || r.body > 0 || r.url.length > 1500 || /^(blob|data):/.test(r.url));
   const hosts = [...new Set(requests.map((r) => new URL(r.url).host))];
   report(sent.length === 0, `[${vp}] no request sent the photos: ${requests.length} requests after the first photo, all plain GETs without a body (hosts: ${hosts.join(', ')})${sent.length ? ' — SENT: ' + sent.map((r) => `${r.method} ${r.url.slice(0, 80)}`).join(' | ') : ''}`);
-  report(JSON.stringify(storageAfter.ls) === JSON.stringify(storageBefore.ls) && storageAfter.ss.length === 0 && JSON.stringify(storageAfter.dbs) === JSON.stringify(storageBefore.dbs), `[${vp}] nothing stored in the browser (localStorage ${storageAfter.ls.length} key(s) as before, IndexedDB ${storageAfter.dbs.length} database(s))`);
+  // Only the arrangement word may be added (never a photo).
+  const arrangeSaved = await page.evaluate(() => localStorage.getItem('pdfmasry_idcard_arrangement'));
+  const lsExtra = storageAfter.ls.filter((k) => !storageBefore.ls.includes(k));
+  report(lsExtra.every((k) => k === 'pdfmasry_idcard_arrangement') && [null, 'stacked', 'side_by_side'].includes(arrangeSaved) && storageAfter.ss.length === 0 && JSON.stringify(storageAfter.dbs) === JSON.stringify(storageBefore.dbs),
+    `[${vp}] no photo stored in the browser (localStorage: only the arrangement «${arrangeSaved}» added, IndexedDB ${storageAfter.dbs.length} database(s))`);
+  // The arrangement is remembered for next time.
+  if (hasArrange) {
+    await page.check('input[name="ic-arrange"][value="side_by_side"]', { force: true });
+    await page.reload();
+    await page.waitForTimeout(500);
+    report(await page.isChecked('input[name="ic-arrange"][value="side_by_side"]'), `[${vp}] «جنب بعض» is still chosen after reloading the page`);
+    await page.check('input[name="ic-arrange"][value="stacked"]', { force: true });
+  }
   report(errors.length === 0, `[${vp}] no errors in the console${errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''}`);
   await ctx.close();
 }
