@@ -1,8 +1,15 @@
-== step api36 (2026-12-27T11:06:19Z)
+== step api37 (2026-12-27T11:08:41Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | /health ok ({"status":"ok","analytics":"postgres"})
-PASS | /stats/api/summary still refuses without signing in (401)
-PASS | /stats shows only the sign-in form (the new card is behind it)
 /home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
   warnings.warn(
-PASS | a tool still works: unlock (200)
+PASS | PDF with 3 stray bytes before %PDF → Word: converts (200, fallback test)
+PASS | Word file → PDF to Word: 415 naming it (415, نوع الملف لا يتوافق مع هذه الأداة (word_file))
+PASS | Excel file → PDF to Word: 415 naming it (415, نوع الملف لا يتوافق مع هذه الأداة (excel_file))
+PASS | English table → Word unchanged (200, fallback test)
+PASS | 16-page scan → Word unchanged (200, fallback test)
+PASS | PDF to Excel unchanged (200, fallback test)
+PASS | visitor Arabic report 4 pages → Document AI (200 5.006011 s, docai None)
+PASS | visitor Arabic scan → Document AI (200 2.404905 s, docai None)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock still works (200)
