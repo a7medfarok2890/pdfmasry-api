@@ -1,1 +1,1 @@
-home-prod-d https://pdfmasry.com , desktop
+cb-before-m https://pdfmasry.com ,tools/id-card-a4/,tools/compress/,tools/pdf-to-word/,tools/hijri-date-converter/ mobile
