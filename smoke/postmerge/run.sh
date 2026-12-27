@@ -300,6 +300,27 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
+api35)
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q "home-quick-card"' "/stats shows only the sign-in form (the new card is behind it)"
+  UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+  c=$(curl -s -o /dev/null -w '%{http_code}' -X POST $API/api/hit -H 'origin: https://pdfmasry.com' -H "user-agent: $UA" -H 'content-type: text/plain' --data '{"t":"pageview","p":"/ci-check/"}')
+  check '[ "$c" = 204 ]' "the counter still takes a hit (test pageview /ci-check/: $c)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "a tool still works: unlock ($c)"
+  ;;
+site51)
+  waitfor "$SITE/" 'home-quick__item' || true
+  h=$(curl -s "$SITE/")
+  check 'echo "$h" | grep -q "home-hero__img" && ! echo "$h" | grep -q "ابدأ فوراً بأشهر الأدوات"' "home: banner in, white «ابدأ فوراً» card gone"
+  n=$(echo "$h" | grep -o 'data-quick-tool="[a-z0-9-]*"' | sort -u | wc -l); check '[ "$n" = 8 ]' "8 tool icons ($n)"
+  for t in $(echo "$h" | grep -o 'data-quick-tool="[a-z0-9-]*"' | sed 's/.*="//;s/"//' | sort -u); do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "icon → /tools/$t/ ($c)"; done
+  for f in desktop-plain.webp desktop-plain.jpg tablet-plain.webp tablet-plain.jpg mobile-plain.webp mobile-plain.jpg; do r=$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}' "$SITE/images/hero/$f"); check 'echo "$r" | grep -q "^200 image/"' "/images/hero/$f ($r)"; done
+  for k in '"@type":"Organization"' '"@type":"WebSite"' '"@type":"FAQPage"' '<link rel="canonical" href="https://pdfmasry.com/"'; do check 'echo "$h" | grep -qF "$k"' "home still has $k"; done
+  check 'echo "$h" | grep -q "تصفح الأدوات" && echo "$h" | grep -q "الدليل الكامل" && echo "$h" | grep -q "مجاني للأبد" && echo "$h" | grep -q "مصممة لك"' "hero text, buttons and badges unchanged"
+  for t in split word-to-pdf protect; do check 'echo "$h" | grep -q "href=\"/tools/$t/\""' "/tools/$t/ still linked on the home page (all tools grid)"; done
+  node site51.cjs | grep -E '^(PASS|FAIL|INFO)'
+  ;;
 site50)
   waitfor "$SITE/tools/compress/" 'data-privacy-badge' || true
   ok=0; bad=""
