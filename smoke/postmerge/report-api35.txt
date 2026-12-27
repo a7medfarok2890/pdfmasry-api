@@ -1,0 +1,9 @@
+== step api35 (2026-12-27T05:18:37Z)
+health: {"status":"ok","analytics":"postgres"}
+PASS | /health ok ({"status":"ok","analytics":"postgres"})
+PASS | /stats/api/summary still refuses without signing in (401)
+PASS | /stats shows only the sign-in form (the new card is behind it)
+PASS | the counter still takes a hit (test pageview /ci-check/: 204)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | a tool still works: unlock (200)
