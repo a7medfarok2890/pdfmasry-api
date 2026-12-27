@@ -73,6 +73,32 @@ async function settled(page, prev) {
   }
   return state(page);
 }
+/**
+ * Waits until the preview shows what a step added (`pred`), with a PDF different from `prev`, nothing
+ * rendering, and the same PDF on three reads in a row. Images are read and drawn asynchronously, so a
+ * fixed wait, or the first new PDF, can catch the preview half-way (the header without the footer).
+ */
+async function settledUntil(page, prev, pred, tries = 120) {
+  let last = null;
+  let same = 0;
+  for (let i = 0; i < tries; i++) {
+    await page.waitForTimeout(150);
+    const s = await state(page);
+    const busy = await page.locator('#vc-status').innerText().catch(() => '');
+    if (s && !busy && s.sha256 !== prev && pred(s)) {
+      if (last === s.sha256) {
+        if (++same >= 2) return s;
+      } else {
+        last = s.sha256;
+        same = 0;
+      }
+    } else {
+      last = null;
+      same = 0;
+    }
+  }
+  return state(page);
+}
 async function edit(page, fn) {
   const before = (await state(page))?.sha256;
   await fn();
@@ -139,9 +165,9 @@ for (const [vp, opts] of [
     await page.fill('[data-t="address"]', 'الرياض، طريق الملك فهد');
     await page.fill('[data-t="vatNumber"]', '300012345600003');
     await page.setInputFiles('#vc-logo-file', join(FX, 'logo.png'));
-    await page.waitForTimeout(400);
+    await settledUntil(page, null, (x) => x.images.includes('logo'));
     await page.setInputFiles('#vc-stamp-file', join(FX, 'stamp-white.jpg'));
-    await page.waitForTimeout(400);
+    await settledUntil(page, null, (x) => x.images.includes('stamp'));
   });
   report(/حذف الخلفية البيضاء/.test(await page.locator('#vc-stamp-note').innerText()), `[${vp}] stamp on white paper: "${await page.locator('#vc-stamp-note').innerText()}"`);
   await page.click('#vc-sig-draw');
@@ -196,13 +222,11 @@ for (const [vp, opts] of [
   await page.selectOption('#vc-type', 'receipt');
 
   // ── Images mode.
-  s = await edit(page, async () => {
-    await page.check('input[name="vc-mode"][value="images"]', { force: true });
-    await page.setInputFiles('#vc-hdr-file', join(FX, 'header.png'));
-    await page.waitForTimeout(400);
-    await page.setInputFiles('#vc-ftr-file', join(FX, 'footer.png'));
-    await page.waitForTimeout(400);
-  });
+  await page.check('input[name="vc-mode"][value="images"]', { force: true });
+  await page.setInputFiles('#vc-hdr-file', join(FX, 'header.png'));
+  await settledUntil(page, null, (x) => x.images.includes('header'));
+  await page.setInputFiles('#vc-ftr-file', join(FX, 'footer.png'));
+  s = await settledUntil(page, null, (x) => x.images.includes('header') && x.images.includes('footer'));
   report(s.images.includes('header') && s.images.includes('footer') && s.contentBoxes[0].y > 60, `[${vp}] header and footer images at full width; content starts below the header (y=${s.contentBoxes[0].y.toFixed(0)}pt)`);
   d = await download(page);
   report(sha(d.bytes) === s.sha256, `[${vp}] images: the downloaded PDF is the previewed PDF`);
@@ -212,7 +236,7 @@ for (const [vp, opts] of [
   s = await edit(page, async () => {
     await page.check('input[name="vc-mode"][value="letterhead"]', { force: true });
     await page.setInputFiles('#vc-lh-file', join(FX, 'letterhead.pdf'));
-    await page.waitForTimeout(800);
+    await settledUntil(page, null, (x) => x.letterhead === 1);
   });
   report(s.letterhead === 1, `[${vp}] letterhead PDF drawn under the voucher`);
   s = await edit(page, async () => {
@@ -244,10 +268,9 @@ for (const [vp, opts] of [
   if (shots) await page.screenshot({ path: `${shots}/vouchers-${slug}-letterhead.png`, fullPage: false });
 
   // Letterhead as an image works too.
-  s = await edit(page, async () => {
-    await page.setInputFiles('#vc-lh-file', join(FX, 'letterhead.png'));
-    await page.waitForTimeout(800);
-  });
+  const beforePng = (await state(page))?.sha256;
+  await page.setInputFiles('#vc-lh-file', join(FX, 'letterhead.png'));
+  s = await settledUntil(page, beforePng, (x) => x.letterhead === 1);
   report(s.letterhead === 1, `[${vp}] letterhead as a PNG image is drawn too`);
 
   // ── Sizes, print, bilingual.
