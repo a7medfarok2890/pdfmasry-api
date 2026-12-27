@@ -368,6 +368,9 @@ IN_APP_SYSTEMS = ("android", "ios", "other", "unknown")
 # the install card shown, tapped, and the app installed. Counted apart, by
 # phone system, never among tool errors.
 APP_STEPS = ("app_install_prompt_shown", "app_install_click", "app_installed")
+# A click on one of the home page's tool icons (the site's home-quick.ts), sent as tool_error of
+# the tool clicked: counted per tool, apart, never as a tool error.
+HOME_QUICK = "home_quick_tool_click"
 
 
 def app_summary(counts: Counter, source_visitors: Counter, source_successes: Counter) -> dict:
@@ -473,7 +476,7 @@ class Analytics:
         pages, pages404, hour_pv = Counter(), Counter(), Counter()
         hour_v: dict[int, set] = defaultdict(set)
         first: dict[str, tuple] = {}
-        success, tools, errors, inapp, app = Counter(), Counter(), Counter(), Counter(), Counter()
+        success, tools, errors, inapp, app, home_quick = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
         for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_ in rows:
             if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
                 first[vh] = (ts, etype, ref, us, uc, country, device)
@@ -484,6 +487,9 @@ class Analytics:
                 pages[path] += 1
                 hour_pv[int(hour)] += 1
                 hour_v[int(hour)].add(vh)
+                continue
+            if etype == "tool_error" and err == HOME_QUICK:
+                home_quick[tool] += 1
                 continue
             if etype == "tool_error" and err in APP_STEPS:
                 app[f"{err}|{os_ or 'unknown'}"] += 1
@@ -516,7 +522,8 @@ class Analytics:
             dev[device or "desktop"] += 1
         for kind, counter in (("source_v", src_v), ("source_s", src_s), ("campaign_v", camp_v),
                               ("campaign_s", camp_s), ("country", ctry), ("device", dev),
-                              ("tool", tools), ("error", errors), ("inapp", inapp), ("app", app)):
+                              ("tool", tools), ("error", errors), ("inapp", inapp), ("app", app),
+                              ("home_quick", home_quick)):
             out += [(kind, k, n) for k, n in counter.items() if n]
         return out
 
@@ -599,6 +606,7 @@ class Analytics:
         return {
             "inapp": in_app_conversion(kinds["inapp"]),
             "app": app_summary(kinds["app"], kinds["source_v"], kinds["source_s"]),
+            "home_quick": [{"key": k, "value": v} for k, v in sorted(kinds["home_quick"].items(), key=lambda kv: (-kv[1], kv[0]))],
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},
