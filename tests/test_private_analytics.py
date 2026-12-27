@@ -612,3 +612,18 @@ def test_home_icon_clicks_survive_the_daily_rollup(a):
     day = date(2026, 12, 20)
     s = a.summary(day, day, now=NOON + 2 * 86400)
     assert s["home_quick"] == [{"key": "pdf-to-word", "value": 1}]
+
+
+def test_idcard_layouts_counted_apart(a):
+    for i in range(3):
+        hit(a, "tool_error", ip=f"41.40.6.{i}", tool="id-card-a4", et="idcard_layout_side_by_side")
+    hit(a, "tool_error", ip="41.40.6.9", tool="id-card-a4", et="idcard_layout_stacked")
+    hit(a, "tool_success", ip="41.40.6.9", tool="id-card-a4")
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 60)
+    assert s["idcard_layout"] == {"stacked": 1, "side_by_side": 3}
+    assert s["errors"] == []
+    assert s["totals"]["tool_error"] == 0
+    a.maintain(now=NOON + 2 * 86400)
+    s = a.summary(day, day, now=NOON + 2 * 86400)
+    assert s["idcard_layout"] == {"stacked": 1, "side_by_side": 3}
