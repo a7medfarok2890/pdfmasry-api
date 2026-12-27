@@ -300,6 +300,11 @@ site46)
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/e9a298cf-d785-4180-a9c5-84037f180da6"); check '[ "$c" = 404 ]' "missing pages still 404 ($c)"
   for t in merge compress split unlock pdf-to-word id-card-a4 compress-image fill-pdf; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/tools/$t/"); check '[ "$c" = 200 ]' "/tools/$t/ answers 200 ($c)"; done
   ;;
+site52)
+  waitfor "$SITE/tools/receipt-voucher/" 'cookie-banner-h' || true
+  h=$(curl -s "$SITE/"); check 'echo "$h" | grep -q "id=\"cookie-banner\"" && echo "$h" | grep -q "font-family: system-ui"' "cookie banner in the device font on the live site"
+  node site52.cjs | grep -E '^(PASS|FAIL|INFO)'
+  ;;
 api35)
   h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
   c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
