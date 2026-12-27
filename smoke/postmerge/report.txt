@@ -1,9 +1,65 @@
-== step api35 (2026-12-27T05:18:37Z)
+== step site51 (2026-12-27T05:20:14Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | /health ok ({"status":"ok","analytics":"postgres"})
-PASS | /stats/api/summary still refuses without signing in (401)
-PASS | /stats shows only the sign-in form (the new card is behind it)
-PASS | the counter still takes a hit (test pageview /ci-check/: 204)
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | a tool still works: unlock (200)
+INFO | live after ~15s: https://pdfmasry.com/
+run.sh: line 10: echo: write error: Broken pipe
+PASS | home: banner in, white «ابدأ فوراً» card gone
+PASS | 8 tool icons (8)
+PASS | icon → /tools/compress/ (200)
+PASS | icon → /tools/compress-image/ (200)
+PASS | icon → /tools/hijri-date-converter/ (200)
+PASS | icon → /tools/id-card-a4/ (200)
+PASS | icon → /tools/image-to-pdf/ (200)
+PASS | icon → /tools/merge/ (200)
+PASS | icon → /tools/pdf-to-excel/ (200)
+PASS | icon → /tools/pdf-to-word/ (200)
+PASS | /images/hero/desktop-plain.webp (200 image/webp 70858)
+PASS | /images/hero/desktop-plain.jpg (200 image/jpeg 158452)
+PASS | /images/hero/tablet-plain.webp (200 image/webp 59446)
+PASS | /images/hero/tablet-plain.jpg (200 image/jpeg 127413)
+PASS | /images/hero/mobile-plain.webp (200 image/webp 63660)
+PASS | /images/hero/mobile-plain.jpg (200 image/jpeg 136176)
+run.sh: line 10: echo: write error: Broken pipe
+PASS | home still has "@type":"Organization"
+run.sh: line 10: echo: write error: Broken pipe
+PASS | home still has "@type":"WebSite"
+run.sh: line 10: echo: write error: Broken pipe
+PASS | home still has "@type":"FAQPage"
+run.sh: line 10: echo: write error: Broken pipe
+PASS | home still has <link rel="canonical" href="https://pdfmasry.com/"
+run.sh: line 10: echo: write error: Broken pipe
+PASS | hero text, buttons and badges unchanged
+PASS | /tools/split/ still linked on the home page (all tools grid)
+PASS | /tools/word-to-pdf/ still linked on the home page (all tools grid)
+PASS | /tools/protect/ still linked on the home page (all tools grid)
+PASS | 1920x1080: picture desktop-plain.webp, downloaded only [desktop-plain.webp]
+PASS | 1920x1080: full width (1920/1920) and pinned to the hero's bottom
+PASS | 1920x1080: landmarks below the icons and badges (gap 9px)
+PASS | 1920x1080: the picture doesn't move while loading (shift 0.000)
+PASS | 1920x1080: no page errors (0)
+PASS | 1366x768: picture desktop-plain.webp, downloaded only [desktop-plain.webp]
+PASS | 1366x768: full width (1366/1366) and pinned to the hero's bottom
+PASS | 1366x768: landmarks below the icons and badges (gap 9px)
+PASS | 1366x768: the picture doesn't move while loading (shift 0.000)
+PASS | 1366x768: no page errors (0)
+PASS | 1366x768: 8 icon clicks → GA4 home_quick_tool_click with the tool (8 events)
+PASS | 1024x768: picture tablet-plain.webp, downloaded only [tablet-plain.webp]
+PASS | 1024x768: full width (1024/1024) and pinned to the hero's bottom
+PASS | 1024x768: landmarks below the icons and badges (gap 76px)
+PASS | 1024x768: the picture doesn't move while loading (shift 0.000)
+PASS | 1024x768: no page errors (0)
+PASS | 768x1024: picture tablet-plain.webp, downloaded only [tablet-plain.webp]
+PASS | 768x1024: full width (768/768) and pinned to the hero's bottom
+PASS | 768x1024: landmarks below the icons and badges (gap 62px)
+PASS | 768x1024: the picture doesn't move while loading (shift 0.000)
+PASS | 768x1024: no page errors (0)
+PASS | 390x844: picture mobile-plain.webp, downloaded only [mobile-plain.webp]
+PASS | 390x844: full width (390/390) and pinned to the hero's bottom
+PASS | 390x844: landmarks below the icons and badges (gap 58px)
+PASS | 390x844: the picture doesn't move while loading (shift 0.000)
+PASS | 390x844: no page errors (0)
+PASS | 390x844: 8 icon clicks → GA4 home_quick_tool_click with the tool (8 events)
+PASS | 360x800: picture mobile-plain.webp, downloaded only [mobile-plain.webp]
+PASS | 360x800: full width (360/360) and pinned to the hero's bottom
+PASS | 360x800: landmarks below the icons and badges (gap 58px)
+PASS | 360x800: the picture doesn't move while loading (shift 0.000)
+PASS | 360x800: no page errors (0)
