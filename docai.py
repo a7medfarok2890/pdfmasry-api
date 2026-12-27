@@ -34,10 +34,12 @@ Optional:
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import threading
-from typing import Optional
+import time
+from typing import Callable, Optional
 
 import docai_usage
 
@@ -49,6 +51,27 @@ DOCAI_PROVIDER_VERSION = "docai-v8-2026-12"
 
 _LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
 DOCAI_TIMEOUT_SECONDS = int(os.environ.get("GOOGLE_DOCAI_TIMEOUT_SECONDS", "60"))
+
+log = logging.getLogger("pdfmasry")
+
+# Seconds left in the whole request's budget (main.py sets it to its _remaining_seconds; None in
+# tests or scripts). Each Document AI call gets at most that, minus a reserve, instead of its own
+# fixed timeout: two calls in a row (OCR, then Form Parser) could otherwise outlast the request
+# and end in a 504 before anything else could run.
+remaining_seconds: Optional[Callable[[], float]] = None
+FALLBACK_RESERVE_SECONDS = 15  # kept for the self-hosted engine if Document AI fails
+DOCX_BUILD_RESERVE_SECONDS = 6  # kept for building the .docx after the last call
+MIN_CALL_SECONDS = 5
+
+
+def _call_timeout(reserve: float) -> float:
+    """The timeout for the next call, or DocAIUnavailable(timeout) when too little time is left."""
+    timeout = float(DOCAI_TIMEOUT_SECONDS)
+    if remaining_seconds is not None:
+        timeout = min(timeout, remaining_seconds() - reserve)
+    if timeout < MIN_CALL_SECONDS:
+        raise DocAIUnavailable("ما فيش وقت كفاية لطلب Document AI ده", reason="timeout")
+    return timeout
 
 # Document AI's synchronous processDocument call is capped at 15 pages for
 # these processor types. Larger files would need the async batch API (GCS
@@ -163,7 +186,7 @@ def _guard_page_count(pdf_path: str) -> None:
         pass
 
 
-def _process_document(pdf_path: str, processor_id: str):
+def _process_document(pdf_path: str, processor_id: str, reserve: float = FALLBACK_RESERVE_SECONDS):
     from google.api_core import exceptions as google_exceptions
     from google.cloud import documentai
 
@@ -180,8 +203,9 @@ def _process_document(pdf_path: str, processor_id: str):
 
     kind = "ocr" if processor_id == _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID") else (
         "form" if processor_id == _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID") else "other")
+    timeout = _call_timeout(reserve)
     try:
-        result = client.process_document(request=request, timeout=DOCAI_TIMEOUT_SECONDS)
+        result = client.process_document(request=request, timeout=timeout)
     except google_exceptions.ResourceExhausted as exc:
         raise DocAIUnavailable(f"تجاوز الحصة المجانية لـ Document AI: {exc}", reason="quota")
     except google_exceptions.DeadlineExceeded as exc:
@@ -957,14 +981,14 @@ def _check_daily_cap(pages: int) -> None:
         raise DocAIUnavailable("الحد اليومي لصفحات Form Parser", reason="daily_cap")
 
 
-def _form_for_pages(input_path: str, page_numbers: list[int], total: int):
+def _form_for_pages(input_path: str, page_numbers: list[int], total: int, reserve: float = FALLBACK_RESERVE_SECONDS):
     """Form Parser on these pages only; the whole file when that is all of them."""
     if len(page_numbers) == total:
-        return _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
+        return _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID"), reserve), input_path)
     part = _subset_pdf(input_path, page_numbers, "form")
     try:
         return _FormPagesAt(
-            _clean_response(_process_document(part, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), part), page_numbers, total
+            _clean_response(_process_document(part, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID"), reserve), part), page_numbers, total
         )
     finally:
         try:
@@ -998,22 +1022,41 @@ def process_pdf_to_docx(input_path: str, output_path: str, selective: Optional[b
         total = _page_count(input_path)
         if not selective:
             _check_daily_cap(total)
+        t0 = time.monotonic()
         ocr_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_OCR_PROCESSOR_ID")), input_path)
+        t_ocr = time.monotonic()
+        t_tables = t_ocr
+        form_pages = total if not selective else 0
+        form_note = ""
         try:
             if selective:
                 import table_pages
 
                 pages = table_pages.table_pages(input_path, ocr_document)
+                t_tables = time.monotonic()
+                form_pages = len(pages)
                 if pages:
                     _check_daily_cap(len(pages))
-                form_document = _form_for_pages(input_path, pages, total) if pages else None
+                # Tables get what is left after the OCR call, keeping time to build the .docx: when too
+                # little is left (or the call times out) the file is made from the OCR text alone.
+                form_document = _form_for_pages(input_path, pages, total, DOCX_BUILD_RESERVE_SECONDS) if pages else None
             else:
-                form_document = _clean_response(_process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID")), input_path)
+                form_document = _clean_response(
+                    _process_document(input_path, _env("GOOGLE_DOCAI_FORM_PROCESSOR_ID"), DOCX_BUILD_RESERVE_SECONDS), input_path
+                )
         except DocAIUnavailable as exc:
             if exc.reason == "daily_cap":
                 raise
             form_document = None
+            form_note = f" form_skipped={exc.reason or 'error'}"
+        t_form = time.monotonic()
         _build_docx_from_ocr(ocr_document, form_document, output_path)
+        t_end = time.monotonic()
+        # Counts and seconds only (no file name, no content): where a slow conversion spent its time.
+        log.info(
+            "docai word: pages=%d ocr=%.1fs tables=%.1fs form_pages=%d form=%.1fs build=%.1fs total=%.1fs%s",
+            total, t_ocr - t0, t_tables - t_ocr, form_pages, t_form - t_tables, t_end - t_form, t_end - t0, form_note,
+        )
     except DocAIUnavailable:
         raise
     except Exception as exc:

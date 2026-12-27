@@ -318,3 +318,53 @@ def test_scanned_pdf_to_word_fallback_is_unchanged(monkeypatch):
     _docai(monkeypatch, fails_with=docai.DocAIUnavailable("x", reason="timeout"))
     r = _post_bytes("pdf-to-word", _scanned_pdf_bytes())
     assert r.status_code == 200 and r.json()["engine"] == "fallback"
+
+
+# ── what the upload is really (PDF to Word complaints of 26 Dec) ────────────
+
+def _office_bytes(part: str) -> bytes:
+    import zipfile as zf
+
+    buf = io.BytesIO()
+    with zf.ZipFile(buf, "w") as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr(part, "<x/>")
+    return buf.getvalue()
+
+
+def _real_pdf_bytes() -> bytes:
+    import fitz
+
+    doc = fitz.open()
+    doc.new_page().insert_text((72, 72), "hello")
+    return doc.tobytes()
+
+
+def test_a_pdf_with_stray_bytes_before_its_header_is_converted(monkeypatch):
+    """Readers open these (the header is found within the first 1024 bytes); we used to answer 415."""
+    _docai(monkeypatch)
+    seen = {}
+
+    def run(i, o, selective=None):
+        with open(i, "rb") as f:
+            seen["head"] = f.read(5)
+        _write(o)
+
+    monkeypatch.setattr(docai, "process_pdf_to_docx", run)
+    r = _post_bytes("pdf-to-word", b"\xef\xbb\xbf\r\n<!-- saved -->\r\n" + _real_pdf_bytes())
+    assert r.status_code == 200, r.text
+    assert seen["head"] == b"%PDF-"  # the engine gets a normal PDF
+
+
+def test_stray_bytes_beyond_1024_are_still_refused(monkeypatch):
+    _docai(monkeypatch)
+    r = _post_bytes("pdf-to-word", b"x" * 2000 + _real_pdf_bytes())
+    assert r.status_code == 415 and "غير مدعوم" in r.json()["detail"]
+
+
+@pytest.mark.parametrize("part, token", [("word/document.xml", "(word_file)"), ("xl/workbook.xml", "(excel_file)"), ("ppt/presentation.xml", "(powerpoint_file)")])
+def test_an_office_file_sent_to_pdf_to_word_is_named(part, token, monkeypatch):
+    _docai(monkeypatch)
+    r = _post_bytes("pdf-to-word", _office_bytes(part))
+    assert r.status_code == 415
+    assert r.json()["detail"].startswith("نوع الملف لا يتوافق مع هذه الأداة") and r.json()["detail"].endswith(token)
