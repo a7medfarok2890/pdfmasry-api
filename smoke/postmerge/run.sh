@@ -305,6 +305,12 @@ site52)
   h=$(curl -s "$SITE/"); check 'echo "$h" | grep -q "id=\"cookie-banner\"" && echo "$h" | grep -q "font-family: system-ui"' "cookie banner in the device font on the live site"
   node site52.cjs | grep -E '^(PASS|FAIL|INFO)'
   ;;
+site55)
+  sleep 120
+  for p in / /tools/ /tools/id-card-a4/ /tools/pdf-to-word/ /tools/compress/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p?v=55"); check '[ "$c" = 200 ]' "$p 200 ($c)"; done
+  h=$(curl -s "$SITE/tools/id-card-a4/?v=55"); check 'echo "$h" | grep -q "value=\"side_by_side\""' "ID card «جنب بعض» still there"
+  h=$(curl -s "$SITE/tools/pdf-to-word/?v=55"); check 'echo "$h" | grep -q "رفع الملف وقف في النص"' "PDF to Word changes still there"
+  ;;
 site53)
   waitfor "$SITE/tools/id-card-a4/" 'ic-arrange' || true
   h=$(curl -s "$SITE/tools/id-card-a4/")
