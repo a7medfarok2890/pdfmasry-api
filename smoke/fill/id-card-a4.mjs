@@ -212,7 +212,13 @@ for (const [vp, opts] of [
     const sjs = jpegSize(readFileSync(await sj.path()));
     report(sjs?.w === 2480 && sjs?.h === 3508, `[${vp}] side by side JPG: ${sjs?.w}×${sjs?.h} px = A4 at 300 dpi`);
   }
-  const lay = await page.evaluate(() => (window.__idcardEvents || []).map((e) => e.params.layout));
+  // Previews keep the events on window.__idcardEvents; on pdfmasry.com they only go to GA4, through
+  // the page's own gtag (dataLayer), so read them there.
+  const lay = await page.evaluate(() => {
+    const seen = (window.__idcardEvents || []).map((e) => e.params.layout);
+    if (seen.length) return seen;
+    return (window.dataLayer || []).filter((x) => x && x[0] === 'event' && x[1] === 'idcard_layout').map((x) => x[2] && x[2].layout);
+  });
   report(lay.length === 2 && lay[0] === 'stacked' && lay[1] === 'side_by_side', `[${vp}] idcard_layout sent once per arrangement used (${lay.join(', ')})`);
   await page.check('input[name="ic-arrange"][value="stacked"]', { force: true });
   await page.waitForTimeout(200);
