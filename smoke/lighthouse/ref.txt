@@ -1,1 +1,1 @@
-cb-before-m https://pdfmasry.com ,tools/id-card-a4/,tools/compress/,tools/pdf-to-word/,tools/hijri-date-converter/ mobile
+cb-after-m https://deploy-preview-52--pdfmasry-staging.netlify.app ,tools/id-card-a4/,tools/compress/,tools/pdf-to-word/,tools/hijri-date-converter/ mobile
