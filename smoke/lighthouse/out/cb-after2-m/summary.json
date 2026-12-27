@@ -1,0 +1,207 @@
+[
+ {
+  "page": "home",
+  "runs": 3,
+  "perf": 68,
+  "a11y": 97,
+  "seo": 69,
+  "bp": 75,
+  "lcp_s": 4.18,
+  "cls": 0,
+  "tbt_ms": 396,
+  "img_kb": 100,
+  "hero": "mobile-plain.webp:62KB",
+  "lcp_el": "<img src=\"https://deploy-preview-52--pdfmasry-staging.netlify.app/images/hero/mobile…\" wid",
+  "shifts": [
+   [],
+   [],
+   []
+  ],
+  "bp_fail": [
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355695&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=8195623464482180' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355708&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=7696522673020492' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355726&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=3631450664644275' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ]
+  ]
+ },
+ {
+  "page": "tools_compress",
+  "runs": 3,
+  "perf": 81,
+  "a11y": 100,
+  "seo": 69,
+  "bp": 75,
+  "lcp_s": 2.83,
+  "cls": 0.014,
+  "tbt_ms": 409,
+  "img_kb": 57,
+  "hero": "",
+  "lcp_el": "<p data-astro-cid-b54irtkk=\"\">",
+  "shifts": [
+   [
+    "0.014 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p"
+   ],
+   [
+    "0.014 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p"
+   ],
+   [
+    "0.014 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355797&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=7909282757441247' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355815&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=5643649555771789' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355832&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=8173690299740425' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ]
+  ]
+ },
+ {
+  "page": "tools_hijri-date-converter",
+  "runs": 3,
+  "perf": 78,
+  "a11y": 100,
+  "seo": 69,
+  "bp": 75,
+  "lcp_s": 2.86,
+  "cls": 0.046,
+  "tbt_ms": 474,
+  "img_kb": 57,
+  "hero": "",
+  "lcp_el": "<div class=\"flex-grow text-sm leading-snug md:leading-relaxed\">",
+  "shifts": [
+   [
+    "0.046 <div class=\"w-full max-w-3xl\" dir=\"rtl\" id=\"hc-root\" data-lang=\"ar\" data-astro-cid-fejrc6k4=\"\"> | body > main#main-content > div.container > div#hc-root"
+   ],
+   [
+    "0.046 <div class=\"w-full max-w-3xl\" dir=\"rtl\" id=\"hc-root\" data-lang=\"ar\" data-astro-cid-fejrc6k4=\"\"> | body > main#main-content > div.container > div#hc-root"
+   ],
+   [
+    "0.046 <div class=\"w-full max-w-3xl\" dir=\"rtl\" id=\"hc-root\" data-lang=\"ar\" data-astro-cid-fejrc6k4=\"\"> | body > main#main-content > div.container > div#hc-root"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355898&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=8001285190582378' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355916&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=872775609603173' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: http",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355934&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=7382896049885731' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ]
+  ]
+ },
+ {
+  "page": "tools_id-card-a4",
+  "runs": 3,
+  "perf": 76,
+  "a11y": 100,
+  "seo": 69,
+  "bp": 75,
+  "lcp_s": 2.9,
+  "cls": 0.015,
+  "tbt_ms": 454,
+  "img_kb": 37,
+  "hero": "",
+  "lcp_el": "<div class=\"flex-grow text-sm leading-snug md:leading-relaxed\">",
+  "shifts": [
+   [
+    "0.015 <span> | div.container > div.text-center > h1.text-2xl > span"
+   ],
+   [
+    "0.015 <span> | div.container > div.text-center > h1.text-2xl > span"
+   ],
+   [
+    "0.015 <span> | div.container > div.text-center > h1.text-2xl > span"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355744&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=3985036926692962' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355762&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=3280964284635171' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355779&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=1144381475736303' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ]
+  ]
+ },
+ {
+  "page": "tools_pdf-to-word",
+  "runs": 3,
+  "perf": 81,
+  "a11y": 100,
+  "seo": 69,
+  "bp": 75,
+  "lcp_s": 2.83,
+  "cls": 0.014,
+  "tbt_ms": 426,
+  "img_kb": 57,
+  "hero": "",
+  "lcp_el": "<p data-astro-cid-b54irtkk=\"\">",
+  "shifts": [
+   [
+    "0.014 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p"
+   ],
+   [
+    "0.014 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p"
+   ],
+   [
+    "0.011 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p",
+    "0.006 <p data-astro-cid-b54irtkk=\"\"> | div.space-y-2 > details.lm > div.lm-body > p"
+   ]
+  ],
+  "bp_fail": [
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355845&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=4467756713047636' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355863&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=6057004377884893' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ],
+   [
+    "third-party-cookies: [\"https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8072159463638095&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1798355881&plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32",
+    "errors-in-console: [\"Connecting to 'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=5132956605108938' violates the following Content Security Policy directive: \\\"connect-src 'self' data: blob: htt",
+    "inspector-issues: [\"\",\"\"]"
+   ]
+  ]
+ }
+]
