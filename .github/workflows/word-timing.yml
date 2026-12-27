@@ -1,0 +1,24 @@
+name: PDF to Word timing (production)
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/word-timing/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        working-directory: smoke/word-timing
+        run: |
+          pip install pymupdf >/dev/null
+          bash run.sh
+      - name: Save
+        if: always()
+        working-directory: smoke/word-timing
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f report.txt && git commit -q -m "PDF to Word timing output [skip ci]" && git pull -q --rebase && git push -q || true
