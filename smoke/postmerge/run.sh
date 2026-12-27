@@ -305,6 +305,26 @@ site52)
   h=$(curl -s "$SITE/"); check 'echo "$h" | grep -q "id=\"cookie-banner\"" && echo "$h" | grep -q "font-family: system-ui"' "cookie banner in the device font on the live site"
   node site52.cjs | grep -E '^(PASS|FAIL|INFO)'
   ;;
+site53)
+  waitfor "$SITE/tools/id-card-a4/" 'ic-arrange' || true
+  h=$(curl -s "$SITE/tools/id-card-a4/")
+  check 'echo "$h" | grep -q "value=\"stacked\"" && echo "$h" | grep -q "value=\"side_by_side\""' "ID card page: «فوق بعض» and «جنب بعض» choices"
+  check 'echo "$h" | grep -qE "value=\"stacked\"[^>]*checked|checked[^>]*value=\"stacked\""' "«فوق بعض» is the default"
+  check 'echo "$h" | grep -q "ترتيب الوش والضهر"' "the choice has its label"
+  n=0; for j in $(echo "$h" | grep -o '/_astro/[^"]*\.js' | sort -u); do curl -s "$SITE$j" | grep -q 'idcard_layout' && n=$((n+1)); done
+  check '[ "$n" -gt 0 ]' "the page script sends idcard_layout ($n file)"
+  for k in '"@type":"FAQPage"' '<link rel="canonical" href="https://pdfmasry.com/tools/id-card-a4/"'; do check 'echo "$h" | grep -qF "$k"' "still has $k"; done
+  for p in / /tools/ /tools/pdf-to-word/ /tools/compress/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p"); check '[ "$c" = 200 ]' "$p 200 ($c)"; done
+  ;;
+site54)
+  for i in $(seq 1 60); do hit=0
+    for j in $(curl -s "$SITE/tools/pdf-to-word/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u); do curl -s "$SITE$j" | grep -q 'upload_stalled' && hit=1; done
+    [ $hit = 1 ] && { echo "INFO | live after ~$((i*15))s"; break; }; sleep 15; done
+  check '[ $hit = 1 ]' "PDF to Word: the new script is live (upload_stalled in it)"
+  h=$(curl -s "$SITE/tools/pdf-to-word/")
+  check 'echo "$h" | grep -q "رفع الملف وقف في النص"' "the stalled-upload message is on the page"
+  for p in / /tools/ /tools/id-card-a4/ /tools/compress/ /tools/word-to-pdf/ /tools/excel-to-pdf/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p"); check '[ "$c" = 200 ]' "$p 200 ($c)"; done
+  ;;
 api36)
   h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
   c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
