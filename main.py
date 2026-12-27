@@ -384,6 +384,7 @@ DOCAI_FALLBACK_RESERVE_SECONDS = 15
 docai.DOCAI_TIMEOUT_SECONDS = max(
     5, min(docai.DOCAI_TIMEOUT_SECONDS, CONVERSION_TIMEOUT_SECONDS - DOCAI_FALLBACK_RESERVE_SECONDS)
 )
+docai.FALLBACK_RESERVE_SECONDS = DOCAI_FALLBACK_RESERVE_SECONDS
 
 _slots_by_loop: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = (
     weakref.WeakKeyDictionary()
@@ -404,6 +405,10 @@ def _remaining_seconds() -> float:
     if deadline is None:
         return float(CONVERSION_TIMEOUT_SECONDS)
     return max(0.5, deadline - time.monotonic())
+
+
+# Document AI calls share this request's budget (see docai.remaining_seconds).
+docai.remaining_seconds = _remaining_seconds
 
 
 async def _run_blocking(func, *args, **kwargs):
@@ -504,6 +509,22 @@ MAGIC_ZIP = b"PK\x03\x04"          # DOCX, XLSX, PPTX (Office 2007+)
 MAGIC_OLE = b"\xd0\xcf\x11\xe0"    # DOC, XLS, PPT (Office 97-2003)
 
 
+# PDF readers open a file whose "%PDF-" header comes after a few stray bytes
+# (some sites and scanners prepend them); the spec's readers look in the
+# first 1024 bytes. We do the same, then drop those bytes (see _validate_input).
+PDF_HEADER_WINDOW = 1024
+
+
+def _pdf_header_offset(path: str) -> int:
+    """Where "%PDF-" starts in the first 1024 bytes, or -1."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(PDF_HEADER_WINDOW)
+    except (OSError, IOError):
+        return -1
+    return head.find(MAGIC_PDF)
+
+
 def _detect_magic(path: str) -> str:
     """Return a canonical family name based on the first few bytes,
     or empty string if unrecognised. We only need to distinguish the
@@ -514,7 +535,7 @@ def _detect_magic(path: str) -> str:
             head = f.read(8)
     except (OSError, IOError):
         return ""
-    if head.startswith(MAGIC_PDF):
+    if head.startswith(MAGIC_PDF) or _pdf_header_offset(path) > 0:
         return "pdf"
     if head.startswith(MAGIC_ZIP):
         return "office_zip"     # docx/xlsx/pptx — distinguish later per endpoint
@@ -541,12 +562,47 @@ def _validate_input(path: str, allowed_families: set[str]) -> None:
             detail="نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم",
         )
     if family not in allowed_families:
+        # Name what it is, so the site can point to the right tool (the token in brackets).
+        kind = _office_kind(path) if family in ("office_zip", "office_ole") else ""
+        token = {"word": " (word_file)", "excel": " (excel_file)", "powerpoint": " (powerpoint_file)"}.get(kind, "")
         raise HTTPException(
             status_code=415,
-            detail="نوع الملف لا يتوافق مع هذه الأداة",
+            detail="نوع الملف لا يتوافق مع هذه الأداة" + token,
         )
     if family == "office_zip":
         _validate_office_zip(path)
+    if family == "pdf":
+        offset = _pdf_header_offset(path)
+        if offset > 0:
+            _strip_leading_bytes(path, offset)
+
+
+def _office_kind(path: str) -> str:
+    """word / excel / powerpoint for an Office 2007+ (ZIP) file, from its parts; "" otherwise."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+    except Exception:
+        return ""
+    if any(n.startswith("word/") for n in names):
+        return "word"
+    if any(n.startswith("xl/") for n in names):
+        return "excel"
+    if any(n.startswith("ppt/") for n in names):
+        return "powerpoint"
+    return ""
+
+
+def _strip_leading_bytes(path: str, offset: int) -> None:
+    """Drops the stray bytes before "%PDF-". They were put in front of a finished
+    PDF, so its internal byte offsets count from the header: without them the
+    file is a normal PDF for every engine (Document AI, pdf2docx, qpdf)."""
+    tmp = path + ".hdr"
+    with open(path, "rb") as src, open(tmp, "wb") as dst:
+        src.seek(offset)
+        shutil.copyfileobj(src, dst, 1024 * 1024)
+    os.replace(tmp, path)
+    log.info("pdf header found at byte %d: the bytes before it were dropped", offset)
 
 
 # ───────────────────────────────────────────────────────────────────────

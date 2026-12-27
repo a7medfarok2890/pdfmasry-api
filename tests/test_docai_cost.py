@@ -159,7 +159,9 @@ def _fake_google(monkeypatch, ocr_doc, form_doc, calls):
         sent_pages[out] = list(pages)
         return out
 
-    def process(path, processor_id):
+    def process(path, processor_id, reserve=None):
+        # Like the real call: no call without enough of the request's budget left.
+        docai._call_timeout(docai.FALLBACK_RESERVE_SECONDS if reserve is None else reserve)
         with fitz.open(path) as d:
             n = d.page_count
         which = sent_pages.get(path, list(range(n)))
@@ -217,6 +219,69 @@ def test_selective_word_on_plain_text_skips_form_parser(tmp_path, monkeypatch):
     docai.process_pdf_to_docx(pdf, str(tmp_path / "sel.docx"), selective=True)
     assert calls == [("ocr", [0, 1, 2, 3])]
     assert _document_xml(tmp_path / "full.docx") == _document_xml(tmp_path / "sel.docx")
+
+
+# ── the request's time budget ───────────────────────────────────────────
+
+def test_each_call_gets_what_is_left_minus_a_reserve(monkeypatch):
+    monkeypatch.setattr(docai, "DOCAI_TIMEOUT_SECONDS", 40)
+    monkeypatch.setattr(docai, "remaining_seconds", lambda: 30.0)
+    assert docai._call_timeout(15) == 15.0
+    monkeypatch.setattr(docai, "remaining_seconds", lambda: 100.0)
+    assert docai._call_timeout(15) == 40.0  # never more than its own limit
+    monkeypatch.setattr(docai, "remaining_seconds", lambda: 18.0)
+    with pytest.raises(docai.DocAIUnavailable) as exc:
+        docai._call_timeout(15)
+    assert exc.value.reason == "timeout"
+
+
+def test_the_real_call_passes_the_budget_to_google(monkeypatch, tmp_path):
+    pdf = _pdf(tmp_path, "P")
+    seen = {}
+
+    class Result:
+        document = documentai.Document(pages=[documentai.Document.Page()])
+
+    class Client:
+        def process_document(self, request, timeout):
+            seen["timeout"] = timeout
+            return Result()
+
+    monkeypatch.setattr(docai, "_get_client", lambda: Client())
+    monkeypatch.setattr(docai, "DOCAI_TIMEOUT_SECONDS", 40)
+    monkeypatch.setattr(docai, "remaining_seconds", lambda: 27.0)
+    docai._process_document(pdf, OCR_ID)
+    assert seen["timeout"] == 27.0 - docai.FALLBACK_RESERVE_SECONDS
+    docai._process_document(pdf, FORM_ID, docai.DOCX_BUILD_RESERVE_SECONDS)
+    assert seen["timeout"] == 27.0 - docai.DOCX_BUILD_RESERVE_SECONDS
+
+
+def test_word_tables_are_left_out_instead_of_a_504_when_time_runs_out(tmp_path, monkeypatch, caplog):
+    """OCR took most of the budget: the file is made from the OCR text, no Form call, no failure."""
+    ocr_doc, form_doc = load_word_fixture("arabic")
+    pdf = _pdf(tmp_path, "TTPP")
+    calls: list = []
+    _fake_google(monkeypatch, ocr_doc, form_doc, calls)
+    left = iter([50.0, 9.0])  # before the OCR call, then before the Form call
+    monkeypatch.setattr(docai, "remaining_seconds", lambda: next(left))
+    caplog.set_level("INFO", logger="pdfmasry")
+    out = tmp_path / "short.docx"
+    docai.process_pdf_to_docx(pdf, str(out), selective=True)
+    assert calls == [("ocr", [0, 1, 2, 3])]
+    assert out.exists() and out.stat().st_size > 0
+    assert any("form_skipped=timeout" in r.getMessage() for r in caplog.records)
+    assert any("docai word: pages=4" in r.getMessage() for r in caplog.records)
+
+
+def test_no_ocr_call_without_time_left_for_the_fallback(tmp_path, monkeypatch):
+    ocr_doc, form_doc = load_word_fixture("arabic")
+    pdf = _pdf(tmp_path, "TTPP")
+    calls: list = []
+    _fake_google(monkeypatch, ocr_doc, form_doc, calls)
+    monkeypatch.setattr(docai, "remaining_seconds", lambda: 18.0)
+    with pytest.raises(docai.DocAIUnavailable) as exc:
+        docai.process_pdf_to_docx(pdf, str(tmp_path / "x.docx"), selective=True)
+    assert exc.value.reason == "timeout" and calls == []
 
 
 # ── selective Excel ────────────────────────────────────────────────────
