@@ -1,20 +1,20 @@
-before | English, 1 page | SUCCESS | 5.3s | uploads=1
+before | English, 1 page | SUCCESS | 4.8s | uploads=1
 before |   progress seen: 
 before | Arabic report, 4 pages | SUCCESS | 5.8s | uploads=1
 before |   progress seen: 
-before | Arabic, tables, 2 pages | SUCCESS | 7.3s | uploads=1
-before |   progress seen: 100%
+before | Arabic, tables, 2 pages | SUCCESS | 7.8s | uploads=1
+before |   progress seen: الملف وصل ✓ بنحوّله دلوقتي… 4 ثانية
 before | Scan, 1 page, 6.3 MB | SUCCESS | 5.8s | uploads=1
 before |   progress seen: 
 before | Scan, 16 pages | SUCCESS | 8.8s | uploads=1
-before |   progress seen: 100%
-before | Text, 32 pages | SUCCESS | 10.8s | uploads=1
-before |   progress seen: 100%
-before | Scan 6.3 MB on a slow line (600 kbit/s up) | ERROR | 60.8s | uploads=1 | الخادم لم يُكمل معالجة الملف خلال دقيقة. قد يكون مشغولاً الآن — أعد المحاولة بعد دقيقة، أو جرّب ملفاً أصغر.
+before |   progress seen: الملف وصل ✓ بنحوّله دلوقتي… 4 ثانية
+before | Text, 32 pages | SUCCESS | 9.8s | uploads=1
+before |   progress seen: الملف وصل ✓ بنحوّله دلوقتي… 4 ثانية
+before | Scan 6.3 MB on a slow line (600 kbit/s up) | SUCCESS | 89.9s | uploads=1
 before |   progress seen: 6% / 18% / 30% / 42%
-before | Word file (.docx) | ERROR | 1.3s | uploads=1 | صيغة الملف غير مدعومة لهذه الأداة.
+before | Word file (.docx) | ERROR | 0.7s | uploads=0 | «report.docx» ملف Word، مش PDF. الأداة دي بتحوّل من PDF. لو عايز تحوّل ملف الـ Word ده لـ PDF استخدم «Word إلى PDF». حوّ | link=/tools/word-to-pdf/
 before |   progress seen: 
-before | PDF with 3 stray bytes before %PDF | ERROR | 1.3s | uploads=1 | صيغة الملف غير مدعومة لهذه الأداة.
+before | PDF with 3 stray bytes before %PDF | SUCCESS | 4.8s | uploads=1
 before |   progress seen: 
 after | English, 1 page | SUCCESS | 4.8s | uploads=1
 after |   progress seen: 
@@ -24,13 +24,13 @@ after | Arabic, tables, 2 pages | SUCCESS | 7.3s | uploads=1
 after |   progress seen: الملف وصل ✓ بنحوّله دلوقتي… 4 ثانية
 after | Scan, 1 page, 6.3 MB | SUCCESS | 5.8s | uploads=1
 after |   progress seen: 
-after | Scan, 16 pages | SUCCESS | 9.8s | uploads=1
+after | Scan, 16 pages | SUCCESS | 8.8s | uploads=1
 after |   progress seen: الملف وصل ✓ بنحوّله دلوقتي… 4 ثانية
 after | Text, 32 pages | SUCCESS | 10.3s | uploads=1
 after |   progress seen: الملف وصل ✓ بنحوّله دلوقتي… 4 ثانية
-after | Scan 6.3 MB on a slow line (600 kbit/s up) | SUCCESS | 90.1s | uploads=1
-after |   progress seen: 5% / 18% / 30% / 42%
+after | Scan 6.3 MB on a slow line (600 kbit/s up) | SUCCESS | 89.9s | uploads=1
+after |   progress seen: 6% / 18% / 30% / 42%
 after | Word file (.docx) | ERROR | 0.7s | uploads=0 | «report.docx» ملف Word، مش PDF. الأداة دي بتحوّل من PDF. لو عايز تحوّل ملف الـ Word ده لـ PDF استخدم «Word إلى PDF». حوّ | link=/tools/word-to-pdf/
 after |   progress seen: 
-after | PDF with 3 stray bytes before %PDF | ERROR | 1.3s | uploads=1 | صيغة الملف غير مدعومة لهذه الأداة.
+after | PDF with 3 stray bytes before %PDF | SUCCESS | 4.8s | uploads=1
 after |   progress seen: 
