@@ -1,0 +1,11 @@
+== step site54 (2026-12-27T11:14:51Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | live after ~15s
+PASS | PDF to Word: the new script is live (upload_stalled in it)
+PASS | the stalled-upload message is on the page
+PASS | / 200 (200)
+PASS | /tools/ 200 (200)
+PASS | /tools/id-card-a4/ 200 (200)
+PASS | /tools/compress/ 200 (200)
+PASS | /tools/word-to-pdf/ 200 (200)
+PASS | /tools/excel-to-pdf/ 200 (200)
