@@ -305,6 +305,31 @@ site52)
   h=$(curl -s "$SITE/"); check 'echo "$h" | grep -q "id=\"cookie-banner\"" && echo "$h" | grep -q "font-family: system-ui"' "cookie banner in the device font on the live site"
   node site52.cjs | grep -E '^(PASS|FAIL|INFO)'
   ;;
+api36)
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q "idcard-layout-card"' "/stats shows only the sign-in form (the new card is behind it)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "a tool still works: unlock ($c)"
+  ;;
+api37)
+  et() { python3 -c 'import json;d=json.load(open("out/resp.json"));print(d.get("detail") or (str(d.get("engine"))+" "+str(d.get("fallback_reason"))))' 2>/dev/null; }
+  python3 -c "import fitz;d=fitz.open();d.new_page().insert_text((72,72),'stray header bytes check');open('out/junk.pdf','wb').write(b'\r\n\n'+d.tobytes())"
+  python3 -c "
+import zipfile
+for n,p in [('out/report.docx','word/document.xml'),('out/sheet.xlsx','xl/workbook.xml')]:
+    z=zipfile.ZipFile(n,'w'); z.writestr('[Content_Types].xml','<Types/>'); z.writestr(p,'<x/>'); z.close()"
+  c=$(post pdf-to-word out/junk.pdf); d=$(et); check '[ "$c" = 200 ]' "PDF with 3 stray bytes before %PDF → Word: converts ($c, $d)"
+  c=$(post pdf-to-word out/report.docx); d=$(et); check '[ "$c" = 415 ] && [[ "$d" == *"(word_file)" ]]' "Word file → PDF to Word: 415 naming it ($c, $d)"
+  c=$(post pdf-to-word out/sheet.xlsx); d=$(et); check '[ "$c" = 415 ] && [[ "$d" == *"(excel_file)" ]]' "Excel file → PDF to Word: 415 naming it ($c, $d)"
+  c=$(post pdf-to-word files/01-english-table.pdf); d=$(et); check '[ "$c" = 200 ]' "English table → Word unchanged ($c, $d)"
+  c=$(post pdf-to-word files/16-page-scan.pdf); d=$(et); check '[ "$c" = 200 ]' "16-page scan → Word unchanged ($c, $d)"
+  c=$(post pdf-to-excel files/01-english-table.pdf); d=$(et); check '[ "$c" = 200 ]' "PDF to Excel unchanged ($c, $d)"
+  # Like a visitor (no mark): Document AI with the shared time budget. 4 pages + 1 scan page, a few cents.
+  vis() { curl -s -o out/resp.json -w '%{http_code} %{time_total}' -F "file=@$1" "$API/api/pdf-to-word"; }
+  r=$(vis files/09-arabic-report-4p.pdf); d=$(et); check '[ "${r%% *}" = 200 ] && [[ "$d" == docai* ]]' "visitor Arabic report 4 pages → Document AI ($r s, $d)"
+  r=$(vis files/08-arabic-scanned-text.pdf); d=$(et); check '[ "${r%% *}" = 200 ] && [[ "$d" == docai* ]]' "visitor Arabic scan → Document AI ($r s, $d)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  ;;
 api35)
   h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
   c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
