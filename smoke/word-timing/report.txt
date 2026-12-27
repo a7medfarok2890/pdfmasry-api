@@ -1,0 +1,40 @@
+== docai usage (last days)
+{"days":[{"day":"2026-12-27","form_pages":9,"ocr_pages":17,"form_calls":7,"ocr_calls":8,"cache_hits":0,"limit_hits":2,"limit_hit_reasons":{"pages_over_15":2}},{"day":"2026-12-26","form_pages":155,"ocr_pages":137,"form_calls":60,"ocr_calls":47,"cache_hits":1,"limit_hits":9,"limit_hit_reasons":{"pages_over_15":9}},{"day":"2026-12-25","form_pages":0,"ocr_pages":0,"form_calls":0,"ocr_calls":0,"cache_hits":0,"limit_hits":0,"limit_hit_reasons":{}},{"day":"2026-12-24","form_pages":0,"ocr_pages":0,"form_calls":0,"ocr_calls":0,"cache_hits":0,"limit_hits":0,"limit_hit_reasons":{}},{"day":"2026-12-23","form_pages":0,"ocr_pages":0,"form_calls":0,"ocr_calls":0,"cache_hits":0,"limit_hits":0,"limit_hit_reasons":{}},{"day":"2026-12-22","form_pages":0,"ocr_pages":0,"form_calls":0,"ocr_calls":0,"cache_hits":0,"limit_hits":0,"limit_hit_reasons":{}},{"day":"2026-12-21","form_pages":0,"ocr_pages":0,"form_calls":0,"ocr_calls":0,"cache_hits":0,"limit_hits":0,"limit_hit_reasons":{}},{"day":"2026-12-20","form_pages":0,"ocr_pages":0,"form_calls":0,"ocr_calls":0,"cache_hits":0,"limit_hits":0,"limit_hit_reasons":{}}],"selective_form":true,"daily_form_page_cap":null}
+== free engine (marked as tests)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     04-english-word.pdf                1p      4KB  -> 200 0.502378  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     09-arabic-report-4p.pdf            4p     80KB  -> 200 0.616136  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     03-arabic-report-tables.pdf        2p    180KB  -> 200 4.173817  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     10-scanned-english-table.pdf       1p   6168KB  -> 200 0.467234  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     16-page-scan.pdf                  16p    404KB  -> 200 7.695566  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     text-16p.pdf                      16p     36KB  -> 200 2.934161  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     text-32p.pdf                      32p     40KB  -> 200 9.235019  fallback test 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test     text-64p.pdf                      64p     44KB  -> 200 28.337720  fallback test 
+== like a visitor (Document AI for ≤15 pages; >15 pages go to the free engine anyway)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+visitor  09-arabic-report-4p.pdf            4p     80KB  -> 200 4.819756  docai None 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+visitor  10-scanned-english-table.pdf       1p   6168KB  -> 200 4.905580  docai None 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+visitor  text-16p.pdf                      16p     36KB  -> 200 3.600484  fallback pages_over_15 
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+visitor  text-32p.pdf                      32p     40KB  -> 200 8.902603  fallback pages_over_15 
