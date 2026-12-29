@@ -25,6 +25,9 @@ def repeat(src, n, name):
 for n in (32, 64, 100, 150):
     REAL[f'arabic report x{n}p'] = repeat(REAL['arabic report 4p'], n, f'rep-{n}p.pdf')
 REAL['arabic report+tables x40p'] = repeat(REAL['arabic report+tables 2p'], 40, 'reptab-40p.pdf')
+REAL['arabic report+tables x60p'] = repeat(REAL['arabic report+tables 2p'], 60, 'reptab-60p.pdf')
+subprocess.run(['python3', 'merged.py', '40', 'merged-40p.pdf'], check=True)
+REAL['tables with merged cells 40p'] = 'merged-40p.pdf'
 REAL['arabic text 100p (unique pages)'] = 'files/text-100p.pdf'
 REAL['arabic text 200p (unique pages)'] = 'files/text-200p.pdf'
 
