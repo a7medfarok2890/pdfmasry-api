@@ -305,6 +305,46 @@ site52)
   h=$(curl -s "$SITE/"); check 'echo "$h" | grep -q "id=\"cookie-banner\"" && echo "$h" | grep -q "font-family: system-ui"' "cookie banner in the device font on the live site"
   node site52.cjs | grep -E '^(PASS|FAIL|INFO)'
   ;;
+api38)
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q "server-detail-card"' "/stats shows only the sign-in form (the new card is behind it)"
+  python3 - <<'PY'
+import pymupdf
+def rep(src, n, out):
+    s = pymupdf.open(src); d = pymupdf.open()
+    while len(d) < n: d.insert_pdf(s, to_page=min(len(s), n - len(d)) - 1)
+    d.save(out, garbage=4, deflate=True)
+for n in (64, 100, 150): rep('files/09-arabic-report-4p.pdf', n, f'out/rep-{n}p.pdf')
+rep('../docai-compare/files/03-arabic-report-tables.pdf', 40, 'out/reptab-40p.pdf')
+PY
+  timed() { # file label limit: free engine (marked as a test), as files over 15 pages go anyway
+    local r=$(curl -s -o out/resp.json -w '%{http_code} %{time_total}' -H 'X-Pdfmasry-Test: 1' -F "file=@$1" "$API/api/pdf-to-word")
+    local code=${r%% *} t=${r##* }
+    check '[ "$code" = 200 ] && python3 -c "import sys;sys.exit(0 if float(\"$t\") < $3 else 1)"' "$2 → Word: $code in ${t}s (under ${3}s)"
+    [ "$code" = 200 ] && { download out/w.docx; check 'python3 -c "import zipfile;zipfile.ZipFile(\"out/w.docx\").read(\"word/document.xml\")"' "  $2: the docx opens"; }
+  }
+  timed out/rep-64p.pdf "Arabic report 64 pages (28.3 s before)" 20
+  timed out/rep-100p.pdf "Arabic report 100 pages (over 55 s before)" 30
+  timed out/rep-150p.pdf "Arabic report 150 pages" 40
+  timed ../word-branch/files/text-200p.pdf "Arabic text 200 pages, unique pages" 45
+  timed out/reptab-40p.pdf "Arabic report with tables 40 pages" 50
+  timed files/16-page-scan.pdf "16-page scan (7.7 s before)" 20
+  c=$(post pdf-to-word files/01-english-table.pdf); check '[ "$c" = 200 ]' "English table → Word ($c)"
+  c=$(post pdf-to-word files/09-arabic-report-4p.pdf); check '[ "$c" = 200 ]' "Arabic report 4 pages → Word ($c)"
+  c=$(post pdf-to-excel files/01-english-table.pdf); check '[ "$c" = 200 ]' "PDF to Excel unchanged ($c)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  ;;
+site56)
+  for i in $(seq 1 60); do curl -s "$SITE/tools/pdf-to-word/?v=$i" | grep -q 'id="long-file-note"' && { echo "INFO | live after ~$((i*15))s"; break; }; sleep 15; done
+  h=$(curl -s "$SITE/tools/pdf-to-word/?v=56"); check 'echo "$h" | grep -q "id=\"long-file-note\""' "PDF to Word page has the long-file note"
+  n=0; for j in $(echo "$h" | grep -o '/_astro/[^"]*\.js' | sort -u); do curl -s "$SITE$j" | grep -q 'server_detail' && n=$((n+1)); done
+  check '[ "$n" -gt 0 ]' "the page script sends the Word/Excel detail ($n file)"
+  p=$(curl -s "$SITE/privacy/?v=56"); check 'echo "$p" | grep -q "آخر تحديث: 29 ديسمبر 2026" && echo "$p" | grep -q "لعدد صفحاته"' "privacy policy says what the detail holds"
+  check 'echo "$h" | grep -q "رفع الملف وقف في النص"' "PDF to Word changes from #54 still there"
+  for p in / /tools/ /tools/pdf-to-excel/ /tools/split/ /tools/id-card-a4/ /tools/compress/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p?v=56"); check '[ "$c" = 200 ]' "$p 200 ($c)"; done
+  node site56.cjs | grep -E '^(PASS|FAIL|INFO)'
+  ;;
 site55)
   sleep 120
   for p in / /tools/ /tools/id-card-a4/ /tools/pdf-to-word/ /tools/compress/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p?v=55"); check '[ "$c" = 200 ]' "$p 200 ($c)"; done
