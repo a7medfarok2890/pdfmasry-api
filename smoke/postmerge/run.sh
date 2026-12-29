@@ -316,7 +316,11 @@ api39)
   ;;
 site57)
   for i in $(seq 1 60); do hit=0
-    for j in $(curl -s "$SITE/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u); do curl -s "$SITE$j" | grep -q 'pdfmasry_first_visit' && hit=1; done
+    # The page's scripts and the files they import (the counter lives in a shared chunk).
+    for j in $(curl -s "$SITE/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u); do
+      js=$(curl -s "$SITE$j"); echo "$js" | grep -q 'pdfmasry_first_visit' && hit=1
+      for k in $(echo "$js" | grep -o '[A-Za-z0-9_.-]*\.js' | sort -u); do curl -s "$SITE/_astro/$k" | grep -q 'pdfmasry_first_visit' && hit=1; done
+    done
     [ $hit = 1 ] && { echo "INFO | live after ~$((i*15))s"; break; }; sleep 15; done
   check '[ $hit = 1 ]' "the site's script keeps the first/last visit days (pdfmasry_first_visit in it)"
   p=$(curl -s "$SITE/privacy/?v=57"); check 'echo "$p" | grep -q "بنحفظ على جهازك تاريخ أول وآخر زيارة بس" && ! echo "$p" | grep -q "ولا يحفظ أي شيء في متصفحك"' "privacy policy has the new sentence, not the old one"
