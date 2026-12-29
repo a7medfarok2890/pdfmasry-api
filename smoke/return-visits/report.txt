@@ -6,7 +6,7 @@ PASS | 10 days after the first visit → d8_30
 PASS | 43 days after → d30p
 PASS | from the installed app → d30p, us=pwa
 PASS | no id kept (localStorage keys: pdfmasry_last_visit, pdfmasry_first_visit)
-INFO | cookies in the browser: test_cookie @.doubleclick.net httpOnly
+INFO | cookies in the browser: none
 PASS | the counter set no cookie
 PASS | storage blocked → unknown
 PASS | the counter threw nothing into the page
