@@ -1,6 +1,23 @@
-== step api38 (2026-12-29T07:13:50Z)
+== step api38 (2026-12-29T07:15:48Z)
 health: {"status":"ok","analytics":"postgres"}
 PASS | /health ok ({"status":"ok","analytics":"postgres"})
 PASS | /stats/api/summary still refuses without signing in (401)
 PASS | /stats shows only the sign-in form (the new card is behind it)
-run.sh: line 10: $3: unbound variable
+PASS | Arabic report 64 pages (28.3 s before) → Word: 200 in 6.332697s (under 20s)
+PASS |   Arabic report 64 pages (28.3 s before): the docx opens
+PASS | Arabic report 100 pages (over 55 s before) → Word: 200 in 9.277004s (under 30s)
+PASS |   Arabic report 100 pages (over 55 s before): the docx opens
+PASS | Arabic report 150 pages → Word: 200 in 14.326485s (under 40s)
+PASS |   Arabic report 150 pages: the docx opens
+PASS | Arabic text 200 pages, unique pages → Word: 200 in 19.634643s (under 45s)
+PASS |   Arabic text 200 pages, unique pages: the docx opens
+PASS | Arabic report with tables 40 pages → Word: 200 in 32.958776s (under 50s)
+PASS |   Arabic report with tables 40 pages: the docx opens
+PASS | 16-page scan (7.7 s before) → Word: 200 in 7.546396s (under 20s)
+PASS |   16-page scan (7.7 s before): the docx opens
+PASS | English table → Word (200)
+PASS | Arabic report 4 pages → Word (200)
+PASS | PDF to Excel unchanged (200)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | unlock still works (200)
