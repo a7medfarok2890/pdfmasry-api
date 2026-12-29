@@ -1,0 +1,6 @@
+== step api38 (2026-12-29T07:13:50Z)
+health: {"status":"ok","analytics":"postgres"}
+PASS | /health ok ({"status":"ok","analytics":"postgres"})
+PASS | /stats/api/summary still refuses without signing in (401)
+PASS | /stats shows only the sign-in form (the new card is behind it)
+run.sh: line 10: $3: unbound variable

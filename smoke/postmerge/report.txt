@@ -1,9 +1,6 @@
-== step site55 (2026-12-27T11:54:49Z)
+== step api38 (2026-12-29T07:13:50Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | / 200 (200)
-PASS | /tools/ 200 (200)
-PASS | /tools/id-card-a4/ 200 (200)
-PASS | /tools/pdf-to-word/ 200 (200)
-PASS | /tools/compress/ 200 (200)
-PASS | ID card «جنب بعض» still there
-PASS | PDF to Word changes still there
+PASS | /health ok ({"status":"ok","analytics":"postgres"})
+PASS | /stats/api/summary still refuses without signing in (401)
+PASS | /stats shows only the sign-in form (the new card is behind it)
+run.sh: line 10: $3: unbound variable
