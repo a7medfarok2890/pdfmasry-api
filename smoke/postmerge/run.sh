@@ -320,8 +320,8 @@ rep('../docai-compare/files/03-arabic-report-tables.pdf', 40, 'out/reptab-40p.pd
 PY
   timed() { # file label limit: free engine (marked as a test), as files over 15 pages go anyway
     local r=$(curl -s -o out/resp.json -w '%{http_code} %{time_total}' -H 'X-Pdfmasry-Test: 1' -F "file=@$1" "$API/api/pdf-to-word")
-    local code=${r%% *} t=${r##* }
-    check '[ "$code" = 200 ] && python3 -c "import sys;sys.exit(0 if float(\"$t\") < $3 else 1)"' "$2 → Word: $code in ${t}s (under ${3}s)"
+    local code=${r%% *} t=${r##* } lim=$3
+    check '[ "$code" = 200 ] && python3 -c "import sys;sys.exit(0 if float(\"$t\") < $lim else 1)"' "$2 → Word: $code in ${t}s (under ${lim}s)"
     [ "$code" = 200 ] && { download out/w.docx; check 'python3 -c "import zipfile;zipfile.ZipFile(\"out/w.docx\").read(\"word/document.xml\")"' "  $2: the docx opens"; }
   }
   timed out/rep-64p.pdf "Arabic report 64 pages (28.3 s before)" 20
