@@ -243,10 +243,13 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 <div class="banner" id="banner">التخزين دلوقتي مؤقت (DATABASE_URL مش متحط)، والأرقام هتتمسح مع أي deploy.</div>
 <div class="kpis">
 <div class="card kpi"><div class="l">زوار</div><div class="v" id="k-visitors">–</div><div class="d" id="d-visitors"></div></div>
-<div class="card kpi"><div class="l">زيارات صفحات</div><div class="v" id="k-pageviews">–</div><div class="d" id="d-pageviews"></div></div>
+<div class="card kpi" id="returning-card"><div class="l">زوار راجعين</div><div class="v" id="k-returning">–</div><div class="d" id="d-returning"></div><div class="note" id="n-returning"></div></div>
+<div class="card kpi" id="free-card"><div class="l">الزيارات المجانية (من غير إعلانات)</div><div class="v" id="k-free">–</div><div class="d" id="d-free"></div><div class="note" id="n-free"></div></div>
 <div class="card kpi"><div class="l">عمليات ناجحة</div><div class="v" id="k-success">–</div><div class="d" id="d-success"></div></div>
+<div class="card kpi"><div class="l">زيارات صفحات</div><div class="v" id="k-pageviews">–</div><div class="d" id="d-pageviews"></div></div>
 <div class="card kpi live"><div class="l">موجودين دلوقتي (آخر 30 دقيقة)</div><div class="v" id="k-live">–</div><div class="d" id="d-live"></div><div class="note" id="n-live"></div></div>
 </div>
+<div class="card gap" id="free-weeks-card"><h2>الزيارات المجانية آخر 8 أسابيع</h2><p class="note">زوار كل أسبوع (7 أيام، آخرهم النهارده) من غير الحملات المدفوعة: جوجل، مباشر، التطبيق، Bing، والشير والريلات العادية. بيبيّن الاتجاه بعيد عن الإعلانات. الحملات المشالة: <span id="paid-list"></span>.</p><div class="bars" id="free-weeks"></div><div class="axis" id="a-free-weeks"></div><table id="t-free-weeks"></table></div>
 <div class="grid">
 <div class="card"><h2 id="t-days">الزوار باليوم</h2><div class="bars" id="c-days"></div><div class="axis" id="a-days"></div></div>
 <div class="card"><h2>زيارات الصفحات بالساعة</h2><div class="bars" id="c-hours"></div><div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div>
@@ -307,6 +310,25 @@ function render(d){{
   var t=d.totals,p=d.previous.totals;
   $('k-visitors').textContent=fmt(t.visitors);delta($('d-visitors'),t.visitors,p.visitors);
   $('k-pageviews').textContent=fmt(t.pageviews);delta($('d-pageviews'),t.pageviews,p.pageviews);
+  var rt=d.returning||{{}},prt=(d.previous.returning||{{}});
+  $('k-returning').textContent=rt.rate==null?'–':rt.rate+'%';
+  var dr0=$('d-returning');
+  if(rt.rate==null||prt.rate==null){{dr0.textContent='';dr0.className='d';}}
+  else{{var pp=(rt.rate-prt.rate).toFixed(1);dr0.textContent=(pp>=0?'▲ ':'▼ ')+Math.abs(pp)+' نقطة عن الفترة اللي قبلها ('+prt.rate+'%)';dr0.className='d '+(pp>=0?'up':'down');}}
+  var ap=rt.app||{{}};
+  $('n-returning').innerHTML=rt.known?[fmt(rt.returning)+' من '+fmt(rt.known)+' زائر رجعوا',
+    'خلال أسبوع '+fmt(rt.d1_7)+' · شهر '+fmt(rt.d8_30)+' · أكتر '+fmt(rt.d30p),
+    ap.known?('التطبيق: '+ap.rate+'% ('+fmt(ap.returning)+' من '+fmt(ap.known)+')'):'',
+    rt.unknown?('مش معروف: '+fmt(rt.unknown)+' (مش محسوبين)'):''].filter(Boolean).join('<br>'):'لسه مفيش بيانات (بتبدأ من يوم تشغيل الميزة)';
+  var fr=d.free||{{}},pfr=(d.previous.free||{{}});
+  $('k-free').textContent=fr.days?fmt(fr.free):'–';
+  if(fr.days&&pfr.days)delta($('d-free'),fr.free,pfr.free);else $('d-free').textContent='';
+  $('n-free').textContent=fr.visitors?(pct(fr.free,fr.visitors)+' من '+fmt(fr.visitors)+' زائر'+(fr.days<d.by_day.length?(' (في '+fr.days+' يوم من '+d.by_day.length+' فيهم بيانات)'):'')):'';
+  $('paid-list').textContent=(fr.paid_campaigns||[]).join('، ')||'مفيش';
+  var fw=d.free_weeks||[];
+  bars($('free-weeks'),fw.map(function(w){{return w.free;}}),fw.map(function(w){{return w.from.slice(5)+' → '+w.to.slice(5);}}));
+  if(fw.length)$('a-free-weeks').innerHTML='<span>'+fw[0].from.slice(5)+'</span><span>'+fw[fw.length-1].to.slice(5)+'</span>';
+  table($('t-free-weeks'),[['الأسبوع'],['مجانية',1],['كل الزوار',1],['%',1]],fw.filter(function(w){{return w.days;}}).slice().reverse().map(function(w){{return [w.from.slice(5)+' → '+w.to.slice(5)+(w.days<7?' ('+w.days+' أيام)':''),fmt(w.free),fmt(w.visitors),pct(w.free,w.visitors)];}}));
   $('k-success').textContent=fmt(t.tool_success);delta($('d-success'),t.tool_success,p.tool_success);
   $('k-live').textContent=fmt(d.current.visitors);
   $('d-live').textContent=fmt(d.current.pageviews)+' زيارة صفحة · من '+d.current.since+' لـ '+d.current.until;
