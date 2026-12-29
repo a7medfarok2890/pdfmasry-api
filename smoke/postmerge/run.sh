@@ -305,6 +305,23 @@ site52)
   h=$(curl -s "$SITE/"); check 'echo "$h" | grep -q "id=\"cookie-banner\"" && echo "$h" | grep -q "font-family: system-ui"' "cookie banner in the device font on the live site"
   node site52.cjs | grep -E '^(PASS|FAIL|INFO)'
   ;;
+api39)
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\"" && echo "$h" | grep -q "\"analytics\":\"postgres\""' "/health ok, counter on Postgres after the new column ($h)"
+  c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=7d); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
+  pg=$(curl -s $API/stats); check 'echo "$pg" | grep -q "name=\"password\"" && ! echo "$pg" | grep -q "k-returning" && ! echo "$pg" | grep -q "free-weeks"' "/stats shows only the sign-in form (the new cards are behind it)"
+  # A hit from anywhere but the site is refused, bucket or not (nothing is stored).
+  c=$(curl -s -o /dev/null -w '%{http_code}' -H 'Origin: https://evil.example' -H 'Content-Type: text/plain' --data '{"t":"pageview","p":"/","rb":"new"}' $API/api/hit); check '[ "$c" = 204 ] || [ "$c" = 403 ]' "/api/hit still answers a foreign origin quietly ($c; the API drops it, not visible from outside)"
+  c=$(post pdf-to-word files/09-arabic-report-4p.pdf); check '[ "$c" = 200 ]' "PDF to Word still works ($c)"
+  mkpdfs; c=$(post unlock out/locked.pdf Masry-2026); check '[ "$c" = 200 ]' "unlock still works ($c)"
+  ;;
+site57)
+  for i in $(seq 1 60); do hit=0
+    for j in $(curl -s "$SITE/?v=$i" | grep -o '/_astro/[^"]*\.js' | sort -u); do curl -s "$SITE$j" | grep -q 'pdfmasry_first_visit' && hit=1; done
+    [ $hit = 1 ] && { echo "INFO | live after ~$((i*15))s"; break; }; sleep 15; done
+  check '[ $hit = 1 ]' "the site's script keeps the first/last visit days (pdfmasry_first_visit in it)"
+  p=$(curl -s "$SITE/privacy/?v=57"); check 'echo "$p" | grep -q "بنحفظ على جهازك تاريخ أول وآخر زيارة بس" && ! echo "$p" | grep -q "ولا يحفظ أي شيء في متصفحك"' "privacy policy has the new sentence, not the old one"
+  for p in / /tools/ /tools/pdf-to-word/ /tools/id-card-a4/ /tools/compress/ /privacy/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p?v=57"); check '[ "$c" = 200 ]' "$p 200 ($c)"; done
+  ;;
 api38)
   h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "/health ok ($h)"
   c=$(curl -s -o /dev/null -w '%{http_code}' $API/stats/api/summary?range=today); check '[ "$c" = 401 ]' "/stats/api/summary still refuses without signing in ($c)"
