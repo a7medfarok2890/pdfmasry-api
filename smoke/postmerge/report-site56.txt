@@ -1,0 +1,15 @@
+== step site56 (2026-12-29T07:18:59Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | live after ~15s
+PASS | PDF to Word page has the long-file note
+PASS | the page script sends the Word/Excel detail (1 file)
+PASS | privacy policy says what the detail holds
+PASS | PDF to Word changes from #54 still there
+PASS | / 200 (200)
+PASS | /tools/ 200 (200)
+PASS | /tools/pdf-to-excel/ 200 (200)
+PASS | /tools/split/ 200 (200)
+PASS | /tools/id-card-a4/ 200 (200)
+PASS | /tools/compress/ 200 (200)
+PASS | long-260p.pdf: note shown: الملف ده 260 صفحة. التحويل ممكن ياخد قرب دقيقة، ولو اتأخر هيفشل. الأسر… link=/tools/split/
+PASS | 09-arabic-report-4p.pdf: note not shown
