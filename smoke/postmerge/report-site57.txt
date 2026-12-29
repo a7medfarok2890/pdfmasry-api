@@ -1,0 +1,10 @@
+== step site57 (2026-12-29T10:53:18Z)
+health: {"status":"ok","analytics":"postgres"}
+FAIL | the site's script keeps the first/last visit days (pdfmasry_first_visit in it)
+PASS | privacy policy has the new sentence, not the old one
+PASS | / 200 (200)
+PASS | /tools/ 200 (200)
+PASS | /tools/pdf-to-word/ 200 (200)
+PASS | /tools/id-card-a4/ 200 (200)
+PASS | /tools/compress/ 200 (200)
+PASS | /privacy/ 200 (200)

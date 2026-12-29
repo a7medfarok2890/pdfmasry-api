@@ -1,10 +1,10 @@
-== step api39 (2026-12-29T10:51:45Z)
+== step site57 (2026-12-29T10:53:18Z)
 health: {"status":"ok","analytics":"postgres"}
-PASS | /health ok, counter on Postgres after the new column ({"status":"ok","analytics":"postgres"})
-PASS | /stats/api/summary still refuses without signing in (401)
-PASS | /stats shows only the sign-in form (the new cards are behind it)
-PASS | /api/hit still answers a foreign origin quietly (204; the API drops it, not visible from outside)
-PASS | PDF to Word still works (200)
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-PASS | unlock still works (200)
+FAIL | the site's script keeps the first/last visit days (pdfmasry_first_visit in it)
+PASS | privacy policy has the new sentence, not the old one
+PASS | / 200 (200)
+PASS | /tools/ 200 (200)
+PASS | /tools/pdf-to-word/ 200 (200)
+PASS | /tools/id-card-a4/ 200 (200)
+PASS | /tools/compress/ 200 (200)
+PASS | /privacy/ 200 (200)
