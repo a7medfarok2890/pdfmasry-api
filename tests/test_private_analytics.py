@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import time
+from collections import Counter
 from datetime import date, datetime, timedelta
 
 import pytest
@@ -678,3 +679,118 @@ def test_detail_only_for_word_and_excel(a):
 def test_browser_and_app_from_the_user_agent(ua, expected):
     from analytics import browser_of
     assert browser_of(ua) == expected
+
+
+# ── returning visitors and free visits ─────────────────────────────────
+DAY = 86400
+
+
+def test_returning_visitors_by_bucket_and_app(a):
+    hit(a, ip="41.40.20.1", rb="new")
+    hit(a, ip="41.40.20.1", p="/tools/")                   # later pages: no bucket, still one visitor
+    hit(a, ip="41.40.20.2", rb="d1_7")
+    hit(a, ip="41.40.20.3", rb="d8_30")
+    hit(a, ip="41.40.20.4", rb="d30p", us="pwa")            # the installed app
+    hit(a, ip="41.40.20.5", rb="unknown")                   # storage blocked: shown, not in the rate
+    hit(a, ip="41.40.20.6")                                 # no bucket at all
+    day = date(2026, 12, 20)
+    for now in (NOON + 60, NOON + 2 * DAY):
+        if now > NOON + DAY:
+            a.maintain(now=now)
+        s = a.summary(day, day, now=now)
+        r = s["returning"]
+        assert (r["new"], r["d1_7"], r["d8_30"], r["d30p"], r["unknown"]) == (1, 1, 1, 1, 1)
+        assert r["known"] == 4 and r["returning"] == 3 and r["rate"] == 75.0
+        assert r["app"]["d30p"] == 1 and r["app"]["known"] == 1 and r["app"]["rate"] == 100.0
+        assert s["totals"]["visitors"] == 6                 # counted exactly as before
+
+
+def test_bucket_only_on_pageviews_and_only_fixed_values(a):
+    hit(a, ip="41.40.21.1", rb="d2")
+    hit(a, ip="41.40.21.2", rb={"x": 1})
+    hit(a, ip="41.40.21.3", rb="2026-12-01")
+    hit(a, "tool_success", ip="41.40.21.4", tool="compress", rb="d1_7")
+    assert a.store.execute("SELECT rb FROM events WHERE rb != ''") == []
+
+
+def test_visitor_count_is_the_same_with_or_without_buckets(tmp_path):
+    def run(with_rb):
+        store = analytics.Store(sqlite_path=str(tmp_path / f"v{with_rb}.sqlite3"))
+        inst = analytics.Analytics(store, geo=FakeGeo())
+        for i in range(7):
+            kw = {"rb": ["new", "d1_7", "unknown"][i % 3]} if with_rb else {}
+            hit(inst, ip=f"41.40.22.{i}", **kw)
+            hit(inst, ip=f"41.40.22.{i}", p="/tools/merge/")
+        day = date(2026, 12, 20)
+        t = inst.summary(day, day, now=NOON + 60)["totals"]
+        store.close()
+        return t
+    assert run(True) == run(False)
+
+
+def test_free_visits_leave_out_paid_campaigns_only(a):
+    hit(a, ip="41.40.23.1", uc="idcard_eg", us="facebook")                       # paid
+    hit(a, ip="41.40.23.1", p="/tools/id-card-a4/")
+    hit(a, ip="41.40.23.2", uc="IDCARD_EG", us="facebook")                       # paid, any case
+    hit(a, ip="41.40.23.3", p="/tools/")                                         # paid on a later hit
+    hit(a, ip="41.40.23.3", p="/tools/hijri-date-converter/", uc="hijri_sa")
+    hit(a, ip="41.40.23.4", uc="newsletter", us="whatsapp")                      # a campaign, not paid
+    hit(a, ip="41.40.23.5", r="www.google.com")
+    hit(a, ip="41.40.23.6", us="pwa")
+    hit(a, ip="41.40.23.7", r="www.bing.com")
+    day = date(2026, 12, 20)
+    for now in (NOON + 60, NOON + 2 * DAY):
+        if now > NOON + DAY:
+            a.maintain(now=now)
+        s = a.summary(day, day, now=now)
+        assert s["totals"]["visitors"] == 7
+        assert s["free"] == {"free": 4, "visitors": 7, "days": 1, "paid_campaigns": ["idcard_eg", "hijri_sa"]}
+    vc = Counter(dict(a.store.execute("SELECT key, value FROM daily WHERE kind = 'visit_campaigns'")))
+    assert analytics.free_visitors(7, vc, ["newsletter"]) == 6                   # the list can change later
+    assert analytics.free_visitors(7, vc, []) == 7
+
+
+def test_paid_campaigns_list_from_the_environment():
+    assert analytics.parse_campaigns(" IDcard_eg , summer_sale,,idcard_eg") == ("idcard_eg", "summer_sale")
+    assert analytics.PAID_CAMPAIGNS == ("idcard_eg", "hijri_sa")       # the default
+
+
+def test_free_visits_by_week_and_against_the_previous_period(a):
+    # Week by week (blocks of 7 days ending on the last day): 1 free + 1 paid visitor a day
+    # in the last 3 weeks, nothing before.
+    last = NOON + 30 * DAY                                      # 2027-01-19
+    for d in range(21):
+        t = last - d * DAY
+        hit(a, ip=f"41.40.24.{d}", now=t, r="www.google.com", rb="d1_7" if d < 7 else "new")
+        hit(a, ip=f"41.40.25.{d}", now=t, uc="idcard_eg", rb="new")
+    a.maintain(now=last + 60)
+    end = date(2027, 1, 19)
+    s = a.summary(end - timedelta(days=6), end, now=last + 60)
+    weeks = s["free_weeks"]
+    assert len(weeks) == 8 and weeks[-1]["to"] == "2027-01-19" and weeks[0]["from"] == "2026-11-25"
+    assert [w["free"] for w in weeks] == [0, 0, 0, 0, 0, 7, 7, 7]
+    assert [w["visitors"] for w in weeks][-3:] == [14, 14, 14]
+    assert s["free"]["free"] == 7 and s["previous"]["free"]["free"] == 7
+    assert s["returning"]["rate"] == 50.0 and s["previous"]["returning"]["rate"] == 0.0
+
+
+def test_older_roll_ups_are_redone_with_the_same_numbers(a):
+    for d in range(5):
+        hit(a, ip=f"41.40.26.{d}", now=NOON + d * DAY, uc="idcard_eg")
+        hit(a, ip=f"41.40.27.{d}", now=NOON + d * DAY)
+    a.maintain(now=NOON + 10 * DAY)
+    keep = sorted(r for r in a.store.execute("SELECT day, kind, key, value FROM daily") if r[1] not in ("meta", "visit_campaigns"))
+    # As a roll-up made before this version: no campaigns per visitor, no marker.
+    a.store.execute("DELETE FROM daily WHERE kind IN ('meta', 'visit_campaigns')")
+    s = a.summary(date(2026, 12, 20), date(2026, 12, 24), now=NOON + 10 * DAY)
+    assert s["free"]["free"] == 5                               # read from the raw events meanwhile
+    a.maintain(now=NOON + 10 * DAY + 3600)
+    again = sorted(r for r in a.store.execute("SELECT day, kind, key, value FROM daily") if r[1] not in ("meta", "visit_campaigns"))
+    assert again == keep
+    assert len(a.store.execute("SELECT day FROM daily WHERE kind = 'meta'")) == 5
+
+
+def test_stats_page_has_the_engagement_cards(a):
+    src = open(stats_web.__file__, encoding="utf-8").read()
+    for k in ("k-returning", "k-free", "free-weeks", "زوار راجعين", "الزيارات المجانية"):
+        assert k in src

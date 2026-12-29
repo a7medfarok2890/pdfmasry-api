@@ -90,7 +90,8 @@ SCHEMA = [
         engine TEXT NOT NULL DEFAULT '',
         nf SMALLINT NOT NULL DEFAULT 0,
         os TEXT NOT NULL DEFAULT '',
-        detail TEXT NOT NULL DEFAULT ''
+        detail TEXT NOT NULL DEFAULT '',
+        rb TEXT NOT NULL DEFAULT ''
     )""",
     "CREATE INDEX IF NOT EXISTS events_day ON events (day)",
     "CREATE INDEX IF NOT EXISTS events_ts ON events (ts)",
@@ -112,7 +113,7 @@ SCHEMA = [
 ]
 
 EVENT_COLUMNS = ("ts", "day", "hour", "type", "path", "tool", "ref", "utm_source", "utm_medium",
-                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf", "os", "detail")
+                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf", "os", "detail", "rb")
 
 
 class Store:
@@ -136,9 +137,10 @@ class Store:
     def _migrate(self):
         """Columns added after the first release (nf: the page was the
         site's 404 page; os: android / ios / other, from the user agent;
-        detail: server tools' phase | size | pages | browser | app, see detail_of)."""
+        detail: server tools' phase | size | pages | browser | app, see detail_of;
+        rb: how long since this browser's first visit, see RETURN_BUCKETS)."""
         for col, ddl in (("nf", "SMALLINT NOT NULL DEFAULT 0"), ("os", "TEXT NOT NULL DEFAULT ''"),
-                         ("detail", "TEXT NOT NULL DEFAULT ''")):
+                         ("detail", "TEXT NOT NULL DEFAULT ''"), ("rb", "TEXT NOT NULL DEFAULT ''")):
             if self.postgres:
                 self._run(f"ALTER TABLE events ADD COLUMN IF NOT EXISTS {col} {ddl}", ())
             elif col not in {row[1] for row in self._run("PRAGMA table_info(events)", ())}:
@@ -417,6 +419,41 @@ APP_STEPS = ("app_install_prompt_shown", "app_install_click", "app_installed")
 HOME_QUICK = "home_quick_tool_click"
 # ID card sheets by arrangement (the site's idcard-layout.ts), sent as tool_error of id-card-a4:
 # counted apart, never as a tool error.
+# Returning visitors. With the first pageview of its day the site sends how long ago this
+# browser first came (it keeps only the day of the first and of the last visit, in
+# localStorage; no id): "new", within 7 days, 8-30, over 30. "unknown" = the browser
+# can't keep it (storage blocked): stored, shown apart, left out of the rate.
+RETURN_BUCKETS = ("new", "d1_7", "d8_30", "d30p", "unknown")
+RETURNING = ("d1_7", "d8_30", "d30p")
+# Paid campaigns (utm_campaign), left out of «الزيارات المجانية». Comma-separated, case-insensitive.
+def parse_campaigns(raw: str) -> tuple[str, ...]:
+    return tuple(dict.fromkeys(c.strip().lower() for c in raw.split(",") if c.strip()))
+
+
+PAID_CAMPAIGNS = parse_campaigns(os.environ.get("ANALYTICS_PAID_CAMPAIGNS", "idcard_eg,hijri_sa"))
+# Rolled-up days carry ("meta", "rollup", ROLLUP_VERSION). Days rolled up by an older version
+# (without the campaigns each visitor had, needed for free visits) are rolled up again while
+# their raw events are still kept. The numbers already there come out the same.
+ROLLUP_VERSION = 2
+
+
+def returning_summary(counts: Counter) -> dict:
+    """counts: "bucket|web" / "bucket|app" -> visitors. Rate = returning / (new + returning)."""
+    def part(which):
+        c = {b: sum(v for k, v in counts.items() if k.split("|")[0] == b and (which is None or k.endswith("|" + which)))
+             for b in RETURN_BUCKETS}
+        known = c["new"] + sum(c[b] for b in RETURNING)
+        back = sum(c[b] for b in RETURNING)
+        return {**c, "known": known, "returning": back, "rate": round(100 * back / known, 1) if known else None}
+    return {**part(None), "app": part("app")}
+
+
+def free_visitors(visitors: int, visit_campaigns: Counter, paid: Iterable[str] = None) -> int:
+    """Visitors minus those who came that day with a paid campaign (any of their hits)."""
+    paid = set(PAID_CAMPAIGNS if paid is None else paid)
+    return visitors - sum(v for k, v in visit_campaigns.items() if paid & set(k.split(",")))
+
+
 IDCARD_LAYOUTS = {"idcard_layout_stacked": "stacked", "idcard_layout_side_by_side": "side_by_side"}
 
 
@@ -511,6 +548,7 @@ class Analytics:
             1 if etype == "pageview" and data.get("nf") is True else 0,
             os_of(user_agent, data.get("tm") is True),
             detail_of(data.get("dt"), user_agent) if etype in ("tool_success", "tool_error") and tool in DETAIL_TOOLS else "",
+            data.get("rb") if etype == "pageview" and data.get("rb") in RETURN_BUCKETS else "",
         )
         self.store.execute(
             f"INSERT INTO events ({', '.join(EVENT_COLUMNS)}) VALUES ({', '.join('?' * len(EVENT_COLUMNS))})", row
@@ -527,7 +565,7 @@ class Analytics:
         that day (a scanner, or someone with a broken link) is not counted
         as a visitor: they show up only in the 404 numbers."""
         rows = self.store.execute(
-            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf, os, detail "
+            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf, os, detail, rb "
             "FROM events WHERE day = ? ORDER BY ts",
             (day,),
         )
@@ -541,7 +579,13 @@ class Analytics:
         first: dict[str, tuple] = {}
         success, tools, errors, inapp, app, home_quick = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
         idcard_layout, server_detail = Counter(), Counter()
-        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_, detail in rows:
+        bucket: dict[str, str] = {}
+        campaigns_of: dict[str, set] = defaultdict(set)
+        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_, detail, rb in rows:
+            if rb and vh not in bucket:
+                bucket[vh] = f"{rb}|{'app' if us in ('pwa', 'pwa-shortcut') else 'web'}"
+            if uc:
+                campaigns_of[vh].add(uc.lower().replace(",", "_"))
             if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
                 first[vh] = (ts, etype, ref, us, uc, country, device)
             if etype == "pageview":
@@ -580,7 +624,12 @@ class Analytics:
         for h in hour_pv:
             out += [("hour_pv", f"{h:02d}", hour_pv[h]), ("hour_v", f"{h:02d}", len(hour_v[h]))]
         src_v, src_s, camp_v, camp_s, ctry, dev = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
+        returning, visit_campaigns = Counter(), Counter()
         for vh in real:
+            if vh in bucket:
+                returning[bucket[vh]] += 1
+            if campaigns_of.get(vh):
+                visit_campaigns[",".join(sorted(campaigns_of[vh]))] += 1
             _, _, ref, us, uc, country, device = first[vh]
             src = source_of(us, ref)
             src_v[src] += 1
@@ -594,8 +643,10 @@ class Analytics:
                               ("campaign_s", camp_s), ("country", ctry), ("device", dev),
                               ("tool", tools), ("error", errors), ("inapp", inapp), ("app", app),
                               ("home_quick", home_quick), ("idcard_layout", idcard_layout),
-                              ("server_detail", server_detail)):
+                              ("server_detail", server_detail), ("return", returning),
+                              ("visit_campaigns", visit_campaigns)):
             out += [(kind, k, n) for k, n in counter.items() if n]
+        out.append(("meta", "rollup", ROLLUP_VERSION))
         return out
 
     def maintain(self, now: Optional[float] = None) -> dict:
@@ -606,7 +657,8 @@ class Analytics:
         self.salts.drop_old(today)
         recent = (local_now(now).date() - timedelta(days=2)).isoformat()
         raw_days = [d for (d,) in self.store.execute("SELECT DISTINCT day FROM events WHERE day < ?", (today,))]
-        have = {d for (d,) in self.store.execute("SELECT DISTINCT day FROM daily")}
+        have = {d for (d,) in self.store.execute(
+            "SELECT day FROM daily WHERE kind = 'meta' AND key = 'rollup' AND value >= ?", (ROLLUP_VERSION,))}
         rolled = 0
         for d in sorted(raw_days):
             # The last two days are redone (a late beacon from just before
@@ -625,20 +677,28 @@ class Analytics:
         return {"rolled_up_days": rolled, "deleted_raw_events": stale}
 
     # -- reading ----------------------------------------------------------
-    def _day_rows(self, day: str, today: str) -> list[tuple[str, str, int]]:
-        if day >= today:
+    def _summarize(self, day: str, memo: Optional[dict]) -> list[tuple[str, str, int]]:
+        """summarize_day, once per day within one /stats request (memo is that request's)."""
+        if memo is None:
             return self.summarize_day(day)
-        rows = self.store.execute("SELECT kind, key, value FROM daily WHERE day = ?", (day,))
-        return [(k, key, int(v)) for k, key, v in rows] if rows else self.summarize_day(day)
+        if day not in memo:
+            memo[day] = self.summarize_day(day)
+        return memo[day]
 
-    def _period(self, start: date, end: date, today: str) -> dict:
+    def _day_rows(self, day: str, today: str, memo: Optional[dict] = None) -> list[tuple[str, str, int]]:
+        if day >= today:
+            return self._summarize(day, memo)
+        rows = self.store.execute("SELECT kind, key, value FROM daily WHERE day = ?", (day,))
+        return [(k, key, int(v)) for k, key, v in rows] if rows else self._summarize(day, memo)
+
+    def _period(self, start: date, end: date, today: str, memo: Optional[dict] = None) -> dict:
         totals: Counter = Counter()
         by_day = []
         kinds: dict[str, Counter] = defaultdict(Counter)
         d = start
         while d <= end:
             ds = d.isoformat()
-            rows = self._day_rows(ds, today) if ds <= today else []
+            rows = self._day_rows(ds, today, memo) if ds <= today else []
             day_tot = {key: v for k, key, v in rows if k == "total"}
             by_day.append({"day": ds, "visitors": day_tot.get("visitors", 0), "pageviews": day_tot.get("pageviews", 0)})
             for k, key, v in rows:
@@ -680,6 +740,8 @@ class Analytics:
             "home_quick": [{"key": k, "value": v} for k, v in sorted(kinds["home_quick"].items(), key=lambda kv: (-kv[1], kv[0]))],
             "idcard_layout": {k: kinds["idcard_layout"].get(k, 0) for k in ("stacked", "side_by_side")},
             "server_detail": server_detail_rows(kinds["server_detail"]),
+            "returning": returning_summary(kinds["return"]),
+            "free": self._free(start, end, today, memo),
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},
@@ -697,13 +759,55 @@ class Analytics:
             "errors": top("error", 20),
         }
 
+    def _free_days(self, start: date, end: date, today: str, memo: Optional[dict] = None) -> dict[str, tuple[int, Counter]]:
+        """day -> (visitors, visit_campaigns) for days whose roll-up knows the campaigns."""
+        out: dict[str, tuple[int, Counter]] = {}
+        rows = self.store.execute(
+            "SELECT day, kind, key, value FROM daily WHERE day >= ? AND day <= ? AND kind IN ('total', 'visit_campaigns', 'meta')",
+            (start.isoformat(), end.isoformat()))
+        by_day: dict[str, list] = defaultdict(list)
+        for day, kind, key, value in rows:
+            by_day[day].append((kind, key, int(value)))
+        d = start
+        while d <= end and d.isoformat() <= today:
+            ds = d.isoformat()
+            day_rows = by_day.get(ds) if ds < today else None
+            if not day_rows or not any(k == "meta" and key == "rollup" and v >= ROLLUP_VERSION for k, key, v in day_rows):
+                day_rows = self._summarize(ds, memo) if ds >= today or self.store.execute(
+                    "SELECT 1 FROM events WHERE day = ? LIMIT 1", (ds,)) else []
+            if day_rows:
+                vc = Counter({key: v for k, key, v in day_rows if k == "visit_campaigns"})
+                out[ds] = (next((v for k, key, v in day_rows if k == "total" and key == "visitors"), 0), vc)
+            d += timedelta(days=1)
+        return out
+
+    def _free(self, start: date, end: date, today: str, memo: Optional[dict] = None) -> dict:
+        days = self._free_days(start, end, today, memo)
+        visitors = sum(v for v, _ in days.values())
+        free = sum(free_visitors(v, vc) for v, vc in days.values())
+        return {"free": free, "visitors": visitors, "days": len(days), "paid_campaigns": list(PAID_CAMPAIGNS)}
+
+    def free_weeks(self, today_date: date, today: str, weeks: int = 8, memo: Optional[dict] = None) -> list[dict]:
+        """Free visitors in the last `weeks` blocks of 7 days, the last one ending today, oldest first."""
+        start = today_date - timedelta(days=7 * weeks - 1)
+        days = self._free_days(start, today_date, today, memo)
+        out = []
+        for w in range(weeks):
+            a = start + timedelta(days=7 * w)
+            ds = [(a + timedelta(days=i)).isoformat() for i in range(7)]
+            have = [days[x] for x in ds if x in days]
+            out.append({"from": ds[0], "to": ds[-1], "free": sum(free_visitors(v, vc) for v, vc in have),
+                        "visitors": sum(v for v, _ in have), "days": len(have)})
+        return out
+
     def summary(self, start: date, end: date, now: Optional[float] = None) -> dict:
         now = time.time() if now is None else now
         today = day_of(now)
-        cur = self._period(start, end, today)
+        memo: dict = {}
+        cur = self._period(start, end, today, memo)
         length = (end - start).days + 1
         prev_end = start - timedelta(days=1)
-        prev = self._period(prev_end - timedelta(days=length - 1), prev_end, today)
+        prev = self._period(prev_end - timedelta(days=length - 1), prev_end, today, memo)
         since = int(now) - 30 * 60
         recent = [(vh, path) for vh, path, nf in self.store.execute(
             "SELECT vhash, path, nf FROM events WHERE ts >= ? AND type = 'pageview'", (since,)
@@ -718,7 +822,8 @@ class Analytics:
             "first_event_today": local_now(first_ts).strftime("%H:%M") if first_ts else None,
             **cur,
             "previous": {"from": (prev_end - timedelta(days=length - 1)).isoformat(), "to": prev_end.isoformat(),
-                         "totals": prev["totals"]},
+                         "totals": prev["totals"], "returning": prev["returning"], "free": prev["free"]},
+            "free_weeks": self.free_weeks(local_now(now).date(), today, memo=memo),
         }
 
 
