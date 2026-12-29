@@ -1,0 +1,26 @@
+one at a time (Document AI off on both: the free engine, the path files over 15 pages take)
+file                               pages    size |         before |          after | same docx
+english table 1p                       1    0.0M |    200    0.3s |    200    0.3s | yes
+arabic table 1p                        1    0.0M |    200    0.3s |    200    0.3s | yes
+arabic report+tables 2p                2    0.2M |    200    5.0s |    200    4.9s | yes
+english word 1p                        1    0.0M |    200    0.1s |    200    0.1s | yes
+mixed ar/en                            1    0.0M |    200    0.1s |    200    0.1s | yes
+arabic tashkeel                        1    0.0M |    200    0.1s |    200    0.1s | yes
+arabic scan                            2    0.4M |    200    1.4s |    200    1.4s | yes
+arabic report 4p                       4    0.1M |    200    0.6s |    200    0.5s | yes
+english scan table 6MB                 1    6.3M |    200    0.2s |    200    0.2s | yes
+scan 16p                              16    0.4M |    200    9.5s |    200    9.5s | yes
+photos 20p 6MB                        20    6.5M |    200   13.8s |    200   11.2s | yes
+scan 20p 4MB                          20    4.3M |    200    4.2s |    200    4.2s | yes
+arabic report x32p                    32    0.0M |    200   10.7s |    200    3.8s | yes
+arabic report x64p                    64    0.0M |    200   35.4s |    200    7.8s | yes
+arabic report x100p                  100    0.0M |    504   55.0s |    200   12.8s | —
+arabic report x150p                  150    0.1M |    504   55.2s |    200   19.1s | —
+arabic report+tables x40p             40    0.0M |    504   55.1s |    504   55.0s | —
+arabic text 100p (unique pages)      100    0.8M |    504   55.1s |    200   14.2s | —
+arabic text 200p (unique pages)      200    1.7M |    504   55.4s |    200   29.9s | —
+succeeded: before 14/19, after 18/19
+
+3 long files at once (arabic report x100p), then a 1-page file 2 s later: the 1-page file waits for CPU
+before  long: 504 55s, 504 55s, 504 55s | 1-page file: 504 55.8s
+after   long: 200 51s, 200 51s, 200 51s | 1-page file: 200 13.7s
