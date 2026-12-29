@@ -1,1 +1,1 @@
-w2 https://pdfmasry.com
+w3 https://deploy-preview-56--pdfmasry-staging.netlify.app
