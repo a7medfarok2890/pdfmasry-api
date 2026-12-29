@@ -259,6 +259,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 <div class="card scroll gap" id="inapp-card"><h2>التحويل لـ Chrome (من جوه فيسبوك وإنستجرام وماسنجر)</h2><p class="note">الرسالة اللي بتطلب من الزائر يفتح الصفحة في Chrome (أو Safari على آيفون) قبل ما يبدأ. «وصلوا Chrome فعلاً» = زيارات وصلت المتصفح الحقيقي من اللينك ده. نسبة النجاح = اللي وصلوا ÷ مرات ظهور الرسالة. الخطوات دي مش محسوبة في أخطاء الأدوات.</p><table id="t-inapp"></table></div>
 <div class="card scroll gap" id="home-quick-card"><h2>ضغطات أيقونات الرئيسية</h2><p class="note">مرات الضغط على كل أيقونة في الشريط اللي في أعلى الصفحة الرئيسية (تحت «تصفح الأدوات»). مش محسوبة في أخطاء الأدوات.</p><table id="t-homequick"></table></div>
 <div class="card scroll gap" id="idcard-layout-card"><h2>صورة البطاقة: الترتيب</h2><p class="note">الأوراق اللي اتعملت (تحميل PDF أو JPG، طباعة، مشاركة) بكل ترتيب: «فوق بعض» أو «جنب بعض». بتتحسب مرة لكل ترتيب في الزيارة، ومش محسوبة في أخطاء الأدوات.</p><table id="t-idcard-layout"></table></div>
+<div class="card scroll gap" id="server-detail-card"><h2>PDF إلى Word وExcel: النجاح والأخطاء بالتفصيل</h2><p class="note">كل تحويل نجح أو فشل، ومعاه: المرحلة («رفع» = الملف ما وصلش السيرفر، «سيرفر» = وصل والتحويل اتأخر أو فشل)، حجم الملف، عدد الصفحات (تقريبي، من الموبايل نفسه)، الجهاز والمتصفح، وهل الصفحة كانت مفتوحة من جوه فيسبوك أو ماسنجر أو إنستجرام. من غير اسم الملف ولا حجمه بالظبط. الجدول الأول نسبة النجاح حسب عدد الصفحات.</p><table id="t-server-rate"></table><table id="t-server-detail"></table></div>
 <div class="card scroll gap" id="app-card"><h2>التطبيق (الموقع متثبّت على الموبايل)</h2><p class="note">«عرض التثبيت» = الكارت أو زرار «ثبّت التطبيق» ظهر للزائر. «ضغط ثبّت» = داس عليه (على أندرويد بتفتح نافذة التثبيت، وعلى الآيفون بتظهر الخطوات). «اتثبّت» = Chrome أكّد إن التطبيق اتثبّت (الآيفون ما بيبلّغش بده). «زيارات من التطبيق» = زوار فتحوا الموقع من أيقونة التطبيق أو اختصاراتها.</p><table id="t-app"></table></div>
 <div class="card scroll gap" id="docai-card"><h2>Google Document AI (Word و Excel)</h2><p class="note">صفحات اتبعتت لـ Google كل يوم. Form Parser بـ 30 دولار لكل 1000 صفحة، و OCR بـ 1.5 دولار. «من الكاش» = نفس الملف اترفع تاني خلال ساعة فما اتدفعش تاني. «الحد اتعدى» (docai_limit_hit) = ملف اتحوّل بالمحرك المحلي بسبب حد: أكتر من 15 صفحة، أو حصة Google، أو الحد اليومي لو متفعّل.</p><table id="t-docai"></table></div>
 <div class="grid">
@@ -348,6 +349,13 @@ function render(d){{
   var hqRows=hq.map(function(r){{return [esc(HQ[r.key]||r.key),fmt(r.value)];}});
   if(hq.length)hqRows.push(['<strong>المجموع</strong>','<strong>'+fmt(hqTotal)+'</strong>']);
   table($('t-homequick'),[['الأيقونة'],['ضغطات',1]],hqRows);
+  var SD={{'pdf-to-word':'Word','pdf-to-excel':'Excel'}},PH={{'upload':'رفع','server':'سيرفر','-':'—'}},SZ={{'under_1mb':'أقل من 1MB','1_to_5mb':'1–5MB','5_to_20mb':'5–20MB','over_20mb':'أكتر من 20MB'}},AP={{'facebook':'فيسبوك','messenger':'ماسنجر','instagram':'إنستجرام','none':'—'}};
+  var sd=d.server_detail||[],rate={{}};
+  sd.forEach(function(r){{var k=r.tool+'|'+r.pages;rate[k]=rate[k]||{{ok:0,all:0}};rate[k].all+=r.count;if(r.outcome==='success')rate[k].ok+=r.count;}});
+  var PG=['1-15','16-30','31-100','101-300','300+','unknown'],rateRows=[];
+  ['pdf-to-word','pdf-to-excel'].forEach(function(t){{PG.forEach(function(g){{var c=rate[t+'|'+g];if(c)rateRows.push([SD[t]+' · '+(g==='unknown'?'مش معروف':g+' صفحة'),fmt(c.ok)+' / '+fmt(c.all),pct(c.ok,c.all)]);}});}});
+  table($('t-server-rate'),[['الأداة · الصفحات'],['نجح / الكل',1],['النجاح',1]],rateRows);
+  table($('t-server-detail'),[['الأداة'],['النتيجة'],['المرحلة'],['الحجم'],['الصفحات'],['الجهاز'],['المتصفح'],['من جوه'],['عدد',1]],sd.map(function(r){{return [esc(SD[r.tool]||r.tool),r.outcome==='success'?'نجح':esc(r.outcome),esc(PH[r.phase]||r.phase),esc(SZ[r.size]||r.size),esc(r.pages==='unknown'?'؟':r.pages),esc(r.device+' / '+r.os),esc(r.browser),esc(AP[r.app]||r.app),fmt(r.count)];}}));
   var il=d.idcard_layout||{{}},ilRows=[['فوق بعض',fmt(il.stacked||0)],['جنب بعض',fmt(il.side_by_side||0)]];
   table($('t-idcard-layout'),[['الترتيب'],['أوراق',1]],(il.stacked||il.side_by_side)?ilRows:[]);
   table($('t-inapp'),[['الخطوة'],['أندرويد',1],['آيفون',1],['الكل',1]],(ia.steps.in_app_gate_shown||{{}}).total||(ia.steps.in_app_arrived||{{}}).total?iaRows:[]);

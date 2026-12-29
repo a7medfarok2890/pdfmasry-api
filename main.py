@@ -972,6 +972,10 @@ def process_pdf_to_docx(input_path: str, output_path: str) -> None:
     except ImportError:
         raise HTTPException(status_code=500, detail="مكتبة التحويل غير مثبتة على الخادم")
 
+    import pdf2docx_speed
+
+    pdf2docx_speed.install()
+
     try:
         cv = Converter(input_path)
         try:
