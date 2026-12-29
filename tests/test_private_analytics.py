@@ -627,3 +627,54 @@ def test_idcard_layouts_counted_apart(a):
     a.maintain(now=NOON + 2 * 86400)
     s = a.summary(day, day, now=NOON + 2 * 86400)
     assert s["idcard_layout"] == {"stacked": 1, "side_by_side": 3}
+
+
+FB_ANDROID = ("Mozilla/5.0 (Linux; Android 14; SM-A146B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 "
+              "Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/490.0.0.0;]")
+
+
+def test_word_and_excel_results_carry_their_detail(a):
+    """Phase, size and pages from the site; browser and app from the user agent. Counted per day."""
+    hit(a, "tool_error", ip="41.40.7.1", ua=FB_ANDROID, tool="pdf-to-word", et="timeout", dt="server|5_to_20mb|101-300")
+    hit(a, "tool_error", ip="41.40.7.2", ua=FB_ANDROID, tool="pdf-to-word", et="timeout", dt="server|5_to_20mb|101-300")
+    hit(a, "tool_success", ip="41.40.7.3", tool="pdf-to-word", dt="server|under_1mb|1-15")
+    hit(a, "tool_success", ip="41.40.7.4", tool="pdf-to-excel", dt="server|1_to_5mb|16-30")
+    day = date(2026, 12, 20)
+    for now in (NOON + 60, NOON + 2 * 86400):
+        if now > NOON + 86400:
+            a.maintain(now=now)
+        rows = a.summary(day, day, now=now)["server_detail"]
+        assert rows[0] == {"tool": "pdf-to-word", "outcome": "timeout", "device": "mobile", "os": "android", "phase": "server",
+                           "size": "5_to_20mb", "pages": "101-300", "browser": "in-app", "app": "facebook", "count": 2}
+        assert {(r["tool"], r["outcome"], r["pages"], r["browser"]) for r in rows[1:]} == {
+            ("pdf-to-word", "success", "1-15", "chrome"), ("pdf-to-excel", "success", "16-30", "chrome")}
+    # The error counts themselves are unchanged.
+    assert a.summary(day, day, now=NOON + 2 * 86400)["errors"] == [{"key": "pdf-to-word|timeout", "value": 2}]
+
+
+@pytest.mark.parametrize("dt", ["server|5_to_20mb", "server|5_to_20mb|101-300|x", "server|7mb|1-15", "upload|under_1mb|17",
+                                "<script>|under_1mb|1-15", 12, "server|under_1mb|1-15" + "x" * 40])
+def test_detail_outside_the_fixed_values_is_dropped(a, dt):
+    hit(a, "tool_error", ip="41.40.8.1", tool="pdf-to-word", et="timeout", dt=dt)
+    day = date(2026, 12, 20)
+    s = a.summary(day, day, now=NOON + 60)
+    assert s["server_detail"] == [] and s["errors"] == [{"key": "pdf-to-word|timeout", "value": 1}]
+
+
+def test_detail_only_for_word_and_excel(a):
+    hit(a, "tool_error", ip="41.40.9.1", tool="compress", et="timeout", dt="server|under_1mb|1-15")
+    day = date(2026, 12, 20)
+    assert a.summary(day, day, now=NOON + 60)["server_detail"] == []
+
+
+@pytest.mark.parametrize("ua, expected", [
+    (FB_ANDROID, ("in-app", "facebook")),
+    ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 [FBAN/MessengerForiOS;FBAV/480.0]", ("in-app", "messenger")),
+    ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 Instagram 360.0", ("in-app", "instagram")),
+    ("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0 Mobile Safari/537.36", ("samsung", "none")),
+    ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1", ("safari", "none")),
+    ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Edg/131.0", ("edge", "none")),
+])
+def test_browser_and_app_from_the_user_agent(ua, expected):
+    from analytics import browser_of
+    assert browser_of(ua) == expected

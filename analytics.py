@@ -89,7 +89,8 @@ SCHEMA = [
         error_type TEXT NOT NULL DEFAULT '',
         engine TEXT NOT NULL DEFAULT '',
         nf SMALLINT NOT NULL DEFAULT 0,
-        os TEXT NOT NULL DEFAULT ''
+        os TEXT NOT NULL DEFAULT '',
+        detail TEXT NOT NULL DEFAULT ''
     )""",
     "CREATE INDEX IF NOT EXISTS events_day ON events (day)",
     "CREATE INDEX IF NOT EXISTS events_ts ON events (ts)",
@@ -111,7 +112,7 @@ SCHEMA = [
 ]
 
 EVENT_COLUMNS = ("ts", "day", "hour", "type", "path", "tool", "ref", "utm_source", "utm_medium",
-                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf", "os")
+                 "utm_campaign", "country", "device", "vhash", "error_type", "engine", "nf", "os", "detail")
 
 
 class Store:
@@ -134,8 +135,10 @@ class Store:
 
     def _migrate(self):
         """Columns added after the first release (nf: the page was the
-        site's 404 page; os: android / ios / other, from the user agent)."""
-        for col, ddl in (("nf", "SMALLINT NOT NULL DEFAULT 0"), ("os", "TEXT NOT NULL DEFAULT ''")):
+        site's 404 page; os: android / ios / other, from the user agent;
+        detail: server tools' phase | size | pages | browser | app, see detail_of)."""
+        for col, ddl in (("nf", "SMALLINT NOT NULL DEFAULT 0"), ("os", "TEXT NOT NULL DEFAULT ''"),
+                         ("detail", "TEXT NOT NULL DEFAULT ''")):
             if self.postgres:
                 self._run(f"ALTER TABLE events ADD COLUMN IF NOT EXISTS {col} {ddl}", ())
             elif col not in {row[1] for row in self._run("PRAGMA table_info(events)", ())}:
@@ -305,6 +308,47 @@ def os_of(user_agent: str, touch_mac: bool = False) -> str:
     return "other"
 
 
+# Server conversions (PDF to Word / Excel): where a failure happened and on what, so /stats can
+# say why without logs. The site sends "phase|size|pages" (fixed values, buckets only: no name,
+# no exact size); the browser and the app it runs inside come from the user agent here.
+DETAIL_TOOLS = {"pdf-to-word", "pdf-to-excel"}
+DETAIL_PHASES = {"upload", "server", "-"}
+DETAIL_SIZES = {"under_1mb", "1_to_5mb", "5_to_20mb", "over_20mb"}
+DETAIL_PAGES = {"1-15", "16-30", "31-100", "101-300", "300+", "unknown"}
+
+
+def browser_of(user_agent: str) -> tuple[str, str]:
+    """(browser, app): app is facebook / messenger / instagram when the page runs in that
+    app's own browser, else "none"."""
+    ua = user_agent.lower()
+    if "instagram" in ua:
+        app = "instagram"
+    elif "messenger" in ua or "fb_iab/messenger" in ua or "fban/messenger" in ua:
+        app = "messenger"
+    elif "fban" in ua or "fbav" in ua or "fb_iab" in ua or "fbios" in ua:
+        app = "facebook"
+    else:
+        app = "none"
+    if app != "none":
+        return "in-app", app
+    for key, name in (("samsungbrowser", "samsung"), ("edg", "edge"), ("opr/", "opera"), ("firefox", "firefox"),
+                      ("fxios", "firefox"), ("crios", "chrome"), ("chrome", "chrome"), ("safari", "safari")):
+        if key in ua:
+            return name, app
+    return "other", app
+
+
+def detail_of(raw, user_agent: str) -> str:
+    """"phase|size|pages|browser|app", or "" when the site's part isn't exactly the expected values."""
+    if not isinstance(raw, str) or len(raw) > 40:
+        return ""
+    parts = raw.split("|")
+    if len(parts) != 3 or parts[0] not in DETAIL_PHASES or parts[1] not in DETAIL_SIZES or parts[2] not in DETAIL_PAGES:
+        return ""
+    browser, app = browser_of(user_agent)
+    return "|".join(parts + [browser, app])
+
+
 def is_bot(user_agent: str) -> bool:
     return not user_agent or bool(_BOT_RE.search(user_agent))
 
@@ -389,6 +433,21 @@ def app_summary(counts: Counter, source_visitors: Counter, source_successes: Cou
     return {"steps": steps, "visitors": source_visitors.get("app", 0), "successes": source_successes.get("app", 0)}
 
 
+DETAIL_FIELDS = ("tool", "outcome", "device", "os", "phase", "size", "pages", "browser", "app")
+
+
+def server_detail_rows(counts: Counter) -> list[dict]:
+    """PDF to Word / Excel results with their detail, failures first, most frequent first."""
+    rows = []
+    for key, n in counts.items():
+        parts = key.split("|")
+        if len(parts) != len(DETAIL_FIELDS):
+            continue
+        rows.append({**dict(zip(DETAIL_FIELDS, parts)), "count": n})
+    rows.sort(key=lambda r: (r["outcome"] == "success", r["tool"], -r["count"], r["outcome"], r["pages"]))
+    return rows[:200]
+
+
 def in_app_conversion(counts: Counter) -> dict:
     """{"steps": {step: {android, ios, other, unknown, total}}, "success_rate": {system: %}}.
     Success = arrivals in a real browser ÷ times the message was shown."""
@@ -451,6 +510,7 @@ class Analytics:
             _clean_token(data.get("en")) if etype == "tool_success" else "",
             1 if etype == "pageview" and data.get("nf") is True else 0,
             os_of(user_agent, data.get("tm") is True),
+            detail_of(data.get("dt"), user_agent) if etype in ("tool_success", "tool_error") and tool in DETAIL_TOOLS else "",
         )
         self.store.execute(
             f"INSERT INTO events ({', '.join(EVENT_COLUMNS)}) VALUES ({', '.join('?' * len(EVENT_COLUMNS))})", row
@@ -467,7 +527,7 @@ class Analytics:
         that day (a scanner, or someone with a broken link) is not counted
         as a visitor: they show up only in the 404 numbers."""
         rows = self.store.execute(
-            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf, os "
+            "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf, os, detail "
             "FROM events WHERE day = ? ORDER BY ts",
             (day,),
         )
@@ -480,8 +540,8 @@ class Analytics:
         hour_v: dict[int, set] = defaultdict(set)
         first: dict[str, tuple] = {}
         success, tools, errors, inapp, app, home_quick = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
-        idcard_layout = Counter()
-        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_ in rows:
+        idcard_layout, server_detail = Counter(), Counter()
+        for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_, detail in rows:
             if vh not in first or (first[vh][0] == ts and etype == "pageview" and first[vh][1] != "pageview"):
                 first[vh] = (ts, etype, ref, us, uc, country, device)
             if etype == "pageview":
@@ -506,6 +566,9 @@ class Analytics:
                 inapp[f"{err}|{os_ or 'unknown'}"] += 1
                 continue
             tools[f"{tool}|{etype}"] += 1
+            if detail and etype in ("tool_success", "tool_error"):
+                outcome = "success" if etype == "tool_success" else (err or "unknown")
+                server_detail[f"{tool}|{outcome}|{device or 'desktop'}|{os_ or 'other'}|{detail}"] += 1
             if etype == "tool_success":
                 success[vh] += 1
             elif etype == "tool_error":
@@ -530,7 +593,8 @@ class Analytics:
         for kind, counter in (("source_v", src_v), ("source_s", src_s), ("campaign_v", camp_v),
                               ("campaign_s", camp_s), ("country", ctry), ("device", dev),
                               ("tool", tools), ("error", errors), ("inapp", inapp), ("app", app),
-                              ("home_quick", home_quick), ("idcard_layout", idcard_layout)):
+                              ("home_quick", home_quick), ("idcard_layout", idcard_layout),
+                              ("server_detail", server_detail)):
             out += [(kind, k, n) for k, n in counter.items() if n]
         return out
 
@@ -615,6 +679,7 @@ class Analytics:
             "app": app_summary(kinds["app"], kinds["source_v"], kinds["source_s"]),
             "home_quick": [{"key": k, "value": v} for k, v in sorted(kinds["home_quick"].items(), key=lambda kv: (-kv[1], kv[0]))],
             "idcard_layout": {k: kinds["idcard_layout"].get(k, 0) for k in ("stacked", "side_by_side")},
+            "server_detail": server_detail_rows(kinds["server_detail"]),
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},

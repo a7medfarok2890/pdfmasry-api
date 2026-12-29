@@ -181,9 +181,18 @@ def _iter_all_paragraphs(document) -> Iterator[Paragraph]:
     yield from document.paragraphs
     for table in document.tables:
         yield from _iter_table_paragraphs(table)
-    for section in document.sections:
-        yield from section.header.paragraphs
-        yield from section.footer.paragraphs
+    # pdf2docx makes one section per page, each header/footer "linked to previous".
+    # python-docx resolves a linked one by walking back through every earlier section,
+    # so asking each section in turn was quadratic (14 s of a 200-page repair). A linked
+    # header is the same part as the last one resolved, so reuse that: the same
+    # paragraphs, in the same order, as section.header.paragraphs would give.
+    last: dict[str, list[Paragraph]] = {}
+    for index, section in enumerate(document.sections):
+        for kind in ("header", "footer"):
+            part = getattr(section, kind)
+            if index == 0 or kind not in last or not part.is_linked_to_previous:
+                last[kind] = part.paragraphs
+            yield from last[kind]
 
 
 def _ensure_child(parent, tag: str):
@@ -254,9 +263,48 @@ def _character_signature(text: str) -> Counter[str]:
     return Counter(_normalized_for_compare(text))
 
 
+class _SourceLines:
+    """The PDF's logical lines with their character signatures worked out once.
+
+    _align_paragraph_to_source_lines looks for the first run of 2-8 consecutive
+    lines whose characters are exactly the paragraph's. Rebuilding every line's
+    signature for every paragraph made that (paragraphs x lines x 8) Counter
+    builds: 24 s for a 60-page Arabic report, 70 s for 100 pages, more than the
+    whole 55 s budget. Equal multisets have equal sizes, so a group whose
+    character count differs from the paragraph's can be skipped without
+    building its Counter: same result, a few integer additions per line.
+    """
+
+    def __init__(self, lines: list[str]):
+        self.lines = lines
+        self.signatures = [_character_signature(line) for line in lines]
+        self.prefix = [0]
+        for signature in self.signatures:
+            self.prefix.append(self.prefix[-1] + sum(signature.values()))
+
+    def first_match(self, target: Counter[str]) -> list[str] | None:
+        size = sum(target.values())
+        prefix, count = self.prefix, len(self.lines)
+        for start in range(count):
+            base = prefix[start]
+            if prefix[min(count, start + 8)] - base < size:
+                continue  # even 8 lines from here hold fewer characters
+            for end in range(start + 1, min(count, start + 8)):
+                have = prefix[end + 1] - base
+                if have > size:
+                    break
+                if have == size:
+                    combined = Counter()
+                    for signature in self.signatures[start : end + 1]:
+                        combined.update(signature)
+                    if combined == target:
+                        return self.lines[start : end + 1]
+        return None
+
+
 def _align_paragraph_to_source_lines(
     paragraph: Paragraph,
-    logical_lines: list[str],
+    logical_lines: "list[str] | _SourceLines",
 ) -> bool:
     """Restore line boundaries and logical order without flattening styles.
 
@@ -270,16 +318,8 @@ def _align_paragraph_to_source_lines(
     if not paragraph_signature:
         return False
 
-    matched_lines: list[str] | None = None
-    for start in range(len(logical_lines)):
-        combined = Counter()
-        for end in range(start, min(len(logical_lines), start + 8)):
-            combined.update(_character_signature(logical_lines[end]))
-            if end > start and combined == paragraph_signature:
-                matched_lines = logical_lines[start : end + 1]
-                break
-        if matched_lines is not None:
-            break
+    source = logical_lines if isinstance(logical_lines, _SourceLines) else _SourceLines(logical_lines)
+    matched_lines = source.first_match(paragraph_signature)
 
     if matched_lines is None:
         return False
@@ -445,8 +485,9 @@ def repair_arabic_docx(pdf_path: str, docx_path: str) -> None:
         for run in paragraph.runs:
             run.text = repair_extracted_text(run.text, numeric_replacements)
 
+    source_lines = _SourceLines(logical_lines)
     for paragraph in document.paragraphs:
-        _align_paragraph_to_source_lines(paragraph, logical_lines)
+        _align_paragraph_to_source_lines(paragraph, source_lines)
 
     for paragraph in _iter_all_paragraphs(document):
         _mark_paragraph_rtl(paragraph)

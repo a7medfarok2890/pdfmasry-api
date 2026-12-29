@@ -144,3 +144,56 @@ def test_docai_table_keeps_logical_column_order():
         "التحليل",
         "البيان المالي",
     ]
+
+
+# ── speed without changing the result (a 100-page Arabic report took 70 s here) ──
+
+def _first_match_the_old_way(lines, target):
+    from collections import Counter
+
+    for start in range(len(lines)):
+        combined = Counter()
+        for end in range(start, min(len(lines), start + 8)):
+            combined.update(arabic_docx._character_signature(lines[end]))
+            if end > start and combined == target:
+                return lines[start : end + 1]
+    return None
+
+
+def test_source_line_matching_gives_what_the_old_loop_gave():
+    import random
+
+    random.seed(7)
+    words = ["إجمالي", "المبيعات", "٢٠٢٦", "مدين", "دائن", "Total", "12,500", "", "  ", "-", "الرصيد"]
+    for _ in range(300):
+        lines = [" ".join(random.choice(words) for _ in range(random.randint(0, 4))) for _ in range(random.randint(1, 40))]
+        source = arabic_docx._SourceLines(lines)
+        start = random.randrange(len(lines))
+        picks = [lines[start : start + random.randint(1, 9)], [random.choice(words) + " " + random.choice(words)], ["x"]]
+        for pick in picks:
+            target = arabic_docx._character_signature("".join(pick))
+            assert source.first_match(target) == _first_match_the_old_way(lines, target)
+
+
+def test_linked_headers_and_footers_are_walked_once_with_the_same_paragraphs():
+    from docx.enum.section import WD_SECTION
+
+    doc = Document()
+    doc.add_paragraph("page 1")
+    for i in range(2, 7):
+        doc.add_section(WD_SECTION.NEW_PAGE)
+        doc.add_paragraph(f"page {i}")
+    doc.sections[0].header.paragraphs[0].text = "header A"
+    doc.sections[3].header.is_linked_to_previous = False
+    doc.sections[3].header.paragraphs[0].text = "header B"
+
+    def the_old_way(document):
+        yield from document.paragraphs
+        for section in document.sections:
+            yield from section.header.paragraphs
+            yield from section.footer.paragraphs
+
+    old = [(p._p, p.text) for p in the_old_way(doc)]
+    new = [(p._p, p.text) for p in arabic_docx._iter_all_paragraphs(doc)]
+    assert new == old
+    assert [t for _, t in new].count("header A") == 3 and [t for _, t in new].count("header B") == 3
