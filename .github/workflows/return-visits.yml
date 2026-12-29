@@ -1,0 +1,29 @@
+name: Returning visitors (site build)
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/return-visits/ref.txt]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Run
+        working-directory: smoke/return-visits
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          read tag base < ref.txt
+          node rv.cjs "$base" | tee report.txt
+          grep -q "0 failed" report.txt
+      - name: Save
+        if: always()
+        working-directory: smoke/return-visits
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f report.txt && git commit -q -m "Returning visitors output [skip ci]" && git pull -q --rebase && git push -q || true
