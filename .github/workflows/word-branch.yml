@@ -1,0 +1,36 @@
+name: PDF to Word before/after (API main vs branch, same runner)
+on:
+  push:
+    branches: [ops/prod-smoke-test]
+    paths: [smoke/word-branch/ref.txt]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Two APIs
+        run: |
+          read -r TAG BRANCH < smoke/word-branch/ref.txt
+          git clone -q https://github.com/a7medfarok2890/pdfmasry-api.git api-before
+          git clone -q -b "$BRANCH" https://github.com/a7medfarok2890/pdfmasry-api.git api-after
+          sudo apt-get install -y -qq qpdf poppler-utils ghostscript >/dev/null
+          pip install -q -r api-before/requirements.txt
+          (cd api-before && nohup python -m uvicorn main:app --port 8001 > ../before.log 2>&1 &)
+          (cd api-after && nohup python -m uvicorn main:app --port 8002 > ../after.log 2>&1 &)
+          for p in 8001 8002; do for i in $(seq 60); do curl -sf localhost:$p/ >/dev/null && break; sleep 1; done; done
+          echo "before=$(git -C api-before rev-parse --short HEAD) after=$(git -C api-after rev-parse --short HEAD)"
+      - name: Measure
+        working-directory: smoke/word-branch
+        run: python3 run.py
+      - name: Save
+        if: always()
+        working-directory: smoke/word-branch
+        run: |
+          tail -5 ../../before.log ../../after.log || true
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f report.txt && git commit -q -m "PDF to Word before/after output [skip ci]" && git pull -q --rebase && git push -q || true
