@@ -1,0 +1,13 @@
+PASS | first visit → new
+PASS | kept in the browser: {"pdfmasry_last_visit":"2026-12-29","pdfmasry_first_visit":"2026-12-29"}
+PASS | another page the same day → no bucket (undefined)
+PASS | the next day → d1_7
+PASS | 10 days after the first visit → d8_30
+PASS | 43 days after → d30p
+PASS | from the installed app → d30p, us=pwa
+PASS | no id kept (localStorage keys: pdfmasry_last_visit, pdfmasry_first_visit)
+FAIL | no cookies (1)
+PASS | storage blocked → unknown
+PASS | the counter threw nothing into the page
+PASS | fresh private window (storage works there) → new
+RESULT 11 passed, 1 failed
