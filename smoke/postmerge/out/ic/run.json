@@ -1,0 +1,188 @@
+[
+ {
+  "name": "good",
+  "ms": 2055,
+  "pdfKB": 1001,
+  "jpgKB": 428,
+  "notes": {
+   "front_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "front_msg": "تمام. دلوقتي صوّر الضهر.",
+   "front_warn": "",
+   "front_q": {
+    "dpi": 886,
+    "lowRes": false,
+    "dark": false,
+    "blurry": false,
+    "paper": 232,
+    "sharpness": 44.8
+   },
+   "back_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "back_msg": "الورقة جاهزة تحت.",
+   "back_warn": "",
+   "back_q": {
+    "dpi": 886,
+    "lowRes": false,
+    "dark": false,
+    "blurry": false,
+    "paper": 232,
+    "sharpness": 44.8
+   }
+  },
+  "events": [
+   "tool_upload:",
+   "tool_success:",
+   "tool_download:pdf",
+   "tool_download:jpg",
+   "hit:",
+   "hit:idcard_step_upload",
+   "hit:idcard_step_corners",
+   "hit:idcard_step_preview",
+   "hit:",
+   "hit:",
+   "hit:idcard_step_download",
+   "hit:idcard_layout_stacked",
+   "hit:"
+  ],
+  "errors": []
+ },
+ {
+  "name": "weak",
+  "ms": 1339,
+  "pdfKB": 767,
+  "jpgKB": 387,
+  "notes": {
+   "front_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "front_msg": "تمام. دلوقتي صوّر الضهر.",
+   "front_warn": "الصورة مهزوزة — هتطلع مش واضحة في الطباعة، جرّب تصوّر تاني في نور أحسن وثبّت الموبايل صوّر تاني",
+   "front_q": {
+    "dpi": 305,
+    "lowRes": false,
+    "dark": false,
+    "blurry": true,
+    "paper": 219,
+    "sharpness": 13.7
+   },
+   "back_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "back_msg": "الورقة جاهزة تحت.",
+   "back_warn": "الصورة مهزوزة — هتطلع مش واضحة في الطباعة، جرّب تصوّر تاني في نور أحسن وثبّت الموبايل صوّر تاني",
+   "back_q": {
+    "dpi": 305,
+    "lowRes": false,
+    "dark": false,
+    "blurry": true,
+    "paper": 219,
+    "sharpness": 13.7
+   }
+  },
+  "events": [
+   "tool_upload:",
+   "tool_success:",
+   "tool_download:pdf",
+   "tool_download:jpg",
+   "hit:",
+   "hit:idcard_step_upload",
+   "hit:idcard_step_corners",
+   "hit:idcard_warn_blurry",
+   "hit:idcard_step_preview",
+   "hit:",
+   "hit:",
+   "hit:idcard_step_download",
+   "hit:idcard_layout_stacked",
+   "hit:"
+  ],
+  "errors": []
+ },
+ {
+  "name": "dark",
+  "ms": 1997,
+  "pdfKB": 1594,
+  "jpgKB": 595,
+  "notes": {
+   "front_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "front_msg": "تمام. دلوقتي صوّر الضهر.",
+   "front_warn": "الصورة ضلمة — هتطلع مش واضحة في الطباعة، جرّب تصوّر تاني في نور أحسن صوّر تاني",
+   "front_q": {
+    "dpi": 853,
+    "lowRes": false,
+    "dark": true,
+    "blurry": false,
+    "paper": 78,
+    "sharpness": 45.1
+   },
+   "back_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "back_msg": "الورقة جاهزة تحت.",
+   "back_warn": "الصورة ضلمة — هتطلع مش واضحة في الطباعة، جرّب تصوّر تاني في نور أحسن صوّر تاني",
+   "back_q": {
+    "dpi": 853,
+    "lowRes": false,
+    "dark": true,
+    "blurry": false,
+    "paper": 78,
+    "sharpness": 45.1
+   }
+  },
+  "events": [
+   "tool_upload:",
+   "tool_success:",
+   "tool_download:pdf",
+   "tool_download:jpg",
+   "hit:",
+   "hit:idcard_step_upload",
+   "hit:idcard_step_corners",
+   "hit:idcard_warn_dark",
+   "hit:idcard_step_preview",
+   "hit:",
+   "hit:",
+   "hit:idcard_step_download",
+   "hit:idcard_layout_stacked",
+   "hit:"
+  ],
+  "errors": []
+ },
+ {
+  "name": "tilted",
+  "ms": 1955,
+  "pdfKB": 956,
+  "jpgKB": 417,
+  "notes": {
+   "front_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "front_msg": "تمام. دلوقتي صوّر الضهر.",
+   "front_warn": "",
+   "front_q": {
+    "dpi": 710,
+    "lowRes": false,
+    "dark": false,
+    "blurry": false,
+    "paper": 232,
+    "sharpness": 39.7
+   },
+   "back_crop": "تم كشف حواف البطاقة — عدّل النقط لو محتاج",
+   "back_msg": "الورقة جاهزة تحت.",
+   "back_warn": "",
+   "back_q": {
+    "dpi": 710,
+    "lowRes": false,
+    "dark": false,
+    "blurry": false,
+    "paper": 232,
+    "sharpness": 39.7
+   }
+  },
+  "events": [
+   "tool_upload:",
+   "tool_success:",
+   "tool_download:pdf",
+   "tool_download:jpg",
+   "hit:",
+   "hit:idcard_step_upload",
+   "hit:idcard_step_corners",
+   "hit:idcard_step_preview",
+   "hit:",
+   "hit:",
+   "hit:idcard_step_download",
+   "hit:idcard_layout_stacked",
+   "hit:"
+  ],
+  "errors": []
+ }
+]
