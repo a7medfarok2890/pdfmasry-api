@@ -87,6 +87,14 @@ for (const [vp, opts] of [
   const promise = page.locator('[data-privacy-badge], #ic-root > p').first();
   const banner = await promise.innerText();
   report(/ما بتترفعش على أي سيرفر/.test(banner) && (await promise.isVisible()), `[${vp}] privacy promise shown above the tool: «${banner.slice(0, 60)}»`);
+  // Photo tips shown before the camera opens (not folded away).
+  const tips = page.locator('#ic-tips li');
+  // Daily copy: checks whichever version is live (the new one shows the tips) until the site merge.
+  const NEW = (await tips.count()) > 0;
+  if (NEW) {
+    const tipText = (await tips.allTextContents()).map((t) => t.trim());
+    report(tipText.length === 3 && (await tips.first().isVisible()), `[${vp}] photo tips visible before the camera: ${tipText.join(' / ')}`);
+  }
   report(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `[${vp}] no horizontal scrolling`);
   report((await page.getAttribute('.ic-camera[data-side="front"]', 'capture')) === 'environment', `[${vp}] «صوّر» opens the back camera (capture=environment)`);
   if (shots) await page.screenshot({ path: `${shots}/idcard-${slug}-top.png` });
@@ -215,11 +223,18 @@ for (const [vp, opts] of [
   // Previews keep the events on window.__idcardEvents; on pdfmasry.com they only go to GA4, through
   // the page's own gtag (dataLayer), so read them there.
   const lay = await page.evaluate(() => {
-    const seen = (window.__idcardEvents || []).map((e) => e.params.layout);
+    const seen = (window.__idcardEvents || []).filter((e) => e.name === 'idcard_layout').map((e) => e.params.layout);
     if (seen.length) return seen;
     return (window.dataLayer || []).filter((x) => x && x[0] === 'event' && x[1] === 'idcard_layout').map((x) => x[2] && x[2].layout);
   });
   report(lay.length === 2 && lay[0] === 'stacked' && lay[1] === 'side_by_side', `[${vp}] idcard_layout sent once per arrangement used (${lay.join(', ')})`);
+  // Where visitors get to: each step once, in order (counted in /stats as the tool's funnel).
+  const steps = await page.evaluate(() => {
+    const seen = (window.__idcardEvents || []).filter((e) => e.name === 'idcard_step').map((e) => e.params.step);
+    if (seen.length) return seen;
+    return (window.dataLayer || []).filter((x) => x && x[0] === 'event' && x[1] === 'idcard_step').map((x) => x[2] && x[2].step);
+  });
+  if (NEW) report(steps.join(',') === 'upload,corners,preview,download', `[${vp}] idcard_step once each, in order (${steps.join(' → ')})`);
   await page.check('input[name="ic-arrange"][value="stacked"]', { force: true });
   await page.waitForTimeout(200);
   } else console.log(`INFO [${vp}] no «جنب بعض» option on this page yet: side-by-side checks skipped`);
@@ -279,7 +294,7 @@ for (const [vp, opts] of [
   await page.setInputFiles('.ic-file[data-side="front"]', { name: 'big-photo.png', mimeType: 'image/png', buffer: bigBuf });
   const bigOpened = await waitCrop();
   ed = bigOpened ? await dbg(() => window.__idcard.editing()) : null;
-  report(bigOpened && Math.max(ed.w, ed.h) === 3000, `[${vp}] large PNG (${(bigBuf.length / 1e6).toFixed(1)} MB, 4000×3000) opens in ${((Date.now() - t0) / 1000).toFixed(1)} s, kept at ${ed?.w}×${ed?.h}`);
+  report(bigOpened && (NEW ? ed.w * ed.h === 4000 * 3000 : Math.max(ed.w, ed.h) === 3000), `[${vp}] large PNG (${(bigBuf.length / 1e6).toFixed(1)} MB, 4000×3000) opens in ${((Date.now() - t0) / 1000).toFixed(1)} s, kept at ${ed?.w}×${ed?.h}${NEW ? ' (whole: no shrinking before the crop)' : ' (old version: 3000 px)'}`);
   if (bigOpened) await apply();
 
   // ── GA4: tool name and method only.
