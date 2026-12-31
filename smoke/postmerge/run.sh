@@ -517,6 +517,15 @@ site33)
   n=$(curl -s "$SITE/tools/pdf-info/" | grep -oE '/_astro/[^"]+\.js' | sort -u | while read j; do curl -s "$SITE$j"; done | grep -c 'updateMetadata'); check '[ "$n" -gt 0 ]' "live pdf-info script loads files without rewriting metadata ($n)"
   node site.mjs pdfinfo | grep -E '^(PASS|FAIL|INFO)'
   ;;
+idcard)
+  # ID card tool on a site build (step.txt: "idcard <base url>"): the tool's own browser test, then
+  # 4 photos (good / weak / dark / tilted) through it: card size, dpi, PDF size, warnings, steps.
+  B="$(awk '{print $2}' step.txt)"; B="${B:-$SITE}"; echo "INFO | site: $B"
+  npm install pdf-lib@1.17.1 >/dev/null 2>&1
+  IDCARD_FIXTURES=idcard/fixtures node idcard/id-card-a4.mjs "$B" 2>&1 | grep -E '^(PASS|FAIL|INFO)'
+  node idcard/run.cjs "$B" idcard/photos out/ic good weak dark tilted >/dev/null 2>&1 || echo "FAIL | photo run stopped"
+  python3 idcard/measure.py out/ic
+  ;;
 site34)
   n=$(curl -s "$SITE/tools/pdf-to-excel/" | grep -c 'طلعت ٥ صح'); check '[ "$n" -gt 0 ]' "pdf-to-excel page says the 5 is fixed ($n)"
   n=$(curl -s "$SITE/blog/pdf-to-excel-tables/" | grep -c 'Fit to page'); check '[ "$n" -gt 0 ]' "tables article explains the balance column ($n)"
