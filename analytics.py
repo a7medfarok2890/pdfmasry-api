@@ -455,6 +455,14 @@ def free_visitors(visitors: int, visit_campaigns: Counter, paid: Iterable[str] =
 
 
 IDCARD_LAYOUTS = {"idcard_layout_stacked": "stacked", "idcard_layout_side_by_side": "side_by_side"}
+# The ID card tool's steps, each sent once per visit (the site's idcard-funnel.ts), so /stats shows
+# where people stop: photo chosen, corners done, preview shown, sheet downloaded/printed/shared.
+# And the advice shown about a photo that will print badly (once per reason per visit).
+# Sent as tool_error of id-card-a4; counted apart, never as a tool error.
+IDCARD_STEPS = ("upload", "corners", "preview", "download")
+IDCARD_WARNINGS = ("low_res", "dark", "blurry")
+IDCARD_FUNNEL = {**{f"idcard_step_{s}": f"step:{s}" for s in IDCARD_STEPS},
+                 **{f"idcard_warn_{w}": f"warn:{w}" for w in IDCARD_WARNINGS}}
 
 
 def app_summary(counts: Counter, source_visitors: Counter, source_successes: Counter) -> dict:
@@ -556,8 +564,9 @@ class Analytics:
         return True
 
     # -- daily roll-up ----------------------------------------------------
-    def summarize_day(self, day: str) -> list[tuple[str, str, int]]:
-        """(kind, key, value) counts for one day, from its raw events.
+    def summarize_day(self, day: str, until: Optional[int] = None) -> list[tuple[str, str, int]]:
+        """(kind, key, value) counts for one day, from its raw events (only those
+        before the time `until`, if given: the day "up to the same hour").
 
         A pageview of the site's 404 page (flagged by the site, or a path
         that is plainly a random id such as a UUID) is counted apart, under
@@ -566,8 +575,8 @@ class Analytics:
         as a visitor: they show up only in the 404 numbers."""
         rows = self.store.execute(
             "SELECT ts, hour, type, path, tool, ref, utm_source, utm_campaign, country, device, vhash, error_type, nf, os, detail, rb "
-            "FROM events WHERE day = ? ORDER BY ts",
-            (day,),
+            "FROM events WHERE day = ?" + (" AND ts < ?" if until is not None else "") + " ORDER BY ts",
+            (day,) if until is None else (day, int(until)),
         )
         if not rows:
             return []
@@ -578,7 +587,7 @@ class Analytics:
         hour_v: dict[int, set] = defaultdict(set)
         first: dict[str, tuple] = {}
         success, tools, errors, inapp, app, home_quick = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
-        idcard_layout, server_detail = Counter(), Counter()
+        idcard_layout, idcard_funnel, server_detail = Counter(), Counter(), Counter()
         bucket: dict[str, str] = {}
         campaigns_of: dict[str, set] = defaultdict(set)
         for ts, hour, etype, path, tool, ref, us, uc, country, device, vh, err, nf, os_, detail, rb in rows:
@@ -598,6 +607,9 @@ class Analytics:
                 continue
             if etype == "tool_error" and err in IDCARD_LAYOUTS:
                 idcard_layout[IDCARD_LAYOUTS[err]] += 1
+                continue
+            if etype == "tool_error" and err in IDCARD_FUNNEL:
+                idcard_funnel[IDCARD_FUNNEL[err]] += 1
                 continue
             if etype == "tool_error" and err == HOME_QUICK:
                 home_quick[tool] += 1
@@ -643,6 +655,7 @@ class Analytics:
                               ("campaign_s", camp_s), ("country", ctry), ("device", dev),
                               ("tool", tools), ("error", errors), ("inapp", inapp), ("app", app),
                               ("home_quick", home_quick), ("idcard_layout", idcard_layout),
+                              ("idcard_funnel", idcard_funnel),
                               ("server_detail", server_detail), ("return", returning),
                               ("visit_campaigns", visit_campaigns)):
             out += [(kind, k, n) for k, n in counter.items() if n]
@@ -677,28 +690,37 @@ class Analytics:
         return {"rolled_up_days": rolled, "deleted_raw_events": stale}
 
     # -- reading ----------------------------------------------------------
-    def _summarize(self, day: str, memo: Optional[dict]) -> list[tuple[str, str, int]]:
+    def _summarize(self, day: str, memo: Optional[dict], until: Optional[int] = None) -> list[tuple[str, str, int]]:
         """summarize_day, once per day within one /stats request (memo is that request's)."""
         if memo is None:
-            return self.summarize_day(day)
-        if day not in memo:
-            memo[day] = self.summarize_day(day)
-        return memo[day]
+            return self.summarize_day(day, until)
+        key = day if until is None else (day, until)
+        if key not in memo:
+            memo[key] = self.summarize_day(day, until)
+        return memo[key]
 
-    def _day_rows(self, day: str, today: str, memo: Optional[dict] = None) -> list[tuple[str, str, int]]:
+    def _has_raw(self, day: str) -> bool:
+        return bool(self.store.execute("SELECT 1 FROM events WHERE day = ? LIMIT 1", (day,)))
+
+    def _day_rows(self, day: str, today: str, memo: Optional[dict] = None,
+                  cut: Optional[tuple[str, int]] = None) -> list[tuple[str, str, int]]:
+        if cut and cut[0] == day:
+            return self._summarize(day, memo, cut[1])
         if day >= today:
             return self._summarize(day, memo)
         rows = self.store.execute("SELECT kind, key, value FROM daily WHERE day = ?", (day,))
         return [(k, key, int(v)) for k, key, v in rows] if rows else self._summarize(day, memo)
 
-    def _period(self, start: date, end: date, today: str, memo: Optional[dict] = None) -> dict:
+    def _period(self, start: date, end: date, today: str, memo: Optional[dict] = None,
+                cut: Optional[tuple[str, int]] = None) -> dict:
+        """Counts for start..end. cut = (day, until): that day only up to the time `until`."""
         totals: Counter = Counter()
         by_day = []
         kinds: dict[str, Counter] = defaultdict(Counter)
         d = start
         while d <= end:
             ds = d.isoformat()
-            rows = self._day_rows(ds, today, memo) if ds <= today else []
+            rows = self._day_rows(ds, today, memo, cut) if ds <= today else []
             day_tot = {key: v for k, key, v in rows if k == "total"}
             by_day.append({"day": ds, "visitors": day_tot.get("visitors", 0), "pageviews": day_tot.get("pageviews", 0)})
             for k, key, v in rows:
@@ -739,9 +761,11 @@ class Analytics:
             "app": app_summary(kinds["app"], kinds["source_v"], kinds["source_s"]),
             "home_quick": [{"key": k, "value": v} for k, v in sorted(kinds["home_quick"].items(), key=lambda kv: (-kv[1], kv[0]))],
             "idcard_layout": {k: kinds["idcard_layout"].get(k, 0) for k in ("stacked", "side_by_side")},
+            "idcard_funnel": {"steps": {k: kinds["idcard_funnel"].get(f"step:{k}", 0) for k in IDCARD_STEPS},
+                              "warnings": {k: kinds["idcard_funnel"].get(f"warn:{k}", 0) for k in IDCARD_WARNINGS}},
             "server_detail": server_detail_rows(kinds["server_detail"]),
             "returning": returning_summary(kinds["return"]),
-            "free": self._free(start, end, today, memo),
+            "free": self._free(start, end, today, memo, cut),
             "totals": {"visitors": totals["visitors"], "pageviews": totals["pageviews"],
                        "tool_upload": totals["tool_upload"], "tool_success": totals["tool_success"],
                        "tool_error": totals["tool_error"]},
@@ -759,7 +783,8 @@ class Analytics:
             "errors": top("error", 20),
         }
 
-    def _free_days(self, start: date, end: date, today: str, memo: Optional[dict] = None) -> dict[str, tuple[int, Counter]]:
+    def _free_days(self, start: date, end: date, today: str, memo: Optional[dict] = None,
+                   cut: Optional[tuple[str, int]] = None) -> dict[str, tuple[int, Counter]]:
         """day -> (visitors, visit_campaigns) for days whose roll-up knows the campaigns."""
         out: dict[str, tuple[int, Counter]] = {}
         rows = self.store.execute(
@@ -772,7 +797,9 @@ class Analytics:
         while d <= end and d.isoformat() <= today:
             ds = d.isoformat()
             day_rows = by_day.get(ds) if ds < today else None
-            if not day_rows or not any(k == "meta" and key == "rollup" and v >= ROLLUP_VERSION for k, key, v in day_rows):
+            if cut and cut[0] == ds:
+                day_rows = self._summarize(ds, memo, cut[1])
+            elif not day_rows or not any(k == "meta" and key == "rollup" and v >= ROLLUP_VERSION for k, key, v in day_rows):
                 day_rows = self._summarize(ds, memo) if ds >= today or self.store.execute(
                     "SELECT 1 FROM events WHERE day = ? LIMIT 1", (ds,)) else []
             if day_rows:
@@ -781,8 +808,9 @@ class Analytics:
             d += timedelta(days=1)
         return out
 
-    def _free(self, start: date, end: date, today: str, memo: Optional[dict] = None) -> dict:
-        days = self._free_days(start, end, today, memo)
+    def _free(self, start: date, end: date, today: str, memo: Optional[dict] = None,
+              cut: Optional[tuple[str, int]] = None) -> dict:
+        days = self._free_days(start, end, today, memo, cut)
         visitors = sum(v for v, _ in days.values())
         free = sum(free_visitors(v, vc) for v, vc in days.values())
         return {"free": free, "visitors": visitors, "days": len(days), "paid_campaigns": list(PAID_CAMPAIGNS)}
@@ -800,14 +828,30 @@ class Analytics:
                         "visitors": sum(v for v, _ in have), "days": len(have)})
         return out
 
-    def summary(self, start: date, end: date, now: Optional[float] = None) -> dict:
+    def summary(self, start: date, end: date, now: Optional[float] = None, compare: str = "same_time") -> dict:
+        """compare: for a period that ends today (not over yet), "same_time" compares it with the
+        period just before cut at the same time of day (today 13:05 against yesterday 00:00-13:05;
+        7 days against the 7 before, whose last day stops at 13:05); "full_day" with the whole
+        days. Periods that are over always compare whole days."""
         now = time.time() if now is None else now
         today = day_of(now)
         memo: dict = {}
         cur = self._period(start, end, today, memo)
         length = (end - start).days + 1
         prev_end = start - timedelta(days=1)
-        prev = self._period(prev_end - timedelta(days=length - 1), prev_end, today, memo)
+        is_open = end.isoformat() >= today
+        cut, cut_missing = None, False
+        if is_open and compare != "full_day":
+            ln = local_now(now)
+            until = int(datetime(prev_end.year, prev_end.month, prev_end.day, ln.hour, ln.minute, ln.second,
+                                 tzinfo=TZ).timestamp())
+            # The day's hits are kept 90 days; past that only its whole-day totals remain.
+            if self._has_raw(prev_end.isoformat()) or not self.store.execute(
+                    "SELECT 1 FROM daily WHERE day = ? LIMIT 1", (prev_end.isoformat(),)):
+                cut = (prev_end.isoformat(), until)
+            else:
+                cut_missing = True
+        prev = self._period(prev_end - timedelta(days=length - 1), prev_end, today, memo, cut)
         since = int(now) - 30 * 60
         recent = [(vh, path) for vh, path, nf in self.store.execute(
             "SELECT vhash, path, nf FROM events WHERE ts >= ? AND type = 'pageview'", (since,)
@@ -822,6 +866,9 @@ class Analytics:
             "first_event_today": local_now(first_ts).strftime("%H:%M") if first_ts else None,
             **cur,
             "previous": {"from": (prev_end - timedelta(days=length - 1)).isoformat(), "to": prev_end.isoformat(),
+                         "open": is_open, "compare": "same_time" if cut else "full_day",
+                         "until": local_now(cut[1]).strftime("%H:%M") if cut else None,
+                         "until_unavailable": cut_missing,
                          "totals": prev["totals"], "returning": prev["returning"], "free": prev["free"]},
             "free_weeks": self.free_weeks(local_now(now).date(), today, memo=memo),
         }

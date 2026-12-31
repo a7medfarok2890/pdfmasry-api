@@ -794,3 +794,137 @@ def test_stats_page_has_the_engagement_cards(a):
     src = open(stats_web.__file__, encoding="utf-8").read()
     for k in ("k-returning", "k-free", "free-weeks", "زوار راجعين", "الزيارات المجانية"):
         assert k in src
+
+
+# ── comparing a day that isn't over with the day before "up to the same time" ──
+
+def at(day: date, h: int, m: int, s: int = 0) -> float:
+    return datetime(day.year, day.month, day.day, h, m, s, tzinfo=analytics.TZ).timestamp()
+
+
+TODAY = date(2026, 12, 20)
+YDAY = TODAY - timedelta(days=1)
+
+
+def _two_days(a):
+    """Yesterday: 5 visitors at 09:00 (back within a week, from the paid campaign, 1 success),
+    12:30, 13:04, 13:06 (back within a month) and 20:00 (1 success). Today: 10:00 (back, 1 success), 12:00."""
+    hit(a, now=at(YDAY, 9, 0), ip="41.50.0.1", rb="d1_7", uc="idcard_eg", us="facebook")
+    hit(a, "tool_success", now=at(YDAY, 9, 1), ip="41.50.0.1", tool="merge")
+    hit(a, now=at(YDAY, 12, 30), ip="41.50.0.2", rb="new")
+    hit(a, now=at(YDAY, 13, 4, 59), ip="41.50.0.3", rb="new")
+    hit(a, now=at(YDAY, 13, 6), ip="41.50.0.4", rb="d8_30")
+    hit(a, now=at(YDAY, 20, 0), ip="41.50.0.5", rb="new")
+    hit(a, "tool_success", now=at(YDAY, 20, 1), ip="41.50.0.5", tool="merge")
+    hit(a, now=at(TODAY, 10, 0), ip="41.50.0.6", rb="d1_7")
+    hit(a, "tool_success", now=at(TODAY, 10, 1), ip="41.50.0.6", tool="merge")
+    hit(a, now=at(TODAY, 12, 0), ip="41.50.0.7", rb="new")
+
+
+def test_today_compares_with_yesterday_up_to_the_same_time(a):
+    _two_days(a)
+    s = a.summary(TODAY, TODAY, now=at(TODAY, 13, 5))
+    p = s["previous"]
+    assert (p["from"], p["to"], p["open"], p["compare"], p["until"]) == ("2026-12-19", "2026-12-19", True, "same_time", "13:05")
+    assert s["totals"]["visitors"] == 2 and s["totals"]["tool_success"] == 1
+    # yesterday 00:00-13:05: the 09:00, 12:30 and 13:04:59 visitors; not 13:06 or 20:00
+    assert p["totals"] == {"visitors": 3, "pageviews": 3, "tool_upload": 0, "tool_success": 1, "tool_error": 0}
+    assert p["free"]["free"] == 2 and p["free"]["visitors"] == 3  # the 09:00 one came from the paid campaign
+    assert (p["returning"]["known"], p["returning"]["returning"], p["returning"]["rate"]) == (3, 1, 33.3)
+    # every card follows the same comparison: visitors ▼33%, successes 0%, free 0%, pageviews ▼33%, returning +16.7 points
+
+
+def test_whole_yesterday_when_asked(a):
+    _two_days(a)
+    s = a.summary(TODAY, TODAY, now=at(TODAY, 13, 5), compare="full_day")
+    p = s["previous"]
+    assert (p["open"], p["compare"], p["until"]) == (True, "full_day", None)
+    assert p["totals"] == {"visitors": 5, "pageviews": 5, "tool_upload": 0, "tool_success": 2, "tool_error": 0}
+    assert p["free"]["free"] == 4
+    assert (p["returning"]["known"], p["returning"]["returning"], p["returning"]["rate"]) == (5, 2, 40.0)
+    assert s["totals"]["visitors"] == 2  # today itself doesn't change
+
+
+@pytest.mark.parametrize("hm, visitors, until", [((0, 30), 0, "00:30"), ((9, 0), 0, "09:00"), ((9, 0, 1), 1, "09:00"),
+                                                  ((12, 45), 2, "12:45"), ((13, 6, 1), 4, "13:06"), ((23, 59), 5, "23:59")])
+def test_the_cut_follows_the_time_of_day(a, hm, visitors, until):
+    _two_days(a)
+    p = a.summary(TODAY, TODAY, now=at(TODAY, *hm))["previous"]
+    assert p["totals"]["visitors"] == visitors and p["until"] == until
+
+
+def test_finished_periods_compare_whole_days(a):
+    _two_days(a)
+    hit(a, now=at(YDAY - timedelta(days=1), 22, 0), ip="41.50.0.9")
+    for compare in ("same_time", "full_day"):
+        s = a.summary(YDAY, YDAY, now=at(TODAY, 13, 5), compare=compare)  # «امبارح»
+        assert s["totals"]["visitors"] == 5
+        p = s["previous"]
+        assert (p["from"], p["open"], p["compare"], p["until"]) == ("2026-12-18", False, "full_day", None)
+        assert p["totals"]["visitors"] == 1  # 22:00, after 13:05, still counted
+
+
+def test_seven_days_ending_today_cut_their_last_day_too(a):
+    _two_days(a)
+    d13, d8 = date(2026, 12, 13), date(2026, 12, 8)
+    hit(a, now=at(d8, 18, 0), ip="41.50.1.1")    # inside the 7 days before, whole day
+    hit(a, now=at(d13, 11, 0), ip="41.50.1.2")   # their last day, before 13:05
+    hit(a, now=at(d13, 15, 0), ip="41.50.1.3")   # their last day, after 13:05
+    start = TODAY - timedelta(days=6)
+    s = a.summary(start, TODAY, now=at(TODAY, 13, 5))
+    p = s["previous"]
+    assert (p["from"], p["to"], p["compare"], p["until"]) == ("2026-12-07", "2026-12-13", "same_time", "13:05")
+    assert p["totals"]["visitors"] == 2
+    assert a.summary(start, TODAY, now=at(TODAY, 13, 5), compare="full_day")["previous"]["totals"]["visitors"] == 3
+    # 7 days that ended yesterday: whole days on both sides
+    done = a.summary(date(2026, 12, 13), YDAY, now=at(TODAY, 13, 5))
+    assert (done["previous"]["open"], done["previous"]["compare"], done["previous"]["until"]) == (False, "full_day", None)
+    assert done["previous"]["totals"]["visitors"] == 1 and done["totals"]["visitors"] == 7
+
+
+def test_30_days_cut_and_a_day_whose_hits_are_gone(a):
+    _two_days(a)
+    a.maintain(now=at(TODAY, 0, 30))  # yesterday rolled up; the cut still reads its hits
+    s = a.summary(TODAY, TODAY, now=at(TODAY, 13, 5))
+    assert s["previous"]["until"] == "13:05" and s["previous"]["totals"]["visitors"] == 3
+    # Once a day's hits are deleted only its whole-day totals are left: say so, compare the whole day.
+    a.store.execute("DELETE FROM events WHERE day = ?", (YDAY.isoformat(),))
+    p = a.summary(TODAY, TODAY, now=at(TODAY, 13, 5))["previous"]
+    assert (p["compare"], p["until"], p["until_unavailable"]) == ("full_day", None, True)
+    assert p["totals"]["visitors"] == 5
+
+
+def test_idcard_steps_and_photo_warnings_counted_apart(a):
+    for i, steps in enumerate([("upload", "corners", "preview", "download"), ("upload", "corners", "preview"), ("upload",)]):
+        for st in steps:
+            hit(a, "tool_error", ip=f"41.40.8.{i}", tool="id-card-a4", et=f"idcard_step_{st}")
+    hit(a, "tool_error", ip="41.40.8.1", tool="id-card-a4", et="idcard_warn_dark")
+    hit(a, "tool_error", ip="41.40.8.1", tool="id-card-a4", et="idcard_warn_blurry")
+    hit(a, "tool_error", ip="41.40.8.2", tool="id-card-a4", et="idcard_open_failed")  # a real failure, named
+    s = a.summary(TODAY, TODAY, now=NOON + 60)
+    want = {"steps": {"upload": 3, "corners": 2, "preview": 2, "download": 1},
+            "warnings": {"low_res": 0, "dark": 1, "blurry": 1}}
+    assert s["idcard_funnel"] == want
+    assert s["errors"] == [{"key": "id-card-a4|idcard_open_failed", "value": 1}]
+    assert s["totals"]["tool_error"] == 1
+    a.maintain(now=NOON + 2 * 86400)
+    assert a.summary(TODAY, TODAY, now=NOON + 2 * 86400)["idcard_funnel"] == want
+
+
+def test_stats_page_compare_choice(a, password):
+    hit(a)
+
+    async def flow(c):
+        await c.post("/stats/login", data={"password": password}, headers={"x-real-ip": IP})
+        page = await c.get("/stats")
+        same = await c.get("/stats/api/summary?range=today")
+        full = await c.get("/stats/api/summary?range=today&compare=full_day")
+        done = await c.get("/stats/api/summary?range=yesterday")
+        return page, same, full, done
+
+    page, same, full, done = _http(flow)
+    assert "نفس الساعة امبارح" in page.text and "امبارح كله" in page.text
+    assert "stats_compare" in page.text and "idcard-funnel-card" in page.text
+    assert same.json()["previous"]["compare"] == "same_time" and same.json()["previous"]["until"]
+    assert full.json()["previous"]["compare"] == "full_day"
+    assert done.json()["previous"]["open"] is False
