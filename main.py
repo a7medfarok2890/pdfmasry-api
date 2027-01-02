@@ -507,6 +507,12 @@ def _run_cmd(cmd: list[str], env: dict | None = None) -> None:
 MAGIC_PDF = b"%PDF-"
 MAGIC_ZIP = b"PK\x03\x04"          # DOCX, XLSX, PPTX (Office 2007+)
 MAGIC_OLE = b"\xd0\xcf\x11\xe0"    # DOC, XLS, PPT (Office 97-2003)
+MAGIC_RTF = b"{\\rtf"              # RTF, often saved with a .doc name
+
+# What many systems and sites export as "Word" or "Excel": a web page or Office 2003 XML
+# with a .doc / .xls name. LibreOffice opens them by their content.
+_MARKUP_SIGNS = (b"<html", b"<!doctype html", b"<w:worddocument", b"progid=\"word.document\"",
+                 b"progid=\"excel.sheet\"", b"<workbook", b"urn:schemas-microsoft-com:office")
 
 
 # PDF readers open a file whose "%PDF-" header comes after a few stray bytes
@@ -541,7 +547,25 @@ def _detect_magic(path: str) -> str:
         return "office_zip"     # docx/xlsx/pptx — distinguish later per endpoint
     if head.startswith(MAGIC_OLE):
         return "office_ole"     # doc/xls/ppt legacy
+    if head.startswith(MAGIC_RTF):
+        return "rtf"
+    if _is_office_markup(path):
+        return "markup"
     return ""
+
+
+def _is_office_markup(path: str) -> bool:
+    """A web page or Office 2003 XML document (what "Save as Word" on many systems writes)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(4096)
+    except OSError:
+        return False
+    text = head.lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if text.startswith(b"\xff\xfe") or text.startswith(b"\xfe\xff"):
+        # UTF-16 (Word's "Web page" can be saved so): look at it without the zero bytes.
+        text = text[2:].replace(b"\x00", b"").lstrip()
+    return text.startswith(b"<") and any(sign in text for sign in _MARKUP_SIGNS)
 
 
 def _validate_input(path: str, allowed_families: set[str]) -> None:
@@ -593,6 +617,80 @@ def _office_kind(path: str) -> str:
     return ""
 
 
+OFFICE_PASSWORD_DETAIL = "الملف محمي بكلمة سر، فمش هينفع يتحوّل. افتحه واشيل كلمة السر واحفظه، وبعدين ارفعه تاني. (password_protected)"
+
+
+def _office_encrypted(path: str) -> bool:
+    """An Office file saved with a password: Office 2007+ keeps it in an OLE container whose
+    streams are named EncryptedPackage / EncryptionInfo (the names are in the file, UTF-16)."""
+    marks = ("EncryptedPackage".encode("utf-16-le"), "EncryptionInfo".encode("utf-16-le"))
+    try:
+        with open(path, "rb") as f:
+            while True:
+                block = f.read(4 * 1024 * 1024)
+                if not block:
+                    return False
+                if any(m in block for m in marks):
+                    return True
+                if len(block) < 4 * 1024 * 1024:
+                    return False
+                f.seek(-64, os.SEEK_CUR)  # a name cut between two blocks
+    except OSError:
+        return False
+
+
+def _markup_is_html(path: str) -> bool:
+    with open(path, "rb") as f:
+        head = f.read(4096).lower().replace(b"\x00", b"")
+    return b"<html" in head or b"<!doctype html" in head
+
+
+# In a web page: anything that would load a file or reach the network when LibreOffice opens it
+# (frames, objects, scripts, style sheets, and src/href pointing anywhere but the page itself).
+_PAIRED_OPEN = re.compile(rb"<(script|iframe|object|applet|frameset)\b", re.IGNORECASE)
+
+
+def _drop_paired_tags(data: bytes) -> bytes:
+    """Removes <script>…</script> and the like with what is inside them, in one pass (a tag
+    left open is dealt with by _SINGLE_TAGS, and never makes this scan the rest again)."""
+    low = data.lower()
+    out, pos, no_close_after = [], 0, {}
+    for m in _PAIRED_OPEN.finditer(data):
+        if m.start() < pos:
+            continue
+        name = m.group(1).lower()
+        end = -1 if no_close_after.get(name, len(data) + 1) <= m.start() else low.find(b"</" + name, m.end())
+        if end < 0:
+            no_close_after[name] = m.start()
+            continue
+        close = low.find(b">", end)
+        out.append(data[pos:m.start()])
+        pos = len(data) if close < 0 else close + 1
+    out.append(data[pos:])
+    return b"".join(out)
+_SINGLE_TAGS = re.compile(rb"<(?:script|iframe|object|applet|frameset|frame|embed|link|base)\b[^>]{0,4096}>?"
+                          rb"|<meta\b[^>]{0,4096}?http-equiv\s*=\s*[\"']?refresh[^>]{0,4096}>", re.IGNORECASE)
+_EXTERNAL_ATTRS = re.compile(rb"""\s(?:src|href|data|background|lowsrc|dynsrc|poster)\s*=\s*(?:"(?!data:|#)[^"]{0,4096}"|'(?!data:|#)[^']{0,4096}'|(?!["'#]|data:)[^\s>]{1,4096})""",
+                             re.IGNORECASE)
+# CSS: url(…) and @import are broken by a rename (an unknown function is ignored), not matched
+# to their end, so the pass stays linear on any input.
+_CSS_URL = re.compile(rb"\burl\s*\((?!\s*['\"]?data:)|@import\b", re.IGNORECASE)
+
+
+def _strip_external_references(path: str) -> None:
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        data = data.decode("utf-16", errors="replace").encode("utf-8")
+        data = re.sub(rb"(charset|encoding)\s*=\s*([\"']?)utf-16(le|be)?", rb"\1=\2utf-8", data, flags=re.IGNORECASE)
+    data = _drop_paired_tags(data)
+    data = _SINGLE_TAGS.sub(b"", data)
+    data = _EXTERNAL_ATTRS.sub(b"", data)
+    data = _CSS_URL.sub(b"x-blocked(", data)
+    with open(path, "wb") as f:
+        f.write(data)
+
+
 def _strip_leading_bytes(path: str, offset: int) -> None:
     """Drops the stray bytes before "%PDF-". They were put in front of a finished
     PDF, so its internal byte offsets count from the header: without them the
@@ -635,7 +733,9 @@ def _validate_office_zip(path: str) -> None:
                 if name.startswith("/") or ".." in name.split("/") or re.match(r"^[A-Za-z]:", name):
                     raise HTTPException(status_code=415, detail=OFFICE_CORRUPT_DETAIL)
                 names.add(name)
-            if "[Content_Types].xml" not in names or not names & OFFICE_MAIN_PARTS:
+            is_odf = "mimetype" in names and "content.xml" in names and \
+                zf.open("mimetype").read(64).startswith(b"application/vnd.oasis.opendocument.")
+            if not is_odf and ("[Content_Types].xml" not in names or not names & OFFICE_MAIN_PARTS):
                 raise HTTPException(status_code=415, detail="نوع الملف لا يتوافق مع هذه الأداة")
             budget = MAX_OFFICE_UNCOMPRESSED_BYTES
             for info in infos:
@@ -1502,12 +1602,23 @@ def _a4_instead_of_letter(xlsx: bytes) -> bytes:
 @app.post("/api/excel-to-pdf")
 @limiter.limit("20/minute")
 async def office_to_pdf(request: Request, background_tasks: BackgroundTasks, file: UploadFile = File(...)):
-    # Accept both Office 2007+ (zip) and legacy 97-2003 (ole).
-    job_id, jdir, orig = await _save_upload_to_job(file, {"office_zip", "office_ole"})
-    # LibreOffice needs the input to have a proper extension
-    input_ext = os.path.splitext(orig)[1] or ".docx"
-    input_path = os.path.join(jdir, f"input{input_ext}")
+    # Office 2007+ and ODF (zip), legacy 97-2003 (ole), RTF, and web-page / Office 2003 XML
+    # files saved with a Word or Excel name.
+    job_id, jdir, orig = await _save_upload_to_job(file, {"office_zip", "office_ole", "rtf", "markup"})
     canonical_input = os.path.join(jdir, "input.bin")
+    family = _detect_magic(canonical_input)
+    if family == "office_ole" and await run_in_threadpool(_office_encrypted, canonical_input):
+        background_tasks.add_task(_delete_job_after_delay, job_id, delay_seconds=5)
+        raise HTTPException(status_code=422, detail=OFFICE_PASSWORD_DETAIL)
+    # LibreOffice needs the input to have a proper extension; it reads the content, so a file
+    # named .doc that is really RTF or a web page gets the extension of what it is.
+    input_ext = os.path.splitext(orig)[1] or ".docx"
+    if family == "rtf":
+        input_ext = ".rtf"
+    elif family == "markup":
+        input_ext = ".html" if _markup_is_html(canonical_input) else ".xml"
+        await run_in_threadpool(_strip_external_references, canonical_input)
+    input_path = os.path.join(jdir, f"input{input_ext}")
     shutil.move(canonical_input, input_path)
 
     try:
