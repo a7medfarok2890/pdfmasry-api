@@ -1,0 +1,30 @@
+== step limits (2027-01-02T11:14:57Z)
+health: {"status":"ok","analytics":"postgres"}
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO | fixture scan-60mb.pdf 11 pages 61.3 MB
+INFO | fixture scan-120mb.pdf 22 pages 122.6 MB
+INFO | fixture scan-180mb.pdf 33 pages 183.9 MB
+INFO | before | computer | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | computer | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | android | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | android | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | iphone | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | iphone | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | ipad | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | before | ipad | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | computer | compress | «لحد 150 ميجا للملف» | 120mb: اتقبل | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | computer | compress-pdf-to-size | «لحد 150 ميجا للملف» | 120mb: اتقبل | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | android | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | android | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | iphone | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | iphone | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | ipad | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | ipad | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+INFO | after | computer | compress 123 MB run | 6.5 s | تمت العملية بنجاح! تحميل الملف جاهزاً مقارنة الحجم قبل 122.61 MB بعد 8.51 MB توفير 93% معالجة ملف آخر؟
+PASS | after: computer compress takes 123 MB, says 150
+PASS | after: computer compress-to-size takes 123 MB
+PASS | after: android keeps 100 MB with «قسّمه الأول»
+PASS | after: iphone keeps 100 MB with «قسّمه الأول»
+PASS | after: ipad keeps 100 MB with «قسّمه الأول»
+PASS | after: computer really compresses 123 MB

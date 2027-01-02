@@ -1,0 +1,8 @@
+before | computer | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | computer | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | android | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | android | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | iphone | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | iphone | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | ipad | compress | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
+before | ipad | compress-pdf-to-size | «لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول» | 120mb: «قسّمه الأول» → /tools/split/?parts=100&from=compress-pdf-to-size | 180mb: رسالة: أكبر من المتصفح (من غير زرار)
