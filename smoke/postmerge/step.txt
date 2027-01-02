@@ -1,2 +1,2 @@
-cts https://pdfmasry.com after
-wait https://pdfmasry.com/tools/compress-image-to-kb/ id="ci-estimate"
+merge https://pdfmasry.com after
+wait https://pdfmasry.com/tools/merge/ ادمج ملفات PDF وصور في ملف واحد
