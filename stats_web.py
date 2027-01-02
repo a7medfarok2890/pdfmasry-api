@@ -164,7 +164,7 @@ def register(app: FastAPI, client_ip: Callable[[Request], str]) -> None:
 
     @app.get("/stats/api/summary", include_in_schema=False)
     async def stats_summary(request: Request, range: str | None = None, start: str | None = None,
-                            end: str | None = None):
+                            end: str | None = None, compare: str | None = None):
         if not session_ok(request.cookies.get(COOKIE)):
             return _secure_headers(JSONResponse({"detail": "sign in at /stats"}, status_code=401))
         a = analytics.get()
@@ -174,7 +174,7 @@ def register(app: FastAPI, client_ip: Callable[[Request], str]) -> None:
         start = start or request.query_params.get("from")
         end = end or request.query_params.get("to")
         s, e = analytics.parse_range(range, start, end)
-        data = await run_in_threadpool(a.summary, s, e)
+        data = await run_in_threadpool(a.summary, s, e, None, "full_day" if compare == "full_day" else "same_time")
         data["docai"] = await run_in_threadpool(docai_usage.between, s, e)
         return _secure_headers(JSONResponse(data))
 
@@ -220,7 +220,10 @@ header{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:
 .logout{{background:none;border:0;color:var(--muted);text-decoration:underline}}
 .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}}
 .kpi .v{{font-size:1.6rem;font-weight:700}}.kpi .l{{color:var(--muted);font-size:.85rem}}
-.d{{font-size:.8rem}}.up{{color:var(--good)}}.down{{color:var(--bad)}}.live .v{{color:var(--good)}}
+.d{{font-size:.8rem}}.d .cmp{{display:block;color:var(--muted);font-size:.74rem}}.up{{color:var(--good)}}
+.cmpbar{{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:.85rem}}.cmpbar.show{{display:flex}}
+.cmpbar button{{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.85rem}}
+.cmpbar button.on{{background:var(--ink);color:#fff;border-color:var(--ink)}}.down{{color:var(--bad)}}.live .v{{color:var(--good)}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px}}
 .bars{{display:flex;align-items:flex-end;gap:2px;height:150px;direction:ltr;padding-top:6px}}
 .bars div{{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:1px;opacity:.85}}
@@ -241,6 +244,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 <span id="custom"><input type="date" id="from" aria-label="من"><input type="date" id="to" aria-label="إلى"><button id="apply">عرض</button></span>
 </div><form method="post" action="/stats/logout"><button class="logout" type="submit">خروج</button></form></header>
 <div class="banner" id="banner">التخزين دلوقتي مؤقت (DATABASE_URL مش متحط)، والأرقام هتتمسح مع أي deploy.</div>
+<div class="cmpbar" id="cmpbar" role="group" aria-label="المقارنة"><span>قارن بـ:</span><button type="button" data-c="same_time" id="c-same">نفس الساعة امبارح</button><button type="button" data-c="full_day" id="c-full">امبارح كله</button></div>
 <div class="kpis">
 <div class="card kpi"><div class="l">زوار</div><div class="v" id="k-visitors">–</div><div class="d" id="d-visitors"></div></div>
 <div class="card kpi" id="returning-card"><div class="l">زوار راجعين</div><div class="v" id="k-returning">–</div><div class="d" id="d-returning"></div><div class="note" id="n-returning"></div></div>
@@ -262,6 +266,7 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 <div class="card scroll gap" id="inapp-card"><h2>التحويل لـ Chrome (من جوه فيسبوك وإنستجرام وماسنجر)</h2><p class="note">الرسالة اللي بتطلب من الزائر يفتح الصفحة في Chrome (أو Safari على آيفون) قبل ما يبدأ. «وصلوا Chrome فعلاً» = زيارات وصلت المتصفح الحقيقي من اللينك ده. نسبة النجاح = اللي وصلوا ÷ مرات ظهور الرسالة. الخطوات دي مش محسوبة في أخطاء الأدوات.</p><table id="t-inapp"></table></div>
 <div class="card scroll gap" id="home-quick-card"><h2>ضغطات أيقونات الرئيسية</h2><p class="note">مرات الضغط على كل أيقونة في الشريط اللي في أعلى الصفحة الرئيسية (تحت «تصفح الأدوات»). مش محسوبة في أخطاء الأدوات.</p><table id="t-homequick"></table></div>
 <div class="card scroll gap" id="idcard-layout-card"><h2>صورة البطاقة: الترتيب</h2><p class="note">الأوراق اللي اتعملت (تحميل PDF أو JPG، طباعة، مشاركة) بكل ترتيب: «فوق بعض» أو «جنب بعض». بتتحسب مرة لكل ترتيب في الزيارة، ومش محسوبة في أخطاء الأدوات.</p><table id="t-idcard-layout"></table></div>
+<div class="card scroll gap" id="idcard-funnel-card"><h2>صورة البطاقة: الناس بتقف فين</h2><p class="note">كل خطوة بتتحسب مرة واحدة في الزيارة: اختار صورة ← خلّص الأركان (دوس «تم») ← شاف المعاينة ← نزّل أو طبع أو شارك الورقة. والتنبيهات اللي ظهرت عن صورة هتطلع مش واضحة. مش محسوبين في أخطاء الأدوات.</p><table id="t-idcard-funnel"></table><table id="t-idcard-warn"></table></div>
 <div class="card scroll gap" id="server-detail-card"><h2>PDF إلى Word وExcel: النجاح والأخطاء بالتفصيل</h2><p class="note">كل تحويل نجح أو فشل، ومعاه: المرحلة («رفع» = الملف ما وصلش السيرفر، «سيرفر» = وصل والتحويل اتأخر أو فشل)، حجم الملف، عدد الصفحات (تقريبي، من الموبايل نفسه)، الجهاز والمتصفح، وهل الصفحة كانت مفتوحة من جوه فيسبوك أو ماسنجر أو إنستجرام. من غير اسم الملف ولا حجمه بالظبط. الجدول الأول نسبة النجاح حسب عدد الصفحات.</p><table id="t-server-rate"></table><table id="t-server-detail"></table></div>
 <div class="card scroll gap" id="app-card"><h2>التطبيق (الموقع متثبّت على الموبايل)</h2><p class="note">«عرض التثبيت» = الكارت أو زرار «ثبّت التطبيق» ظهر للزائر. «ضغط ثبّت» = داس عليه (على أندرويد بتفتح نافذة التثبيت، وعلى الآيفون بتظهر الخطوات). «اتثبّت» = Chrome أكّد إن التطبيق اتثبّت (الآيفون ما بيبلّغش بده). «زيارات من التطبيق» = زوار فتحوا الموقع من أيقونة التطبيق أو اختصاراتها.</p><table id="t-app"></table></div>
 <div class="card scroll gap" id="docai-card"><h2>Google Document AI (Word و Excel)</h2><p class="note">صفحات اتبعتت لـ Google كل يوم. Form Parser بـ 30 دولار لكل 1000 صفحة، و OCR بـ 1.5 دولار. «من الكاش» = نفس الملف اترفع تاني خلال ساعة فما اتدفعش تاني. «الحد اتعدى» (docai_limit_hit) = ملف اتحوّل بالمحرك المحلي بسبب حد: أكتر من 15 صفحة، أو حصة Google، أو الحد اليومي لو متفعّل.</p><table id="t-docai"></table></div>
@@ -285,6 +290,11 @@ footer{{margin:16px 0;color:var(--muted);font-size:.8rem}}
 var SRC={{app:'التطبيق (من الأيقونة)',facebook:'فيسبوك',instagram:'انستجرام',google:'جوجل',bing:'Bing',direct:'مباشر',whatsapp:'واتساب',x:'X (تويتر)',youtube:'يوتيوب',tiktok:'تيك توك',telegram:'تليجرام',ai:'ذكاء اصطناعي (ChatGPT وغيره)',other_search:'محركات بحث تانية'}};
 var DEV={{mobile:'موبايل',desktop:'كمبيوتر',tablet:'تابلت'}};
 var EV={{upload:'رفع',success:'نجاح',download:'تحميل',error:'أخطاء'}};
+var ERRN={{idcard_open_failed:'فتح الصورة فشل',idcard_crop_failed:'قص البطاقة (الأركان) فشل',idcard_pdf_failed:'عمل الـ PDF فشل',idcard_jpg_failed:'عمل الـ JPG فشل',idcard_print_failed:'الطباعة فشلت'}};
+var STEPN={{upload:'اختار صورة',corners:'خلّص الأركان',preview:'شاف المعاينة',download:'نزّل / طبع / شارك'}};
+var WARNN={{low_res:'دقتها قليلة',dark:'ضلمة',blurry:'مهزوزة'}};
+var CMP='same_time',NOTE='',LASTQ='range=today';
+try{{if(localStorage.getItem('stats_compare')==='full_day')CMP='full_day';}}catch(e){{}}
 var region; try{{region=new Intl.DisplayNames(['ar'],{{type:'region'}});}}catch(e){{}}
 function $(id){{return document.getElementById(id);}}
 function fmt(n){{return (n||0).toLocaleString('en-US');}}
@@ -292,11 +302,17 @@ function pct(a,b){{return b?(100*a/b).toFixed(1)+'%':'–';}}
 function esc(s){{return String(s).replace(/[&<>"']/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];}});}}
 function srcName(k){{if(SRC[k])return SRC[k];if(k.indexOf('utm:')===0)return 'utm: '+k.slice(4);return k;}}
 function country(c){{if(c==='??')return 'غير معروفة';try{{return (region&&region.of(c))+' ('+c+')';}}catch(e){{return c;}}}}
+function note(el,text,cls){{el.textContent=text;el.className='d '+(cls||'');if(text&&NOTE){{var c=document.createElement('span');c.className='cmp';c.textContent=NOTE;el.appendChild(c);}}}}
 function delta(el,cur,prev){{
-  if(!prev&&!cur){{el.textContent='';return;}}
-  if(!prev){{el.textContent='جديد مقارنة بالفترة اللي قبلها';el.className='d up';return;}}
-  var p=Math.round(100*(cur-prev)/prev);el.textContent=(p>=0?'▲ ':'▼ ')+Math.abs(p)+'% عن الفترة اللي قبلها ('+fmt(prev)+')';
-  el.className='d '+(p>=0?'up':'down');}}
+  if(!prev&&!cur){{note(el,'');return;}}
+  if(!prev){{note(el,'جديد (كان 0)','up');return;}}
+  var p=Math.round(100*(cur-prev)/prev);note(el,(p>0?'▲ ':p<0?'▼ ':'')+Math.abs(p)+'% (كان '+fmt(prev)+')',p>0?'up':p<0?'down':'');}}
+function cmpNote(d){{
+  var pv=d.previous,n=d.by_day.length,one=n===1;
+  var what=one?(pv.open?'امبارح':'اليوم اللي قبله'):('الـ '+n+(n<=10?' أيام':' يوم')+' اللي قبلها');
+  if(pv.open&&pv.until)return 'مقارنة ب'+what+' لحد نفس الساعة ('+pv.until+')';
+  if(pv.open)return 'مقارنة ب'+what+(one?' كله':' كاملة')+(pv.until_unavailable?' (ساعات اليوم ده مش متخزنة)':'');
+  return 'مقارنة ب'+what;}}
 function bars(el,vals,labels){{
   el.innerHTML='';var max=Math.max.apply(null,vals.concat([1]));
   vals.forEach(function(v,i){{var b=document.createElement('div');b.style.height=(100*v/max)+'%';b.title=labels[i]+': '+fmt(v);el.appendChild(b);}});}}
@@ -307,14 +323,19 @@ function table(el,head,rows){{
   el.innerHTML=h+'</tbody>';}}
 function render(d){{
   $('banner').className='banner'+(d.persistent_storage?'':' show');
-  var t=d.totals,p=d.previous.totals;
+  var t=d.totals,p=d.previous.totals,pv=d.previous;
+  NOTE=cmpNote(d);
+  $('cmpbar').className='cmpbar'+(pv.open?' show':'');
+  var one=d.by_day.length===1;
+  $('c-same').textContent=one?'نفس الساعة امبارح':'لحد نفس الساعة';$('c-full').textContent=one?'امبارح كله':'الأيام كاملة';
+  $('c-same').className=CMP==='same_time'?'on':'';$('c-full').className=CMP==='full_day'?'on':'';
   $('k-visitors').textContent=fmt(t.visitors);delta($('d-visitors'),t.visitors,p.visitors);
   $('k-pageviews').textContent=fmt(t.pageviews);delta($('d-pageviews'),t.pageviews,p.pageviews);
   var rt=d.returning||{{}},prt=(d.previous.returning||{{}});
   $('k-returning').textContent=rt.rate==null?'–':rt.rate+'%';
   var dr0=$('d-returning');
-  if(rt.rate==null||prt.rate==null){{dr0.textContent='';dr0.className='d';}}
-  else{{var pp=(rt.rate-prt.rate).toFixed(1);dr0.textContent=(pp>=0?'▲ ':'▼ ')+Math.abs(pp)+' نقطة عن الفترة اللي قبلها ('+prt.rate+'%)';dr0.className='d '+(pp>=0?'up':'down');}}
+  if(rt.rate==null||prt.rate==null){{note(dr0,'');}}
+  else{{var pp=(rt.rate-prt.rate).toFixed(1);note(dr0,(pp>=0?'▲ ':'▼ ')+Math.abs(pp)+' نقطة (كان \u2066'+prt.rate+'%\u2069)',pp>=0?'up':'down');}}
   var ap=rt.app||{{}};
   $('n-returning').innerHTML=rt.known?[fmt(rt.returning)+' من '+fmt(rt.known)+' زائر رجعوا',
     'خلال أسبوع '+fmt(rt.d1_7)+' · شهر '+fmt(rt.d8_30)+' · أكتر '+fmt(rt.d30p),
@@ -322,7 +343,7 @@ function render(d){{
     rt.unknown?('مش معروف: '+fmt(rt.unknown)+' (مش محسوبين)'):''].filter(Boolean).join('<br>'):'لسه مفيش بيانات (بتبدأ من يوم تشغيل الميزة)';
   var fr=d.free||{{}},pfr=(d.previous.free||{{}});
   $('k-free').textContent=fr.days?fmt(fr.free):'–';
-  if(fr.days&&pfr.days)delta($('d-free'),fr.free,pfr.free);else $('d-free').textContent='';
+  if(fr.days&&pfr.days)delta($('d-free'),fr.free,pfr.free);else note($('d-free'),'');
   $('n-free').textContent=fr.visitors?(pct(fr.free,fr.visitors)+' من '+fmt(fr.visitors)+' زائر'+(fr.days<d.by_day.length?(' (في '+fr.days+' يوم من '+d.by_day.length+' فيهم بيانات)'):'')):'';
   $('paid-list').textContent=(fr.paid_campaigns||[]).join('، ')||'مفيش';
   var fw=d.free_weeks||[];
@@ -380,15 +401,20 @@ function render(d){{
   table($('t-server-detail'),[['الأداة'],['النتيجة'],['المرحلة'],['الحجم'],['الصفحات'],['الجهاز'],['المتصفح'],['من جوه'],['عدد',1]],sd.map(function(r){{return [esc(SD[r.tool]||r.tool),r.outcome==='success'?'نجح':esc(r.outcome),esc(PH[r.phase]||r.phase),esc(SZ[r.size]||r.size),esc(r.pages==='unknown'?'؟':r.pages),esc(r.device+' / '+r.os),esc(r.browser),esc(AP[r.app]||r.app),fmt(r.count)];}}));
   var il=d.idcard_layout||{{}},ilRows=[['فوق بعض',fmt(il.stacked||0)],['جنب بعض',fmt(il.side_by_side||0)]];
   table($('t-idcard-layout'),[['الترتيب'],['أوراق',1]],(il.stacked||il.side_by_side)?ilRows:[]);
+  var fu=d.idcard_funnel||{{steps:{{}},warnings:{{}}}},st=fu.steps||{{}},ST=['upload','corners','preview','download'],up=st.upload||0;
+  table($('t-idcard-funnel'),[['الخطوة'],['زيارات',1],['من اللي اختاروا صورة',1],['وقفوا هنا',1]],up?ST.map(function(k,i){{var v=st[k]||0,nx=i<ST.length-1?(st[ST[i+1]]||0):null;return [STEPN[k],fmt(v),pct(v,up),nx==null?'–':fmt(Math.max(0,v-nx))];}}):[]);
+  var wa=fu.warnings||{{}},WR=['low_res','dark','blurry'].filter(function(k){{return wa[k];}});
+  table($('t-idcard-warn'),[['تنبيه الصورة'],['زيارات',1],['من اللي خلّصوا الأركان',1]],WR.map(function(k){{return [WARNN[k],fmt(wa[k]),pct(wa[k],st.corners||0)];}}));
   table($('t-inapp'),[['الخطوة'],['أندرويد',1],['آيفون',1],['الكل',1]],(ia.steps.in_app_gate_shown||{{}}).total||(ia.steps.in_app_arrived||{{}}).total?iaRows:[]);
-  table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+esc(k[1]),fmt(r.value)];}}));
+  table($('t-errors'),[['الأداة / الخطأ'],['عدد',1]],d.errors.slice(0,10).map(function(r){{var k=r.key.split('|');return [esc(k[0])+' / '+(ERRN[k[1]]?esc(ERRN[k[1]])+' <span class="note">('+esc(k[1])+')</span>':esc(k[1])),fmt(r.value)];}}));
   var cs=d.countries.slice(0,15),rest=d.countries.slice(15).reduce(function(n,r){{return n+r.value;}},0);
   var crow=cs.map(function(r){{return [esc(country(r.key)),fmt(r.value),pct(r.value,tv)];}});if(rest)crow.push(['دول تانية ('+(d.countries.length-15)+')',fmt(rest),pct(rest,tv)]);
   table($('t-countries'),[['الدولة'],['زوار',1],['%',1]],crow);
   table($('t-devices'),[['الجهاز'],['زوار',1],['%',1]],d.devices.map(function(r){{return [esc(DEV[r.key]||r.key),fmt(r.value),pct(r.value,tv)];}}));
-  $('period').textContent='المدة: '+d.from+' إلى '+d.to+' · مقارنة بـ '+d.previous.from+' إلى '+d.previous.to+(d.first_event_today?' · أول حدث النهارده '+d.first_event_today:'');}}
+  $('period').textContent='المدة: '+d.from+' إلى '+d.to+' · مقارنة بـ '+d.previous.from+' إلى '+d.previous.to+(d.previous.until?' لحد '+d.previous.until:'')+(d.first_event_today?' · أول حدث النهارده '+d.first_event_today:'');}}
 function load(q){{
-  fetch('/stats/api/summary?'+q,{{credentials:'same-origin',cache:'no-store'}}).then(function(r){{
+  LASTQ=q;
+  fetch('/stats/api/summary?'+q+'&compare='+CMP,{{credentials:'same-origin',cache:'no-store'}}).then(function(r){{
     if(r.status===401){{location.reload();return null;}}return r.json();}}).then(function(d){{if(d)render(d);}})
   .catch(function(){{$('period').textContent='الأرقام ما وصلتش. حدّث الصفحة.';}});}}
 function pick(r){{
@@ -396,6 +422,7 @@ function pick(r){{
   $('custom').className=r==='custom'?'show':'';
   if(r!=='custom')load('range='+r);}}
 document.getElementById('filters').addEventListener('click',function(e){{var r=e.target.getAttribute&&e.target.getAttribute('data-r');if(r)pick(r);}});
+$('cmpbar').addEventListener('click',function(e){{var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(!c||c===CMP)return;CMP=c;try{{localStorage.setItem('stats_compare',c);}}catch(x){{}}load(LASTQ);}});
 $('apply').addEventListener('click',function(){{if($('from').value&&$('to').value)load('from='+$('from').value+'&to='+$('to').value);}});
 pick('today');setInterval(function(){{var on=document.querySelector('#filters .on');if(on&&on.getAttribute('data-r')==='today')load('range=today');}},60000);
 }})();
