@@ -540,6 +540,18 @@ idcard)
   node idcard/run.cjs "$B" idcard/photos out/ic good weak dark tilted >/dev/null 2>&1 || echo "FAIL | photo run stopped"
   python3 idcard/measure.py out/ic
   ;;
+cts)
+  # Compress to a size on a site build (step.txt: "cts <base url> <before|after>"): scan PDFs, a text PDF,
+  # a photo and a PNG against impossible and possible sizes; prints one INFO line per case.
+  B="$(awk '{print $2}' step.txt)"; B="${B:-$SITE}"; T="$(awk '{print $3}' step.txt)"; T="${T:-after}"; echo "INFO | site: $B ($T)"
+  pip install pillow numpy reportlab >/dev/null 2>&1
+  (cd cts && python3 mk.py) || echo "FAIL | fixtures"
+  npm install pdf-lib@1.17.1 >/dev/null 2>&1
+  ln -sfn ../node_modules cts/node_modules
+  CTS_FILES=cts/files/ CTS_SHOTS=out/cts/ node cts/pdf.mjs "$B" "$T" 2>&1 | grep -E '^(PASS|FAIL|INFO)' || echo "FAIL | pdf run stopped"
+  CTS_FILES=cts/files/ CTS_SHOTS=out/cts/ node cts/img.mjs "$B" "$T" 2>&1 | grep -E '^(PASS|FAIL|INFO)' || echo "FAIL | image run stopped"
+  rm -rf cts/files
+  ;;
 site34)
   n=$(curl -s "$SITE/tools/pdf-to-excel/" | grep -c 'طلعت ٥ صح'); check '[ "$n" -gt 0 ]' "pdf-to-excel page says the 5 is fixed ($n)"
   n=$(curl -s "$SITE/blog/pdf-to-excel-tables/" | grep -c 'Fit to page'); check '[ "$n" -gt 0 ]' "tables article explains the balance column ($n)"
