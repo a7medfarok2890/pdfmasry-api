@@ -548,8 +548,11 @@ cts)
   (cd cts && python3 mk.py) || echo "FAIL | fixtures"
   npm install pdf-lib@1.17.1 >/dev/null 2>&1
   ln -sfn ../node_modules cts/node_modules
-  CTS_FILES=cts/files/ CTS_SHOTS=out/cts/ node cts/pdf.mjs "$B" "$T" 2>&1 | grep -E '^(PASS|FAIL|INFO)' || echo "FAIL | pdf run stopped"
-  CTS_FILES=cts/files/ CTS_SHOTS=out/cts/ node cts/img.mjs "$B" "$T" 2>&1 | grep -E '^(PASS|FAIL|INFO)' || echo "FAIL | image run stopped"
+  mkdir -p out/cts
+  CTS_FILES=cts/files/ CTS_SHOTS=out/cts/ node cts/pdf.mjs "$B" "$T" > out/cts/pdf.log 2>&1 || { echo "FAIL | pdf run stopped:"; grep -vE '^(INFO|\[)' out/cts/pdf.log | grep -v 'agent-proxy' | head -25; }
+  grep -E '^(PASS|FAIL|INFO)' out/cts/pdf.log
+  CTS_FILES=cts/files/ CTS_SHOTS=out/cts/ node cts/img.mjs "$B" "$T" > out/cts/img.log 2>&1 || { echo "FAIL | image run stopped:"; grep -vE '^INFO' out/cts/img.log | head -25; }
+  grep -E '^(PASS|FAIL|INFO)' out/cts/img.log
   rm -rf cts/files
   ;;
 site34)
