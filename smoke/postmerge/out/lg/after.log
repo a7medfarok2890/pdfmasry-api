@@ -1,0 +1,8 @@
+INFO | after | compress page limit line: لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول
+INFO | after | 180 MB on compress: الملف ده حجمه 184 MB، وده أكبر من اللي المتصفح يقدر يشتغل عليه هنا (حتى التقسيم لحد 150 MB). لو الملف ممسوح ضوئياً، اعمله سكان تاني بدقة أقل (200 dpi بيكفي للقراءة والطباعة)، أو قسّمه على كمبيوتر لأجزاء أقل من 100 MB. | tool_error:file_too_large(150_to_200mb)
+INFO | after | 120 MB on compress: الملف ده حجمه 123 MB، والحد هنا 100 MB. قسّمه الأول لأجزاء كل جزء أقل من 100 MB (من غير ما تختاره تاني)، وبعدين اضغط كل جزء. ⏎ قسّمه الأول | tool_error:file_too_large(100_to_150mb)
+INFO | after | button: قسّمه الأول → /tools/split/?parts=100&from=compress
+INFO | after | on split: {"url":"/tools/split/?parts=100&from=compress","picked":"file shown","bySize":true,"mb":"98"} | tool_upload(over_20mb)
+INFO | after | split result in 1.3 s: {"head":"اتقسم جزأين، كل جزء أقل من 98 MB","dl":"scan-120mb_أجزاء.zip","parts":["الجزء 1: صفحات 1–14 · 78.0 MB حمّل اضغطه","الجزء 2: صفحات 15–22 · 44.6 MB حمّل اضغطه"]} 
+INFO | after | back on compress with part: file shown | tool_upload(over_20mb)
+INFO | after | compress part in 3.0 s: تمت العملية بنجاح!  | tool_upload(over_20mb),tool_success
