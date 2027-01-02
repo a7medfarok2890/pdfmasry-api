@@ -596,6 +596,24 @@ w2psite)
   W_FILES=w2p/files/ node w2ps/site.mjs "$B" 2>&1 | grep -E '^(PASS|FAIL|INFO)' || echo "FAIL | w2psite run stopped"
   n=$(curl -s "$B/tools/word-to-pdf/" | grep -c '\.rtf'); check '[ "$n" -gt 0 ]' "word-to-pdf page accepts .rtf ($n)"
   ;;
+limits)
+  # Compress limit by device (step.txt: "limits <after url> [before url]"): computer 150 MB, phones 100 MB.
+  A="$(head -1 step.txt | awk '{print $2}')"; P="$(head -1 step.txt | awk '{print $3}')"; P="${P:-$SITE}"
+  pip install pillow numpy >/dev/null 2>&1
+  (cd lg && python3 mk.py) || echo "FAIL | fixtures"
+  ln -sfn ../node_modules lg/node_modules
+  mkdir -p out/lg
+  for pair in "before $P" "after $A"; do set -- $pair
+    LG_FILES=lg/files/ node lg/dev.mjs "$2" "$1" > out/lg/dev-$1.log 2>&1 || { echo "INFO | $1 run stopped:"; grep -v "^$1 |" out/lg/dev-$1.log | head -6; }
+    sed 's/^/INFO | /' out/lg/dev-$1.log | grep "INFO | $1 |"
+  done
+  L=out/lg/dev-after.log
+  check 'grep -q "computer | compress | «لحد 150 ميجا للملف» | 120mb: اتقبل" $L' "after: computer compress takes 123 MB, says 150"
+  check 'grep -q "computer | compress-pdf-to-size | «لحد 150 ميجا للملف» | 120mb: اتقبل" $L' "after: computer compress-to-size takes 123 MB"
+  for d in android iphone ipad; do check "grep -q \"$d | compress | «لحد 100 ميجا.*120mb: «قسّمه الأول» → /tools/split/?parts=100\" $L" "after: $d keeps 100 MB with «قسّمه الأول»"; done
+  check 'grep -q "compress 123 MB run.*تمت العملية بنجاح" $L' "after: computer really compresses 123 MB"
+  rm -rf lg/files
+  ;;
 large)
   # Large files (step.txt: "large <after url> [before url]"): limit line, «قسّمه الأول» with the same file,
   # split by size, each part back to compress. Before = production unless given.

@@ -1,2 +1,1 @@
-large https://pdfmasry.com https://deploy-preview-60--pdfmasry-staging.netlify.app
-wait https://pdfmasry.com/tools/compress/ upload-limit
+limits https://deploy-preview-63--pdfmasry-staging.netlify.app
