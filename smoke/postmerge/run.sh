@@ -573,6 +573,27 @@ merge)
   for f in out/mg/$T-*.pdf; do [ -f "$f" ] && python3 -c "import fitz,sys;d=fitz.open(sys.argv[1]);print('INFO | %s: %d pages, sizes %s, text: %s' % (sys.argv[1], len(d), sorted({(round(p.rect.width),round(p.rect.height)) for p in d}), ' / '.join(p.get_text().strip().replace(chr(10),' ')[:40] for p in d)))" "$f"; done
   rm -rf mg/files
   ;;
+large)
+  # Large files (step.txt: "large <after url> [before url]"): limit line, «قسّمه الأول» with the same file,
+  # split by size, each part back to compress. Before = production unless given.
+  A="$(awk '{print $2}' step.txt)"; P="$(awk '{print $3}' step.txt)"; P="${P:-$SITE}"
+  pip install pillow numpy >/dev/null 2>&1
+  (cd lg && python3 mk.py) || echo "FAIL | fixtures"
+  ln -sfn ../node_modules lg/node_modules
+  mkdir -p out/lg
+  for pair in "before $P" "after $A"; do set -- $pair
+    LG_FILES=lg/files/ LG_SHOTS=out/lg/ node lg/flow.mjs "$2" "$1" > out/lg/$1.log 2>&1 || { echo "INFO | $1 run stopped:"; grep -v '^INFO' out/lg/$1.log | head -8; }
+    grep -E '^(PASS|FAIL|INFO)' out/lg/$1.log
+  done
+  L=out/lg/after.log
+  check 'grep -q "limit line: لحد 100 ميجا" $L' "after: compress shows the limit before choosing"
+  check 'grep -q "button: قسّمه الأول → /tools/split/?parts=100&from=compress" $L' "after: 123 MB gives one «قسّمه الأول» button"
+  check 'grep -q "on split:.*file shown.*\"bySize\":true" $L' "after: split opens with the same file, by size ticked"
+  check 'grep -q "split result in.*جزأين" $L' "after: split into parts under the limit"
+  check 'grep -q "compress part in.*تمت العملية بنجاح" $L' "after: a part goes back to compress and succeeds"
+  check 'grep -q "180 MB on compress:.*200 dpi" $L' "after: 184 MB gets the way out, not a dead end"
+  rm -rf lg/files
+  ;;
 site34)
   n=$(curl -s "$SITE/tools/pdf-to-excel/" | grep -c 'طلعت ٥ صح'); check '[ "$n" -gt 0 ]' "pdf-to-excel page says the 5 is fixed ($n)"
   n=$(curl -s "$SITE/blog/pdf-to-excel-tables/" | grep -c 'Fit to page'); check '[ "$n" -gt 0 ]' "tables article explains the balance column ($n)"
