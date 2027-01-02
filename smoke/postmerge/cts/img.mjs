@@ -11,7 +11,7 @@ const cases = [
 const ev = (n) => (window.__toolEvents || []).slice(n).map((e) => `${e.name}${e.params.engine ? ':' + e.params.engine : ''}${e.params.error_type ? ':' + e.params.error_type : ''}`);
 const browser = await chromium.launch();
 for (const c of cases) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, bypassCSP: true });
   await page.goto(`${base}/tools/compress-image-to-kb/`);
   await page.evaluate((kb) => {
     const r = document.querySelector('input[name="ci-target"][value="custom"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));

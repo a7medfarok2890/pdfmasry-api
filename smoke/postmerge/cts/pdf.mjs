@@ -14,12 +14,14 @@ const cases = [
 const browser = await chromium.launch();
 const out = [];
 for (const c of cases) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, bypassCSP: true });
   await page.goto(`${base}/tools/compress-pdf-to-size/?debug_events=1`);
   await page.setInputFiles('#file-input', F + c.file);
-  await page.locator('input[name="compress-target"][value="custom"]').check({ force: true });
-  await page.fill('#compress-target-custom', String(c.target / 1000));
-  await page.selectOption('#compress-target-unit', 'KB');
+  await page.evaluate((kb) => {
+    const r = document.querySelector('input[name="compress-target"][value="custom"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
+    const i = document.getElementById('compress-target-custom'); i.value = String(kb); i.dispatchEvent(new Event('input', { bubbles: true }));
+    const u = document.getElementById('compress-target-unit'); u.value = 'KB'; u.dispatchEvent(new Event('change', { bubbles: true }));
+  }, c.target / 1000);
   await page.waitForTimeout(4500);
   const estimate = await page.evaluate(() => { const e = document.getElementById('compress-estimate'); return e && !e.classList.contains('hidden') ? e.textContent : ''; });
   const t0 = Date.now();
