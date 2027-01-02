@@ -251,10 +251,20 @@ async function runSize({ label, name, buf, size, custom, gray, expect }) {
     report(dl.name === name, `${label}: original file name kept (${dl.name})`);
     report(/مش محتاج ضغط/.test(info), `${label}: says no compression needed`);
   }
+  // Never a dead end (PR "compress to size never fails"): option buttons under the smallest file.
+  const NEW = await page.evaluate(() => !!document.querySelector('[data-cts]') || document.getElementById('compress-estimate') !== null);
   if (expect === 'unreachable') {
-    report(/أقل حجم ممكن/.test(info) && /تحذف صفحات أو تقسم الملف/.test(info), `${label}: "أقل حجم ممكن …" message`);
     const links = await page.evaluate(() => [...document.querySelectorAll('#info-box a')].map((a) => a.getAttribute('href')));
-    report(links.includes('/tools/delete-pages/') && links.includes('/tools/split/'), `${label}: links to delete pages and split`);
+    if (NEW) {
+      const head = await page.evaluate(() => document.querySelector('#success-box h3 span')?.textContent ?? '');
+      report(/أقل حجم قدرنا نوصله/.test(head) && /كان/.test(head), `${label}: «أقل حجم قدرنا نوصله X (كان Y)» (${head.replace(/[\u2066\u2069]/g, '')})`);
+      const opts = await page.evaluate(() => [...document.querySelectorAll('[data-cts]')].map((b) => b.dataset.cts));
+      report(opts.includes('screen') && opts.includes('parts'), `${label}: buttons lower quality + split into parts (${opts.join(', ')})`);
+      report(links.includes('/tools/delete-pages/'), `${label}: link to delete pages`);
+    } else {
+      report(/أقل حجم ممكن/.test(info) && /تحذف صفحات أو تقسم الملف/.test(info), `${label}: "أقل حجم ممكن …" message`);
+      report(links.includes('/tools/delete-pages/') && links.includes('/tools/split/'), `${label}: links to delete pages and split`);
+    }
     report(r.settings?.grayscale === true, `${label}: black and white was tried`);
     report(dl.bytes.length === r.size && r.size < buf.length, `${label}: smallest file (${fmt(r.size)}) still downloadable`);
   }
@@ -270,7 +280,12 @@ async function runSize({ label, name, buf, size, custom, gray, expect }) {
   const ev = await events(page);
   const names = ev.map((e) => `${e.name}:${e.params.tool_name}`);
   report(ev.some((e) => e.name === 'tool_upload' && e.params.tool_name === 'compress-to-size'), `${label}: tool_upload tool_name=compress-to-size`);
-  if (expect === 'unreachable') {
+  if (expect === 'unreachable' && NEW) {
+    // Downloaded the smallest file: a partial result, counted as success marked "partial", not an error.
+    const e = ev.find((x) => x.name === 'tool_success');
+    report(e?.params.engine === 'partial' && e.params.tool_name === 'compress-to-size' && !!e.params.target_bucket, `${label}: downloaded → tool_success engine=partial (${JSON.stringify(e?.params)})`);
+    report(!ev.some((x) => x.name === 'tool_error'), `${label}: no tool_error after the download`);
+  } else if (expect === 'unreachable') {
     const e = ev.find((x) => x.name === 'tool_error');
     report(e?.params.error_type === 'target_unreachable' && e.params.tool_name === 'compress-to-size', `${label}: tool_error target_unreachable (${JSON.stringify(e?.params)})`);
     report(!ev.some((x) => x.name === 'tool_success'), `${label}: no tool_success`);
