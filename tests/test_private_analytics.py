@@ -662,6 +662,34 @@ def test_detail_outside_the_fixed_values_is_dropped(a, dt):
     assert s["server_detail"] == [] and s["errors"] == [{"key": "pdf-to-word|timeout", "value": 1}]
 
 
+def test_word_to_pdf_detail_carries_the_file_kind(a):
+    hit(a, "tool_error", ip="41.40.9.2", tool="word-to-pdf", et="unsupported_file", dt="server|under_1mb|rtf")
+    hit(a, "tool_success", ip="41.40.9.3", tool="word-to-pdf", dt="server|1_to_5mb|docx")
+    hit(a, "tool_error", ip="41.40.9.4", tool="word-to-pdf", et="timeout", dt="server|under_1mb|macro")  # not a known kind
+    day = date(2026, 12, 20)
+    rows = a.summary(day, day, now=NOON + 60)["server_detail"]
+    assert {(r["tool"], r["outcome"], r["pages"]) for r in rows} == {
+        ("word-to-pdf", "unsupported_file", "rtf"), ("word-to-pdf", "success", "docx")}
+
+
+def test_every_error_of_every_tool_is_listed(a):
+    """The overall list stops at the most frequent; this one has all of them, per tool."""
+    for i in range(12):
+        hit(a, "tool_error", ip=f"41.40.10.{i}", tool="compress", et=f"err_{i:02d}")
+    hit(a, "tool_error", ip="41.40.10.50", tool="word-to-pdf", et="protected_office")
+    hit(a, "tool_error", ip="41.40.10.51", tool="word-to-pdf", et="unsupported_file")
+    hit(a, "tool_error", ip="41.40.10.52", tool="word-to-pdf", et="unsupported_file")
+    day = date(2026, 12, 20)
+    for now in (NOON + 60, NOON + 2 * 86400):
+        if now > NOON + 86400:
+            a.maintain(now=now)
+        rows = a.summary(day, day, now=now)["errors_by_tool"]
+        assert len(rows) == 14
+        assert rows[0]["tool"] == "compress" and rows[0]["tool_errors"] == 12
+        word = [(r["error"], r["count"], r["tool_errors"]) for r in rows if r["tool"] == "word-to-pdf"]
+        assert word == [("unsupported_file", 2, 3), ("protected_office", 1, 3)]
+
+
 def test_detail_only_for_word_and_excel(a):
     hit(a, "tool_error", ip="41.40.9.1", tool="compress", et="timeout", dt="server|under_1mb|1-15")
     day = date(2026, 12, 20)

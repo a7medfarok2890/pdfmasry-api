@@ -313,10 +313,13 @@ def os_of(user_agent: str, touch_mac: bool = False) -> str:
 # Server conversions (PDF to Word / Excel): where a failure happened and on what, so /stats can
 # say why without logs. The site sends "phase|size|pages" (fixed values, buckets only: no name,
 # no exact size); the browser and the app it runs inside come from the user agent here.
-DETAIL_TOOLS = {"pdf-to-word", "pdf-to-excel"}
+DETAIL_TOOLS = {"pdf-to-word", "pdf-to-excel", "word-to-pdf", "excel-to-pdf"}
 DETAIL_PHASES = {"upload", "server", "-"}
 DETAIL_SIZES = {"under_1mb", "1_to_5mb", "5_to_20mb", "over_20mb"}
 DETAIL_PAGES = {"1-15", "16-30", "31-100", "101-300", "300+", "unknown"}
+# Word / Excel to PDF: the kind of file instead of the page count (what it is, read from its
+# first bytes on the device, not its name).
+DETAIL_KINDS = {"docx", "doc", "rtf", "odt", "web", "xlsx", "xls", "pptx", "pdf", "image", "other"}
 
 
 def browser_of(user_agent: str) -> tuple[str, str]:
@@ -345,7 +348,7 @@ def detail_of(raw, user_agent: str) -> str:
     if not isinstance(raw, str) or len(raw) > 40:
         return ""
     parts = raw.split("|")
-    if len(parts) != 3 or parts[0] not in DETAIL_PHASES or parts[1] not in DETAIL_SIZES or parts[2] not in DETAIL_PAGES:
+    if len(parts) != 3 or parts[0] not in DETAIL_PHASES or parts[1] not in DETAIL_SIZES or parts[2] not in DETAIL_PAGES | DETAIL_KINDS:
         return ""
     browser, app = browser_of(user_agent)
     return "|".join(parts + [browser, app])
@@ -479,6 +482,20 @@ def app_summary(counts: Counter, source_visitors: Counter, source_successes: Cou
 
 
 DETAIL_FIELDS = ("tool", "outcome", "device", "os", "phase", "size", "pages", "browser", "app")
+
+
+def errors_by_tool(counts: Counter) -> list[dict]:
+    """Every error of every tool (not only the most frequent overall): tools with the most
+    errors first, and inside each tool its errors from the most frequent."""
+    per_tool: Counter = Counter()
+    for key, n in counts.items():
+        per_tool[key.split("|", 1)[0]] += n
+    rows = []
+    for key, n in counts.items():
+        tool, _, err = key.partition("|")
+        rows.append({"tool": tool, "error": err, "count": n, "tool_errors": per_tool[tool]})
+    rows.sort(key=lambda r: (-r["tool_errors"], r["tool"], -r["count"], r["error"]))
+    return rows[:400]
 
 
 def server_detail_rows(counts: Counter) -> list[dict]:
@@ -781,6 +798,7 @@ class Analytics:
             "devices": top("device", 5),
             "tools": tool_rows,
             "errors": top("error", 20),
+            "errors_by_tool": errors_by_tool(kinds["error"]),
         }
 
     def _free_days(self, start: date, end: date, today: str, memo: Optional[dict] = None,
