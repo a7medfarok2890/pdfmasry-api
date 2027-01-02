@@ -1,0 +1,42 @@
+== after = image from fix/word-to-pdf-formats, before = production
+ROW | after | 01-arabic.docx | 36968 | 200 0.973842 | ok | pages=1 | fonts=DejaVuSans NotoNaskhArabic-Regular 
+ROW | after | 02-arabic-table.docx | 37286 | 200 1.294048 | ok | pages=1 | fonts=Amiri-Regular 
+ROW | after | 03-english.docx | 36896 | 200 0.957139 | ok | pages=1 | fonts=Caladea-Regular Carlito-Bold 
+ROW | after | 04-long.docx | 38304 | 200 1.180377 | ok | pages=23 | fonts=DejaVuSans LiberationSans NotoNaskhArabic-Regular NotoSansArabic-Regular 
+ROW | after | 05-legacy.doc | 20480 | 200 0.847943 | ok | pages=1 | fonts=Amiri-Bold Amiri-Regular OpenSymbol 
+ROW | after | 06-real.rtf | 27294 | 200 0.885899 | ok | pages=1 | fonts=DejaVuSans NotoNaskhArabic-Regular 
+ROW | after | 07-real.odt | 16546 | 200 1.029634 | ok | pages=1 | fonts=DejaVuSans NotoNaskhArabic-Regular 
+ROW | after | 08-rtf-named.doc | 27294 | 200 0.880885 | ok | pages=1 | fonts=DejaVuSans NotoNaskhArabic-Regular 
+ROW | after | 09-html-named.doc | 722 | 200 0.858840 | ok | pages=1 | fonts=DejaVuSans DejaVuSans-Bold NotoSansDevanagari-Bold NotoSansDevanagari-Regular 
+ROW | after | 10-xml2003-named.doc | 655 | 200 0.851096 | ok | pages=1 | fonts=DejaVuSans LiberationSerif NotoSansDevanagari-Regular 
+ROW | after | 11-password.docx | 42496 | 422 0.003387 | الملف محمي بكلمة سر، فمش هينفع يتحوّل. افتحه واشيل كلمة السر واحفظه، و | pages= | fonts=
+ROW | after | 12-template.dotx | 36896 | 200 0.958568 | ok | pages=1 | fonts=Caladea-Regular Carlito-Bold 
+ROW | after | 13-wrong.pdf | 810 | 415 0.003151 | نوع الملف لا يتوافق مع هذه الأداة | pages= | fonts=
+ROW | after | 14-photo.jpg | 8228 | 415 0.003429 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | after | 15-photos-16mb.docx | 36583261 | 200 5.854002 | ok | pages=4 | fonts=DejaVuSans 
+ROW | after | 16-photos-35mb.docx | 82261036 | 413 0.161569 | حجم الملف يتجاوز الحد المسموح (50 ميجابايت) | pages= | fonts=
+ROW | after | 17-utf16-web.doc | 370 | 200 0.883687 | ok | pages=1 | fonts=DejaVuSans DejaVuSans-Bold NotoSansDevanagari-Bold NotoSansDevanagari-Regular 
+ROW | after | report-arial.docx | 37285 | 200 0.983468 | ok | pages=1 | fonts=LiberationSans LiberationSans-Bold NotoSansArabic-Bold NotoSansArabic-Regular OpenSymbol 
+ROW | after | report-simplified.docx | 37304 | 200 0.987204 | ok | pages=1 | fonts=NotoNaskhArabic-Bold NotoNaskhArabic-Regular OpenSymbol 
+ROW | after | report-traditional.docx | 37306 | 200 0.983964 | ok | pages=1 | fonts=Amiri-Bold Amiri-Regular OpenSymbol 
+ROW | before | 01-arabic.docx | 36968 | 200 1.051826 | ok | pages=1 | fonts=DejaVuSans NotoNaskhArabic-Regular 
+ROW | before | 02-arabic-table.docx | 37286 | 200 1.053311 | ok | pages=1 | fonts=Amiri-Regular 
+ROW | before | 03-english.docx | 36896 | 200 1.040193 | ok | pages=1 | fonts=Caladea-Regular Carlito-Bold 
+ROW | before | 04-long.docx | 38304 | 200 1.241644 | ok | pages=23 | fonts=DejaVuSans LiberationSans NotoNaskhArabic-Regular NotoSansArabic-Regular 
+ROW | before | 05-legacy.doc | 20480 | 200 0.974528 | ok | pages=1 | fonts=Amiri-Bold Amiri-Regular OpenSymbol 
+ROW | before | 06-real.rtf | 27294 | 415 0.102430 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | before | 07-real.odt | 16546 | 415 0.085189 | نوع الملف لا يتوافق مع هذه الأداة | pages= | fonts=
+ROW | before | 08-rtf-named.doc | 27294 | 415 0.108565 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | before | 09-html-named.doc | 722 | 415 0.061892 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | before | 10-xml2003-named.doc | 655 | 415 0.082001 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | before | 11-password.docx | 42496 | 500 0.854644 | فشل تحويل المستند إلى PDF | pages= | fonts=
+ROW | before | 12-template.dotx | 36896 | 200 1.112614 | ok | pages=1 | fonts=Caladea-Regular Carlito-Bold 
+ROW | before | 13-wrong.pdf | 810 | 415 0.154527 | نوع الملف لا يتوافق مع هذه الأداة | pages= | fonts=
+ROW | before | 14-photo.jpg | 8228 | 415 0.073105 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | before | 15-photos-16mb.docx | 36583261 | 200 5.756560 | ok | pages=4 | fonts=DejaVuSans 
+ROW | before | 16-photos-35mb.docx | 82261036 | 413 2.232690 | حجم الملف يتجاوز الحد المسموح (50 ميجابايت) | pages= | fonts=
+ROW | before | 17-utf16-web.doc | 370 | 415 0.083813 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | pages= | fonts=
+ROW | before | report-arial.docx | 37285 | 200 1.128983 | ok | pages=1 | fonts=LiberationSans LiberationSans-Bold NotoSansArabic-Bold NotoSansArabic-Regular OpenSymbol 
+ROW | before | report-simplified.docx | 37304 | 200 1.015058 | ok | pages=1 | fonts=NotoNaskhArabic-Bold NotoNaskhArabic-Regular OpenSymbol 
+ROW | before | report-traditional.docx | 37306 | 200 0.988373 | ok | pages=1 | fonts=Amiri-Bold Amiri-Regular OpenSymbol 
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
