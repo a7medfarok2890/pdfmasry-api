@@ -1,0 +1,4 @@
+== step cts
+wait (2027-01-02T09:39:22Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/compress-image-to-kb/
+health: {"status":"ok","analytics":"postgres"}
