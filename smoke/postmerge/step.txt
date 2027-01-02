@@ -1,2 +1,1 @@
-merge https://pdfmasry.com after
-wait https://pdfmasry.com/tools/merge/ HEIC وملفات Word وExcel
+w2p newapi

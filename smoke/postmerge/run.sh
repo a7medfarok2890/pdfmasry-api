@@ -567,6 +567,13 @@ cts)
 w2p)
   # Word to PDF investigation: real kinds of Word files against the production API (status, time, pages, fonts).
   sudo apt-get install -y poppler-utils >/dev/null 2>&1
+  if [ "$(head -1 step.txt | awk '{print $2}')" = newapi ]; then
+    # After an API merge: wait (up to 15 min) until the new build converts RTF (the old one answered 415).
+    live=0; for i in $(seq 1 45); do
+      c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 -H 'X-Pdfmasry-Test: 1' -F "file=@w2p/files/06-real.rtf" "$API/api/word-to-pdf")
+      [ "$c" = 200 ] && { echo "INFO | new API live after ~$((i*20))s"; live=1; break; }; sleep 20
+    done; [ $live = 1 ] || echo "FAIL | new API not live after 15 min (RTF still $c)"
+  fi
   bash w2p/run.sh
   ;;
 merge)
