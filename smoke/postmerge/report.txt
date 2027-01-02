@@ -1,13 +1,36 @@
-== step w2psite (2027-01-02T10:29:22Z)
-INFO | live after ~15s: https://pdfmasry.com/tools/word-to-pdf/
+== step large (2027-01-02T10:32:00Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/compress/
 health: {"status":"ok","analytics":"postgres"}
-INFO | site: https://pdfmasry.com
-PASS | word-to-pdf page | 01-arabic.docx → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/6b27a5deda764876aa5339901f3e5565/1798889366.be5a23c3a6b96c24ba21a90815de864a68af
-PASS | word-to-pdf page | 05-legacy.doc → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/17004686b4584587a4dbc658b7392c02/1798889373.2d263285f2e74c450ffc2b16040f0f308693
-PASS | word-to-pdf page | 06-real.rtf → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/e1f59b0ce4824d489eaa4ee238dd9537/1798889381.b79904219d330f0f909f2da456ed0a3d45f4
-PASS | word-to-pdf page | 07-real.odt → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/bb962ae985c645f88bb37243f8c6efef/1798889388.4abd61b9c0d13a51df8199a9759c904ac4e1
-PASS | word-to-pdf page | 09-html-named.doc → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/da063df7b4284726900ad8fbe327049a/1798889395.ed582ea773b1e93ccd76865959ee429d7e62
-PASS | word-to-pdf page | 11-password.docx → protected (want protected) | «11-password.docx» محمي بكلمة سر، فمش هينفع يتحوّل. افتحه بكلمة السر، وشيلها من: ملف ← معلومات ← حماية المستند (في Excel: حماية المصنف) ← ال
-PASS | word-to-pdf page | 13-wrong.pdf → already_pdf (want already_pdf) | «13-wrong.pdf» ملف PDF أصلاً، مش محتاج يتحوّل لـ PDF. لو عايز تعدّل فيه في Word، استخدم «PDF إلى Word». ⏎ حوّل PDF إلى Word
-PASS | word-to-pdf page | 14-photo.jpg → photo (want photo) | «14-photo.jpg» صورة، مش ملف Word. عشان تخليها PDF استخدم «صورة إلى PDF». ⏎ حوّل الصورة لـ PDF
-PASS | word-to-pdf page accepts .rtf (1)
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO | fixture scan-60mb.pdf 11 pages 61.3 MB
+INFO | fixture scan-120mb.pdf 22 pages 122.6 MB
+INFO | fixture scan-180mb.pdf 33 pages 183.9 MB
+INFO | before run stopped:
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#start-process-btn')
+    - locator resolved to <button type="button" id="start-process-btn" class="bg-navy text-white hover:bg-blue-800 font-bold px-10 py-4 rounded-full shadow-lg hover:shadow-xl transition text-lg flex items-center gap-3 w-full md:w-auto justify-center">…</button>
+INFO | before | compress page limit line: (none)
+INFO | before | 180 MB on compress: الملف ده حجمه 184 MB، والحد هنا 100 MB. قسّم الملف لأجزاء أصغر من 100 MB، واضغط كل جزء لوحده. ⏎ قسّم الملف | tool_error:file_too_large(150_to_200mb)
+INFO | before | 120 MB on compress: الملف ده حجمه 123 MB، والحد هنا 100 MB. قسّم الملف لأجزاء أصغر من 100 MB، واضغط كل جزء لوحده. ⏎ قسّم الملف | tool_error:file_too_large(100_to_150mb)
+INFO | before | button: قسّم الملف → /tools/split/
+INFO | before | on split: {"url":"/tools/split/?_gl=1*os749z*_up*MQ..*_ga*NzQ2OTQ0ODU5LjE3OTg4ODU5NDQ.*_ga_XFTXB61F2C*czE3OTg4ODU5NDMkbzEkZzAkdDE3OTg4ODU5NDMkajYwJGwwJGgw","picked":"no file"} | 
+INFO | after | compress page limit line: لحد 100 ميجا للملف — لو أكبر، تقدر تقسّمه الأول
+INFO | after | 180 MB on compress: الملف ده حجمه 184 MB، وده أكبر من اللي المتصفح يقدر يشتغل عليه هنا (حتى التقسيم لحد 150 MB). لو الملف ممسوح ضوئياً، اعمله سكان تاني بدقة أقل (200 dpi بيكفي للقراءة والطباعة)، أو قسّمه على كمبيوتر لأجزاء أقل من 100 MB. | 
+INFO | after | 120 MB on compress: الملف ده حجمه 123 MB، والحد هنا 100 MB. قسّمه الأول لأجزاء كل جزء أقل من 100 MB (من غير ما تختاره تاني)، وبعدين اضغط كل جزء. ⏎ قسّمه الأول | 
+INFO | after | button: قسّمه الأول → /tools/split/?parts=100&from=compress
+INFO | after | on split: {"url":"/tools/split/?parts=100&from=compress","picked":"file shown","bySize":true,"mb":"98"} | 
+INFO | after | split result in 1.3 s: {"head":"اتقسم جزأين، كل جزء أقل من 98 MB","dl":"scan-120mb_أجزاء.zip","parts":["الجزء 1: صفحات 1–14 · 78.0 MB حمّل اضغطه","الجزء 2: صفحات 15–22 · 44.6 MB حمّل اضغطه"]} 
+INFO | after | back on compress with part: file shown | 
+INFO | after | compress part in 3.1 s: تمت العملية بنجاح!  | 
+PASS | after: compress shows the limit before choosing
+PASS | after: 123 MB gives one «قسّمه الأول» button
+PASS | after: split opens with the same file, by size ticked
+PASS | after: split into parts under the limit
+PASS | after: a part goes back to compress and succeeds
+PASS | after: 184 MB gets the way out, not a dead end

@@ -1,8 +1,8 @@
 INFO | before | compress page limit line: (none)
-INFO | before | 180 MB on compress: الملف ده حجمه 184 MB، والحد هنا 100 MB. قسّم الملف لأجزاء أصغر من 100 MB، واضغط كل جزء لوحده. ⏎ قسّم الملف | 
-INFO | before | 120 MB on compress: الملف ده حجمه 123 MB، والحد هنا 100 MB. قسّم الملف لأجزاء أصغر من 100 MB، واضغط كل جزء لوحده. ⏎ قسّم الملف | 
+INFO | before | 180 MB on compress: الملف ده حجمه 184 MB، والحد هنا 100 MB. قسّم الملف لأجزاء أصغر من 100 MB، واضغط كل جزء لوحده. ⏎ قسّم الملف | tool_error:file_too_large(150_to_200mb)
+INFO | before | 120 MB on compress: الملف ده حجمه 123 MB، والحد هنا 100 MB. قسّم الملف لأجزاء أصغر من 100 MB، واضغط كل جزء لوحده. ⏎ قسّم الملف | tool_error:file_too_large(100_to_150mb)
 INFO | before | button: قسّم الملف → /tools/split/
-INFO | before | on split: {"url":"/tools/split/?_gl=1*1jtxbf0*_up*MQ..*_ga*Nzg3NDkzMTY3LjE3OTg4NzYyNjY.*_ga_XFTXB61F2C*czE3OTg4NzYyNjUkbzEkZzAkdDE3OTg4NzYyNjUkajYwJGwwJGgw","picked":"no file"} | 
+INFO | before | on split: {"url":"/tools/split/?_gl=1*os749z*_up*MQ..*_ga*NzQ2OTQ0ODU5LjE3OTg4ODU5NDQ.*_ga_XFTXB61F2C*czE3OTg4ODU5NDMkbzEkZzAkdDE3OTg4ODU5NDMkajYwJGwwJGgw","picked":"no file"} | 
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
