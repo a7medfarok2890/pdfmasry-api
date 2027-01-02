@@ -517,6 +517,20 @@ site33)
   n=$(curl -s "$SITE/tools/pdf-info/" | grep -oE '/_astro/[^"]+\.js' | sort -u | while read j; do curl -s "$SITE$j"; done | grep -c 'updateMetadata'); check '[ "$n" -gt 0 ]' "live pdf-info script loads files without rewriting metadata ($n)"
   node site.mjs pdfinfo | grep -E '^(PASS|FAIL|INFO)'
   ;;
+prod58)
+  # After API 40 + site 58: API up, /stats still closed, the new ID card page live, then the idcard step on production.
+  h=$(curl -s $API/health); check 'echo "$h" | grep -q "\"status\":\"ok\""' "API /health ok"
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$API/stats/api/summary?range=today&compare=full_day"); check '[ "$c" = 401 ]' "/stats numbers still need a sign-in ($c)"
+  n=$(curl -s $API/stats | grep -c 'name="password"'); check '[ "$n" -gt 0 ]' "/stats shows only the sign-in form ($n)"
+  waitfor "$SITE/tools/id-card-a4/" 'سطح غامق' || exit 0
+  n=$(curl -s "$SITE/tools/id-card-a4/" | grep -c 'اسحب النقط الصفرا'); check '[ "$n" -gt 0 ]' "corner hint live ($n)"
+  echo "idcard $SITE" > step.txt; STEP=idcard
+  npm install pdf-lib@1.17.1 >/dev/null 2>&1
+  IDCARD_FIXTURES=idcard/fixtures node idcard/id-card-a4.mjs "$SITE" 2>&1 | grep -E '^(PASS|FAIL|INFO)'
+  node idcard/run.cjs "$SITE" idcard/photos out/ic good weak dark tilted >/dev/null 2>&1 || echo "FAIL | photo run stopped"
+  python3 idcard/measure.py out/ic
+  echo "prod58" > step.txt
+  ;;
 idcard)
   # ID card tool on a site build (step.txt: "idcard <base url>"): the tool's own browser test, then
   # 4 photos (good / weak / dark / tilted) through it: card size, dpi, PDF size, warnings, steps.
