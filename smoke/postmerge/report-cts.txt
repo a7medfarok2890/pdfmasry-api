@@ -1,0 +1,5 @@
+== step cts (2027-01-02T06:22:32Z)
+health: {"status":"ok","analytics":"postgres"}
+INFO | site: https://deploy-preview-59--pdfmasry-staging.netlify.app (after)
+FAIL | pdf run stopped
+INFO | {"case":"I1","file":"photo.jpg","kb":20,"estimate":"","item":"قبل بعد photo-مضغوط.jpg 5.56 MB ← 19 KB (وفّرنا 99%) 4032×3024 ← 1320×990 تحميل","more":[],"events":["tool_success"],"onDownload":["tool_download"]}
