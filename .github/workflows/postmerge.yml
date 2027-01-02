@@ -28,5 +28,5 @@ jobs:
         working-directory: smoke/postmerge
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp report.txt "report-$(awk '{print $1}' step.txt).txt"
+          cp report.txt "report-$(head -1 step.txt | awk '{print $1}').txt"
           git add -f report*.txt out && git commit -q -m "Post-merge check output [skip ci]" && git pull -q --rebase && git push -q || true

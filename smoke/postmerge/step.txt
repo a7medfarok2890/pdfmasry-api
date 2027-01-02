@@ -1,2 +1,2 @@
 merge https://pdfmasry.com after
-wait https://pdfmasry.com/tools/merge/ ادمج ملفات PDF وصور في ملف واحد
+wait https://pdfmasry.com/tools/merge/ HEIC وملفات Word وExcel

@@ -3,8 +3,7 @@
 set -u
 # The step is the first line; an optional "wait" line follows (read here, then dropped from the working copy).
 WAITLINE="$(sed -n 2p step.txt | grep '^wait ' || true)"
-head -1 step.txt > step.tmp && mv step.tmp step.txt
-STEP="$(cat step.txt | awk '{print $1}')"
+STEP="$(head -1 step.txt | awk '{print $1}')"
 API=https://pdfmasry-api-production.up.railway.app
 SITE=https://pdfmasry.com
 mkdir -p out
@@ -31,7 +30,10 @@ waitfor() { # url text: wait up to 15 minutes for the new build to be live
 echo "== step $STEP ($(date -u +%FT%TZ))"
 # Optional second line in step.txt: "wait <url> <text>" — wait for the new build to be live first.
 if [ -n "$WAITLINE" ]; then
-  waitfor "$(echo "$WAITLINE" | awk '{print $2}')" "$(echo "$WAITLINE" | cut -d' ' -f3-)" || exit 0
+  if ! waitfor "$(echo "$WAITLINE" | awk '{print $2}')" "$(echo "$WAITLINE" | cut -d' ' -f3-)"; then
+    echo "INFO | page now: $(curl -s "$(echo "$WAITLINE" | awk '{print $2}')" | grep -o '<title>[^<]*' | head -1) / desc: $(curl -s "$(echo "$WAITLINE" | awk '{print $2}')" | grep -o 'name="description" content="[^"]*' | head -1)"
+    STEP=skip
+  fi
 fi
 case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
@@ -541,7 +543,7 @@ prod58)
 idcard)
   # ID card tool on a site build (step.txt: "idcard <base url>"): the tool's own browser test, then
   # 4 photos (good / weak / dark / tilted) through it: card size, dpi, PDF size, warnings, steps.
-  B="$(awk '{print $2}' step.txt)"; B="${B:-$SITE}"; echo "INFO | site: $B"
+  B="$(head -1 step.txt | awk '{print $2}')"; B="${B:-$SITE}"; echo "INFO | site: $B"
   npm install pdf-lib@1.17.1 >/dev/null 2>&1
   IDCARD_FIXTURES=idcard/fixtures node idcard/id-card-a4.mjs "$B" 2>&1 | grep -E '^(PASS|FAIL|INFO)'
   node idcard/run.cjs "$B" idcard/photos out/ic good weak dark tilted >/dev/null 2>&1 || echo "FAIL | photo run stopped"
@@ -550,7 +552,7 @@ idcard)
 cts)
   # Compress to a size on a site build (step.txt: "cts <base url> <before|after>"): scan PDFs, a text PDF,
   # a photo and a PNG against impossible and possible sizes; prints one INFO line per case.
-  B="$(awk '{print $2}' step.txt)"; B="${B:-$SITE}"; T="$(awk '{print $3}' step.txt)"; T="${T:-after}"; echo "INFO | site: $B ($T)"
+  B="$(head -1 step.txt | awk '{print $2}')"; B="${B:-$SITE}"; T="$(head -1 step.txt | awk '{print $3}')"; T="${T:-after}"; echo "INFO | site: $B ($T)"
   pip install pillow numpy reportlab >/dev/null 2>&1
   (cd cts && python3 mk.py) || echo "FAIL | fixtures"
   npm install pdf-lib@1.17.1 >/dev/null 2>&1
@@ -570,7 +572,7 @@ w2p)
 merge)
   # Merge on a site build (step.txt: "merge <base url> <before|after>"): PDFs, photos, Word/Excel (real
   # conversion through the API), protected PDFs, PowerPoint. One INFO line per case; merged PDFs checked.
-  B="$(awk '{print $2}' step.txt)"; B="${B:-$SITE}"; T="$(awk '{print $3}' step.txt)"; T="${T:-after}"; echo "INFO | site: $B ($T)"
+  B="$(head -1 step.txt | awk '{print $2}')"; B="${B:-$SITE}"; T="$(head -1 step.txt | awk '{print $3}')"; T="${T:-after}"; echo "INFO | site: $B ($T)"
   pip install pillow numpy reportlab >/dev/null 2>&1
   (cd mg && python3 mk.py) || echo "FAIL | fixtures"
   ln -sfn ../node_modules mg/node_modules
@@ -583,7 +585,7 @@ merge)
 large)
   # Large files (step.txt: "large <after url> [before url]"): limit line, «قسّمه الأول» with the same file,
   # split by size, each part back to compress. Before = production unless given.
-  A="$(awk '{print $2}' step.txt)"; P="$(awk '{print $3}' step.txt)"; P="${P:-$SITE}"
+  A="$(head -1 step.txt | awk '{print $2}')"; P="$(head -1 step.txt | awk '{print $3}')"; P="${P:-$SITE}"
   pip install pillow numpy >/dev/null 2>&1
   (cd lg && python3 mk.py) || echo "FAIL | fixtures"
   ln -sfn ../node_modules lg/node_modules
