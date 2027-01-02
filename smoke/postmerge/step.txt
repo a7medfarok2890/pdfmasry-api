@@ -1,1 +1,2 @@
-large https://deploy-preview-62--pdfmasry-staging.netlify.app
+cts https://pdfmasry.com after
+wait https://pdfmasry.com/tools/compress-image-to-kb/ ci-estimate

@@ -26,6 +26,10 @@ waitfor() { # url text: wait up to 15 minutes for the new build to be live
 }
 {
 echo "== step $STEP ($(date -u +%FT%TZ))"
+# Optional second line in step.txt: "wait <url> <text>" — wait for the new build to be live first.
+if [ "$(sed -n 2p step.txt | awk '{print $1}')" = wait ]; then
+  waitfor "$(sed -n 2p step.txt | awk '{print $2}')" "$(sed -n 2p step.txt | cut -d' ' -f3-)" || exit 0
+fi
 case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
 site36) waitfor "$SITE/tools/unlock/" 'err_wrong_password' ;;
