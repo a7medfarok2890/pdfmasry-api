@@ -1,0 +1,13 @@
+== step w2psite (2027-01-02T10:29:22Z)
+INFO | live after ~15s: https://pdfmasry.com/tools/word-to-pdf/
+health: {"status":"ok","analytics":"postgres"}
+INFO | site: https://pdfmasry.com
+PASS | word-to-pdf page | 01-arabic.docx → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/6b27a5deda764876aa5339901f3e5565/1798889366.be5a23c3a6b96c24ba21a90815de864a68af
+PASS | word-to-pdf page | 05-legacy.doc → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/17004686b4584587a4dbc658b7392c02/1798889373.2d263285f2e74c450ffc2b16040f0f308693
+PASS | word-to-pdf page | 06-real.rtf → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/e1f59b0ce4824d489eaa4ee238dd9537/1798889381.b79904219d330f0f909f2da456ed0a3d45f4
+PASS | word-to-pdf page | 07-real.odt → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/bb962ae985c645f88bb37243f8c6efef/1798889388.4abd61b9c0d13a51df8199a9759c904ac4e1
+PASS | word-to-pdf page | 09-html-named.doc → ok (want ok) | https://pdfmasry-api-production.up.railway.app/api/download/da063df7b4284726900ad8fbe327049a/1798889395.ed582ea773b1e93ccd76865959ee429d7e62
+PASS | word-to-pdf page | 11-password.docx → protected (want protected) | «11-password.docx» محمي بكلمة سر، فمش هينفع يتحوّل. افتحه بكلمة السر، وشيلها من: ملف ← معلومات ← حماية المستند (في Excel: حماية المصنف) ← ال
+PASS | word-to-pdf page | 13-wrong.pdf → already_pdf (want already_pdf) | «13-wrong.pdf» ملف PDF أصلاً، مش محتاج يتحوّل لـ PDF. لو عايز تعدّل فيه في Word، استخدم «PDF إلى Word». ⏎ حوّل PDF إلى Word
+PASS | word-to-pdf page | 14-photo.jpg → photo (want photo) | «14-photo.jpg» صورة، مش ملف Word. عشان تخليها PDF استخدم «صورة إلى PDF». ⏎ حوّل الصورة لـ PDF
+PASS | word-to-pdf page accepts .rtf (1)
