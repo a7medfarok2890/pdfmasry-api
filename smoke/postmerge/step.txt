@@ -1,2 +1,2 @@
-w2psite https://pdfmasry.com
-wait https://pdfmasry.com/tools/word-to-pdf/ .rtf,.odt
+large https://pdfmasry.com https://deploy-preview-60--pdfmasry-staging.netlify.app
+wait https://pdfmasry.com/tools/compress/ upload-limit
