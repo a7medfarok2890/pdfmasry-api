@@ -1,13 +1,3 @@
 INFO | {"case":"I1","file":"photo.jpg","kb":20,"estimate":"","item":"قبل بعد photo-مضغوط.jpg 5.56 MB ← 19 KB (وفّرنا 99%) 4032×3024 ← 1320×990 تحميل","more":[],"events":["tool_success"],"onDownload":["tool_download"]}
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com https://adservice.google.com https://cdn.jsdelivr.net".
-
-    at eval (<anonymous>)
-    at predicate (eval at evaluate (:234:30), <anonymous>:11:37)
-    at next (eval at evaluate (:234:30), <anonymous>:32:31)
-    at /home/runner/work/pdfmasry-api/pdfmasry-api/smoke/postmerge/cts/img.mjs:39:18
-
-Node.js v22.23.5
+INFO | {"case":"I3","file":"screenshot.png","kb":100,"estimate":"الحجم ده صعب للصورة دي — المتوقع حوالي ⁦379 KB⁩. هنعملك أصغر نسخة ممكنة، وبعدها تقدر تحوّلها JPG وتصغر أكتر بكتير.","item":"قبل بعد screenshot-مضغوط.png 2.78 MB ← 379 KB (وفّرنا 86%) 1920×1080 ← 640×360 أقل حجم قدرنا نوصله 379 KB (كان 2.78 MB). صور PNG بتصغر أكتر بكتير لو اتحولت JPG. تحميل عايزها أصغر؟ حوّلها JPG","more":["jpeg"],"events":[],"jpeg":{"item":"قبل بعد screenshot-مضغوط.jpg 2.78 MB ← 99 KB (وفّرنا 96%) 1920×1080 ← 1368×769 تحميل","events":["tool_success"]},"onDownload":["tool_download"]}
+INFO | {"case":"I4","file":"photo.jpg","kb":400,"estimate":"","item":"قبل بعد photo-مضغوط.jpg 5.56 MB ← 396 KB (وفّرنا 93%) 4032×3024 ← 2873×2155 تحميل","more":[],"events":["tool_success"],"onDownload":["tool_download"]}
