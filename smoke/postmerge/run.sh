@@ -555,6 +555,19 @@ cts)
   grep -E '^(PASS|FAIL|INFO)' out/cts/img.log
   rm -rf cts/files
   ;;
+merge)
+  # Merge on a site build (step.txt: "merge <base url> <before|after>"): PDFs, photos, Word/Excel (real
+  # conversion through the API), protected PDFs, PowerPoint. One INFO line per case; merged PDFs checked.
+  B="$(awk '{print $2}' step.txt)"; B="${B:-$SITE}"; T="$(awk '{print $3}' step.txt)"; T="${T:-after}"; echo "INFO | site: $B ($T)"
+  pip install pillow numpy reportlab >/dev/null 2>&1
+  (cd mg && python3 mk.py) || echo "FAIL | fixtures"
+  ln -sfn ../node_modules mg/node_modules
+  mkdir -p out/mg
+  MG_FILES=mg/files/ MG_SHOTS=out/mg/ node mg/merge.mjs "$B" "$T" > out/mg/run.log 2>&1 || { echo "FAIL | merge run stopped:"; grep -v '^INFO' out/mg/run.log | head -25; }
+  grep -E '^(PASS|FAIL|INFO)' out/mg/run.log
+  for f in out/mg/$T-*.pdf; do [ -f "$f" ] && python3 -c "import fitz,sys;d=fitz.open(sys.argv[1]);print('INFO | %s: %d pages, sizes %s, text: %s' % (sys.argv[1], len(d), sorted({(round(p.rect.width),round(p.rect.height)) for p in d}), ' / '.join(p.get_text().strip().replace(chr(10),' ')[:40] for p in d)))" "$f"; done
+  rm -rf mg/files
+  ;;
 site34)
   n=$(curl -s "$SITE/tools/pdf-to-excel/" | grep -c 'طلعت ٥ صح'); check '[ "$n" -gt 0 ]' "pdf-to-excel page says the 5 is fixed ($n)"
   n=$(curl -s "$SITE/blog/pdf-to-excel-tables/" | grep -c 'Fit to page'); check '[ "$n" -gt 0 ]' "tables article explains the balance column ($n)"
