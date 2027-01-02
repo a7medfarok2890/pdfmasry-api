@@ -1,7 +1,7 @@
 [
  {
   "name": "good",
-  "ms": 2055,
+  "ms": 2637,
   "pdfKB": 1001,
   "jpgKB": 428,
   "notes": {
@@ -29,10 +29,6 @@
    }
   },
   "events": [
-   "tool_upload:",
-   "tool_success:",
-   "tool_download:pdf",
-   "tool_download:jpg",
    "hit:",
    "hit:idcard_step_upload",
    "hit:idcard_step_corners",
@@ -47,7 +43,7 @@
  },
  {
   "name": "weak",
-  "ms": 1339,
+  "ms": 1424,
   "pdfKB": 767,
   "jpgKB": 387,
   "notes": {
@@ -75,10 +71,6 @@
    }
   },
   "events": [
-   "tool_upload:",
-   "tool_success:",
-   "tool_download:pdf",
-   "tool_download:jpg",
    "hit:",
    "hit:idcard_step_upload",
    "hit:idcard_step_corners",
@@ -94,7 +86,7 @@
  },
  {
   "name": "dark",
-  "ms": 1997,
+  "ms": 2289,
   "pdfKB": 1594,
   "jpgKB": 595,
   "notes": {
@@ -122,10 +114,6 @@
    }
   },
   "events": [
-   "tool_upload:",
-   "tool_success:",
-   "tool_download:pdf",
-   "tool_download:jpg",
    "hit:",
    "hit:idcard_step_upload",
    "hit:idcard_step_corners",
@@ -141,7 +129,7 @@
  },
  {
   "name": "tilted",
-  "ms": 1955,
+  "ms": 2224,
   "pdfKB": 956,
   "jpgKB": 417,
   "notes": {
@@ -169,10 +157,6 @@
    }
   },
   "events": [
-   "tool_upload:",
-   "tool_success:",
-   "tool_download:pdf",
-   "tool_download:jpg",
    "hit:",
    "hit:idcard_step_upload",
    "hit:idcard_step_corners",

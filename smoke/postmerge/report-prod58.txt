@@ -1,0 +1,91 @@
+== step prod58 (2027-01-02T04:47:41Z)
+health: {"status":"ok","analytics":"postgres"}
+PASS | API /health ok
+PASS | /stats numbers still need a sign-in (401)
+PASS | /stats shows only the sign-in form (1)
+INFO | live after ~15s: https://pdfmasry.com/tools/id-card-a4/
+PASS | corner hint live (1)
+PASS [phone 390px] privacy promise shown above the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر»
+PASS [phone 390px] photo tips visible before the camera: نور كويس من غير فلاش / حط البطاقة على سطح غامق / قرّب لحد ما البطاقة تملا الإطار
+PASS [phone 390px] no horizontal scrolling
+PASS [phone 390px] «صوّر» opens the back camera (capture=environment)
+PASS [phone 390px] the corner editor opens after taking the photo
+PASS [phone 390px] card edges found automatically on the tilted photo (worst corner 7.3 px off on a 2016×1512 photo)
+PASS [phone 390px] the four corner handles fit on the screen
+PASS [phone 390px] dragging a corner moves it (302 → 468 px)
+PASS [phone 390px] the straightened front matches the flat card (mean difference 13.2 / 255)
+PASS [phone 390px] upside-down photo turned 180°: the card's green band is at the top
+PASS [phone 390px] single: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 85.60 × 54.00 mm
+PASS [phone 390px] double: «بطاقة-وش-وضهر.pdf», A4, 4 cards, each 85.60 × 54.00 mm
+PASS [phone 390px] ×1.5 is off for two copies (doesn't fit A4)
+PASS [phone 390px] quad: «بطاقة-وش-وضهر.pdf», A4, 8 cards, each 85.60 × 54.00 mm
+PASS [phone 390px] single ×1.5: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 128.40 × 81.00 mm
+PASS [phone 390px] side by side: ×1.5 is off (two enlarged cards don't fit across A4)
+PASS [phone 390px] side by side single: 2 cards in 1 row(s), front right of back 5 mm apart, each 85.60 × 54.00 mm, ≥ 16.9 mm from the page edge
+PASS [phone 390px] side by side double: 4 cards in 2 row(s), front right of back 5 mm apart, each 85.60 × 54.00 mm, ≥ 16.9 mm from the page edge
+PASS [phone 390px] side by side quad: 8 cards in 4 row(s), front right of back 5 mm apart, each 85.60 × 54.00 mm, ≥ 16.9 mm from the page edge
+PASS [phone 390px] side by side JPG: 2480×3508 px = A4 at 300 dpi
+PASS [phone 390px] idcard_layout sent once per arrangement used (stacked, side_by_side)
+PASS [phone 390px] idcard_step once each, in order (upload → corners → preview → download)
+PASS [phone 390px] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 dpi (282 KB)
+PASS [phone 390px] print: one A4 page (210 × 297 mm)
+PASS [phone 390px] black and white: grey pixels (r 221, g 221, b 221)
+PASS [phone 390px] iPhone HEIC opens in the page (2016×1512), edges found (7.3 px)
+PASS [phone 390px] large PNG (11.6 MB, 4000×3000) opens in 2.0 s, kept whole at 4000×3000 (no shrinking before the crop)
+PASS [phone 390px] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
+PASS [phone 390px] «مسح الصور» removes both photos from the page
+PASS [phone 390px] no request sent the photos: 4 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com, img.turbo0.com, cdn-b.saashub.com)
+PASS [phone 390px] no photo stored in the browser (localStorage: only the arrangement «stacked» added, IndexedDB 0 database(s))
+PASS [phone 390px] «جنب بعض» is still chosen after reloading the page
+PASS [phone 390px] no errors in the console
+PASS [desktop] privacy promise shown above the tool: «صورة بطاقتك ما بتترفعش على أي سيرفر»
+PASS [desktop] photo tips visible before the camera: نور كويس من غير فلاش / حط البطاقة على سطح غامق / قرّب لحد ما البطاقة تملا الإطار
+PASS [desktop] no horizontal scrolling
+PASS [desktop] «صوّر» opens the back camera (capture=environment)
+PASS [desktop] the corner editor opens after taking the photo
+PASS [desktop] card edges found automatically on the tilted photo (worst corner 7.3 px off on a 2016×1512 photo)
+PASS [desktop] the four corner handles fit on the screen
+PASS [desktop] dragging a corner moves it (302 → 367 px)
+PASS [desktop] the straightened front matches the flat card (mean difference 13.2 / 255)
+PASS [desktop] upside-down photo turned 180°: the card's green band is at the top
+PASS [desktop] single: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 85.60 × 54.00 mm
+PASS [desktop] double: «بطاقة-وش-وضهر.pdf», A4, 4 cards, each 85.60 × 54.00 mm
+PASS [desktop] ×1.5 is off for two copies (doesn't fit A4)
+PASS [desktop] quad: «بطاقة-وش-وضهر.pdf», A4, 8 cards, each 85.60 × 54.00 mm
+PASS [desktop] single ×1.5: «بطاقة-وش-وضهر.pdf», A4, 2 cards, each 128.40 × 81.00 mm
+PASS [desktop] side by side: ×1.5 is off (two enlarged cards don't fit across A4)
+PASS [desktop] side by side single: 2 cards in 1 row(s), front right of back 5 mm apart, each 85.60 × 54.00 mm, ≥ 16.9 mm from the page edge
+PASS [desktop] side by side double: 4 cards in 2 row(s), front right of back 5 mm apart, each 85.60 × 54.00 mm, ≥ 16.9 mm from the page edge
+PASS [desktop] side by side quad: 8 cards in 4 row(s), front right of back 5 mm apart, each 85.60 × 54.00 mm, ≥ 16.9 mm from the page edge
+PASS [desktop] side by side JPG: 2480×3508 px = A4 at 300 dpi
+PASS [desktop] idcard_layout sent once per arrangement used (stacked, side_by_side)
+PASS [desktop] idcard_step once each, in order (upload → corners → preview → download)
+PASS [desktop] JPG «بطاقة-وش-وضهر.jpg»: 2480×3508 px = A4 at 300 dpi (282 KB)
+PASS [desktop] print: one A4 page (210 × 297 mm)
+PASS [desktop] black and white: grey pixels (r 221, g 221, b 221)
+PASS [desktop] iPhone HEIC opens in the page (2016×1512), edges found (7.3 px)
+PASS [desktop] large PNG (11.6 MB, 4000×3000) opens in 2.0 s, kept whole at 4000×3000 (no shrinking before the crop)
+PASS [desktop] GA4: tool_upload, tool_success, tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(pdf), tool_download(jpg), tool_download(jpg), tool_download(print) — fields: method, name, processing_side, tool_name
+PASS [desktop] «مسح الصور» removes both photos from the page
+PASS [desktop] no request sent the photos: 1 requests after the first photo, all plain GETs without a body (hosts: pdfmasry.com)
+PASS [desktop] no photo stored in the browser (localStorage: only the arrangement «stacked» added, IndexedDB 0 database(s))
+PASS [desktop] «جنب بعض» is still chosen after reloading the page
+PASS [desktop] no errors in the console
+/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS | good: 2 cards, 85.6x54.0 mm 1517x957 px 450 dpi / 85.6x54.0 mm 1517x957 px 450 dpi
+PASS | good: card print resolution >= 300 dpi
+PASS | good: PDF 1001 KB (<= 3 MB)
+INFO | good: warning shown: none | events: hit:idcard_step_upload, hit:idcard_step_corners, hit:idcard_step_preview, hit:idcard_step_download, hit:idcard_layout_stacked | page errors 0 | 2637 ms
+PASS | weak: 2 cards, 85.6x54.0 mm 1517x957 px 450 dpi / 85.6x54.0 mm 1517x957 px 450 dpi
+PASS | weak: card print resolution >= 300 dpi
+PASS | weak: PDF 767 KB (<= 3 MB)
+INFO | weak: warning shown: الصورة مهزوزة — هتطلع مش واضحة في الطباعة، جرّب تصوّر تاني في نور أحسن وثبّت الموبايل صوّر تاني | events: hit:idcard_step_upload, hit:idcard_step_corners, hit:idcard_warn_blurry, hit:idcard_step_preview, hit:idcard_step_download, hit:idcard_layout_stacked | page errors 0 | 1424 ms
+PASS | dark: 2 cards, 85.6x54.0 mm 1517x957 px 450 dpi / 85.6x54.0 mm 1517x957 px 450 dpi
+PASS | dark: card print resolution >= 300 dpi
+PASS | dark: PDF 1594 KB (<= 3 MB)
+INFO | dark: warning shown: الصورة ضلمة — هتطلع مش واضحة في الطباعة، جرّب تصوّر تاني في نور أحسن صوّر تاني | events: hit:idcard_step_upload, hit:idcard_step_corners, hit:idcard_warn_dark, hit:idcard_step_preview, hit:idcard_step_download, hit:idcard_layout_stacked | page errors 0 | 2289 ms
+PASS | tilted: 2 cards, 85.6x54.0 mm 1517x957 px 450 dpi / 85.6x54.0 mm 1517x957 px 450 dpi
+PASS | tilted: card print resolution >= 300 dpi
+PASS | tilted: PDF 956 KB (<= 3 MB)
+INFO | tilted: warning shown: none | events: hit:idcard_step_upload, hit:idcard_step_corners, hit:idcard_step_preview, hit:idcard_step_download, hit:idcard_layout_stacked | page errors 0 | 2224 ms
