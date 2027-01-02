@@ -589,6 +589,13 @@ merge)
   for f in out/mg/$T-*.pdf; do [ -f "$f" ] && python3 -c "import fitz,sys;d=fitz.open(sys.argv[1]);print('INFO | %s: %d pages, sizes %s, text: %s' % (sys.argv[1], len(d), sorted({(round(p.rect.width),round(p.rect.height)) for p in d}), ' / '.join(p.get_text().strip().replace(chr(10),' ')[:40] for p in d)))" "$f"; done
   rm -rf mg/files
   ;;
+w2psite)
+  # Word to PDF page (step.txt: "w2psite <base url>"): real files, real conversion, 4 s apart.
+  B="$(head -1 step.txt | awk '{print $2}')"; B="${B:-$SITE}"; echo "INFO | site: $B"
+  ln -sfn ../node_modules w2ps/node_modules
+  W_FILES=w2p/files/ node w2ps/site.mjs "$B" 2>&1 | grep -E '^(PASS|FAIL|INFO)' || echo "FAIL | w2psite run stopped"
+  n=$(curl -s "$B/tools/word-to-pdf/" | grep -c '\.rtf'); check '[ "$n" -gt 0 ]' "word-to-pdf page accepts .rtf ($n)"
+  ;;
 large)
   # Large files (step.txt: "large <after url> [before url]"): limit line, «قسّمه الأول» with the same file,
   # split by size, each part back to compress. Before = production unless given.

@@ -1,1 +1,2 @@
-w2p newapi
+w2psite https://pdfmasry.com
+wait https://pdfmasry.com/tools/word-to-pdf/ .rtf,.odt
