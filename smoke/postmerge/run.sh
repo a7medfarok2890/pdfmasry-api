@@ -555,6 +555,11 @@ cts)
   grep -E '^(PASS|FAIL|INFO)' out/cts/img.log
   rm -rf cts/files
   ;;
+w2p)
+  # Word to PDF investigation: real kinds of Word files against the production API (status, time, pages, fonts).
+  sudo apt-get install -y poppler-utils >/dev/null 2>&1
+  bash w2p/run.sh
+  ;;
 merge)
   # Merge on a site build (step.txt: "merge <base url> <before|after>"): PDFs, photos, Word/Excel (real
   # conversion through the API), protected PDFs, PowerPoint. One INFO line per case; merged PDFs checked.
