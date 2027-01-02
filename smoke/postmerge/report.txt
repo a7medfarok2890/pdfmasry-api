@@ -1,18 +1,18 @@
-== step merge (2027-01-02T06:49:42Z)
+== step w2p (2027-01-02T07:08:10Z)
 health: {"status":"ok","analytics":"postgres"}
-INFO | site: https://deploy-preview-60--pdfmasry-staging.netlify.app (after)
-INFO | {"case":"M1","files":"doc1.pdf + doc2.pdf","note":"","merged":{"kinds":["pdf","pdf"],"pages":4,"size":1590},"events":["tool_upload","tool_success:pdf","tool_download"]}
-INFO | {"case":"M2","files":"doc1.pdf + photo.jpg + screenshot.png + doc2.pdf","note":"","merged":{"kinds":["pdf","image","image","pdf"],"pages":6,"size":7550031},"events":["tool_upload","tool_success:with_images","tool_download"]}
-INFO | {"case":"M3","files":"doc1.pdf + report.docx + sheet.xlsx","note":"«report.docx» و«sheet.xlsx» هيتبعتوا للسيرفر عشان يتحوّلوا لـ PDF، ويتمسحوا من السيرفر تلقائياً خلال ساعة. باقي الملفات بتتدمج على جهازك.","merged":{"kinds":["pdf","word","excel"],"pages":4,"size":20932},"events":["tool_upload","tool_success:with_office","tool_download"]}
-INFO | {"case":"M4","files":"doc1.pdf + protected.pdf","note":"","atChoice":{"msg":"«protected.pdf» محمي بكلمة سر أو عليه قيود، فمش هينفع يتدمج كده. فك حمايته الأول (لو بيفتح من غير كلمة سر، هيتفك من غيرها)، وبعدين ارجع ادمجه.\nفك الحماية","link":["فك الحماية → /tools/unlock/"]},"events":["tool_error:protected_pdf"]}
-INFO | {"case":"M5","files":"owner-only.pdf + doc2.pdf","note":"","atChoice":{"msg":"«owner-only.pdf» محمي بكلمة سر أو عليه قيود، فمش هينفع يتدمج كده. فك حمايته الأول (لو بيفتح من غير كلمة سر، هيتفك من غيرها)، وبعدين ارجع ادمجه.\nفك الحماية","link":["فك الحماية → /tools/unlock/"]},"events":["tool_error:protected_pdf"]}
-INFO | {"case":"M6","files":"doc1.pdf + slides.pptx","note":"","atChoice":{"msg":"«slides.pptx» ملف PowerPoint، مش PDF. احفظه PDF من PowerPoint (حفظ باسم ← PDF) وبعدين ارجع هنا.","link":[]},"events":["tool_error:unsupported_file"]}
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-INFO | out/mg/after-M1.pdf: 4 pages, sizes [(595, 842)], text: PDF 1 page 1 / PDF 1 page 2 / PDF 2 page 1 / PDF 2 page 2
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-INFO | out/mg/after-M2.pdf: 6 pages, sizes [(595, 842), (842, 595)], text: PDF 1 page 1 / PDF 1 page 2 /  /  / PDF 2 page 1 / PDF 2 page 2
-/home/runner/.local/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-INFO | out/mg/after-M3.pdf: 4 pages, sizes [(595, 842), (612, 792)], text: PDF 1 page 1 / PDF 1 page 2 / تقرير شهري هذا ملف وورد عربي للتجربة. To / البند المبلغ إيجار5000
+INFO | w2p | 01-arabic.docx | 36968 bytes | http+time+up: 200 1.310937 37186 | ok | pages=1 fonts=DejaVuSans,NotoNaskhArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 02-arabic-table.docx | 37286 bytes | http+time+up: 200 1.165462 37510 | ok | pages=1 fonts=Amiri-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 03-english.docx | 36896 bytes | http+time+up: 200 1.149190 37115 | ok | pages=1 fonts=Caladea-Regular,Carlito-Bold, text=Quarterly report The quick brown fox jumps over the lazy dog. Revenue 
+INFO | w2p | 04-long.docx | 38304 bytes | http+time+up: 200 1.448326 38520 | ok | pages=23 fonts=DejaVuSans,LiberationSans,NotoNaskhArabic-Regular,NotoSansArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 05-legacy.doc | 23040 bytes | http+time+up: 200 1.025410 23257 | ok | pages=1 fonts=Amiri-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 06-real.rtf | 27294 bytes | http+time+up: 415 0.165225 27509 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
+INFO | w2p | 07-real.odt | 16546 bytes | http+time+up: 415 0.158101 16761 | نوع الملف لا يتوافق مع هذه الأداة | 
+INFO | w2p | 08-rtf-named.doc | 27294 bytes | http+time+up: 415 0.161030 27514 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
+INFO | w2p | 09-html-named.doc | 722 bytes | http+time+up: 415 0.175235 943 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
+INFO | w2p | 10-xml2003-named.doc | 655 bytes | http+time+up: 415 0.148734 879 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
+INFO | w2p | 11-password.docx | 42496 bytes | http+time+up: 500 1.287057 42716 | فشل تحويل المستند إلى PDF | 
+INFO | w2p | 12-template.dotx | 36896 bytes | http+time+up: 200 1.141733 37116 | ok | pages=1 fonts=Caladea-Regular,Carlito-Bold, text=Quarterly report The quick brown fox jumps over the lazy dog. Revenue 
+INFO | w2p | 13-wrong.pdf | 810 bytes | http+time+up: 415 0.142325 1017 | نوع الملف لا يتوافق مع هذه الأداة | 
+INFO | w2p | 14-photo.jpg | 8228 bytes | http+time+up: 415 0.139993 8430 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
+INFO | w2p | 15-photos-16mb.docx | 36583261 bytes | http+time+up: 200 5.637007 36583484 | ok | pages=4 fonts=DejaVuSans, text=‫تقرير مصور للموقع‬  ‫صورة ‪1‬‬  
+INFO | w2p | 16-photos-35mb.docx | 82261036 bytes | http+time+up: 413 3.303466 82261259 | حجم الملف يتجاوز الحد المسموح (50 ميجابايت) | 
