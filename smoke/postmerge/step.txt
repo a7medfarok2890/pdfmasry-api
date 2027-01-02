@@ -1,2 +1,2 @@
 cts https://pdfmasry.com after
-wait https://pdfmasry.com/tools/compress-image-to-kb/ ci-estimate
+wait https://pdfmasry.com/tools/compress-image-to-kb/ id="ci-estimate"
