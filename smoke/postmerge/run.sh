@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Production checks after each merge. Step name in step.txt. Prints PASS/FAIL lines.
 set -u
+# The step is the first line; an optional "wait" line follows (read here, then dropped from the working copy).
+WAITLINE="$(sed -n 2p step.txt | grep '^wait ' || true)"
+head -1 step.txt > step.tmp && mv step.tmp step.txt
 STEP="$(cat step.txt | awk '{print $1}')"
 API=https://pdfmasry-api-production.up.railway.app
 SITE=https://pdfmasry.com
@@ -27,8 +30,8 @@ waitfor() { # url text: wait up to 15 minutes for the new build to be live
 {
 echo "== step $STEP ($(date -u +%FT%TZ))"
 # Optional second line in step.txt: "wait <url> <text>" — wait for the new build to be live first.
-if [ "$(sed -n 2p step.txt | awk '{print $1}')" = wait ]; then
-  waitfor "$(sed -n 2p step.txt | awk '{print $2}')" "$(sed -n 2p step.txt | cut -d' ' -f3-)" || exit 0
+if [ -n "$WAITLINE" ]; then
+  waitfor "$(echo "$WAITLINE" | awk '{print $2}')" "$(echo "$WAITLINE" | cut -d' ' -f3-)" || exit 0
 fi
 case "$STEP" in
 site32) waitfor "$SITE/tools/unlock/" 'سيب الخانة فاضية' ;;
