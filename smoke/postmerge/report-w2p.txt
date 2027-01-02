@@ -1,18 +1,19 @@
-== step w2p (2027-01-02T07:08:10Z)
+== step w2p (2027-01-02T10:25:11Z)
 health: {"status":"ok","analytics":"postgres"}
-INFO | w2p | 01-arabic.docx | 36968 bytes | http+time+up: 200 1.310937 37186 | ok | pages=1 fonts=DejaVuSans,NotoNaskhArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
-INFO | w2p | 02-arabic-table.docx | 37286 bytes | http+time+up: 200 1.165462 37510 | ok | pages=1 fonts=Amiri-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
-INFO | w2p | 03-english.docx | 36896 bytes | http+time+up: 200 1.149190 37115 | ok | pages=1 fonts=Caladea-Regular,Carlito-Bold, text=Quarterly report The quick brown fox jumps over the lazy dog. Revenue 
-INFO | w2p | 04-long.docx | 38304 bytes | http+time+up: 200 1.448326 38520 | ok | pages=23 fonts=DejaVuSans,LiberationSans,NotoNaskhArabic-Regular,NotoSansArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
-INFO | w2p | 05-legacy.doc | 23040 bytes | http+time+up: 200 1.025410 23257 | ok | pages=1 fonts=Amiri-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
-INFO | w2p | 06-real.rtf | 27294 bytes | http+time+up: 415 0.165225 27509 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
-INFO | w2p | 07-real.odt | 16546 bytes | http+time+up: 415 0.158101 16761 | نوع الملف لا يتوافق مع هذه الأداة | 
-INFO | w2p | 08-rtf-named.doc | 27294 bytes | http+time+up: 415 0.161030 27514 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
-INFO | w2p | 09-html-named.doc | 722 bytes | http+time+up: 415 0.175235 943 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
-INFO | w2p | 10-xml2003-named.doc | 655 bytes | http+time+up: 415 0.148734 879 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
-INFO | w2p | 11-password.docx | 42496 bytes | http+time+up: 500 1.287057 42716 | فشل تحويل المستند إلى PDF | 
-INFO | w2p | 12-template.dotx | 36896 bytes | http+time+up: 200 1.141733 37116 | ok | pages=1 fonts=Caladea-Regular,Carlito-Bold, text=Quarterly report The quick brown fox jumps over the lazy dog. Revenue 
-INFO | w2p | 13-wrong.pdf | 810 bytes | http+time+up: 415 0.142325 1017 | نوع الملف لا يتوافق مع هذه الأداة | 
-INFO | w2p | 14-photo.jpg | 8228 bytes | http+time+up: 415 0.139993 8430 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
-INFO | w2p | 15-photos-16mb.docx | 36583261 bytes | http+time+up: 200 5.637007 36583484 | ok | pages=4 fonts=DejaVuSans, text=‫تقرير مصور للموقع‬  ‫صورة ‪1‬‬  
-INFO | w2p | 16-photos-35mb.docx | 82261036 bytes | http+time+up: 413 3.303466 82261259 | حجم الملف يتجاوز الحد المسموح (50 ميجابايت) | 
+INFO | new API live after ~20s
+INFO | w2p | 01-arabic.docx | 36968 bytes | http+time+up: 200 1.216388 37186 | ok | pages=1 fonts=DejaVuSans,NotoNaskhArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 02-arabic-table.docx | 37286 bytes | http+time+up: 200 1.202221 37510 | ok | pages=1 fonts=Amiri-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 03-english.docx | 36896 bytes | http+time+up: 200 1.417101 37115 | ok | pages=1 fonts=Caladea-Regular,Carlito-Bold, text=Quarterly report The quick brown fox jumps over the lazy dog. Revenue 
+INFO | w2p | 04-long.docx | 38304 bytes | http+time+up: 200 1.381352 38520 | ok | pages=23 fonts=DejaVuSans,LiberationSans,NotoNaskhArabic-Regular,NotoSansArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 05-legacy.doc | 23040 bytes | http+time+up: 200 1.025688 23257 | ok | pages=1 fonts=Amiri-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 06-real.rtf | 27294 bytes | http+time+up: 200 1.008487 27509 | ok | pages=1 fonts=DejaVuSans,NotoNaskhArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 07-real.odt | 16546 bytes | http+time+up: 200 1.259137 16761 | ok | pages=1 fonts=DejaVuSans,NotoNaskhArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 08-rtf-named.doc | 27294 bytes | http+time+up: 200 0.991144 27514 | ok | pages=1 fonts=DejaVuSans,NotoNaskhArabic-Regular, text=‫تقرير شهري — إدارة الحسابات‬ ‫بسم ا
+INFO | w2p | 09-html-named.doc | 722 bytes | http+time+up: 200 0.950506 943 | ok | pages=1 fonts=DejaVuSans,DejaVuSans-Bold,NotoSansDevanagari-Bold,NotoSansDevanagari-Regular, text=‫كشف حساب‬ ‫بسم الله الرحمن الرحيم‪ 
+INFO | w2p | 10-xml2003-named.doc | 655 bytes | http+time+up: 200 0.930997 879 | ok | pages=1 fonts=DejaVuSans,LiberationSerif,NotoSansDevanagari-Regular, text=‫بسم الله الرحمن الرحيم‪ .‬هذا خطاب ر
+INFO | w2p | 11-password.docx | 42496 bytes | http+time+up: 422 0.251579 42716 | الملف محمي بكلمة سر، فمش هينفع يتحوّل. افتحه واشيل كلمة السر واحفظه، وبعدين ارفعه تاني. (password_protected) | 
+INFO | w2p | 12-template.dotx | 36896 bytes | http+time+up: 200 1.122110 37116 | ok | pages=1 fonts=Caladea-Regular,Carlito-Bold, text=Quarterly report The quick brown fox jumps over the lazy dog. Revenue 
+INFO | w2p | 13-wrong.pdf | 810 bytes | http+time+up: 415 0.200997 1017 | نوع الملف لا يتوافق مع هذه الأداة | 
+INFO | w2p | 14-photo.jpg | 8228 bytes | http+time+up: 415 0.180746 8430 | نوع الملف غير مدعوم — تأكد إن الملف حقيقي وسليم | 
+INFO | w2p | 15-photos-16mb.docx | 36583261 bytes | http+time+up: 200 5.904239 36583484 | ok | pages=4 fonts=DejaVuSans, text=‫تقرير مصور للموقع‬  ‫صورة ‪1‬‬  
+INFO | w2p | 16-photos-35mb.docx | 82261036 bytes | http+time+up: 413 4.049828 82261259 | حجم الملف يتجاوز الحد المسموح (50 ميجابايت) | 
